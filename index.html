@@ -312,7 +312,7 @@
         display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem;
         padding: 0.4rem; margin-top: 1.5rem;
       }
-      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(5, 1fr); } }
+      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(7, 1fr); } }
       /* Sliding pill behind the active tab button */
       .tab-indicator {
         position: absolute; left: 0; top: 0; z-index: 0;
@@ -421,6 +421,46 @@
       }
       .status-dot { position: absolute; bottom: -1px; right: -1px; width: 0.72rem; height: 0.72rem; border-radius: 50%; border: 2px solid var(--surface); }
 
+      /* Activity (Aktywność) */
+      .act-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; }
+      @media (min-width: 640px) { .act-counters { gap: 0.75rem; } }
+      .act-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex-shrink: 0; }
+      .act-when { font-weight: 700; white-space: nowrap; font-size: 0.95rem; }
+
+      /* Duel (Pojedynek) */
+      .duel-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+      .duel-form input[type="text"] {
+        flex: 1 1 9rem; min-width: 0; min-height: 3rem;
+        border: 1px solid var(--border); border-radius: 8px;
+        background: #0c0d10; color: var(--text);
+        padding: 0 0.9rem; font-size: 1rem; font-family: inherit;
+      }
+      .duel-form input[type="text"]:focus { outline: none; border-color: #4a5058; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07); }
+      .duel-form input::placeholder { color: var(--dim); }
+      .duel-vs { font-weight: 800; color: var(--dim); font-size: 0.85rem; letter-spacing: 0.08em; }
+      .duel-head, .duel-row {
+        display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center;
+      }
+      .duel-head { margin-top: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+      .duel-nick { font-size: 1.15rem; font-weight: 800; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
+      @media (min-width: 640px) { .duel-nick { font-size: 1.35rem; } }
+      .duel-nick.a { text-align: right; }
+      .duel-nick.b { text-align: left; }
+      .duel-clan { display: block; margin-top: 0.2rem; font-size: 0.75rem; font-weight: 600; color: var(--dim); }
+      .duel-row { padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+      .duel-row:last-child { border-bottom: none; }
+      .duel-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); text-align: center; }
+      .duel-val {
+        font-size: 1.25rem; font-weight: 700; line-height: 1.15;
+        padding: 0.45rem 0.6rem; border-radius: 8px; min-width: 0;
+      }
+      @media (min-width: 640px) { .duel-val { font-size: 1.5rem; } }
+      .duel-val.a { text-align: right; }
+      .duel-val.b { text-align: left; }
+      .duel-val.win { background: var(--surface-alt); font-weight: 800; box-shadow: inset 0 0 0 1px var(--border-strong); }
+      .duel-check { color: var(--gold); vertical-align: -0.12em; }
+      .duel-verdict { margin: 1rem 0 0; text-align: center; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+
       footer.site {
         margin-top: 2.5rem; border-top: 1px solid var(--border);
         padding: 1.5rem 0 0.5rem; text-align: center;
@@ -457,6 +497,8 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks">Czołgi</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan">Klanowicze</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold">Statystyki klanu</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="activity">Aktywność</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="discord">Discord</button>
       </nav>
 
@@ -596,6 +638,58 @@
           </div>
           <p class="error hidden" id="sh-error" role="alert"></p>
           <div id="sh-slot"></div>
+        </section>
+      </div>
+
+      <!-- Clan activity tab -->
+      <div id="tab-activity" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display">Aktywność klanu <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status" id="act-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="act-status-text">Pobieram ranking klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="act-error" role="alert"></p>
+          <div id="act-slot"></div>
+        </section>
+      </div>
+
+      <!-- Duel tab -->
+      <div id="tab-duel" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display">Pojedynek graczy</h2>
+          <p class="top-note" style="margin-top:0.75rem">
+            Wpisz dwa nicki — strona postawi ich statystyki obok siebie
+            i podświetli lepszego w każdej kategorii.
+          </p>
+          <form class="duel-form" id="duel-form" novalidate>
+            <input
+              type="text"
+              id="duel-a"
+              aria-label="Nick pierwszego gracza"
+              placeholder="Pierwszy gracz…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <span class="duel-vs font-display" aria-hidden="true">VS</span>
+            <input
+              type="text"
+              id="duel-b"
+              aria-label="Nick drugiego gracza"
+              placeholder="Drugi gracz…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn-accent" id="duel-btn">Porównaj</button>
+          </form>
+          <p class="error hidden" id="duel-error" role="alert"></p>
+          <p class="loading-note hidden" id="duel-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            Pobieram statystyki obu graczy z API Wargaming…
+          </p>
+          <div id="duel-slot"></div>
         </section>
       </div>
 
@@ -1168,9 +1262,16 @@
       var clanFilter = $("clan-filter");
       var clanData = null;
 
+      // Activity tab shares the same clan load as TOP 10 / Klanowicze.
+      var actStatus = $("act-status");
+      var actStatusText = $("act-status-text");
+      var actSlot = $("act-slot");
+      var actError = $("act-error");
+
       function setClanProgress(text) {
         topStatusText.textContent = text;
         clanStatusText.textContent = text;
+        actStatusText.textContent = text;
       }
 
       // Clan emblem from clans/info, shown in the header's top-right corner.
@@ -1221,6 +1322,65 @@
       }
 
       clanFilter.addEventListener("input", applyClanFilter);
+
+      // ------------------------------------------------------------------
+      // Activity tab: clan members sorted by last battle (last_battle_time
+      // from account/info), with 7- and 30-day counters.
+
+      function lastBattleInfo(ts) {
+        if (!ts) return { label: "brak danych", days: null, color: "var(--dim)" };
+        var d = new Date(ts * 1000);
+        var startOfDay = function (x) {
+          return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+        };
+        var days = Math.round((startOfDay(new Date()) - startOfDay(d)) / 86400000);
+        if (days <= 0) return { label: "dzisiaj", days: 0, color: "var(--ok)" };
+        if (days === 1) return { label: "wczoraj", days: 1, color: "var(--ok)" };
+        var color = days <= 7 ? "var(--ok)" : (days <= 30 ? "#e6df27" : "var(--danger)");
+        return { label: days + " dni temu", days: days, color: color };
+      }
+
+      function renderActivity(data) {
+        if (!data || !data.allPlayers) return;
+        var players = (data.allPlayers || []).slice().sort(function (a, b) {
+          return (b.lastBattle || 0) - (a.lastBattle || 0);
+        });
+        if (players.length === 0) {
+          actSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Klan nie ma jeszcze klanowiczów do wyświetlenia.</p>';
+          return;
+        }
+        var nowSec = Date.now() / 1000;
+        var in7 = 0, in30 = 0;
+        players.forEach(function (p) {
+          if (!p.lastBattle) return;
+          var age = nowSec - p.lastBattle;
+          if (age <= 7 * 86400) in7++;
+          if (age <= 30 * 86400) in30++;
+        });
+        var html = '<div class="act-counters">' +
+          '<div class="stat-box"><div class="font-display stat-value" style="color:var(--ok)">' + fmtInt(in7) +
+          '</div><div class="stat-label">Grało w ostatnich 7 dniach</div></div>' +
+          '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(in30) +
+          '</div><div class="stat-label">Grało w ostatnich 30 dniach</div></div>' +
+          "</div>";
+        html += '<div class="scroll-list"><ol class="rows" style="list-style:none;padding:0">';
+        players.forEach(function (p) {
+          var info = lastBattleInfo(p.lastBattle);
+          var sub = p.lastBattle
+            ? "Ostatnia bitwa: " + new Date(p.lastBattle * 1000).toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" })
+            : "Brak danych o ostatniej bitwie";
+          html += "<li>" +
+            '<span class="act-dot" style="background-color:' + info.color + '" aria-hidden="true"></span>' +
+            '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
+            '<div class="row-sub">' + esc(sub) + "</div></div>" +
+            '<span class="act-when" style="color:' + info.color + '">' + esc(info.label) + "</span>" +
+            "</li>";
+        });
+        html += "</ol></div>";
+        html += '<p class="top-note">Klanowicze ' + SZEPT_TAG_HTML + " według ostatniej bitwy (API Wargaming, last_battle_time)" +
+          " · zielony: grał w ostatnim tygodniu, żółty: do miesiąca temu, czerwony: ponad miesiąc przerwy.</p>";
+        actSlot.innerHTML = html;
+      }
 
       function renderTop(data) {
         if (!data || data.players.length === 0) {
@@ -1276,17 +1436,20 @@
 
       function loadClanTop(force) {
         if (topLoading) return;
-        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); return; }
+        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); return; }
         topLoading = true;
         hide(topError);
         hide(clanError);
+        hide(actError);
         topRefreshBtn.disabled = true;
         topSlot.innerHTML = "";
         clanSlot.innerHTML = "";
+        actSlot.innerHTML = "";
         hide(clanFilter);
         setClanProgress("Pobieram ranking klanu z API Wargaming…");
         show(topStatus);
         show(clanStatus);
+        show(actStatus);
 
         var base = BASES.eu;
         var exp;
@@ -1317,8 +1480,10 @@
             topCache = { data: empty, at: Date.now() };
             hide(topStatus);
             hide(clanStatus);
+            hide(actStatus);
             renderTop(empty);
             renderClan(empty);
+            renderActivity(empty);
             return null;
           }
           setClanProgress("Pobieram statystyki " + clan.members.length + " graczy klanu…");
@@ -1352,13 +1517,13 @@
                   if (!info) {
                     rows.push({
                       nickname: m.account_name || ("Gracz #" + m.account_id),
-                      battles: 0, winRate: 0, dpg: 0, wn8: null
+                      battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: 0
                     });
                     return;
                   }
                   var all = info.statistics.all;
                   if (all.battles <= 0) {
-                    rows.push({ nickname: info.nickname, battles: 0, winRate: 0, dpg: 0, wn8: null });
+                    rows.push({ nickname: info.nickname, battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: info.last_battle_time || 0 });
                     return;
                   }
                   var tanks = (tanksById[String(m.account_id)] || []).filter(function (t) {
@@ -1369,7 +1534,8 @@
                     battles: all.battles,
                     winRate: round2((all.wins / all.battles) * 100),
                     dpg: Math.round(all.damage_dealt / all.battles),
-                    wn8: computeWn8(tanks, exp)
+                    wn8: computeWn8(tanks, exp),
+                    lastBattle: info.last_battle_time || 0
                   });
                 });
                 var byWn8 = function (a, b) {
@@ -1389,20 +1555,25 @@
                 topCache = { data: data, at: Date.now() };
                 hide(topStatus);
                 hide(clanStatus);
+                hide(actStatus);
                 renderTop(data);
                 renderClan(data);
+                renderActivity(data);
               });
             });
           });
         }).catch(function (err) {
           hide(topStatus);
           hide(clanStatus);
+          hide(actStatus);
           var msg = "Nie udało się pobrać rankingu klanu: " +
             (err && err.message ? err.message : "Coś poszło nie tak.");
           topError.textContent = msg;
           show(topError);
           clanError.textContent = msg;
           show(clanError);
+          actError.textContent = msg;
+          show(actError);
         }).then(function () {
           topLoading = false;
           topRefreshBtn.disabled = false;
@@ -1544,6 +1715,8 @@
         tanks: $("tab-tanks"),
         clan: $("tab-clan"),
         stronghold: $("tab-stronghold"),
+        activity: $("tab-activity"),
+        duel: $("tab-duel"),
         discord: $("tab-discord")
       };
       var tabBtns = document.querySelectorAll(".tab-btn");
@@ -1551,7 +1724,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "discord"];
+      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "activity", "duel", "discord"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -1786,6 +1959,123 @@
       }
 
       discordRefreshBtn.addEventListener("click", loadDiscord);
+
+      // ------------------------------------------------------------------
+      // Duel tab: two nicknames, stats side by side, the better value in
+      // each category highlighted. Reuses searchPlayer (and its region).
+
+      var duelForm = $("duel-form");
+      var duelInputA = $("duel-a");
+      var duelInputB = $("duel-b");
+      var duelBtn = $("duel-btn");
+      var duelError = $("duel-error");
+      var duelLoading = $("duel-loading");
+      var duelSlot = $("duel-slot");
+      var dueling = false;
+
+      var DUEL_CHECK = '<svg class="duel-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      function renderDuel(a, b) {
+        var cats = [
+          {
+            label: "WN8", va: a.wn8, vb: b.wn8,
+            fmt: function (v) { return v == null ? "—" : fmtInt(v); },
+            color: function (v) { return wn8Tier(v).bg; }
+          },
+          {
+            label: "Win rate", va: a.winRate, vb: b.winRate,
+            fmt: function (v) { return fmtPct(v); },
+            color: function (v) { return wrColor(v); }
+          },
+          {
+            label: "Bitwy", va: a.battles, vb: b.battles,
+            fmt: function (v) { return fmtInt(v); },
+            color: null
+          },
+          {
+            label: "DPG", va: a.dpg, vb: b.dpg,
+            fmt: function (v) { return fmtInt(v); },
+            color: null
+          }
+        ];
+        var winsA = 0, winsB = 0;
+        cats.forEach(function (c) {
+          if (c.va == null || c.vb == null || c.va === c.vb) return;
+          if (c.va > c.vb) winsA++; else winsB++;
+        });
+
+        function headNick(p, side) {
+          var html = '<div class="duel-nick font-display ' + side + '">' + nickHtml(p.nickname);
+          if (p.clanTag) {
+            var isSzept = p.clanTag.toUpperCase() === CLAN_TAG;
+            html += '<span class="duel-clan">' +
+              (isSzept ? SZEPT_TAG_HTML : "[" + esc(p.clanTag) + "]") + "</span>";
+          }
+          return html + "</div>";
+        }
+
+        var html = '<div class="duel-head">' + headNick(a, "a") +
+          '<span class="duel-vs font-display" aria-hidden="true">VS</span>' + headNick(b, "b") + "</div>";
+        cats.forEach(function (c) {
+          var winA = c.va != null && c.vb != null && c.va > c.vb;
+          var winB = c.va != null && c.vb != null && c.vb > c.va;
+          var styleA = c.color ? ' style="color:' + c.color(c.va) + '"' : "";
+          var styleB = c.color ? ' style="color:' + c.color(c.vb) + '"' : "";
+          html += '<div class="duel-row">' +
+            '<div class="duel-val a font-display' + (winA ? " win" : "") + '"' + styleA + ">" +
+            (winA ? DUEL_CHECK + " " : "") + c.fmt(c.va) + "</div>" +
+            '<div class="duel-label">' + c.label + "</div>" +
+            '<div class="duel-val b font-display' + (winB ? " win" : "") + '"' + styleB + ">" +
+            c.fmt(c.vb) + (winB ? " " + DUEL_CHECK : "") + "</div>" +
+            "</div>";
+        });
+        html += '<p class="duel-verdict font-display">';
+        if (winsA === winsB) {
+          html += "Remis " + winsA + " : " + winsB;
+        } else if (winsA > winsB) {
+          html += "Wygrywa " + nickHtml(a.nickname) + " — " + winsA + " : " + winsB;
+        } else {
+          html += "Wygrywa " + nickHtml(b.nickname) + " — " + winsA + " : " + winsB;
+        }
+        html += "</p>";
+        html += '<p class="top-note" style="text-align:center">Statystyki z bitew losowych (PvP) · region ' +
+          esc(REGION_LABELS[regionSelect.value] || "EU") + " · pobrano z API Wargaming " +
+          new Date().toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" }) + ".</p>";
+        duelSlot.innerHTML = html;
+      }
+
+      duelForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (dueling) return;
+        var nickA = duelInputA.value.trim();
+        var nickB = duelInputB.value.trim();
+        hide(duelError);
+        if (nickA.length < 3 || nickB.length < 3) {
+          duelError.textContent = "Oba nicki muszą mieć co najmniej 3 znaki.";
+          show(duelError);
+          return;
+        }
+        if (nickA.toLowerCase() === nickB.toLowerCase()) {
+          duelError.textContent = "Wpisz dwa różne nicki — pojedynek z samym sobą nie ma sensu.";
+          show(duelError);
+          return;
+        }
+        dueling = true;
+        duelBtn.disabled = true;
+        duelSlot.innerHTML = "";
+        show(duelLoading);
+        Promise.all([searchPlayer(nickA), searchPlayer(nickB)]).then(function (res) {
+          hide(duelLoading);
+          renderDuel(res[0], res[1]);
+        }).catch(function (err) {
+          hide(duelLoading);
+          duelError.textContent = err && err.message ? err.message : "Coś poszło nie tak. Spróbuj ponownie.";
+          show(duelError);
+        }).then(function () {
+          dueling = false;
+          duelBtn.disabled = false;
+        });
+      });
     </script>
   </body>
 </html>
