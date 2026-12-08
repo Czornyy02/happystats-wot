@@ -312,7 +312,7 @@
         display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem;
         padding: 0.4rem; margin-top: 1.5rem;
       }
-      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(7, 1fr); } }
+      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(8, 1fr); } }
       /* Sliding pill behind the active tab button */
       .tab-indicator {
         position: absolute; left: 0; top: 0; z-index: 0;
@@ -337,6 +337,13 @@
       .tab-btn:active { transform: scale(0.96); }
       .tab-btn.active { background: transparent; color: #101114; }
       .tab-btn.active:hover { color: #101114; }
+      /* With 8 tabs the one-word labels ("Dowództwo") no longer fit the
+         desktop columns at the base size — tighten type and padding so
+         every label stays fully visible. This rule must come after the
+         base .tab-btn rule above, or the base font-size wins. */
+      @media (min-width: 640px) {
+        .tab-btn { font-size: 0.82rem; padding-left: 0.1rem; padding-right: 0.1rem; }
+      }
 
       /* Panel transitions: the old panel slips out, the new one slides in
          from the side the tab order implies */
@@ -461,6 +468,38 @@
       .duel-check { color: var(--gold); vertical-align: -0.12em; }
       .duel-verdict { margin: 1rem 0 0; text-align: center; font-size: 1.05rem; font-weight: 700; color: var(--text); }
 
+      /* Command (Dowództwo): the clan commander highlighted on top,
+         officers grouped by their role from clans/info below */
+      .cmd-leader {
+        margin-top: 1rem; padding: 1.25rem 1rem 1.1rem; text-align: center;
+        background: var(--surface-alt); border-radius: 10px;
+        border: 1px solid rgba(227, 179, 65, 0.45);
+        box-shadow: 0 0 24px rgba(227, 179, 65, 0.08);
+      }
+      .cmd-leader-crown {
+        color: var(--gold);
+        filter: drop-shadow(0 0 9px rgba(227, 179, 65, 0.6));
+      }
+      .cmd-leader-role {
+        margin-top: 0.45rem;
+        font-size: 0.72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold);
+      }
+      .cmd-leader-nick {
+        margin-top: 0.3rem; font-size: 1.6rem; font-weight: 800; line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+      @media (min-width: 640px) { .cmd-leader-nick { font-size: 1.9rem; } }
+      .cmd-leader-stats {
+        margin-top: 0.6rem; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: center; gap: 0.5rem 0.9rem;
+        font-size: 0.9rem; color: var(--dim);
+      }
+      .cmd-group-title {
+        margin: 1.5rem 0 0; font-size: 1.05rem; font-weight: 700; color: var(--text);
+      }
+      .cmd-group-count { font-size: 0.8rem; font-weight: 600; color: var(--dim); }
+
       footer.site {
         margin-top: 2.5rem; border-top: 1px solid var(--border);
         padding: 1.5rem 0 0.5rem; text-align: center;
@@ -500,6 +539,7 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="activity">Aktywność</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="discord">Discord</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command">Dowództwo</button>
       </nav>
 
       <div id="tab-player">
@@ -723,6 +763,19 @@
           <div id="discord-slot">
             <p class="top-note">Ładuję dane serwera Discord…</p>
           </div>
+        </section>
+      </div>
+
+      <!-- Clan command tab -->
+      <div id="tab-command" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display">Dowództwo <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status" id="cmd-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="cmd-status-text">Pobieram ranking klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="cmd-error" role="alert"></p>
+          <div id="cmd-slot"></div>
         </section>
       </div>
 
@@ -1268,10 +1321,18 @@
       var actSlot = $("act-slot");
       var actError = $("act-error");
 
+      // Command tab shares the same clan load too (roles come from
+      // the members list in clans/info).
+      var cmdStatus = $("cmd-status");
+      var cmdStatusText = $("cmd-status-text");
+      var cmdSlot = $("cmd-slot");
+      var cmdError = $("cmd-error");
+
       function setClanProgress(text) {
         topStatusText.textContent = text;
         clanStatusText.textContent = text;
         actStatusText.textContent = text;
+        cmdStatusText.textContent = text;
       }
 
       // Clan emblem from clans/info, shown in the header's top-right corner.
@@ -1382,6 +1443,94 @@
         actSlot.innerHTML = html;
       }
 
+      // ------------------------------------------------------------------
+      // Command tab: the clan commander highlighted on top, then the
+      // officers grouped by role. Roles come from the members list in
+      // clans/info (member.role); allPlayers is already sorted by WN8,
+      // so each group keeps that order. Recruits and reservists are
+      // not command staff and stay only in the Klanowicze tab.
+
+      var CMD_ROLE_GROUPS = [
+        { role: "executive_officer", label: "Zastępcy dowódcy" },
+        { role: "combat_officer", label: "Oficerowie bojowi" },
+        { role: "recruiting_officer", label: "Oficerowie rekrutacyjni" },
+        { role: "personnel_officer", label: "Oficerowie kadrowi" },
+        { role: "intelligence_officer", label: "Oficerowie wywiadu" },
+        { role: "quartermaster", label: "Kwatermistrzowie" }
+      ];
+      var CMD_NON_OFFICER_ROLES = { recruit: true, reservist: true, private: true };
+
+      function cmdMemberRow(p) {
+        var sub = p.battles > 0
+          ? fmtInt(p.battles) + " bitew · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG"
+          : "Brak rozegranych bitew";
+        return "<li>" +
+          '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
+          '<div class="row-sub">' + sub + "</div></div>" +
+          wn8Chip(p.wn8) +
+          "</li>";
+      }
+
+      function renderCommand(data) {
+        if (!data || !data.allPlayers) return;
+        var players = data.allPlayers;
+        var commander = null;
+        var byRole = {};
+        players.forEach(function (p) {
+          if (p.role === "commander") {
+            if (!commander) commander = p;
+            return;
+          }
+          if (!p.role || CMD_NON_OFFICER_ROLES[p.role]) return;
+          if (!byRole[p.role]) byRole[p.role] = [];
+          byRole[p.role].push(p);
+        });
+        if (!commander && Object.keys(byRole).length === 0) {
+          cmdSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">API Wargaming nie zwróciło dowódcy ani oficerów tego klanu.</p>';
+          return;
+        }
+        var html = "";
+        if (commander) {
+          var c = commander;
+          var cStats = c.battles > 0
+            ? "<span>" + fmtInt(c.battles) + " bitew</span><span>WR " + wrHtml(c.winRate) + "</span><span>" + fmtInt(c.dpg) + " DPG</span>"
+            : "<span>Brak rozegranych bitew</span>";
+          html += '<div class="cmd-leader">' +
+            '<svg class="cmd-leader-crown" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>' +
+            '<div class="cmd-leader-role font-display">Dowódca klanu</div>' +
+            '<div class="cmd-leader-nick font-display">' + nickHtml(c.nickname) + "</div>" +
+            '<div class="cmd-leader-stats">' + wn8Chip(c.wn8) + cStats + "</div>" +
+            "</div>";
+        }
+        var knownRoles = {};
+        CMD_ROLE_GROUPS.forEach(function (g) {
+          knownRoles[g.role] = true;
+          var members = byRole[g.role];
+          if (!members || members.length === 0) return;
+          html += '<h3 class="font-display cmd-group-title">' + g.label +
+            ' <span class="cmd-group-count">(' + members.length + ")</span></h3>";
+          html += '<ul class="rows">';
+          members.forEach(function (p) { html += cmdMemberRow(p); });
+          html += "</ul>";
+        });
+        // Any officer role Wargaming adds later still shows up, under a
+        // plain label made from the raw role name.
+        Object.keys(byRole).forEach(function (role) {
+          if (knownRoles[role]) return;
+          var members = byRole[role];
+          var label = role.replace(/_/g, " ");
+          label = label.charAt(0).toUpperCase() + label.slice(1);
+          html += '<h3 class="font-display cmd-group-title">' + esc(label) +
+            ' <span class="cmd-group-count">(' + members.length + ")</span></h3>";
+          html += '<ul class="rows">';
+          members.forEach(function (p) { html += cmdMemberRow(p); });
+          html += "</ul>";
+        });
+        html += '<p class="top-note">Role dowódcy i oficerów pobierane na żywo z API Wargaming (clans/info)' +
+          " · w każdej grupie kolejność według WN8.</p>";
+        cmdSlot.innerHTML = html;
+      }
+
       function renderTop(data) {
         if (!data || data.players.length === 0) {
           topSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Brak graczy do rankingu — w TOP 10 uwzględniani są tylko gracze z ponad 2 000 rozegranymi bitwami.</p>';
@@ -1436,20 +1585,23 @@
 
       function loadClanTop(force) {
         if (topLoading) return;
-        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); return; }
+        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); return; }
         topLoading = true;
         hide(topError);
         hide(clanError);
         hide(actError);
+        hide(cmdError);
         topRefreshBtn.disabled = true;
         topSlot.innerHTML = "";
         clanSlot.innerHTML = "";
         actSlot.innerHTML = "";
+        cmdSlot.innerHTML = "";
         hide(clanFilter);
         setClanProgress("Pobieram ranking klanu z API Wargaming…");
         show(topStatus);
         show(clanStatus);
         show(actStatus);
+        show(cmdStatus);
 
         var base = BASES.eu;
         var exp;
@@ -1481,9 +1633,11 @@
             hide(topStatus);
             hide(clanStatus);
             hide(actStatus);
+            hide(cmdStatus);
             renderTop(empty);
             renderClan(empty);
             renderActivity(empty);
+            renderCommand(empty);
             return null;
           }
           setClanProgress("Pobieram statystyki " + clan.members.length + " graczy klanu…");
@@ -1517,13 +1671,14 @@
                   if (!info) {
                     rows.push({
                       nickname: m.account_name || ("Gracz #" + m.account_id),
-                      battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: 0
+                      battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: 0,
+                      role: m.role || ""
                     });
                     return;
                   }
                   var all = info.statistics.all;
                   if (all.battles <= 0) {
-                    rows.push({ nickname: info.nickname, battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: info.last_battle_time || 0 });
+                    rows.push({ nickname: info.nickname, battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: info.last_battle_time || 0, role: m.role || "" });
                     return;
                   }
                   var tanks = (tanksById[String(m.account_id)] || []).filter(function (t) {
@@ -1535,7 +1690,8 @@
                     winRate: round2((all.wins / all.battles) * 100),
                     dpg: Math.round(all.damage_dealt / all.battles),
                     wn8: computeWn8(tanks, exp),
-                    lastBattle: info.last_battle_time || 0
+                    lastBattle: info.last_battle_time || 0,
+                    role: m.role || ""
                   });
                 });
                 var byWn8 = function (a, b) {
@@ -1556,9 +1712,11 @@
                 hide(topStatus);
                 hide(clanStatus);
                 hide(actStatus);
+                hide(cmdStatus);
                 renderTop(data);
                 renderClan(data);
                 renderActivity(data);
+                renderCommand(data);
               });
             });
           });
@@ -1566,6 +1724,7 @@
           hide(topStatus);
           hide(clanStatus);
           hide(actStatus);
+          hide(cmdStatus);
           var msg = "Nie udało się pobrać rankingu klanu: " +
             (err && err.message ? err.message : "Coś poszło nie tak.");
           topError.textContent = msg;
@@ -1574,6 +1733,8 @@
           show(clanError);
           actError.textContent = msg;
           show(actError);
+          cmdError.textContent = msg;
+          show(cmdError);
         }).then(function () {
           topLoading = false;
           topRefreshBtn.disabled = false;
@@ -1717,14 +1878,15 @@
         stronghold: $("tab-stronghold"),
         activity: $("tab-activity"),
         duel: $("tab-duel"),
-        discord: $("tab-discord")
+        discord: $("tab-discord"),
+        command: $("tab-command")
       };
       var tabBtns = document.querySelectorAll(".tab-btn");
 
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "activity", "duel", "discord"];
+      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "activity", "duel", "discord", "command"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
