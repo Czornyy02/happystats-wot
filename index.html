@@ -676,8 +676,18 @@
         color: var(--gold); font-family: inherit;
         font-size: 0.95rem; font-weight: 700;
         text-decoration: underline; text-underline-offset: 3px;
+        text-shadow:
+          0 0 6px rgba(188, 140, 255, 0.9),
+          0 0 14px rgba(168, 85, 247, 0.6),
+          0 0 28px rgba(168, 85, 247, 0.32);
       }
-      .footer-link:hover { color: #f0cd72; }
+      .footer-link:hover {
+        color: #f0cd72;
+        text-shadow:
+          0 0 8px rgba(188, 140, 255, 1),
+          0 0 18px rgba(168, 85, 247, 0.75),
+          0 0 36px rgba(168, 85, 247, 0.42);
+      }
       .changelog-dialog { max-width: 34rem; }
       .changelog-dialog .changelog { margin-top: 0.25rem; }
       /* Small Discord icon button in the header, next to the clan emblem */
@@ -1353,6 +1363,15 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch32Date">9 grudnia 2026, 05:55</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch32Text">Fioletowa poświata przy linku Zmiany w stopce.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch31Date">9 grudnia 2026, 05:50</h3>
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
@@ -1671,6 +1690,8 @@
           ch30Text: "Zakładki połączone z 11 do 6: Czołgi weszły do Statystyk, Aktywność i Dowództwo do Klanowiczów, Discord przeniesiony do stopki, Zmiany jako link w stopce otwierający changelog.",
           ch31Date: "9 grudnia 2026, 05:50",
           ch31Text: "Mały licznik zapisanych pod nazwą zakładki Turniej 3v3 — pokazuje na żywo, ile osób zapisało się na turniej.",
+          ch32Date: "9 grudnia 2026, 05:55",
+          ch32Text: "Fioletowa poświata przy linku Zmiany w stopce.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -1930,6 +1951,8 @@
           ch30Text: "Tabs merged from 11 down to 6: Tanks moved into Statistics, Activity and Command into Clan Members, Discord moved to the footer, Changes as a footer link opening the changelog.",
           ch31Date: "9 December 2026, 05:50",
           ch31Text: "A small sign-up counter under the 3v3 Tournament tab name — shows live how many players have signed up for the tournament.",
+          ch32Date: "9 December 2026, 05:55",
+          ch32Text: "Purple glow on the Changes link in the footer.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
