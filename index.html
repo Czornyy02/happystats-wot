@@ -909,6 +909,189 @@
       .dist-bar { width: 100%; max-width: 40px; border-radius: 4px 4px 0 0; min-height: 3px; }
       .dist-labels { display: flex; gap: 5px; margin-top: 0.4rem; }
       .dist-labels span { flex: 1; text-align: center; font-size: 9px; color: var(--dim); min-width: 0; line-height: 1.3; }
+
+      /* Sub-tabs inside the Tournament tab ("Turniej" / "Koło
+         fortuny"): a segmented row; the Wheel sub-tab is highlighted
+         with a gold liquid-glass accent, a soft glow and a slowly
+         spinning wheel icon, so it clearly stands out from "Turniej" */
+      .subtabs {
+        display: flex; gap: 0.35rem;
+        padding: 0.4rem; margin-bottom: 1rem;
+      }
+      .subtab-btn {
+        flex: 1 1 0; min-width: 0;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+        min-height: 2.6rem; padding: 0.45rem 0.5rem; cursor: pointer;
+        border: 1px solid transparent; border-radius: 8px;
+        background: transparent; color: var(--dim);
+        font-family: inherit; font-size: 0.9rem; font-weight: 700; line-height: 1.25;
+        transition: color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      }
+      .subtab-btn:hover { color: var(--text); }
+      .subtab-btn.active { background: var(--text); color: #101114; }
+      .subtab-btn.active:hover { color: #101114; }
+      .subtab-btn.subtab-wheel {
+        color: var(--gold);
+        border-color: rgba(227, 179, 65, 0.55);
+        background: linear-gradient(150deg, rgba(227, 179, 65, 0.18), rgba(227, 179, 65, 0.05));
+        -webkit-backdrop-filter: blur(8px) saturate(1.3);
+        backdrop-filter: blur(8px) saturate(1.3);
+        box-shadow: 0 0 16px rgba(227, 179, 65, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .subtab-btn.subtab-wheel:hover {
+        color: #f0cd72; border-color: var(--gold);
+        box-shadow: 0 0 24px rgba(227, 179, 65, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .subtab-btn.subtab-wheel.active {
+        background: linear-gradient(160deg, #f0cd72, var(--gold));
+        color: #14171a; border-color: transparent;
+        box-shadow: 0 0 26px rgba(227, 179, 65, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+      .subtab-btn.subtab-wheel.active:hover { color: #14171a; }
+      .subtab-wheel-icon { flex-shrink: 0; animation: subtabWheelSpin 9s linear infinite; }
+      @keyframes subtabWheelSpin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .subtab-btn { transition: none; }
+        .subtab-wheel-icon { animation: none; }
+      }
+
+      /* Wheel of Fortune (Koło fortuny) — liquid glass: translucent
+         frosted panels with backdrop blur, hairline 1px borders at low
+         opacity, soft gradients, gentle shadows and a glossy sheen.
+         The winner card scales in with a pulsing gold glow, a shimmer
+         sweep and a burst of confetti sparks. */
+      .wheel-panel {
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02) 55%, rgba(227, 179, 65, 0.05));
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        backdrop-filter: blur(16px) saturate(1.4);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      }
+      .wheel-wrap {
+        position: relative;
+        width: min(22rem, 82vw); aspect-ratio: 1;
+        margin: 1.75rem auto 0;
+      }
+      .wheel-pointer {
+        position: absolute; left: 50%; top: -0.45rem; z-index: 5;
+        transform: translateX(-50%);
+        width: 0; height: 0;
+        border-left: 0.85rem solid transparent;
+        border-right: 0.85rem solid transparent;
+        border-top: 1.6rem solid var(--gold);
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(227, 179, 65, 0.45));
+      }
+      .wheel-rotor {
+        position: absolute; inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow:
+          0 22px 48px rgba(0, 0, 0, 0.45),
+          0 0 34px rgba(227, 179, 65, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25),
+          inset 0 0 0 6px rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+        will-change: transform;
+      }
+      .wheel-rotor svg { display: block; width: 100%; height: 100%; }
+      /* Static glass gloss over the spinning wheel: a soft highlight in
+         the top-left and a faint sheen at the bottom edge */
+      .wheel-gloss {
+        position: absolute; inset: 0; z-index: 3; border-radius: 50%;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 62% 42% at 32% 18%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 62%),
+          radial-gradient(ellipse 90% 55% at 50% 112%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 60%);
+      }
+      .wheel-hub {
+        position: absolute; left: 50%; top: 50%; z-index: 2;
+        transform: translate(-50%, -50%);
+        width: 4rem; height: 4rem; border-radius: 50%;
+        background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        color: var(--gold);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .wheel-actions { margin-top: 1.6rem; text-align: center; }
+      .wheel-spin-btn {
+        min-width: 10rem; justify-content: center; font-size: 1.1rem;
+        background: linear-gradient(160deg, rgba(240, 205, 114, 0.95), rgba(227, 179, 65, 0.78));
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 10px 26px rgba(227, 179, 65, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        color: #14171a;
+      }
+      .wheel-spin-btn:hover {
+        background: linear-gradient(160deg, #f7dd8d, rgba(227, 179, 65, 0.9));
+      }
+      .wheel-spin-btn:disabled { opacity: 0.55; }
+      /* Confetti / spark burst host, centred on the wheel */
+      .wheel-burst {
+        position: absolute; left: 50%; top: 50%; z-index: 4;
+        width: 0; height: 0; pointer-events: none;
+      }
+      .wheel-particle {
+        position: absolute; left: 0; top: 0;
+        border-radius: 2px;
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+        will-change: transform, opacity;
+      }
+      .wheel-winner {
+        position: relative; overflow: hidden;
+        margin-top: 1.5rem; padding: 1.25rem 1rem 1.1rem; text-align: center;
+        background: linear-gradient(150deg, rgba(227, 179, 65, 0.17), rgba(227, 179, 65, 0.05) 55%, rgba(255, 255, 255, 0.04));
+        -webkit-backdrop-filter: blur(12px) saturate(1.35);
+        backdrop-filter: blur(12px) saturate(1.35);
+        border-radius: 14px;
+        border: 1px solid rgba(227, 179, 65, 0.45);
+        animation:
+          wheelWinnerIn 0.55s cubic-bezier(0.22, 0.9, 0.3, 1) both,
+          wheelGlow 2.6s ease-in-out 0.55s infinite;
+      }
+      /* Shimmer sweep across the winner card */
+      .wheel-winner::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg,
+          transparent 32%, rgba(255, 255, 255, 0.13) 47%,
+          rgba(255, 238, 196, 0.24) 50%, rgba(255, 255, 255, 0.13) 53%,
+          transparent 68%);
+        transform: translateX(-130%);
+        animation: wheelShimmer 3.4s ease-in-out 0.8s infinite;
+      }
+      @keyframes wheelWinnerIn {
+        from { opacity: 0; transform: scale(0.9) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      @keyframes wheelGlow {
+        0%, 100% { box-shadow: 0 0 20px rgba(227, 179, 65, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+        50% { box-shadow: 0 0 46px rgba(227, 179, 65, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+      }
+      @keyframes wheelShimmer {
+        0% { transform: translateX(-130%); }
+        42% { transform: translateX(130%); }
+        100% { transform: translateX(130%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wheel-winner, .wheel-winner::after { animation: none; }
+      }
+      .wheel-winner-nick {
+        margin-top: 0.7rem; font-size: 1.7rem; font-weight: 800;
+        line-height: 1.15; overflow-wrap: anywhere;
+      }
+      @media (min-width: 640px) { .wheel-winner-nick { font-size: 2rem; } }
+      .wheel-winner-stats {
+        margin-top: 0.7rem; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: center; gap: 0.5rem 0.9rem;
+        font-size: 0.95rem; color: var(--dim);
+      }
+      .wheel-winner-actions {
+        margin-top: 1rem; display: flex; flex-wrap: wrap;
+        gap: 0.5rem; justify-content: center;
+      }
+      .wheel-winner-actions .btn-accent { min-height: 2.7rem; }
+      .wheel-history-title { margin: 1.5rem 0 0; font-size: 1rem; font-weight: 700; color: var(--text); }
     </style>
   </head>
   <body>
@@ -943,8 +1126,15 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
       </nav>
 
-      <!-- Tournament 3v3 tab -->
+      <!-- Tournament 3v3 tab: two sub-tabs inside — "Turniej" with the
+           countdown, sign-ups, team draw and bracket, and "Koło fortuny"
+           with the wheel that draws a random clan member -->
       <div id="tab-tournament" class="hidden" style="margin-top:1.5rem">
+        <nav class="card subtabs" role="tablist" aria-label="Podzakładki turnieju">
+          <button type="button" class="subtab-btn font-display active" role="tab" aria-selected="true" data-subtab="main" data-i18n="subtabTournament">Turniej</button>
+          <button type="button" class="subtab-btn subtab-wheel font-display" role="tab" aria-selected="false" data-subtab="wheel"><svg class="subtab-wheel-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg><span data-i18n="tabWheel">Koło fortuny</span></button>
+        </nav>
+        <div id="subtab-tour-main">
         <section class="card panel">
           <h2 class="font-display"><span data-i18n="tourTitle">Turniej 3v3</span> <span class="szept-tag">[SZEPT]</span></h2>
           <p class="top-note" style="margin-top:0.5rem" data-i18n="tourDateNote">Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00</p>
@@ -996,6 +1186,35 @@
           <div id="tour-champion-slot"></div>
           <div id="tour-bracket-slot"></div>
         </section>
+        </div><!-- /subtab-tour-main -->
+
+        <!-- Wheel of Fortune sub-tab -->
+        <div id="subtab-tour-wheel" class="hidden">
+        <section class="card panel wheel-panel">
+          <h2 class="font-display"><span data-i18n="wheelTitle">Koło fortuny</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="top-note" style="margin-top:0.75rem" data-i18n="wheelNote">Zakręć kołem — wylosuje losowego klanowicza. Do zabawy, losowania nagród albo wyboru, kto gra.</p>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <div class="wheel-rotor" id="wheel-rotor">
+              <svg id="wheel-svg" viewBox="0 0 300 300" role="img" data-i18n-aria="wheelTitle" aria-label="Koło fortuny"></svg>
+              <div class="wheel-hub" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.95 6.36 6.95.72-5.17 4.73 1.42 6.83L12 17.77l-6.15 3.37 1.42-6.83L2.1 9.58l6.95-.72z"/></svg>
+              </div>
+            </div>
+            <div class="wheel-gloss" aria-hidden="true"></div>
+            <div class="wheel-burst" id="wheel-burst" aria-hidden="true"></div>
+          </div>
+          <div class="wheel-actions">
+            <button type="button" class="btn-accent wheel-spin-btn" id="wheel-spin" data-i18n="wheelSpin">Kręć!</button>
+          </div>
+          <div class="top-status" id="wheel-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="wheel-status-text">Pobieram listę klanowiczów z API Wargaming…</span>
+          </div>
+          <div id="wheel-winner-slot"></div>
+          <div id="wheel-history-slot"></div>
+        </section>
+        </div><!-- /subtab-tour-wheel -->
       </div>
 
       <div id="tab-player">
@@ -1361,6 +1580,15 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch35Date">9 grudnia 2026, 07:01</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch35Text">Koło fortuny jako podzakładka w zakładce Turniej 3v3 — koło losujące losowego klanowicza.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch34Date">9 grudnia 2026, 06:16</h3>
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
@@ -1641,6 +1869,16 @@
           simNoData: "Ten gracz nie ma jeszcze bitew z policzonym WN8 — nie da się wykonać symulacji.",
           dayTitle: "Klanowicz dnia",
           dayView: "Zobacz statystyki",
+          subtabTournament: "Turniej",
+          tabWheel: "Koło fortuny",
+          wheelTitle: "Koło fortuny",
+          wheelNote: "Zakręć kołem — wylosuje losowego klanowicza. Do zabawy, losowania nagród albo wyboru, kto gra.",
+          wheelSpin: "Kręć!",
+          wheelSpinAgain: "Kręć ponownie",
+          wheelWinner: "Zwycięzca",
+          wheelLoading: "Pobieram listę klanowiczów z API Wargaming…",
+          wheelNoData: "Nie udało się pobrać listy klanowiczów — odśwież stronę i spróbuj ponownie.",
+          wheelHistoryTitle: "Ostatnio wylosowani",
           tabTournament: "Turniej 3v3",
           tabChangelog: "Zmiany",
           chCatAdded: "Dodaliśmy",
@@ -1712,6 +1950,8 @@
           ch33Text: "Sekcja Discord usunięta z dołu każdej zakładki — Discord jest teraz tylko raz, w stopce strony.",
           ch34Date: "9 grudnia 2026, 06:16",
           ch34Text: "Usunięto zbędną informację o widżecie serwera Discord ze stopki.",
+          ch35Date: "9 grudnia 2026, 07:01",
+          ch35Text: "Koło fortuny jako podzakładka w zakładce Turniej 3v3 — koło losujące losowego klanowicza.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -1903,6 +2143,16 @@
           simNoData: "This player has no battles with a computed WN8 yet — the simulation cannot be run.",
           dayTitle: "Clan member of the day",
           dayView: "View stats",
+          subtabTournament: "Tournament",
+          tabWheel: "Wheel of Fortune",
+          wheelTitle: "Wheel of Fortune",
+          wheelNote: "Spin the wheel — it draws a random clan member. For fun, prize draws or picking who plays.",
+          wheelSpin: "Spin!",
+          wheelSpinAgain: "Spin again",
+          wheelWinner: "Winner",
+          wheelLoading: "Loading the clan member list from the Wargaming API…",
+          wheelNoData: "Could not load the clan member list — refresh the page and try again.",
+          wheelHistoryTitle: "Recently drawn",
           tabTournament: "3v3 Tournament",
           tabChangelog: "Changelog",
           chCatAdded: "Added",
@@ -1974,6 +2224,8 @@
           ch33Text: "Removed the Discord section from the bottom of every tab — Discord now appears only once, in the page footer.",
           ch34Date: "9 December 2026, 06:16",
           ch34Text: "Removed the unnecessary note about the Discord server widget from the footer.",
+          ch35Date: "9 December 2026, 07:01",
+          ch35Text: "Wheel of Fortune as a sub-tab inside the 3v3 Tournament tab — a wheel that draws a random clan member.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
@@ -4056,6 +4308,227 @@
       }
 
       // ------------------------------------------------------------------
+      // Tournament sub-tabs ("Turniej" / "Koło fortuny") inside the
+      // Tournament 3v3 tab: a simple show/hide switch; opening the
+      // wheel sub-tab renders the wheel from the cached clan data.
+
+      var subtabBtns = document.querySelectorAll(".subtab-btn");
+      var currentSubtab = "main";
+
+      function selectSubTab(name) {
+        var mainPanel = $("subtab-tour-main");
+        var wheelPanel = $("subtab-tour-wheel");
+        if (!mainPanel || !wheelPanel) return;
+        currentSubtab = name;
+        subtabBtns.forEach(function (b) {
+          var on = b.getAttribute("data-subtab") === name;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (name === "wheel") {
+          hide(mainPanel);
+          show(wheelPanel);
+          renderWheel();
+        } else {
+          hide(wheelPanel);
+          show(mainPanel);
+        }
+      }
+      subtabBtns.forEach(function (b) {
+        b.addEventListener("click", function () { selectSubTab(b.getAttribute("data-subtab")); });
+      });
+
+      // ------------------------------------------------------------------
+      // Wheel of Fortune (Koło fortuny): a liquid-glass wheel that,
+      // after a spin with a realistic slow-down, draws one random clan
+      // member from the same member data as the Klanowicze tab
+      // (topCache.data.allPlayers). The winner lands in a gold glass
+      // card with a confetti-spark burst; the last draws are kept in
+      // localStorage and listed under the winner card.
+
+      var WHEEL_KEY = "szept_wheel_history";
+      var WHEEL_COLORS = [
+        "#e3b341", "#2AE4FF", "#5ec94f", "#C64CFF", "#FF9E3D", "#19b8d6",
+        "#8be04e", "#9b4dff", "#ff5a5a", "#f2e33d", "#6f7df2", "#3ddc97"
+      ];
+      var wheelBuilt = false;
+      var wheelSpinning = false;
+      var wheelAngle = 0;
+      var wheelWinner = null; // last drawn player, kept for re-renders
+      var wheelStatusEl = $("wheel-status");
+      var wheelStatusText = $("wheel-status-text");
+      var wheelSpinBtn = $("wheel-spin");
+      var wheelRotor = $("wheel-rotor");
+      var wheelSvg = $("wheel-svg");
+      var wheelBurstHost = $("wheel-burst");
+      var wheelWinnerSlot = $("wheel-winner-slot");
+      var wheelHistorySlot = $("wheel-history-slot");
+
+      function buildWheel() {
+        if (wheelBuilt || !wheelSvg) return;
+        wheelBuilt = true;
+        var seg = 24, cx = 150, cy = 150, r = 148;
+        var parts = "";
+        for (var i = 0; i < seg; i++) {
+          var a0 = (i * 360 / seg - 90) * Math.PI / 180;
+          var a1 = ((i + 1) * 360 / seg - 90) * Math.PI / 180;
+          var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+          var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+          parts += '<path d="M' + cx + " " + cy + " L" + x0.toFixed(1) + " " + y0.toFixed(1) +
+            " A" + r + " " + r + " 0 0 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + ' Z" fill="' +
+            WHEEL_COLORS[i % WHEEL_COLORS.length] + '" fill-opacity="0.82" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>';
+        }
+        wheelSvg.innerHTML = parts;
+      }
+
+      function wheelPool() {
+        return (topCache && topCache.data && topCache.data.allPlayers) || [];
+      }
+
+      function loadWheelHistory() {
+        try {
+          var v = JSON.parse(localStorage.getItem(WHEEL_KEY) || "[]");
+          if (!Array.isArray(v)) return [];
+          return v.filter(function (x) { return x && typeof x.nickname === "string"; }).slice(0, 8);
+        } catch (e) { return []; }
+      }
+      function saveWheelHistory(list) {
+        try { localStorage.setItem(WHEEL_KEY, JSON.stringify(list.slice(0, 8))); } catch (e) { /* private mode */ }
+      }
+
+      function renderWheelHistory() {
+        if (!wheelHistorySlot) return;
+        var list = loadWheelHistory();
+        if (list.length === 0) { wheelHistorySlot.innerHTML = ""; return; }
+        var html = '<h3 class="font-display wheel-history-title">' + esc(t("wheelHistoryTitle")) + "</h3>";
+        html += '<ul class="rows">';
+        list.forEach(function (h) {
+          html += "<li>" +
+            '<div class="row-main"><div class="row-name font-display">' + nickHtml(h.nickname) + "</div>" +
+            '<div class="row-sub">' + esc(fmtDateTime(new Date(h.at))) + "</div></div>" +
+            wn8Chip(h.wn8) +
+            "</li>";
+        });
+        html += "</ul>";
+        wheelHistorySlot.innerHTML = html;
+      }
+
+      function renderWheelWinner() {
+        if (!wheelWinnerSlot) return;
+        var p = wheelWinner;
+        if (!p) { wheelWinnerSlot.innerHTML = ""; return; }
+        var stats = p.battles > 0
+          ? "<span>WR " + wrHtml(p.winRate) + "</span><span>" + fmtInt(p.battles) + " " + esc(t("battlesWord")) + "</span><span>" + fmtInt(p.dpg) + " DPG</span>"
+          : "<span>" + esc(t("noBattlesPlayed")) + "</span>";
+        wheelWinnerSlot.innerHTML =
+          '<div class="wheel-winner">' +
+            '<span class="day-badge">' + esc(t("wheelWinner")) + "</span>" +
+            '<div class="wheel-winner-nick font-display">' + SZEPT_TAG_HTML + " " + nickHtml(p.nickname) + "</div>" +
+            '<div class="wheel-winner-stats">' + wn8Chip(p.wn8) + stats + "</div>" +
+            '<div class="wheel-winner-actions">' +
+              '<button type="button" class="btn-ghost" id="wheel-view-btn">' + esc(t("dayView")) + "</button>" +
+              '<button type="button" class="btn-accent" id="wheel-again-btn">' + esc(t("wheelSpinAgain")) + "</button>" +
+            "</div>" +
+          "</div>";
+        var viewBtn = $("wheel-view-btn");
+        if (viewBtn) {
+          viewBtn.addEventListener("click", function () {
+            selectTab("player");
+            nickInput.value = p.nickname;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (searchForm.requestSubmit) searchForm.requestSubmit();
+          });
+        }
+        var againBtn = $("wheel-again-btn");
+        if (againBtn) againBtn.addEventListener("click", spinWheel);
+      }
+
+      function renderWheel() {
+        buildWheel();
+        renderWheelWinner();
+        renderWheelHistory();
+        if (!wheelStatusEl || !wheelSpinBtn) return;
+        if (wheelPool().length > 0) {
+          hide(wheelStatusEl);
+          wheelSpinBtn.disabled = wheelSpinning;
+        } else {
+          wheelSpinBtn.disabled = true;
+          wheelStatusText.textContent = topLoading ? t("wheelLoading") : t("wheelNoData");
+          show(wheelStatusEl);
+          // The clan list is still loading — check again shortly while
+          // the wheel sub-tab is open.
+          if (topLoading) {
+            setTimeout(function () {
+              if (currentSubtab === "wheel") renderWheel();
+            }, 800);
+          }
+        }
+      }
+
+      // Confetti / spark burst from the centre of the wheel when a
+      // winner is drawn (skipped under prefers-reduced-motion).
+      function wheelBurst() {
+        if (reduceMotion || !wheelBurstHost || !wheelBurstHost.animate) return;
+        var colors = WHEEL_COLORS.concat(["#ffffff", "#f0cd72"]);
+        for (var i = 0; i < 30; i++) {
+          var s = document.createElement("span");
+          s.className = "wheel-particle";
+          var size = 4 + Math.random() * 6;
+          s.style.width = size + "px";
+          s.style.height = (Math.random() < 0.4 ? size * 2.4 : size) + "px";
+          s.style.background = colors[i % colors.length];
+          wheelBurstHost.appendChild(s);
+          var ang = Math.random() * Math.PI * 2;
+          var dist = 90 + Math.random() * 160;
+          var dx = Math.cos(ang) * dist;
+          var dy = Math.sin(ang) * dist - 34;
+          var rot = Math.round(Math.random() * 540 - 270);
+          var anim = s.animate([
+            { transform: "translate(-50%, -50%) rotate(0deg)", opacity: 1 },
+            { transform: "translate(calc(-50% + " + dx.toFixed(0) + "px), calc(-50% + " + dy.toFixed(0) + "px)) rotate(" + rot + "deg)", opacity: 0 }
+          ], { duration: 950 + Math.random() * 750, easing: "cubic-bezier(0.17, 0.67, 0.3, 1)" });
+          (function (el, a) {
+            a.onfinish = function () { el.remove(); };
+          })(s, anim);
+        }
+      }
+
+      function spinWheel() {
+        if (wheelSpinning) return;
+        var pool = wheelPool();
+        if (pool.length === 0) { renderWheel(); return; }
+        var winner = pool[Math.floor(Math.random() * pool.length)];
+        wheelSpinning = true;
+        wheelWinner = null;
+        renderWheelWinner();
+        wheelSpinBtn.disabled = true;
+        var extra = 360 * (5 + Math.floor(Math.random() * 3)) + Math.random() * 360;
+        var startAngle = wheelAngle;
+        var dur = reduceMotion ? 600 : 4600 + Math.random() * 900;
+        var t0 = null;
+        function frame(ts) {
+          if (t0 == null) t0 = ts;
+          var pr = Math.min(1, (ts - t0) / dur);
+          var eased = 1 - Math.pow(1 - pr, 4);
+          wheelAngle = startAngle + extra * eased;
+          if (wheelRotor) wheelRotor.style.transform = "rotate(" + wheelAngle + "deg)";
+          if (pr < 1) { requestAnimationFrame(frame); return; }
+          wheelSpinning = false;
+          wheelWinner = winner;
+          var hist = loadWheelHistory();
+          hist.unshift({ nickname: winner.nickname, wn8: winner.wn8, at: Date.now() });
+          saveWheelHistory(hist);
+          wheelSpinBtn.disabled = false;
+          renderWheelWinner();
+          renderWheelHistory();
+          wheelBurst();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      if (wheelSpinBtn) wheelSpinBtn.addEventListener("click", spinWheel);
+
+      // ------------------------------------------------------------------
       // Recently checked players: clickable chips under the search form,
       // kept in localStorage (max 6, newest first).
 
@@ -4764,6 +5237,7 @@
         shStatusText.textContent = t("shStatusLoading");
         if (!discordLoading) loadDiscord();
         if (simPlayer) { renderSimHead(); runSimulation(); }
+        renderWheel();
         renderTournament();
         renderRecentChips();
         moveTabIndicator(currentTab, true);
