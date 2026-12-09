@@ -1789,6 +1789,15 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch42Date">9 grudnia 2026, 07:58</h3>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch42Text">Zapisy do turnieju są teraz wspólne dla całego klanu — zapisują się na stronie i każdy widzi te same zapisy, drużyny i drabinkę.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch39Date">9 grudnia 2026, 07:37</h3>
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
@@ -2280,6 +2289,8 @@
           ch39Text: "Usunięto napis „STATYSTYKI WOT” z nagłówka.",
           ch40Text: "Przełącznik języka przeniesiony na prawą stronę nagłówka, na koniec rzędu ikonek.",
           ch41Text: "Efekt wybuchu iskier po kliknięciu emblematu klanu w nagłówku.",
+          ch42Date: "9 grudnia 2026, 07:58",
+          ch42Text: "Zapisy do turnieju są teraz wspólne dla całego klanu — zapisują się na stronie i każdy widzi te same zapisy, drużyny i drabinkę.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -2583,6 +2594,8 @@
           ch39Text: "Removed the “WOT STATISTICS” text from the header.",
           ch40Text: "Language switch moved to the right side of the header, at the end of the icon row.",
           ch41Text: "Spark explosion effect when the clan emblem in the header is clicked.",
+          ch42Date: "9 December 2026, 07:58",
+          ch42Text: "Tournament sign-ups are now shared by the whole clan — they are saved on the page and everyone sees the same sign-ups, teams and bracket.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
@@ -4155,6 +4168,7 @@
           }
         }
         if (name === "stronghold") loadStronghold(false);
+        if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
         if (name === currentTab) return;
 
         var dir = TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(currentTab) ? 1 : -1;
@@ -5472,35 +5486,125 @@
 
       // ------------------------------------------------------------------
       // Tournament 3v3: live countdown to 19 Dec 2026, 18:00 CET,
-      // sign-ups kept in localStorage, a random draw into teams of 3
-      // (leftovers become substitutes) and a clickable
-      // single-elimination bracket. The whole tournament state lives
-      // in localStorage, so it survives a page refresh.
+      // sign-ups, a random draw into teams of 3 (leftovers become
+      // substitutes) and a clickable single-elimination bracket.
+      // The whole tournament state (signed-up players, drawn teams,
+      // bracket results and the champion) is SHARED by the whole
+      // clan: it lives in Supabase (public table wot_tournament, row
+      // id=1, JSON column "state"), so every clan member sees the
+      // same sign-ups, teams and bracket on any phone or computer.
+      // The anon key below is Supabase's public client key, designed
+      // to be embedded in page code. localStorage keeps a local copy
+      // as a fallback: if Supabase is briefly unreachable the
+      // tournament keeps working on the local copy, and the shared
+      // state takes over again as soon as the connection is back.
+      // While the Tournament tab is open, the shared state is
+      // re-fetched about every 30 seconds, so new sign-ups show up
+      // without refreshing the page.
 
       var TOUR_KEY = "szept_tournament_v1";
       var TOUR_START = new Date("2026-12-19T18:00:00+01:00").getTime();
+      var SUPABASE_URL = "https://xubkwquokqvnxabjllws.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Ymt3cXVva3F2bnhhYmpsbHdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODEyMjEsImV4cCI6MjExMjI1NzIyMX0.KKDizrFDuH48LrngHZRyHsR-6kNIKYBY3J4yxnkUaUE";
+      var TOUR_REMOTE_SELECT =
+        SUPABASE_URL + "/rest/v1/wot_tournament?id=eq.1&select=state";
+      var TOUR_REMOTE_UPSERT = SUPABASE_URL + "/rest/v1/wot_tournament";
       var tourState = { players: [], teams: null, reserves: [], bracket: null };
+      var tourRemoteOk = false;
+      var tourLastLocalChange = 0;
+      var tourPushTimer = null;
 
+      function tourNormalizeState(v) {
+        if (!v || !Array.isArray(v.players)) return null;
+        return {
+          players: v.players.filter(function (p) {
+            return typeof p === "string" && p.length > 0;
+          }),
+          teams: Array.isArray(v.teams) ? v.teams : null,
+          reserves: Array.isArray(v.reserves) ? v.reserves : [],
+          bracket:
+            v.bracket && Array.isArray(v.bracket.rounds) ? v.bracket : null
+        };
+      }
+      function tourApplyState(v) {
+        var n = tourNormalizeState(v);
+        if (!n) return false;
+        tourState = n;
+        return true;
+      }
       function tourLoad() {
         try {
           var raw = localStorage.getItem(TOUR_KEY);
           if (!raw) return;
-          var v = JSON.parse(raw);
-          if (v && Array.isArray(v.players)) {
-            tourState.players = v.players.filter(function (p) {
-              return typeof p === "string" && p.length > 0;
-            });
-            tourState.teams = Array.isArray(v.teams) ? v.teams : null;
-            tourState.reserves = Array.isArray(v.reserves) ? v.reserves : [];
-            tourState.bracket =
-              v.bracket && Array.isArray(v.bracket.rounds) ? v.bracket : null;
-          }
+          tourApplyState(JSON.parse(raw));
         } catch (e) { /* private mode / bad data — start empty */ }
       }
-      function tourSave() {
+      function tourSaveLocal() {
         try {
           localStorage.setItem(TOUR_KEY, JSON.stringify(tourState));
         } catch (e) { /* private mode */ }
+      }
+      function tourHeaders() {
+        return {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + SUPABASE_ANON_KEY
+        };
+      }
+      // Every change is mirrored to the shared Supabase state right
+      // away (a short debounce only merges a burst of clicks into
+      // one write); the local copy is always updated first, so the
+      // tournament keeps working even while Supabase is unreachable.
+      function tourSave() {
+        tourLastLocalChange = Date.now();
+        tourSaveLocal();
+        if (tourPushTimer) clearTimeout(tourPushTimer);
+        tourPushTimer = setTimeout(tourPushRemote, 350);
+      }
+      function tourPushRemote() {
+        tourPushTimer = null;
+        if (typeof fetch !== "function") return;
+        var headers = tourHeaders();
+        headers["Content-Type"] = "application/json";
+        headers.Prefer = "resolution=merge-duplicates,return=minimal";
+        fetch(TOUR_REMOTE_UPSERT, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({ id: 1, state: tourState })
+        }).then(function (r) {
+          tourRemoteOk = !!r.ok;
+        }).catch(function () {
+          tourRemoteOk = false;
+        });
+      }
+      function tourFetchRemote() {
+        if (typeof fetch !== "function") return;
+        fetch(TOUR_REMOTE_SELECT, {
+          headers: tourHeaders(),
+          cache: "no-store"
+        }).then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).then(function (rows) {
+          tourRemoteOk = true;
+          if (!Array.isArray(rows) || !rows.length ||
+              !rows[0] || !rows[0].state || typeof rows[0].state !== "object") {
+            // No shared state yet — seed it with the local one.
+            tourPushRemote();
+            return;
+          }
+          // A change made on this device a moment ago wins: its push
+          // is already on the way and the next poll picks the shared
+          // state up again.
+          if (Date.now() - tourLastLocalChange < 5000) return;
+          if (JSON.stringify(rows[0].state) === JSON.stringify(tourState)) return;
+          if (tourApplyState(rows[0].state)) {
+            tourSaveLocal();
+            renderTournament();
+          }
+        }).catch(function () {
+          // Supabase unreachable — keep running on the local copy.
+          tourRemoteOk = false;
+        });
       }
       function tourLetter(i) {
         var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -5918,6 +6022,14 @@
       renderTournament();
       tourTick();
       setInterval(tourTick, 1000);
+      // Shared state: fetch it from Supabase on page open (it replaces
+      // the local copy when it arrives), then re-check about every
+      // 30 seconds while the Tournament tab is open, so sign-ups made
+      // by other clan members appear without a page refresh.
+      tourFetchRemote();
+      setInterval(function () {
+        if (currentTab === "tournament") tourFetchRemote();
+      }, 30000);
 
       // ------------------------------------------------------------------
       // Language switching: static strings via data-i18n, dynamic
