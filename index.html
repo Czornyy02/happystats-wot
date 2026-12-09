@@ -6,6 +6,16 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>Statystyki WoT — klan [SZEPT]</title>
+    <meta name="description" content="Statystyki World of Tanks klanu [SZEPT]: WN8 w kolorach XVM, ranking TOP 10, statystyki klanu, aktywność, pojedynki graczy i Dowództwo." />
+    <meta property="og:title" content="Statystyki WoT — klan [SZEPT]" />
+    <meta property="og:description" content="Statystyki World of Tanks klanu [SZEPT]: WN8 w kolorach XVM, ranking TOP 10, statystyki klanu, aktywność, pojedynki graczy i Dowództwo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://happystats-wot.pages.dev/" />
+    <meta property="og:image" content="https://happystats-wot.pages.dev/bg-tanks-desert.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Statystyki WoT — klan [SZEPT]" />
+    <meta name="twitter:description" content="Statystyki World of Tanks klanu [SZEPT]: WN8, ranking TOP 10, aktywność i pojedynki graczy." />
+    <meta name="twitter:image" content="https://happystats-wot.pages.dev/bg-tanks-desert.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -543,6 +553,99 @@
         width: 36px; height: 36px; object-fit: contain;
       }
       .hidden { display: none !important; }
+
+      /* Language switch (PL | EN) in the header */
+      .lang-switch {
+        margin-left: auto; align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 0.15rem;
+        border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem;
+        background: rgba(18, 19, 23, 0.6);
+      }
+      .lang-switch + .clan-emblem { margin-left: 0.6rem; }
+      .lang-btn {
+        border: none; background: transparent; cursor: pointer;
+        color: var(--dim); font-family: inherit;
+        font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em;
+        padding: 0.3rem 0.6rem; border-radius: 999px; min-height: 1.9rem;
+      }
+      .lang-btn:hover { color: var(--text); }
+      .lang-btn.active { background: var(--text); color: #101114; }
+      .lang-sep { color: var(--border-strong); font-size: 0.8rem; }
+
+      /* Recently checked players (chips under the search form) */
+      .recent-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+        margin-top: 0.85rem;
+      }
+      .recent-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); }
+      .recent-chip {
+        min-height: 2.1rem; padding: 0.3rem 0.75rem; cursor: pointer;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: var(--surface); color: var(--text);
+        font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      }
+      .recent-chip:hover { border-color: var(--gold); color: var(--gold); }
+
+      /* WN8 progress to the next colour */
+      .wn8-progress { margin: 1.1rem 1rem 0; }
+      .wn8-progress-text { font-size: 0.88rem; color: var(--dim); line-height: 1.45; }
+      .wn8-progress-text strong { color: var(--text); }
+      .wn8-progress-track {
+        margin-top: 0.45rem; height: 8px; border-radius: 999px;
+        background: var(--surface-alt); overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .wn8-progress-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+      @media (prefers-reduced-motion: reduce) { .wn8-progress-fill { transition: none; } }
+
+      /* Share button + player card modal */
+      .share-row { margin: 1.1rem 1rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .btn-share {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        min-height: 2.7rem; padding: 0.45rem 1rem; cursor: pointer;
+        border: 1px solid var(--gold); border-radius: 8px;
+        background: rgba(227, 179, 65, 0.1); color: var(--gold);
+        font-family: inherit; font-size: 0.95rem; font-weight: 700;
+      }
+      .btn-share:hover { background: rgba(227, 179, 65, 0.2); }
+      .share-overlay {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(5, 6, 8, 0.78);
+        display: flex; align-items: center; justify-content: center;
+        padding: 1rem;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      }
+      .share-dialog {
+        width: 100%; max-width: 26rem; max-height: 92vh; overflow-y: auto;
+        background: var(--surface); border: 1px solid var(--border-strong);
+        border-radius: 14px; padding: 1.1rem;
+      }
+      .share-dialog h3 { margin: 0 0 0.9rem; font-size: 1.05rem; font-weight: 800; color: var(--text); }
+      .player-card {
+        border: 1px solid var(--border-strong); border-radius: 12px;
+        background: #0c0d10; padding: 1.1rem 1rem 1rem; text-align: center;
+      }
+      .player-card .pc-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); }
+      .player-card .pc-nick { margin-top: 0.25rem; font-size: 1.5rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+      .player-card .pc-wn8 { margin-top: 0.7rem; font-size: 3rem; font-weight: 800; line-height: 1; }
+      .player-card .pc-wn8-label { margin-top: 0.3rem; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim); }
+      .player-card .pc-stats {
+        margin-top: 0.9rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+      }
+      .player-card .pc-stat { background: var(--surface-alt); border-radius: 8px; padding: 0.6rem 0.3rem; }
+      .player-card .pc-stat-v { font-size: 1.1rem; font-weight: 800; line-height: 1.1; }
+      .player-card .pc-stat-l { margin-top: 0.25rem; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); }
+      .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+      .share-actions .btn-accent, .share-actions .btn-ghost { flex: 1 1 auto; justify-content: center; }
+      .share-note { margin-top: 0.7rem; font-size: 0.82rem; color: var(--ok); min-height: 1.1em; }
+
+      /* Clan WN8 distribution chart */
+      .dist-chart { display: flex; align-items: flex-end; gap: 5px; height: 170px; margin-top: 1rem; border-bottom: 1px solid var(--border); }
+      .dist-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+      .dist-val { font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+      .dist-bar { width: 100%; max-width: 40px; border-radius: 4px 4px 0 0; min-height: 3px; }
+      .dist-labels { display: flex; gap: 5px; margin-top: 0.4rem; }
+      .dist-labels span { flex: 1; text-align: center; font-size: 9px; color: var(--dim); min-width: 0; line-height: 1.3; }
     </style>
   </head>
   <body>
@@ -552,7 +655,12 @@
     <header class="site">
       <div class="header-in">
         <span class="font-display brand szept-tag">[SZEPT]</span>
-        <span class="font-display brand-sub">Statystyki WoT</span>
+        <span class="font-display brand-sub" data-i18n="brandSub">Statystyki WoT</span>
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button type="button" class="lang-btn active" id="lang-pl" aria-pressed="true">PL</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" id="lang-en" aria-pressed="false">EN</button>
+        </div>
         <img class="clan-emblem hidden" id="clan-emblem" alt="Emblemat klanu [SZEPT]" width="36" height="36" />
       </div>
     </header>
@@ -560,20 +668,20 @@
     <main>
       <!-- Intro -->
       <div class="intro">
-        <h1 class="font-display">Statystyki World of Tanks</h1>
+        <h1 class="font-display" data-i18n="h1">Statystyki World of Tanks</h1>
       </div>
 
       <!-- Tabs -->
       <nav class="card tabs" role="tablist" aria-label="Zakładki strony">
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
-        <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player">Statystyki</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks">Czołgi</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan">Klanowicze</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold">Statystyki klanu</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="activity">Aktywność</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel">Pojedynek</button>
+        <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player" data-i18n="tabPlayer">Statystyki</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks" data-i18n="tabTanks">Czołgi</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan" data-i18n="tabClan">Klanowicze</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold" data-i18n="tabStronghold">Statystyki klanu</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="activity" data-i18n="tabActivity">Aktywność</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="discord">Discord</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command">Dowództwo</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command" data-i18n="tabCommand">Dowództwo</button>
       </nav>
 
       <div id="tab-player">
@@ -584,6 +692,8 @@
             type="text"
             id="nick-input"
             aria-label="Nick gracza"
+            data-i18n-aria="nickAria"
+            data-i18n-ph="nickPh"
             placeholder="Nick gracza, np. Szefie…"
             autocomplete="off"
             autocapitalize="none"
@@ -591,24 +701,28 @@
           />
           <button type="submit" class="btn-accent" id="search-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            Szukaj
+            <span data-i18n="searchBtn">Szukaj</span>
           </button>
         </form>
+        <div class="recent-row hidden" id="recent-row">
+          <span class="recent-label" data-i18n="recentLabel">Ostatnio sprawdzeni:</span>
+          <span id="recent-chips" style="display:contents"></span>
+        </div>
         <div class="region-row">
-          <label for="region-select">Region konta:</label>
+          <label for="region-select" data-i18n="regionLabel">Region konta:</label>
           <select id="region-select">
-            <option value="eu" selected>Europa (EU)</option>
-            <option value="com">Ameryka Północna (NA)</option>
-            <option value="asia">Azja (ASIA)</option>
-            <option value="ru">Rosja (RU)</option>
+            <option value="eu" selected data-i18n="regionEU">Europa (EU)</option>
+            <option value="com" data-i18n="regionNA">Ameryka Północna (NA)</option>
+            <option value="asia" data-i18n="regionASIA">Azja (ASIA)</option>
+            <option value="ru" data-i18n="regionRU">Rosja (RU)</option>
           </select>
         </div>
         <p class="error hidden" id="search-error" role="alert"></p>
 
         <div class="card legend">
           <div class="legend-head">
-            <span class="font-display legend-title">Skala WN8 · XVM</span>
-            <span class="legend-note">kolory jak w modzie XVM — od „Bardzo słaby” do „Super Unicum”</span>
+            <span class="font-display legend-title" data-i18n="legendTitle">Skala WN8 · XVM</span>
+            <span class="legend-note" data-i18n="legendNote">kolory jak w modzie XVM — od „Bardzo słaby” do „Super Unicum”</span>
           </div>
           <div class="scale-bar" aria-hidden="true" id="scale-bar"></div>
           <div class="scale-labels" aria-hidden="true" id="scale-labels"></div>
@@ -618,21 +732,21 @@
       <!-- Search states / result -->
       <p class="loading-note hidden" id="search-loading">
         <span class="spinner" aria-hidden="true"></span>
-        Pobieram dane z API Wargaming…
+        <span data-i18n="loadingApi">Pobieram dane z API Wargaming…</span>
       </p>
       <div id="result-slot"></div>
 
       <div class="card empty" id="empty-state">
         <svg class="crosshair" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-        <h3 class="font-display">Wpisz nick i wciśnij Szukaj</h3>
-        <p>
+        <h3 class="font-display" data-i18n="emptyTitle">Wpisz nick i wciśnij Szukaj</h3>
+        <p data-i18n="emptyText">
           Zobaczysz WN8 z kolorem skali, win rate, liczbę bitew, średnie
           obrażenia na bitwę, wykres WN8 według tierów i ulubione czołgi gracza.
         </p>
         <div class="empty-grid" aria-hidden="true">
           <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label">WN8</div></div>
           <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label">Win rate</div></div>
-          <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label">Bitwy</div></div>
+          <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label" data-i18n="statBattles">Bitwy</div></div>
           <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label">DPG</div></div>
         </div>
       </div>
@@ -643,11 +757,11 @@
         <div class="top-head">
           <h2 class="font-display">
             <svg class="trophy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            TOP 10 graczy <span class="szept-tag">[SZEPT]</span> według WN8
+            <span data-i18n="topTitleA">TOP 10 graczy</span> <span class="szept-tag">[SZEPT]</span> <span data-i18n="topTitleB">według WN8</span>
           </h2>
           <button type="button" class="btn-ghost hidden" id="top-refresh">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-            Odśwież
+            <span data-i18n="refresh">Odśwież</span>
           </button>
         </div>
         <div class="top-status" id="top-status">
@@ -661,22 +775,22 @@
       <!-- Tanks tab -->
       <div id="tab-tanks" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
-          <h2 class="font-display" id="tanks-title">Czołgi gracza</h2>
-          <p class="top-note" id="tanks-empty-note" style="margin-top:0.75rem">
+          <h2 class="font-display" id="tanks-title" data-i18n="tanksTitle">Czołgi gracza</h2>
+          <p class="top-note" id="tanks-empty-note" style="margin-top:0.75rem" data-i18n="tanksEmptyNote">
             Najpierw wyszukaj gracza w zakładce Statystyki — tutaj pojawią się
             statystyki każdego jego czołgu: bitwy, win rate, średnie obrażenia
             i WN8 w kolorze skali.
           </p>
           <div id="tanks-controls" class="hidden">
-            <div class="sort-row" role="group" aria-label="Sortowanie czołgów">
-              <span class="sort-label">Sortuj:</span>
-              <button type="button" class="sort-btn active" data-sort="battles">Bitwy</button>
+            <div class="sort-row" role="group" aria-label="Sortowanie czołgów" data-i18n-aria="sortAria">
+              <span class="sort-label" data-i18n="sortLabel">Sortuj:</span>
+              <button type="button" class="sort-btn active" data-sort="battles" data-i18n="sortBattles">Bitwy</button>
               <button type="button" class="sort-btn" data-sort="wn8">WN8</button>
-              <button type="button" class="sort-btn" data-sort="dpg">Obrażenia</button>
+              <button type="button" class="sort-btn" data-sort="dpg" data-i18n="sortDamage">Obrażenia</button>
               <button type="button" class="sort-btn" data-sort="winRate">Win rate</button>
               <button type="button" class="sort-btn" data-sort="tier">Tier</button>
             </div>
-            <input type="text" class="filter-input" id="tanks-filter" placeholder="Filtruj po nazwie czołgu…" autocomplete="off" spellcheck="false" />
+            <input type="text" class="filter-input" id="tanks-filter" data-i18n-ph="tankFilterPh" placeholder="Filtruj po nazwie czołgu…" autocomplete="off" spellcheck="false" />
           </div>
           <div id="tanks-slot"></div>
         </section>
@@ -685,13 +799,13 @@
       <!-- Clan members tab -->
       <div id="tab-clan" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
-          <h2 class="font-display">Klanowicze <span class="szept-tag">[SZEPT]</span></h2>
+          <h2 class="font-display"><span data-i18n="clanMembersTitle">Klanowicze</span> <span class="szept-tag">[SZEPT]</span></h2>
           <div class="top-status" id="clan-status">
             <span class="spinner" aria-hidden="true"></span>
             <span id="clan-status-text">Pobieram ranking klanu z API Wargaming…</span>
           </div>
           <p class="error hidden" id="clan-error" role="alert"></p>
-          <input type="text" class="filter-input hidden" id="clan-filter" placeholder="Szukaj klanowicza po nicku…" autocomplete="off" spellcheck="false" />
+          <input type="text" class="filter-input hidden" id="clan-filter" data-i18n-ph="clanFilterPh" placeholder="Szukaj klanowicza po nicku…" autocomplete="off" spellcheck="false" />
           <div id="clan-slot"></div>
         </section>
       </div>
@@ -700,10 +814,10 @@
       <div id="tab-stronghold" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
           <div class="top-head">
-            <h2 class="font-display">Statystyki klanu <span class="szept-tag">[SZEPT]</span></h2>
+            <h2 class="font-display"><span data-i18n="tabStronghold">Statystyki klanu</span> <span class="szept-tag">[SZEPT]</span></h2>
             <button type="button" class="btn-ghost hidden" id="sh-refresh">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-              Odśwież
+              <span data-i18n="refresh">Odśwież</span>
             </button>
           </div>
           <div class="top-status" id="sh-status">
@@ -713,12 +827,20 @@
           <p class="error hidden" id="sh-error" role="alert"></p>
           <div id="sh-slot"></div>
         </section>
+        <section class="card panel" style="margin-top:1rem" id="dist-panel">
+          <h2 class="font-display" data-i18n="distTitle">Rozkład WN8 w klanie</h2>
+          <div class="top-status" id="dist-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="dist-status-text">Pobieram ranking klanu z API Wargaming…</span>
+          </div>
+          <div id="dist-slot"></div>
+        </section>
       </div>
 
       <!-- Clan activity tab -->
       <div id="tab-activity" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
-          <h2 class="font-display">Aktywność klanu <span class="szept-tag">[SZEPT]</span></h2>
+          <h2 class="font-display"><span data-i18n="activityTitle">Aktywność klanu</span> <span class="szept-tag">[SZEPT]</span></h2>
           <div class="top-status" id="act-status">
             <span class="spinner" aria-hidden="true"></span>
             <span id="act-status-text">Pobieram ranking klanu z API Wargaming…</span>
@@ -731,8 +853,8 @@
       <!-- Duel tab -->
       <div id="tab-duel" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
-          <h2 class="font-display">Pojedynek graczy</h2>
-          <p class="top-note" style="margin-top:0.75rem">
+          <h2 class="font-display" data-i18n="duelTitle">Pojedynek graczy</h2>
+          <p class="top-note" style="margin-top:0.75rem" data-i18n="duelNote">
             Wpisz dwa nicki — strona postawi ich statystyki obok siebie
             i podświetli lepszego w każdej kategorii.
           </p>
@@ -741,6 +863,8 @@
               type="text"
               id="duel-a"
               aria-label="Nick pierwszego gracza"
+              data-i18n-aria="duelAAria"
+              data-i18n-ph="duelAPh"
               placeholder="Pierwszy gracz…"
               autocomplete="off"
               autocapitalize="none"
@@ -751,17 +875,19 @@
               type="text"
               id="duel-b"
               aria-label="Nick drugiego gracza"
+              data-i18n-aria="duelBAria"
+              data-i18n-ph="duelBPh"
               placeholder="Drugi gracz…"
               autocomplete="off"
               autocapitalize="none"
               spellcheck="false"
             />
-            <button type="submit" class="btn-accent" id="duel-btn">Porównaj</button>
+            <button type="submit" class="btn-accent" id="duel-btn" data-i18n="duelBtn">Porównaj</button>
           </form>
           <p class="error hidden" id="duel-error" role="alert"></p>
           <p class="loading-note hidden" id="duel-loading">
             <span class="spinner" aria-hidden="true"></span>
-            Pobieram statystyki obu graczy z API Wargaming…
+            <span data-i18n="duelLoading">Pobieram statystyki obu graczy z API Wargaming…</span>
           </p>
           <div id="duel-slot"></div>
         </section>
@@ -776,7 +902,7 @@
               <h2 class="font-display" id="discord-name">Discord klanu <span class="szept-tag">[SZEPT]</span></h2>
               <p class="discord-online">
                 <span class="online-dot" aria-hidden="true"></span>
-                <span><strong id="discord-online-count">…</strong> graczy online</span>
+                <span><strong id="discord-online-count">…</strong> <span data-i18n="playersOnline">graczy online</span></span>
                 <span aria-hidden="true">·</span>
                 <span id="discord-member-count">…</span>
               </p>
@@ -784,18 +910,18 @@
           </div>
           <a class="btn-discord" href="https://discord.gg/mkqaxkVkMn" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg>
-            Dołącz do serwera Discord
+            <span data-i18n="discordJoin">Dołącz do serwera Discord</span>
           </a>
           <p class="error hidden" id="discord-error" role="alert"></p>
           <div class="top-head" style="margin-top:1.5rem">
-            <h3 class="font-display discord-sub" style="margin:0">Teraz online</h3>
+            <h3 class="font-display discord-sub" style="margin:0" data-i18n="discordOnlineNow">Teraz online</h3>
             <button type="button" class="btn-ghost" id="discord-refresh">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-              Odśwież
+              <span data-i18n="refresh">Odśwież</span>
             </button>
           </div>
           <div id="discord-slot">
-            <p class="top-note">Ładuję dane serwera Discord…</p>
+            <p class="top-note" data-i18n="discordLoading">Ładuję dane serwera Discord…</p>
           </div>
         </section>
       </div>
@@ -803,7 +929,7 @@
       <!-- Clan command tab -->
       <div id="tab-command" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
-          <h2 class="font-display">Dowództwo <span class="szept-tag">[SZEPT]</span></h2>
+          <h2 class="font-display"><span data-i18n="tabCommand">Dowództwo</span> <span class="szept-tag">[SZEPT]</span></h2>
           <div class="top-status" id="cmd-status">
             <span class="spinner" aria-hidden="true"></span>
             <span id="cmd-status-text">Pobieram ranking klanu z API Wargaming…</span>
@@ -815,11 +941,25 @@
 
       <footer class="site">
         <p>
-          Stronę przygotował <span class="font-display who">Czarnyy02</span>
-          dla klanu <span class="font-display clan">[SZEPT]</span>
+          <span data-i18n="footerA">Stronę przygotował</span> <span class="font-display who">Czarnyy02</span>
+          <span data-i18n="footerB">dla klanu</span> <span class="font-display clan">[SZEPT]</span>
         </p>
       </footer>
     </main>
+
+    <!-- Shareable player card -->
+    <div class="share-overlay hidden" id="share-overlay" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <div class="share-dialog">
+        <h3 class="font-display" id="share-title" data-i18n="shareTitle">Karta gracza</h3>
+        <div class="player-card" id="player-card"></div>
+        <div class="share-actions">
+          <button type="button" class="btn-accent" id="share-download" data-i18n="shareDownload">Pobierz obrazek</button>
+          <button type="button" class="btn-ghost" id="share-native" data-i18n="shareNative">Udostępnij</button>
+          <button type="button" class="btn-ghost" id="share-close" data-i18n="shareClose">Zamknij</button>
+        </div>
+        <p class="share-note" id="share-note" role="status"></p>
+      </div>
+    </div>
 
     <script>
       "use strict";
@@ -839,27 +979,327 @@
       var REGION_LABELS = { eu: "EU", com: "NA", asia: "ASIA", ru: "RU" };
 
       // ------------------------------------------------------------------
+      // Language (PL / EN). Polish is the default; the choice is kept in
+      // localStorage. Static markup uses data-i18n / data-i18n-ph /
+      // data-i18n-aria attributes; dynamic renders call t().
+
+      var I18N = {
+        pl: {
+          brandSub: "Statystyki WoT",
+          h1: "Statystyki World of Tanks",
+          tabPlayer: "Statystyki", tabTanks: "Czołgi", tabClan: "Klanowicze",
+          tabStronghold: "Statystyki klanu", tabActivity: "Aktywność",
+          tabDuel: "Pojedynek", tabCommand: "Dowództwo",
+          nickAria: "Nick gracza", nickPh: "Nick gracza, np. Szefie…",
+          searchBtn: "Szukaj",
+          recentLabel: "Ostatnio sprawdzeni:",
+          regionLabel: "Region konta:",
+          regionEU: "Europa (EU)", regionNA: "Ameryka Północna (NA)",
+          regionASIA: "Azja (ASIA)", regionRU: "Rosja (RU)",
+          legendTitle: "Skala WN8 · XVM",
+          legendNote: "kolory jak w modzie XVM — od „Bardzo słaby” do „Super Unicum”",
+          loadingApi: "Pobieram dane z API Wargaming…",
+          emptyTitle: "Wpisz nick i wciśnij Szukaj",
+          emptyText: "Zobaczysz WN8 z kolorem skali, win rate, liczbę bitew, średnie obrażenia na bitwę, wykres WN8 według tierów i ulubione czołgi gracza.",
+          statBattles: "Bitwy",
+          topTitleA: "TOP 10 graczy", topTitleB: "według WN8",
+          refresh: "Odśwież",
+          tanksTitle: "Czołgi gracza",
+          tanksEmptyNote: "Najpierw wyszukaj gracza w zakładce Statystyki — tutaj pojawią się statystyki każdego jego czołgu: bitwy, win rate, średnie obrażenia i WN8 w kolorze skali.",
+          sortAria: "Sortowanie czołgów", sortLabel: "Sortuj:",
+          sortBattles: "Bitwy", sortDamage: "Obrażenia",
+          tankFilterPh: "Filtruj po nazwie czołgu…",
+          clanMembersTitle: "Klanowicze",
+          clanFilterPh: "Szukaj klanowicza po nicku…",
+          distTitle: "Rozkład WN8 w klanie",
+          activityTitle: "Aktywność klanu",
+          duelTitle: "Pojedynek graczy",
+          duelNote: "Wpisz dwa nicki — strona postawi ich statystyki obok siebie i podświetli lepszego w każdej kategorii.",
+          duelAAria: "Nick pierwszego gracza", duelAPh: "Pierwszy gracz…",
+          duelBAria: "Nick drugiego gracza", duelBPh: "Drugi gracz…",
+          duelBtn: "Porównaj",
+          duelLoading: "Pobieram statystyki obu graczy z API Wargaming…",
+          playersOnline: "graczy online",
+          discordJoin: "Dołącz do serwera Discord",
+          discordOnlineNow: "Teraz online",
+          discordLoading: "Ładuję dane serwera Discord…",
+          footerA: "Stronę przygotował", footerB: "dla klanu",
+          shareTitle: "Karta gracza",
+          shareDownload: "Pobierz obrazek", shareNative: "Udostępnij", shareClose: "Zamknij",
+          shareBtn: "Udostępnij moje staty",
+          // dynamic strings
+          clanStatusLoading: "Pobieram ranking klanu z API Wargaming…",
+          shStatusLoading: "Pobieram statystyki twierdzy z API Wargaming…",
+          clanProgressMembers: "Pobieram statystyki {n} graczy klanu…",
+          clanProgressWn8: "Liczę WN8 graczy klanu: {done} / {total}…",
+          fetchedFrom: "Pobrano {d} z API Wargaming.",
+          swojak: "Swojak z ",
+          dpgFull: "Śr. obrażenia (DPG)",
+          tiersTitle: "WN8 według tierów",
+          tierChartAria: "Wykres WN8 według tierów",
+          tierNote: "„—” przy tierze znaczy, że XVM nie opublikował jeszcze wartości oczekiwanych WN8 dla tych czołgów (dotyczy najnowszych pojazdów, które dopiero co weszły do gry), więc WN8 tego tieru nie da się policzyć — słupek pokazuje liczbę bitew, a bitwy, win rate i DPG tych czołgów widać w zakładce Czołgi.",
+          topTanksTitle: "Najczęściej grane czołgi",
+          battlesWord: "bitew",
+          noBattlesPlayed: "Brak rozegranych bitew",
+          place: "Miejsce",
+          topEmpty: "Brak graczy do rankingu — w TOP 10 uwzględniani są tylko gracze z ponad 2 000 rozegranymi bitwami.",
+          topNote: "Ranking tylko graczy z ponad 2 000 bitew",
+          topNoteClan: "klan: {n} graczy w składzie",
+          topNoteFetched: "pobrano {d}",
+          clanEmpty: "Klan nie ma jeszcze klanowiczów do wyświetlenia.",
+          clanNoMatch: "Brak klanowiczów pasujących do „{q}”.",
+          clanAllNote: "Wszyscy klanowicze ",
+          clanAllNote2: ": {n} · kolejność według WN8 (gracze bez bitew na końcu, bez WN8).",
+          actPlayed7: "Grało w ostatnich 7 dniach",
+          actPlayed30: "Grało w ostatnich 30 dniach",
+          actLastBattle: "Ostatnia bitwa: ",
+          actNoData: "Brak danych o ostatniej bitwie",
+          actToday: "dzisiaj", actYesterday: "wczoraj", actDaysAgo: "{n} dni temu",
+          actNoDataShort: "brak danych",
+          actNote: "Klanowicze ",
+          actNote2: " według ostatniej bitwy (API Wargaming, last_battle_time) · zielony: grał w ostatnim tygodniu, żółty: do miesiąca temu, czerwony: ponad miesiąc przerwy.",
+          cmdCommanderRole: "Dowódca klanu",
+          cmdEmpty: "API Wargaming nie zwróciło dowódcy ani oficerów tego klanu.",
+          cmdNote: "Role dowódcy i oficerów pobierane na żywo z API Wargaming (clans/info) · w każdej grupie kolejność według WN8.",
+          shLevel: "Poziom twierdzy: ",
+          shSkirmish: "Twierdza · potyczki", shAdvances: "Natarcia",
+          shNoBattles: "brak rozegranych bitew",
+          shAvgWr: "średni win rate",
+          shWinsWord: "zwycięstw",
+          shTiersTitle: "Potyczki według tierów",
+          shNote: "Średnie liczone z łącznych liczb bitew i zwycięstw klanu w API Wargaming (stronghold/claninfo)",
+          tanksOfPlayer: "Czołgi gracza ",
+          tanksNoMatch: "Brak czołgów pasujących do „{q}”.",
+          tanksNote: "Czołgi z rozegranymi bitwami: {n} · statystyki z bitew losowych (PvP), WN8 liczone dla każdego czołgu osobno. WN8 „—” oznacza, że XVM nie ma jeszcze wartości oczekiwanych dla tego czołgu (zwykle najnowsze pojazdy) — bitwy, win rate i DPG są kompletne.",
+          duelWinRate: "Win rate", duelBattles: "Bitwy",
+          duelDraw: "Remis {a} : {b}",
+          duelWins: "Wygrywa ",
+          duelNote2: "Statystyki z bitew losowych (PvP) · region {r} · pobrano z API Wargaming {d}.",
+          duelErrShort: "Oba nicki muszą mieć co najmniej 3 znaki.",
+          duelErrSame: "Wpisz dwa różne nicki — pojedynek z samym sobą nie ma sensu.",
+          errGeneric: "Coś poszło nie tak. Spróbuj ponownie.",
+          errNickShort: "Nick gracza musi mieć co najmniej 3 znaki.",
+          errNotFound: "Nie znaleziono gracza „{nick}” na regionie {region}. Sprawdź pisownię nicku albo zmień region.",
+          errNoAccountData: "API Wargaming nie zwróciło danych tego konta. Spróbuj ponownie.",
+          errClanNotFound: "Nie znaleziono klanu o tagu [{tag}] na regionie EU.",
+          errTopLoad: "Nie udało się pobrać rankingu klanu: {msg}",
+          errShLoad: "Nie udało się pobrać statystyk twierdzy: {msg}",
+          errShNoData: "API Wargaming nie zwróciło danych twierdzy tego klanu.",
+          errRateLimit: "API Wargaming ograniczyło liczbę zapytań. Odczekaj chwilę i spróbuj ponownie.",
+          errHttp: "API Wargaming zwróciło błąd HTTP {code}. Spróbuj ponownie później.",
+          errOffline: "Brak połączenia z API Wargaming. Sprawdź internet i spróbuj ponownie.",
+          errBadKey: "Klucz API Wargaming jest nieprawidłowy albo zablokowany. Spróbuj ponownie później.",
+          errApi: "API Wargaming odpowiedziało: {msg}",
+          errExpected: "Nie udało się pobrać tabeli wartości oczekiwanych WN8 (XVM). Spróbuj ponownie za chwilę.",
+          discordMembersSuffix: "{n} członków serwera",
+          discordNoOnline: "W tej chwili nikt nie jest online na serwerze.",
+          discordPlaying: "gra w: ",
+          discordNote: "Lista z widżetu serwera Discord · odświeżana przyciskiem powyżej.",
+          discordNoWidget: "Liczba graczy online powyżej jest aktualna, ale nazwisk nie da się pobrać — serwer ma wyłączony widżet Discorda. Żeby lista online pojawiała się tutaj z nazwiskami, właściciel serwera musi włączyć: Ustawienia serwera → Widżet → Włącz widżet serwera.",
+          discordErr: "Nie udało się pobrać danych z Discorda. Sprawdź połączenie i spróbuj ponownie.",
+          discordNamePrefix: "Discord klanu ",
+          statusOnline: "Dostępny", statusIdle: "Zaraz wracam",
+          statusDnd: "Nie przeszkadzać", statusOffline: "Niedostępny",
+          nextColorText: "Do następnego koloru — „{label}” (od {thr} WN8) — brakuje Ci {diff} WN8.",
+          nextColorMax: "Masz już najwyższy kolor WN8 — Super Unicum. Nie ma wyżej!",
+          distNote: "Klanowicze z policzonym WN8: {n} · przedziały według skali XVM powyżej (od 0 do 2900+).",
+          distWaiting: "Rozkład pojawi się, gdy tylko pobiorą się dane klanu.",
+          shareCardTitle: "Karta gracza — statystyki WoT",
+          shareCopied: "Skopiowano statystyki do schowka — wklej je, gdzie chcesz.",
+          shareTextIntro: "Moje statystyki World of Tanks",
+          role_executive_officer: "Zastępcy dowódcy",
+          role_combat_officer: "Oficerowie bojowi",
+          role_recruiting_officer: "Oficerowie rekrutacyjni",
+          role_recruitment_officer: "Oficer rekrutacyjny",
+          role_personnel_officer: "Oficerowie kadrowi",
+          role_intelligence_officer: "Oficerowie wywiadu",
+          role_quartermaster: "Kwatermistrzowie",
+          role_junior_officer: "Młodszy oficer"
+        },
+        en: {
+          brandSub: "WoT Statistics",
+          h1: "World of Tanks Statistics",
+          tabPlayer: "Statistics", tabTanks: "Tanks", tabClan: "Clan members",
+          tabStronghold: "Clan statistics", tabActivity: "Activity",
+          tabDuel: "Duel", tabCommand: "Command",
+          nickAria: "Player nickname", nickPh: "Player nickname, e.g. Szefie…",
+          searchBtn: "Search",
+          recentLabel: "Recently checked:",
+          regionLabel: "Account region:",
+          regionEU: "Europe (EU)", regionNA: "North America (NA)",
+          regionASIA: "Asia (ASIA)", regionRU: "Russia (RU)",
+          legendTitle: "WN8 scale · XVM",
+          legendNote: "colours as in the XVM mod — from “Very bad” to “Super Unicum”",
+          loadingApi: "Fetching data from the Wargaming API…",
+          emptyTitle: "Type a nickname and press Search",
+          emptyText: "You will see WN8 with its scale colour, win rate, battle count, average damage per battle, a WN8 chart by tier and the player's favourite tanks.",
+          statBattles: "Battles",
+          topTitleA: "TOP 10 players of", topTitleB: "by WN8",
+          refresh: "Refresh",
+          tanksTitle: "Player's tanks",
+          tanksEmptyNote: "First search for a player in the Statistics tab — here you will see the stats of each of their tanks: battles, win rate, average damage and WN8 in scale colours.",
+          sortAria: "Tank sorting", sortLabel: "Sort:",
+          sortBattles: "Battles", sortDamage: "Damage",
+          tankFilterPh: "Filter by tank name…",
+          clanMembersTitle: "Clan members",
+          clanFilterPh: "Search clan members by nickname…",
+          distTitle: "Clan WN8 distribution",
+          activityTitle: "Clan activity",
+          duelTitle: "Player duel",
+          duelNote: "Type two nicknames — the page puts their stats side by side and highlights the better one in each category.",
+          duelAAria: "First player's nickname", duelAPh: "First player…",
+          duelBAria: "Second player's nickname", duelBPh: "Second player…",
+          duelBtn: "Compare",
+          duelLoading: "Fetching both players' stats from the Wargaming API…",
+          playersOnline: "players online",
+          discordJoin: "Join the Discord server",
+          discordOnlineNow: "Online now",
+          discordLoading: "Loading Discord server data…",
+          footerA: "Page made by", footerB: "for the clan",
+          shareTitle: "Player card",
+          shareDownload: "Download image", shareNative: "Share", shareClose: "Close",
+          shareBtn: "Share my stats",
+          clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
+          shStatusLoading: "Fetching Stronghold stats from the Wargaming API…",
+          clanProgressMembers: "Fetching stats of {n} clan players…",
+          clanProgressWn8: "Computing clan WN8: {done} / {total}…",
+          fetchedFrom: "Fetched {d} from the Wargaming API.",
+          swojak: "One of us from ",
+          dpgFull: "Avg. damage (DPG)",
+          tiersTitle: "WN8 by tier",
+          tierChartAria: "WN8 chart by tier",
+          tierNote: "A “—” next to a tier means XVM has not published expected WN8 values for those tanks yet (this affects the newest vehicles that have just entered the game), so that tier's WN8 cannot be computed — the bar shows the battle count, and the battles, win rate and DPG of those tanks are in the Tanks tab.",
+          topTanksTitle: "Most played tanks",
+          battlesWord: "battles",
+          noBattlesPlayed: "No battles played",
+          place: "Place",
+          topEmpty: "No players for the ranking — only players with over 2,000 battles played count towards the TOP 10.",
+          topNote: "Ranking of players with over 2,000 battles only",
+          topNoteClan: "clan: {n} players on the roster",
+          topNoteFetched: "fetched {d}",
+          clanEmpty: "The clan has no members to show yet.",
+          clanNoMatch: "No clan members matching “{q}”.",
+          clanAllNote: "All clan members of ",
+          clanAllNote2: ": {n} · ordered by WN8 (players with no battles at the end, without WN8).",
+          actPlayed7: "Played in the last 7 days",
+          actPlayed30: "Played in the last 30 days",
+          actLastBattle: "Last battle: ",
+          actNoData: "No data about the last battle",
+          actToday: "today", actYesterday: "yesterday", actDaysAgo: "{n} days ago",
+          actNoDataShort: "no data",
+          actNote: "Clan members of ",
+          actNote2: " by last battle (Wargaming API, last_battle_time) · green: played within the last week, yellow: up to a month ago, red: over a month's break.",
+          cmdCommanderRole: "Clan commander",
+          cmdEmpty: "The Wargaming API returned neither a commander nor officers for this clan.",
+          cmdNote: "Commander and officer roles fetched live from the Wargaming API (clans/info) · each group ordered by WN8.",
+          shLevel: "Stronghold level: ",
+          shSkirmish: "Stronghold · Skirmishes", shAdvances: "Advances",
+          shNoBattles: "no battles played",
+          shAvgWr: "average win rate",
+          shWinsWord: "wins",
+          shTiersTitle: "Skirmishes by tier",
+          shNote: "Averages computed from the clan's total battle and win counts in the Wargaming API (stronghold/claninfo)",
+          tanksOfPlayer: "Tanks of ",
+          tanksNoMatch: "No tanks matching “{q}”.",
+          tanksNote: "Tanks with battles played: {n} · stats from random battles (PvP), WN8 computed for each tank separately. A WN8 of “—” means XVM has no expected values for that tank yet (usually the newest vehicles) — battles, win rate and DPG are complete.",
+          duelWinRate: "Win rate", duelBattles: "Battles",
+          duelDraw: "Draw {a} : {b}",
+          duelWins: "Winner: ",
+          duelNote2: "Stats from random battles (PvP) · region {r} · fetched from the Wargaming API {d}.",
+          duelErrShort: "Both nicknames must be at least 3 characters long.",
+          duelErrSame: "Type two different nicknames — a duel with yourself makes no sense.",
+          errGeneric: "Something went wrong. Please try again.",
+          errNickShort: "The player nickname must be at least 3 characters long.",
+          errNotFound: "Player “{nick}” not found on the {region} region. Check the spelling or change the region.",
+          errNoAccountData: "The Wargaming API returned no data for this account. Please try again.",
+          errClanNotFound: "No clan with the tag [{tag}] found on the EU region.",
+          errTopLoad: "Could not fetch the clan ranking: {msg}",
+          errShLoad: "Could not fetch the Stronghold stats: {msg}",
+          errShNoData: "The Wargaming API returned no Stronghold data for this clan.",
+          errRateLimit: "The Wargaming API rate-limited the requests. Wait a moment and try again.",
+          errHttp: "The Wargaming API returned HTTP error {code}. Please try again later.",
+          errOffline: "No connection to the Wargaming API. Check your internet and try again.",
+          errBadKey: "The Wargaming API key is invalid or blocked. Please try again later.",
+          errApi: "The Wargaming API replied: {msg}",
+          errExpected: "Could not fetch the XVM expected WN8 values table. Please try again in a moment.",
+          discordMembersSuffix: "{n} server members",
+          discordNoOnline: "Nobody is online on the server right now.",
+          discordPlaying: "playing: ",
+          discordNote: "List from the Discord server widget · refreshed with the button above.",
+          discordNoWidget: "The online player count above is up to date, but names cannot be fetched — the server has the Discord widget disabled. For the online list to appear here with names, the server owner must enable: Server Settings → Widget → Enable server widget.",
+          discordErr: "Could not fetch data from Discord. Check your connection and try again.",
+          discordNamePrefix: "Discord · ",
+          statusOnline: "Online", statusIdle: "Idle",
+          statusDnd: "Do not disturb", statusOffline: "Offline",
+          nextColorText: "You need {diff} more WN8 to reach the next colour — “{label}” (from {thr} WN8).",
+          nextColorMax: "You already have the highest WN8 colour — Super Unicum. There is no higher!",
+          distNote: "Clan members with a computed WN8: {n} · ranges follow the XVM scale above (from 0 to 2900+).",
+          distWaiting: "The distribution will appear as soon as the clan data loads.",
+          shareCardTitle: "Player card — WoT statistics",
+          shareCopied: "Stats copied to the clipboard — paste them wherever you like.",
+          shareTextIntro: "My World of Tanks statistics",
+          role_executive_officer: "Deputy commanders",
+          role_combat_officer: "Combat officers",
+          role_recruiting_officer: "Recruiting officers",
+          role_recruitment_officer: "Recruitment officer",
+          role_personnel_officer: "Personnel officers",
+          role_intelligence_officer: "Intelligence officers",
+          role_quartermaster: "Quartermasters",
+          role_junior_officer: "Junior officer"
+        }
+      };
+      var LANG = "pl";
+      try {
+        var savedLang = localStorage.getItem("szept_lang");
+        if (savedLang === "en" || savedLang === "pl") LANG = savedLang;
+      } catch (e) { /* private mode — Polish default stays */ }
+      function t(key) {
+        var d = I18N[LANG];
+        if (d && d[key] != null) return d[key];
+        return I18N.pl[key] != null ? I18N.pl[key] : key;
+      }
+      function tf(key, vars) {
+        var s = t(key);
+        Object.keys(vars || {}).forEach(function (k) {
+          s = s.split("{" + k + "}").join(String(vars[k]));
+        });
+        return s;
+      }
+      function localeTag() { return LANG === "en" ? "en-GB" : "pl-PL"; }
+      function fmtDateTime(d) {
+        return d.toLocaleString(localeTag(), { dateStyle: "medium", timeStyle: "short" });
+      }
+
+      // ------------------------------------------------------------------
       // Formatting + WN8 scale
 
-      var fmtInt = function (n) { return n.toLocaleString("pl-PL"); };
+      var fmtInt = function (n) { return n.toLocaleString(localeTag()); };
       var fmtPct = function (n) { return n.toFixed(2).replace(".", ",") + "%"; };
       var ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI" };
 
       // XVM colour scale (the mod's "colorRatingNew" set, same thresholds
       // and hex values XVM uses for WN8 and win rate).
+      var WN8_TIER_LABELS = {
+        pl: ["Brak danych", "Bardzo słaby", "Słaby", "Poniżej przeciętnej", "Przeciętny", "Powyżej przeciętnej", "Dobry", "Bardzo dobry", "Świetny", "Unicum", "Super Unicum"],
+        en: ["No data", "Very bad", "Bad", "Below average", "Average", "Above average", "Good", "Very good", "Great", "Unicum", "Super Unicum"]
+      };
       function wn8Tier(v) {
-        if (v == null) return { bg: "#3a3f45", fg: "#eceef1", label: "Brak danych" };
-        if (v < 300) return { bg: "#930D0D", fg: "#ffffff", label: "Bardzo słaby" };
-        if (v < 450) return { bg: "#F11919", fg: "#ffffff", label: "Słaby" };
-        if (v < 650) return { bg: "#FF8A00", fg: "#14171a", label: "Poniżej przeciętnej" };
-        if (v < 900) return { bg: "#E6DF27", fg: "#14171a", label: "Przeciętny" };
-        if (v < 1200) return { bg: "#77E812", fg: "#14171a", label: "Powyżej przeciętnej" };
-        if (v < 1600) return { bg: "#459300", fg: "#ffffff", label: "Dobry" };
-        if (v < 2000) return { bg: "#2AE4FF", fg: "#14171a", label: "Bardzo dobry" };
-        if (v < 2450) return { bg: "#00A0B8", fg: "#14171a", label: "Świetny" };
-        if (v < 2900) return { bg: "#C64CFF", fg: "#ffffff", label: "Unicum" };
-        return { bg: "#8225AD", fg: "#ffffff", label: "Super Unicum" };
+        var L = WN8_TIER_LABELS[LANG] || WN8_TIER_LABELS.pl;
+        if (v == null) return { bg: "#3a3f45", fg: "#eceef1", label: L[0] };
+        if (v < 300) return { bg: "#930D0D", fg: "#ffffff", label: L[1] };
+        if (v < 450) return { bg: "#F11919", fg: "#ffffff", label: L[2] };
+        if (v < 650) return { bg: "#FF8A00", fg: "#14171a", label: L[3] };
+        if (v < 900) return { bg: "#E6DF27", fg: "#14171a", label: L[4] };
+        if (v < 1200) return { bg: "#77E812", fg: "#14171a", label: L[5] };
+        if (v < 1600) return { bg: "#459300", fg: "#ffffff", label: L[6] };
+        if (v < 2000) return { bg: "#2AE4FF", fg: "#14171a", label: L[7] };
+        if (v < 2450) return { bg: "#00A0B8", fg: "#14171a", label: L[8] };
+        if (v < 2900) return { bg: "#C64CFF", fg: "#ffffff", label: L[9] };
+        return { bg: "#8225AD", fg: "#ffffff", label: L[10] };
       }
+      // WN8 colour thresholds (XVM), ascending — used by the "how far to
+      // the next colour" progress bar.
+      var WN8_THRESHOLDS = [300, 450, 650, 900, 1200, 1600, 2000, 2450, 2900];
       var WN8_SCALE = [
         { range: "0", color: "#930D0D" },
         { range: "300", color: "#F11919" },
@@ -890,15 +1330,31 @@
         return '<span style="color:' + wrColor(wr) + '">' + fmtPct(wr) + "</span>";
       }
       var NATIONS = {
-        ussr: "ZSRR", germany: "Niemcy", usa: "USA", france: "Francja",
-        uk: "Wielka Brytania", china: "Chiny", japan: "Japonia",
-        czech: "Czechosłowacja", sweden: "Szwecja", poland: "Polska",
-        italy: "Włochy", other: "Inne"
+        pl: {
+          ussr: "ZSRR", germany: "Niemcy", usa: "USA", france: "Francja",
+          uk: "Wielka Brytania", china: "Chiny", japan: "Japonia",
+          czech: "Czechosłowacja", sweden: "Szwecja", poland: "Polska",
+          italy: "Włochy", other: "Inne"
+        },
+        en: {
+          ussr: "USSR", germany: "Germany", usa: "USA", france: "France",
+          uk: "United Kingdom", china: "China", japan: "Japan",
+          czech: "Czechoslovakia", sweden: "Sweden", poland: "Poland",
+          italy: "Italy", other: "Other"
+        }
       };
       var TYPES = {
-        heavyTank: "ciężki", mediumTank: "średni", lightTank: "lekki",
-        "AT-SPG": "niszczyciel", SPG: "artyleria"
+        pl: {
+          heavyTank: "ciężki", mediumTank: "średni", lightTank: "lekki",
+          "AT-SPG": "niszczyciel", SPG: "artyleria"
+        },
+        en: {
+          heavyTank: "heavy", mediumTank: "medium", lightTank: "light",
+          "AT-SPG": "tank destroyer", SPG: "SPG"
+        }
       };
+      function nationName(code) { return (NATIONS[LANG] || NATIONS.pl)[code] || code || ""; }
+      function typeName(code) { return (TYPES[LANG] || TYPES.pl)[code] || code || ""; }
       var RANK_STYLES = ["#eceef1", "#aeb4bd", "#a5714f"];
 
       function esc(s) {
@@ -926,24 +1382,24 @@
         Object.keys(params).forEach(function (k) { url.searchParams.set(k, params[k]); });
         return fetch(url.toString()).then(function (res) {
           if (res.status === 429) {
-            throw new Error("API Wargaming ograniczyło liczbę zapytań. Odczekaj chwilę i spróbuj ponownie.");
+            throw new Error(t("errRateLimit"));
           }
           if (!res.ok) {
-            throw new Error("API Wargaming zwróciło błąd HTTP " + res.status + ". Spróbuj ponownie później.");
+            throw new Error(tf("errHttp", { code: res.status }));
           }
           return res.json();
         }).catch(function (e) {
           if (e instanceof TypeError) {
-            throw new Error("Brak połączenia z API Wargaming. Sprawdź internet i spróbuj ponownie.");
+            throw new Error(t("errOffline"));
           }
           throw e;
         }).then(function (body) {
           if (!body || body.status !== "ok" || body.data == null) {
             var msg = (body && body.error && body.error.message) || "UNKNOWN_ERROR";
             if (msg.indexOf("APPLICATION_ID") >= 0 || msg.indexOf("APPLICATION_IS_BLOCKED") >= 0) {
-              throw new Error("Klucz API Wargaming jest nieprawidłowy albo zablokowany. Spróbuj ponownie później.");
+              throw new Error(t("errBadKey"));
             }
-            throw new Error("API Wargaming odpowiedziało: " + msg);
+            throw new Error(tf("errApi", { msg: msg }));
           }
           return body.data;
         });
@@ -976,7 +1432,7 @@
             })
             .catch(function () {
               expPromise = null;
-              throw new Error("Nie udało się pobrać tabeli wartości oczekiwanych WN8 (XVM). Spróbuj ponownie za chwilę.");
+              throw new Error(t("errExpected"));
             });
         }
         return expPromise;
@@ -1095,7 +1551,7 @@
       function wn8Chip(wn8) {
         var t = wn8Tier(wn8);
         return '<span class="wn8-chip font-display" style="background-color:' + t.bg + ";color:" + t.fg +
-          '" title="WN8: ' + (wn8 == null ? "brak danych" : fmtInt(wn8)) + " (" + esc(t.label) + ')">' +
+          '" title="WN8: ' + (wn8 == null ? t("actNoDataShort") : fmtInt(wn8)) + " (" + esc(t.label) + ')">' +
           (wn8 == null ? "—" : fmtInt(wn8)) + "</span>";
       }
 
@@ -1123,8 +1579,7 @@
           });
         }).then(function () {
           if (!found) {
-            throw new Error("Nie znaleziono gracza „" + nickname + "” na regionie " +
-              REGION_LABELS[region] + ". Sprawdź pisownię nicku albo zmień region.");
+            throw new Error(tf("errNotFound", { nick: nickname, region: REGION_LABELS[region] }));
           }
           var accountId = String(found.account_id);
           return Promise.all([
@@ -1135,7 +1590,7 @@
           ]).then(function (res) {
             var infoData = res[0], tanksData = res[1], exp = res[2], vehicles = res[3];
             var info = infoData[accountId];
-            if (!info) throw new Error("API Wargaming nie zwróciło danych tego konta. Spróbuj ponownie.");
+            if (!info) throw new Error(t("errNoAccountData"));
             var tanks = (tanksData[accountId] || []).filter(function (t) { return ((t.all && t.all.battles) || 0) > 0; });
 
             var clanPromise = Promise.resolve({ tag: null, name: null });
@@ -1224,7 +1679,7 @@
         if (p.clanTag) {
           html += '<span class="clan-chip ' + (isSzept ? "szept" : "other") + '" title="' + esc(p.clanName || "") + '">[' + esc(p.clanTag) + "]</span>";
         }
-        if (isSzept) html += '<span class="szept-note">Swojak z ' + SZEPT_TAG_HTML + "!</span>";
+        if (isSzept) html += '<span class="szept-note">' + esc(t("swojak")) + SZEPT_TAG_HTML + "!</span>";
         else if (p.clanName) html += '<span class="clan-name">' + esc(p.clanName) + "</span>";
         html += "</div>";
 
@@ -1234,26 +1689,29 @@
         html += '<span class="wn8-badge" style="background-color:' + t.bg + ";color:" + t.fg + '">WN8 · ' +
           esc(t.label.toUpperCase()) + "</span>";
         html += "</div>";
-        html += '<p class="fetched-note">Pobrano ' +
-          p.fetchedAt.toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" }) +
-          " z API Wargaming.</p>";
+        html += '<p class="fetched-note">' +
+          esc(tf("fetchedFrom", { d: fmtDateTime(p.fetchedAt) })) + "</p>";
         html += "</div></div>";
         html += '<div class="stat-grid">' +
           '<div class="stat-box"><div class="font-display stat-value" style="color:' + wrColor(p.winRate) + '">' + fmtPct(p.winRate) + '</div><div class="stat-label">Win rate</div></div>' +
-          '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(p.battles) + '</div><div class="stat-label">Bitwy</div></div>' +
-          '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(p.dpg) + '</div><div class="stat-label">Śr. obrażenia (DPG)</div></div>' +
+          '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(p.battles) + '</div><div class="stat-label">' + esc(t("statBattles")) + '</div></div>' +
+          '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(p.dpg) + '</div><div class="stat-label">' + esc(t("dpgFull")) + '</div></div>' +
           "</div>";
+        html += wn8ProgressHtml(p.wn8);
+        html += '<div class="share-row"><button type="button" class="btn-share" id="share-open-btn">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>' +
+          esc(t("shareBtn")) + "</button></div>";
         html += "</div>";
 
         if (p.tiers.length > 0) {
           var maxWn8 = Math.max.apply(null, p.tiers.map(function (x) { return x.wn8 || 0; }).concat([1]));
-          html += '<div class="card panel"><h3 class="font-display">WN8 według tierów</h3>';
-          html += '<div class="chart" role="img" aria-label="Wykres WN8 według tierów">';
+          html += '<div class="card panel"><h3 class="font-display">' + esc(t("tiersTitle")) + '</h3>';
+          html += '<div class="chart" role="img" aria-label="' + esc(t("tierChartAria")) + '">';
           p.tiers.forEach(function (x) {
             var tt = wn8Tier(x.wn8);
             var h = Math.max(2, ((x.wn8 || 0) / maxWn8) * 100);
             html += '<div class="chart-col" title="Tier ' + (ROMAN[x.tier] || x.tier) + " · WN8 " +
-              (x.wn8 == null ? "—" : fmtInt(x.wn8)) + " · " + fmtInt(x.battles) + ' bitew">' +
+              (x.wn8 == null ? "—" : fmtInt(x.wn8)) + " · " + fmtInt(x.battles) + " " + esc(t("battlesWord")) + '">' +
               '<div class="chart-val">' + (x.wn8 == null ? "—" : fmtInt(x.wn8)) + "</div>" +
               '<div class="chart-bar" style="height:' + h + "%;background-color:" + tt.bg + '"></div></div>';
           });
@@ -1264,19 +1722,19 @@
           WN8_SCALE.forEach(function (s) { html += '<div style="background-color:' + s.color + '"></div>'; });
           html += '</div><div class="scale-mini-labels" aria-hidden="true"><span>0</span><span>650</span><span>1200</span><span>2000</span><span>2900+</span></div>';
           if (p.tiers.some(function (x) { return x.wn8 == null; })) {
-            html += '<p class="top-note">„—” przy tierze znaczy, że XVM nie opublikował jeszcze wartości oczekiwanych WN8 dla tych czołgów (dotyczy najnowszych pojazdów, które dopiero co weszły do gry), więc WN8 tego tieru nie da się policzyć — słupek pokazuje liczbę bitew, a bitwy, win rate i DPG tych czołgów widać w zakładce Czołgi.</p>';
+            html += '<p class="top-note">' + esc(t("tierNote")) + '</p>';
           }
           html += "</div>";
         }
 
         if (p.topTanks.length > 0) {
-          html += '<div class="card panel"><h3 class="font-display">Najczęściej grane czołgi</h3><ul class="rows">';
+          html += '<div class="card panel"><h3 class="font-display">' + esc(t("topTanksTitle")) + '</h3><ul class="rows">';
           p.topTanks.forEach(function (tk) {
             var sub = "";
             if (tk.tier != null) sub += "Tier " + (ROMAN[tk.tier] || tk.tier) + " · ";
-            sub += (NATIONS[tk.nation] || tk.nation || "");
-            if (tk.type) sub += " · " + (TYPES[tk.type] || tk.type);
-            sub += " · " + fmtInt(tk.battles) + " bitew";
+            sub += nationName(tk.nation);
+            if (tk.type) sub += " · " + typeName(tk.type);
+            sub += " · " + fmtInt(tk.battles) + " " + t("battlesWord");
             html += "<li>" +
               '<div class="row-main"><div class="row-name font-display">' + esc(tk.name) + "</div>" +
               '<div class="row-sub">' + esc(sub) + "</div></div>" +
@@ -1290,6 +1748,8 @@
         html += "</div>";
         $("result-slot").innerHTML = html;
         lastPlayer = p;
+        var shareBtn = $("share-open-btn");
+        if (shareBtn) shareBtn.addEventListener("click", function () { openShareCard(p); });
         renderTanks();
       }
 
@@ -1307,7 +1767,7 @@
         var nick = nickInput.value.trim();
         hide(searchError);
         if (nick.length < 3) {
-          searchError.textContent = "Nick gracza musi mieć co najmniej 3 znaki.";
+          searchError.textContent = t("errNickShort");
           show(searchError);
           return;
         }
@@ -1319,9 +1779,10 @@
         searchPlayer(nick).then(function (player) {
           hide(searchLoading);
           renderPlayer(player);
+          saveRecentPlayer(player.nickname);
         }).catch(function (err) {
           hide(searchLoading);
-          searchError.textContent = err && err.message ? err.message : "Coś poszło nie tak. Spróbuj ponownie.";
+          searchError.textContent = err && err.message ? err.message : t("errGeneric");
           show(searchError);
           if (!$("result-slot").innerHTML) show(emptyState);
         }).then(function () {
@@ -1362,11 +1823,15 @@
       var cmdSlot = $("cmd-slot");
       var cmdError = $("cmd-error");
 
+      var distStatus = null;
+      var distStatusText = null;
+      var distSlot = null;
       function setClanProgress(text) {
         topStatusText.textContent = text;
         clanStatusText.textContent = text;
         actStatusText.textContent = text;
         cmdStatusText.textContent = text;
+        if (distStatusText) distStatusText.textContent = text;
       }
 
       // Clan emblem from clans/info, shown in the header's top-right corner.
@@ -1388,31 +1853,31 @@
         if (!clanData) return;
         var all = clanData.allPlayers || [];
         if (all.length === 0) {
-          clanSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Klan nie ma jeszcze klanowiczów do wyświetlenia.</p>';
+          clanSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("clanEmpty")) + '</p>';
           return;
         }
         var q = clanFilter.value.trim().toLowerCase();
         var list = all.filter(function (p) { return !q || p.nickname.toLowerCase().indexOf(q) >= 0; });
         if (list.length === 0) {
-          clanSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Brak klanowiczów pasujących do „' + esc(clanFilter.value.trim()) + '”.</p>';
+          clanSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(tf("clanNoMatch", { q: clanFilter.value.trim() })) + '</p>';
           return;
         }
         var html = '<div class="scroll-list"><ol class="rows" style="list-style:none;padding:0">';
         list.forEach(function (p) {
           var idx = all.indexOf(p);
           var sub = p.battles > 0
-            ? fmtInt(p.battles) + " bitew · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG"
-            : "Brak rozegranych bitew";
+            ? fmtInt(p.battles) + " " + t("battlesWord") + " · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG"
+            : t("noBattlesPlayed");
           html += "<li>" +
-            '<span class="rank-num font-display" style="color:' + (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="Miejsce ' + (idx + 1) + '">' + (idx + 1) + "</span>" +
+            '<span class="rank-num font-display" style="color:' + (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span>" +
             '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
             '<div class="row-sub">' + sub + "</div></div>" +
             wn8Chip(p.wn8) +
             "</li>";
         });
         html += "</ol></div>";
-        html += '<p class="top-note">Wszyscy klanowicze ' + SZEPT_TAG_HTML + ": " + fmtInt(all.length) +
-          " · kolejność według WN8 (gracze bez bitew na końcu, bez WN8).</p>";
+        html += '<p class="top-note">' + esc(t("clanAllNote")) + SZEPT_TAG_HTML +
+          esc(tf("clanAllNote2", { n: fmtInt(all.length) })) + "</p>";
         clanSlot.innerHTML = html;
       }
 
@@ -1423,16 +1888,16 @@
       // from account/info), with 7- and 30-day counters.
 
       function lastBattleInfo(ts) {
-        if (!ts) return { label: "brak danych", days: null, color: "var(--dim)" };
+        if (!ts) return { label: t("actNoDataShort"), days: null, color: "var(--dim)" };
         var d = new Date(ts * 1000);
         var startOfDay = function (x) {
           return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
         };
         var days = Math.round((startOfDay(new Date()) - startOfDay(d)) / 86400000);
-        if (days <= 0) return { label: "dzisiaj", days: 0, color: "var(--ok)" };
-        if (days === 1) return { label: "wczoraj", days: 1, color: "var(--ok)" };
+        if (days <= 0) return { label: t("actToday"), days: 0, color: "var(--ok)" };
+        if (days === 1) return { label: t("actYesterday"), days: 1, color: "var(--ok)" };
         var color = days <= 7 ? "var(--ok)" : (days <= 30 ? "#e6df27" : "var(--danger)");
-        return { label: days + " dni temu", days: days, color: color };
+        return { label: tf("actDaysAgo", { n: days }), days: days, color: color };
       }
 
       function renderActivity(data) {
@@ -1441,7 +1906,7 @@
           return (b.lastBattle || 0) - (a.lastBattle || 0);
         });
         if (players.length === 0) {
-          actSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Klan nie ma jeszcze klanowiczów do wyświetlenia.</p>';
+          actSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("clanEmpty")) + '</p>';
           return;
         }
         var nowSec = Date.now() / 1000;
@@ -1454,16 +1919,16 @@
         });
         var html = '<div class="act-counters">' +
           '<div class="stat-box"><div class="font-display stat-value" style="color:var(--ok)">' + fmtInt(in7) +
-          '</div><div class="stat-label">Grało w ostatnich 7 dniach</div></div>' +
+          '</div><div class="stat-label">' + esc(t("actPlayed7")) + '</div></div>' +
           '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(in30) +
-          '</div><div class="stat-label">Grało w ostatnich 30 dniach</div></div>' +
+          '</div><div class="stat-label">' + esc(t("actPlayed30")) + '</div></div>' +
           "</div>";
         html += '<div class="scroll-list"><ol class="rows" style="list-style:none;padding:0">';
         players.forEach(function (p) {
           var info = lastBattleInfo(p.lastBattle);
           var sub = p.lastBattle
-            ? "Ostatnia bitwa: " + new Date(p.lastBattle * 1000).toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" })
-            : "Brak danych o ostatniej bitwie";
+            ? t("actLastBattle") + fmtDateTime(new Date(p.lastBattle * 1000))
+            : t("actNoData");
           html += "<li>" +
             '<span class="act-dot" style="background-color:' + info.color + '" aria-hidden="true"></span>' +
             '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
@@ -1472,8 +1937,7 @@
             "</li>";
         });
         html += "</ol></div>";
-        html += '<p class="top-note">Klanowicze ' + SZEPT_TAG_HTML + " według ostatniej bitwy (API Wargaming, last_battle_time)" +
-          " · zielony: grał w ostatnim tygodniu, żółty: do miesiąca temu, czerwony: ponad miesiąc przerwy.</p>";
+        html += '<p class="top-note">' + esc(t("actNote")) + SZEPT_TAG_HTML + esc(t("actNote2")) + "</p>";
         actSlot.innerHTML = html;
       }
 
@@ -1485,19 +1949,30 @@
       // not command staff and stay only in the Klanowicze tab.
 
       var CMD_ROLE_GROUPS = [
-        { role: "executive_officer", label: "Zastępcy dowódcy" },
-        { role: "combat_officer", label: "Oficerowie bojowi" },
-        { role: "recruiting_officer", label: "Oficerowie rekrutacyjni" },
-        { role: "personnel_officer", label: "Oficerowie kadrowi" },
-        { role: "intelligence_officer", label: "Oficerowie wywiadu" },
-        { role: "quartermaster", label: "Kwatermistrzowie" }
+        { role: "executive_officer" },
+        { role: "combat_officer" },
+        { role: "recruiting_officer" },
+        { role: "recruitment_officer" },
+        { role: "personnel_officer" },
+        { role: "intelligence_officer" },
+        { role: "quartermaster" },
+        { role: "junior_officer" }
       ];
+      // Group titles come from the i18n dictionary (role_<api role>), so
+      // "recruitment_officer" reads "Oficer rekrutacyjny" and
+      // "junior_officer" reads "Młodszy oficer" instead of the raw
+      // English names Wargaming returns.
+      function cmdRoleLabel(role) {
+        var key = "role_" + role;
+        var v = t(key);
+        return v === key ? null : v;
+      }
       var CMD_NON_OFFICER_ROLES = { recruit: true, reservist: true, private: true };
 
       function cmdMemberRow(p) {
         var sub = p.battles > 0
-          ? fmtInt(p.battles) + " bitew · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG"
-          : "Brak rozegranych bitew";
+          ? fmtInt(p.battles) + " " + t("battlesWord") + " · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG"
+          : t("noBattlesPlayed");
         return "<li>" +
           '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
           '<div class="row-sub">' + sub + "</div></div>" +
@@ -1520,18 +1995,18 @@
           byRole[p.role].push(p);
         });
         if (!commander && Object.keys(byRole).length === 0) {
-          cmdSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">API Wargaming nie zwróciło dowódcy ani oficerów tego klanu.</p>';
+          cmdSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("cmdEmpty")) + '</p>';
           return;
         }
         var html = "";
         if (commander) {
           var c = commander;
           var cStats = c.battles > 0
-            ? "<span>" + fmtInt(c.battles) + " bitew</span><span>WR " + wrHtml(c.winRate) + "</span><span>" + fmtInt(c.dpg) + " DPG</span>"
-            : "<span>Brak rozegranych bitew</span>";
+            ? "<span>" + fmtInt(c.battles) + " " + esc(t("battlesWord")) + "</span><span>WR " + wrHtml(c.winRate) + "</span><span>" + fmtInt(c.dpg) + " DPG</span>"
+            : "<span>" + esc(t("noBattlesPlayed")) + "</span>";
           html += '<div class="cmd-leader">' +
             '<svg class="cmd-leader-crown" width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>' +
-            '<div class="cmd-leader-role font-display">Dowódca klanu</div>' +
+            '<div class="cmd-leader-role font-display">' + esc(t("cmdCommanderRole")) + '</div>' +
             '<div class="cmd-leader-nick font-display">' + nickHtml(c.nickname) + "</div>" +
             '<div class="cmd-leader-stats">' + wn8Chip(c.wn8) + cStats + "</div>" +
             "</div>";
@@ -1541,7 +2016,7 @@
           knownRoles[g.role] = true;
           var members = byRole[g.role];
           if (!members || members.length === 0) return;
-          html += '<h3 class="font-display cmd-group-title">' + g.label +
+          html += '<h3 class="font-display cmd-group-title">' + esc(cmdRoleLabel(g.role) || g.role) +
             ' <span class="cmd-group-count">(' + members.length + ")</span></h3>";
           html += '<ul class="rows">';
           members.forEach(function (p) { html += cmdMemberRow(p); });
@@ -1552,22 +2027,24 @@
         Object.keys(byRole).forEach(function (role) {
           if (knownRoles[role]) return;
           var members = byRole[role];
-          var label = role.replace(/_/g, " ");
-          label = label.charAt(0).toUpperCase() + label.slice(1);
+          var label = cmdRoleLabel(role);
+          if (!label) {
+            label = role.replace(/_/g, " ");
+            label = label.charAt(0).toUpperCase() + label.slice(1);
+          }
           html += '<h3 class="font-display cmd-group-title">' + esc(label) +
             ' <span class="cmd-group-count">(' + members.length + ")</span></h3>";
           html += '<ul class="rows">';
           members.forEach(function (p) { html += cmdMemberRow(p); });
           html += "</ul>";
         });
-        html += '<p class="top-note">Role dowódcy i oficerów pobierane na żywo z API Wargaming (clans/info)' +
-          " · w każdej grupie kolejność według WN8.</p>";
+        html += '<p class="top-note">' + esc(t("cmdNote")) + "</p>";
         cmdSlot.innerHTML = html;
       }
 
       function renderTop(data) {
         if (!data || data.players.length === 0) {
-          topSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Brak graczy do rankingu — w TOP 10 uwzględniani są tylko gracze z ponad 2 000 rozegranymi bitwami.</p>';
+          topSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("topEmpty")) + '</p>';
           return;
         }
         var players = data.players;
@@ -1584,12 +2061,12 @@
         html += '<div class="podium"><div class="podium-glow" aria-hidden="true"></div><div class="podium-cols">';
         slots.forEach(function (s) {
           var p = s.p;
-          html += '<div class="pod-col ' + s.cls + '" aria-label="Miejsce ' + s.rank + ": " + esc(p.nickname) + '">';
+          html += '<div class="pod-col ' + s.cls + '" aria-label="' + esc(t("place")) + " " + s.rank + ": " + esc(p.nickname) + '">';
           var crownSize = s.rank === 1 ? 36 : (s.rank === 2 ? 30 : 28);
           html += '<svg class="pod-crown" width="' + crownSize + '" height="' + crownSize + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>';
           html += '<div class="pod-name font-display" title="' + esc(p.nickname) + '">' + nickHtml(p.nickname) + "</div>";
           html += '<div class="pod-chip">' + wn8Chip(p.wn8) + "</div>";
-          html += '<div class="pod-sub">' + fmtInt(p.battles) + " bitew<br>WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG</div>";
+          html += '<div class="pod-sub">' + fmtInt(p.battles) + " " + esc(t("battlesWord")) + "<br>WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG</div>";
           html += '<div class="pod-step pod-step-' + s.rank + ' font-display" aria-hidden="true">' + s.rank + "</div>";
           html += "</div>";
         });
@@ -1600,18 +2077,18 @@
           players.slice(3).forEach(function (p, j) {
             var rank = j + 4;
             html += "<li>" +
-              '<span class="rank-num font-display" style="color:var(--dim)" aria-label="Miejsce ' + rank + '">' + rank + "</span>" +
+              '<span class="rank-num font-display" style="color:var(--dim)" aria-label="' + esc(t("place")) + " " + rank + '">' + rank + "</span>" +
               '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
-              '<div class="row-sub">' + fmtInt(p.battles) + " bitew · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG</div></div>" +
+              '<div class="row-sub">' + fmtInt(p.battles) + " " + esc(t("battlesWord")) + " · WR " + wrHtml(p.winRate) + " · " + fmtInt(p.dpg) + " DPG</div></div>" +
               wn8Chip(p.wn8) +
               "</li>";
           });
           html += "</ol>";
         }
-        html += '<p class="top-note">Ranking tylko graczy z ponad 2 000 bitew';
-        if (data.membersCount > 0) html += " · klan: " + fmtInt(data.membersCount) + " graczy w składzie";
+        html += '<p class="top-note">' + esc(t("topNote"));
+        if (data.membersCount > 0) html += " · " + esc(tf("topNoteClan", { n: fmtInt(data.membersCount) }));
         if (data.fetchedAt) {
-          html += " · pobrano " + data.fetchedAt.toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" });
+          html += " · " + esc(tf("topNoteFetched", { d: fmtDateTime(data.fetchedAt) }));
         }
         html += ".</p>";
         topSlot.innerHTML = html;
@@ -1619,7 +2096,7 @@
 
       function loadClanTop(force) {
         if (topLoading) return;
-        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); return; }
+        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); renderDistribution(topCache.data); return; }
         topLoading = true;
         hide(topError);
         hide(clanError);
@@ -1631,7 +2108,9 @@
         actSlot.innerHTML = "";
         cmdSlot.innerHTML = "";
         hide(clanFilter);
-        setClanProgress("Pobieram ranking klanu z API Wargaming…");
+        if (distSlot) distSlot.innerHTML = "";
+        if (distStatus) show(distStatus);
+        setClanProgress(t("clanStatusLoading"));
         show(topStatus);
         show(clanStatus);
         show(actStatus);
@@ -1643,7 +2122,7 @@
           application_id: APP_ID, search: CLAN_TAG, limit: "10"
         }).then(function (clans) {
           var clan = clans.find(function (c) { return c.tag.toUpperCase() === CLAN_TAG; });
-          if (!clan) throw new Error("Nie znaleziono klanu o tagu [" + CLAN_TAG + "] na regionie EU.");
+          if (!clan) throw new Error(tf("errClanNotFound", { tag: CLAN_TAG }));
           return wgGet(base, "/wot/clans/info/", {
             application_id: APP_ID, clan_id: String(clan.clan_id)
           }).then(function (clanData) {
@@ -1672,9 +2151,10 @@
             renderClan(empty);
             renderActivity(empty);
             renderCommand(empty);
+            renderDistribution(empty);
             return null;
           }
-          setClanProgress("Pobieram statystyki " + clan.members.length + " graczy klanu…");
+          setClanProgress(tf("clanProgressMembers", { n: clan.members.length }));
           return loadExpected().then(function (e) {
             exp = e;
             var infoById = new Map();
@@ -1697,7 +2177,7 @@
             return chain.then(function () {
               var ids = clan.members.map(function (m) { return String(m.account_id); });
               return fetchTanksStats(base, ids, function (done, total) {
-                setClanProgress("Liczę WN8 graczy klanu: " + done + " / " + total + "…");
+                setClanProgress(tf("clanProgressWn8", { done: done, total: total }));
               }).then(function (tanksById) {
                 var rows = [];
                 clan.members.forEach(function (m) {
@@ -1751,6 +2231,7 @@
                 renderClan(data);
                 renderActivity(data);
                 renderCommand(data);
+                renderDistribution(data);
               });
             });
           });
@@ -1759,8 +2240,9 @@
           hide(clanStatus);
           hide(actStatus);
           hide(cmdStatus);
-          var msg = "Nie udało się pobrać rankingu klanu: " +
-            (err && err.message ? err.message : "Coś poszło nie tak.");
+          if (distStatus) hide(distStatus);
+          if (distSlot) distSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("distWaiting")) + "</p>";
+          var msg = tf("errTopLoad", { msg: err && err.message ? err.message : t("errGeneric") });
           topError.textContent = msg;
           show(topError);
           clanError.textContent = msg;
@@ -1800,7 +2282,7 @@
       function renderStronghold(d) {
         var html = "";
         if (d.level != null) {
-          html += '<p class="top-note" style="margin-top:0.75rem">Poziom twierdzy: <strong style="color:var(--text)">' +
+          html += '<p class="top-note" style="margin-top:0.75rem">' + esc(t("shLevel")) + '<strong style="color:var(--text)">' +
             d.level + "</strong></p>";
         }
         html += '<div class="sh-grid">';
@@ -1808,30 +2290,30 @@
           html += '<div class="sh-box"><div class="sh-box-label font-display">' + m.label + "</div>";
           if (m.wr == null) {
             html += '<div class="sh-wr font-display" style="color:var(--dim)">—</div>';
-            html += '<div class="sh-sub">brak rozegranych bitew</div>';
+            html += '<div class="sh-sub">' + esc(t("shNoBattles")) + '</div>';
           } else {
             html += '<div class="sh-wr font-display" style="color:' + wrColor(m.wr) + '">' + fmtPct(m.wr) + "</div>";
-            html += '<div class="sh-sub">średni win rate<br>' + fmtInt(m.total) + " bitew · " + fmtInt(m.win) + " zwycięstw</div>";
+            html += '<div class="sh-sub">' + esc(t("shAvgWr")) + "<br>" + fmtInt(m.total) + " " + esc(t("battlesWord")) + " · " + fmtInt(m.win) + " " + esc(t("shWinsWord")) + "</div>";
           }
           html += "</div>";
         });
         html += "</div>";
 
         if (d.tiers.length > 0) {
-          html += '<h3 class="font-display discord-sub">Potyczki według tierów</h3>';
+          html += '<h3 class="font-display discord-sub">' + esc(t("shTiersTitle")) + '</h3>';
           html += '<ol class="rows" style="list-style:none;padding:0">';
           d.tiers.forEach(function (t) {
             html += "<li>" +
               '<div class="row-main"><div class="row-name font-display">Tier ' + (ROMAN[t.tier] || t.tier) + "</div>" +
-              '<div class="row-sub">' + fmtInt(t.total) + " bitew · " + fmtInt(t.win) + " zwycięstw</div></div>" +
+              '<div class="row-sub">' + fmtInt(t.total) + " " + esc(t("battlesWord")) + " · " + fmtInt(t.win) + " " + esc(t("shWinsWord")) + "</div></div>" +
               '<span style="font-weight:700">' + (t.wr == null ? "—" : wrHtml(t.wr)) + "</span>" +
               "</li>";
           });
           html += "</ol>";
         }
-        html += '<p class="top-note">Średnie liczone z łącznych liczb bitew i zwycięstw klanu w API Wargaming (stronghold/claninfo)';
+        html += '<p class="top-note">' + esc(t("shNote"));
         if (d.fetchedAt) {
-          html += " · pobrano " + d.fetchedAt.toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" });
+          html += " · " + esc(tf("topNoteFetched", { d: fmtDateTime(d.fetchedAt) }));
         }
         html += ".</p>";
         shSlot.innerHTML = html;
@@ -1844,7 +2326,7 @@
         hide(shError);
         shRefreshBtn.disabled = true;
         shSlot.innerHTML = "";
-        shStatusText.textContent = "Pobieram statystyki twierdzy z API Wargaming…";
+        shStatusText.textContent = t("shStatusLoading");
         show(shStatus);
 
         var base = BASES.eu;
@@ -1852,14 +2334,14 @@
           application_id: APP_ID, search: CLAN_TAG, limit: "10"
         }).then(function (clans) {
           var clan = clans.find(function (c) { return c.tag.toUpperCase() === CLAN_TAG; });
-          if (!clan) throw new Error("Nie znaleziono klanu o tagu [" + CLAN_TAG + "] na regionie EU.");
+          if (!clan) throw new Error(tf("errClanNotFound", { tag: CLAN_TAG }));
           return wgGet(base, "/wot/stronghold/claninfo/", {
             application_id: APP_ID, clan_id: String(clan.clan_id)
           }).then(function (data) {
             // claninfo answers with a single object; accept a map keyed
             // by clan_id too, in case a region returns it that way.
             var info = data && data.clan_id ? data : (data ? data[String(clan.clan_id)] : null);
-            if (!info) throw new Error("API Wargaming nie zwróciło danych twierdzy tego klanu.");
+            if (!info) throw new Error(t("errShNoData"));
             return info;
           });
         }).then(function (info) {
@@ -1881,8 +2363,8 @@
           });
           shCache = {
             level: info.stronghold_level != null ? info.stronghold_level : null,
-            skirmish: { label: "Twierdza · potyczki", total: skTotal, win: skWin, wr: shWr(skTotal, skWin) },
-            advances: { label: "Natarcia", total: advTotal, win: advWin, wr: shWr(advTotal, advWin) },
+            skirmish: { label: t("shSkirmish"), total: skTotal, win: skWin, wr: shWr(skTotal, skWin) },
+            advances: { label: t("shAdvances"), total: advTotal, win: advWin, wr: shWr(advTotal, advWin) },
             tiers: tiers,
             fetchedAt: new Date()
           };
@@ -1890,8 +2372,7 @@
           renderStronghold(shCache);
         }).catch(function (err) {
           hide(shStatus);
-          shError.textContent = "Nie udało się pobrać statystyk twierdzy: " +
-            (err && err.message ? err.message : "Coś poszło nie tak.");
+          shError.textContent = tf("errShLoad", { msg: err && err.message ? err.message : t("errGeneric") });
           show(shError);
         }).then(function () {
           shLoading = false;
@@ -2021,7 +2502,7 @@
 
       function renderTanks() {
         if (!lastPlayer) return;
-        tanksTitle.innerHTML = "Czołgi gracza " + nickHtml(lastPlayer.nickname);
+        tanksTitle.innerHTML = esc(t("tanksOfPlayer")) + nickHtml(lastPlayer.nickname);
         hide(tanksNote);
         show(tanksControls);
         var q = tanksFilter.value.trim().toLowerCase();
@@ -2033,17 +2514,17 @@
           return (bv - av) || (b.battles - a.battles);
         });
         if (list.length === 0) {
-          tanksSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">Brak czołgów pasujących do „' +
-            esc(tanksFilter.value.trim()) + '”.</p>';
+          tanksSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(tf("tanksNoMatch", { q: tanksFilter.value.trim() })) + '</p>';
           return;
         }
         var html = '<div class="scroll-list"><ul class="rows">';
         list.forEach(function (tk) {
           var sub = "";
           if (tk.tier != null) sub += "Tier " + (ROMAN[tk.tier] || tk.tier) + " · ";
-          sub += (NATIONS[tk.nation] || tk.nation || "");
-          if (tk.type) sub += " · " + (TYPES[tk.type] || tk.type);
-          sub += " · " + fmtInt(tk.battles) + " bitew";
+          sub += nationName(tk.nation);
+          if (tk.type) sub += " · " + typeName(tk.type);
+          sub += " · " + fmtInt(tk.battles) + " " + t("battlesWord");
           html += "<li>" +
             '<div class="row-main"><div class="row-name font-display">' + esc(tk.name) + "</div>" +
             '<div class="row-sub">' + esc(sub) + "</div></div>" +
@@ -2052,9 +2533,7 @@
             "</li>";
         });
         html += "</ul></div>";
-        html += '<p class="top-note">Czołgi z rozegranymi bitwami: ' + fmtInt(lastPlayer.allTanks.length) +
-          " · statystyki z bitew losowych (PvP), WN8 liczone dla każdego czołgu osobno." +
-          " WN8 „—” oznacza, że XVM nie ma jeszcze wartości oczekiwanych dla tego czołgu (zwykle najnowsze pojazdy) — bitwy, win rate i DPG są kompletne.</p>";
+        html += '<p class="top-note">' + esc(tf("tanksNote", { n: fmtInt(lastPlayer.allTanks.length) })) + "</p>";
         tanksSlot.innerHTML = html;
       }
 
@@ -2077,10 +2556,10 @@
       var discordSlot = $("discord-slot");
       var discordError = $("discord-error");
       var DISCORD_STATUS = {
-        online: { label: "Dostępny", color: "#23a55a", order: 0 },
-        idle: { label: "Zaraz wracam", color: "#f0b232", order: 1 },
-        dnd: { label: "Nie przeszkadzać", color: "#f23f43", order: 2 },
-        offline: { label: "Niedostępny", color: "#80848e", order: 3 }
+        online: { labelKey: "statusOnline", color: "#23a55a", order: 0 },
+        idle: { labelKey: "statusIdle", color: "#f0b232", order: 1 },
+        dnd: { labelKey: "statusDnd", color: "#f23f43", order: 2 },
+        offline: { labelKey: "statusOffline", color: "#80848e", order: 3 }
       };
 
       function renderDiscordMembers(widget) {
@@ -2090,14 +2569,14 @@
           return (sa.order - sb.order) || a.username.toLowerCase().localeCompare(b.username.toLowerCase());
         });
         if (members.length === 0) {
-          discordSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">W tej chwili nikt nie jest online na serwerze.</p>';
+          discordSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("discordNoOnline")) + '</p>';
           return;
         }
         var html = '<div class="scroll-list">';
         members.forEach(function (m) {
           var st = DISCORD_STATUS[m.status] || DISCORD_STATUS.offline;
-          var sub = st.label;
-          if (m.game && m.game.name) sub += " · gra w: " + m.game.name;
+          var sub = t(st.labelKey);
+          if (m.game && m.game.name) sub += " · " + t("discordPlaying") + m.game.name;
           var initial = (m.username || "?").charAt(0).toUpperCase();
           html += '<div class="member-row">' +
             '<span class="avatar-initial" aria-hidden="true">' + esc(initial) +
@@ -2107,15 +2586,13 @@
             "</div>";
         });
         html += "</div>";
-        html += '<p class="top-note">Lista z widżetu serwera Discord · odświeżana przyciskiem powyżej.</p>';
+        html += '<p class="top-note">' + esc(t("discordNote")) + '</p>';
         discordSlot.innerHTML = html;
       }
 
       function renderDiscordNoWidget() {
         discordSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
-          "Liczba graczy online powyżej jest aktualna, ale nazwisk nie da się pobrać — " +
-          "serwer ma wyłączony widżet Discorda. Żeby lista online pojawiała się tutaj z nazwiskami, " +
-          "właściciel serwera musi włączyć: Ustawienia serwera → Widżet → Włącz widżet serwera.</p>";
+          esc(t("discordNoWidget")) + "</p>";
       }
 
       function loadDiscord() {
@@ -2132,8 +2609,11 @@
             var online = d.approximate_presence_count, total = d.approximate_member_count;
             if (d.profile) { online = d.profile.online_count; total = d.profile.member_count; }
             $("discord-online-count").textContent = online != null ? fmtInt(online) : "—";
-            $("discord-member-count").textContent = total != null ? fmtInt(total) + " członków serwera" : "—";
-            if (d.guild && d.guild.name) $("discord-name").textContent = "Discord · " + d.guild.name;
+            $("discord-member-count").textContent = total != null ? tf("discordMembersSuffix", { n: fmtInt(total) }) : "—";
+            if (d.guild && d.guild.name) {
+              if (LANG === "en") $("discord-name").textContent = t("discordNamePrefix") + d.guild.name;
+              else $("discord-name").innerHTML = 'Discord klanu <span class="szept-tag">[SZEPT]</span>';
+            }
             var guildId = d.guild && d.guild.id;
             if (!guildId) { renderDiscordNoWidget(); return null; }
             return fetch("https://discord.com/api/guilds/" + guildId + "/widget.json")
@@ -2145,7 +2625,7 @@
               .catch(function () { renderDiscordNoWidget(); });
           })
           .catch(function () {
-            discordError.textContent = "Nie udało się pobrać danych z Discorda. Sprawdź połączenie i spróbuj ponownie.";
+            discordError.textContent = t("discordErr");
             show(discordError);
           })
           .then(function () {
@@ -2179,12 +2659,12 @@
             color: function (v) { return wn8Tier(v).bg; }
           },
           {
-            label: "Win rate", va: a.winRate, vb: b.winRate,
+            label: t("duelWinRate"), va: a.winRate, vb: b.winRate,
             fmt: function (v) { return fmtPct(v); },
             color: function (v) { return wrColor(v); }
           },
           {
-            label: "Bitwy", va: a.battles, vb: b.battles,
+            label: t("duelBattles"), va: a.battles, vb: b.battles,
             fmt: function (v) { return fmtInt(v); },
             color: null
           },
@@ -2227,16 +2707,15 @@
         });
         html += '<p class="duel-verdict font-display">';
         if (winsA === winsB) {
-          html += "Remis " + winsA + " : " + winsB;
+          html += esc(tf("duelDraw", { a: winsA, b: winsB }));
         } else if (winsA > winsB) {
-          html += "Wygrywa " + nickHtml(a.nickname) + " — " + winsA + " : " + winsB;
+          html += esc(t("duelWins")) + nickHtml(a.nickname) + " — " + winsA + " : " + winsB;
         } else {
-          html += "Wygrywa " + nickHtml(b.nickname) + " — " + winsA + " : " + winsB;
+          html += esc(t("duelWins")) + nickHtml(b.nickname) + " — " + winsA + " : " + winsB;
         }
         html += "</p>";
-        html += '<p class="top-note" style="text-align:center">Statystyki z bitew losowych (PvP) · region ' +
-          esc(REGION_LABELS[regionSelect.value] || "EU") + " · pobrano z API Wargaming " +
-          new Date().toLocaleString("pl-PL", { dateStyle: "medium", timeStyle: "short" }) + ".</p>";
+        html += '<p class="top-note" style="text-align:center">' +
+          esc(tf("duelNote2", { r: REGION_LABELS[regionSelect.value] || "EU", d: fmtDateTime(new Date()) })) + "</p>";
         duelSlot.innerHTML = html;
       }
 
@@ -2247,12 +2726,12 @@
         var nickB = duelInputB.value.trim();
         hide(duelError);
         if (nickA.length < 3 || nickB.length < 3) {
-          duelError.textContent = "Oba nicki muszą mieć co najmniej 3 znaki.";
+          duelError.textContent = t("duelErrShort");
           show(duelError);
           return;
         }
         if (nickA.toLowerCase() === nickB.toLowerCase()) {
-          duelError.textContent = "Wpisz dwa różne nicki — pojedynek z samym sobą nie ma sensu.";
+          duelError.textContent = t("duelErrSame");
           show(duelError);
           return;
         }
@@ -2265,13 +2744,346 @@
           renderDuel(res[0], res[1]);
         }).catch(function (err) {
           hide(duelLoading);
-          duelError.textContent = err && err.message ? err.message : "Coś poszło nie tak. Spróbuj ponownie.";
+          duelError.textContent = err && err.message ? err.message : t("errGeneric");
           show(duelError);
         }).then(function () {
           dueling = false;
           duelBtn.disabled = false;
         });
       });
+
+      // ------------------------------------------------------------------
+      // "How far to the next WN8 colour" progress bar (player result)
+
+      function wn8ProgressHtml(wn8) {
+        if (wn8 == null) return "";
+        var next = null, prev = 0;
+        for (var i = 0; i < WN8_THRESHOLDS.length; i++) {
+          if (wn8 < WN8_THRESHOLDS[i]) {
+            next = WN8_THRESHOLDS[i];
+            prev = i === 0 ? 0 : WN8_THRESHOLDS[i - 1];
+            break;
+          }
+        }
+        if (next == null) {
+          return '<div class="wn8-progress"><div class="wn8-progress-text">' + esc(t("nextColorMax")) + "</div>" +
+            '<div class="wn8-progress-track"><div class="wn8-progress-fill" style="width:100%;background-color:' +
+            wn8Tier(wn8).bg + '"></div></div></div>';
+        }
+        var nt = wn8Tier(next);
+        var pct = Math.max(2, Math.round(((wn8 - prev) / (next - prev)) * 100));
+        return '<div class="wn8-progress"><div class="wn8-progress-text">' +
+          esc(tf("nextColorText", { label: nt.label, thr: fmtInt(next), diff: fmtInt(next - wn8) })) + "</div>" +
+          '<div class="wn8-progress-track"><div class="wn8-progress-fill" style="width:' + pct +
+          "%;background-color:" + nt.bg + '"></div></div></div>';
+      }
+
+      // ------------------------------------------------------------------
+      // Clan WN8 distribution (Statystyki klanu tab): how many clan
+      // members fall into each XVM colour range. Uses the same member
+      // data as the Klanowicze tab (data.allPlayers).
+
+      function renderDistribution(data) {
+        var slot = $("dist-slot");
+        var status = $("dist-status");
+        if (!slot) return;
+        if (status) hide(status);
+        if (!data || !data.allPlayers || data.allPlayers.length === 0) {
+          slot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("distWaiting")) + "</p>";
+          return;
+        }
+        var counts = WN8_SCALE.map(function () { return 0; });
+        var total = 0;
+        data.allPlayers.forEach(function (p) {
+          if (p.wn8 == null) return;
+          total++;
+          var idx = 0;
+          WN8_THRESHOLDS.forEach(function (thr) { if (p.wn8 >= thr) idx++; });
+          counts[idx]++;
+        });
+        if (total === 0) {
+          slot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("distWaiting")) + "</p>";
+          return;
+        }
+        var max = Math.max.apply(null, counts.concat([1]));
+        var html = '<div class="dist-chart" role="img" aria-label="' + esc(t("distTitle")) + '">';
+        counts.forEach(function (c, i) {
+          var h = Math.max(2, (c / max) * 100);
+          html += '<div class="dist-col" title="' + esc(WN8_SCALE[i].range) + " WN8: " + c + '">' +
+            '<div class="dist-val">' + c + "</div>" +
+            '<div class="dist-bar" style="height:' + h + "%;background-color:" + WN8_SCALE[i].color + '"></div></div>';
+        });
+        html += '</div><div class="dist-labels" aria-hidden="true">';
+        WN8_SCALE.forEach(function (s) { html += "<span>" + s.range + "</span>"; });
+        html += "</div>";
+        html += '<p class="top-note">' + esc(tf("distNote", { n: fmtInt(total) })) + "</p>";
+        slot.innerHTML = html;
+      }
+
+      // ------------------------------------------------------------------
+      // Recently checked players: clickable chips under the search form,
+      // kept in localStorage (max 6, newest first).
+
+      var RECENT_KEY = "szept_recent_players";
+      function loadRecentPlayers() {
+        try {
+          var v = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+          if (!Array.isArray(v)) return [];
+          return v.filter(function (x) { return typeof x === "string" && x.length > 0; }).slice(0, 6);
+        } catch (e) { return []; }
+      }
+      function saveRecentPlayer(nick) {
+        if (!nick) return;
+        var list = loadRecentPlayers().filter(function (x) {
+          return x.toLowerCase() !== nick.toLowerCase();
+        });
+        list.unshift(nick);
+        list = list.slice(0, 6);
+        try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) { /* private mode */ }
+        renderRecentChips();
+      }
+      function renderRecentChips() {
+        var row = $("recent-row"), wrap = $("recent-chips");
+        if (!row || !wrap) return;
+        var list = loadRecentPlayers();
+        wrap.innerHTML = "";
+        if (list.length === 0) { hide(row); return; }
+        list.forEach(function (nick) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "recent-chip" +
+            (nick.toLowerCase() === OWNER_NICK.toLowerCase() ? " nick-owner" : "");
+          b.textContent = nick;
+          b.addEventListener("click", function () {
+            nickInput.value = nick;
+            if (searchForm.requestSubmit) searchForm.requestSubmit();
+          });
+          wrap.appendChild(b);
+        });
+        show(row);
+      }
+
+      // ------------------------------------------------------------------
+      // Shareable player card: preview dialog, PNG download (canvas) and
+      // Web Share API with a clipboard-text fallback.
+
+      var sharePlayerData = null;
+      function shareText(p) {
+        var parts = [
+          t("shareTextIntro") + ": " + p.nickname + (p.clanTag ? " [" + p.clanTag + "]" : ""),
+          "WN8: " + (p.wn8 == null ? "—" : fmtInt(p.wn8)),
+          "WR: " + fmtPct(p.winRate),
+          t("statBattles") + ": " + fmtInt(p.battles),
+          "DPG: " + fmtInt(p.dpg)
+        ];
+        return parts.join(" · ") + " — https://happystats-wot.pages.dev";
+      }
+      function openShareCard(p) {
+        sharePlayerData = p;
+        var tt = wn8Tier(p.wn8);
+        var html = '<div class="pc-tag">[' + esc(p.clanTag || CLAN_TAG) + "] · World of Tanks</div>";
+        html += '<div class="pc-nick font-display">' + nickHtml(p.nickname) + "</div>";
+        html += '<div class="pc-wn8 font-display" style="color:' + tt.bg + '">' +
+          (p.wn8 == null ? "—" : fmtInt(p.wn8)) + "</div>";
+        html += '<div class="pc-wn8-label">WN8 · ' + esc(tt.label) + "</div>";
+        html += '<div class="pc-stats">' +
+          '<div class="pc-stat"><div class="pc-stat-v" style="color:' + wrColor(p.winRate) + '">' + fmtPct(p.winRate) + '</div><div class="pc-stat-l">Win rate</div></div>' +
+          '<div class="pc-stat"><div class="pc-stat-v">' + fmtInt(p.battles) + '</div><div class="pc-stat-l">' + esc(t("statBattles")) + "</div></div>" +
+          '<div class="pc-stat"><div class="pc-stat-v">' + fmtInt(p.dpg) + '</div><div class="pc-stat-l">DPG</div></div>' +
+          "</div>";
+        $("player-card").innerHTML = html;
+        $("share-note").textContent = "";
+        show($("share-overlay"));
+      }
+      function closeShareCard() { hide($("share-overlay")); }
+
+      function buildShareCanvas(p) {
+        var W = 1000, H = 560;
+        var canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var tt = wn8Tier(p.wn8);
+        ctx.fillStyle = "#0a0b0d";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#121317";
+        ctx.fillRect(24, 24, W - 48, H - 48);
+        ctx.strokeStyle = "#e3b341";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#e3b341";
+        ctx.font = "800 30px Manrope, 'Segoe UI', sans-serif";
+        ctx.fillText("[" + (p.clanTag || CLAN_TAG) + "] · WORLD OF TANKS", W / 2, 92);
+        ctx.fillStyle = p.nickname && p.nickname.toLowerCase() === OWNER_NICK.toLowerCase() ? "#e5484d" : "#eceef1";
+        ctx.font = "800 56px Manrope, 'Segoe UI', sans-serif";
+        ctx.fillText(p.nickname || "", W / 2, 162);
+        ctx.fillStyle = tt.bg;
+        ctx.font = "800 130px Manrope, 'Segoe UI', sans-serif";
+        ctx.fillText(p.wn8 == null ? "—" : fmtInt(p.wn8), W / 2, 310);
+        ctx.fillStyle = "#9ba1a9";
+        ctx.font = "700 24px Manrope, 'Segoe UI', sans-serif";
+        ctx.fillText("WN8 · " + tt.label.toUpperCase(), W / 2, 352);
+        var stats = [
+          { v: fmtPct(p.winRate), l: "WIN RATE", c: wrColor(p.winRate) },
+          { v: fmtInt(p.battles), l: t("statBattles").toUpperCase(), c: "#eceef1" },
+          { v: fmtInt(p.dpg), l: "DPG", c: "#eceef1" }
+        ];
+        stats.forEach(function (s, i) {
+          var x = W / 2 + (i - 1) * 280;
+          ctx.fillStyle = s.c;
+          ctx.font = "800 46px Manrope, 'Segoe UI', sans-serif";
+          ctx.fillText(s.v, x, 448);
+          ctx.fillStyle = "#9ba1a9";
+          ctx.font = "700 20px Manrope, 'Segoe UI', sans-serif";
+          ctx.fillText(s.l, x, 484);
+        });
+        ctx.fillStyle = "#5c626b";
+        ctx.font = "600 20px Manrope, 'Segoe UI', sans-serif";
+        ctx.fillText("happystats-wot.pages.dev", W / 2, 528);
+        return canvas;
+      }
+
+      function downloadShareImage() {
+        var p = sharePlayerData;
+        if (!p) return;
+        var canvas = buildShareCanvas(p);
+        var name = "staty-wot-" + String(p.nickname || "gracz").replace(/[^\w-]+/g, "_") + ".png";
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) {
+            if (!blob) return;
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          }, "image/png");
+        } else {
+          var a2 = document.createElement("a");
+          a2.href = canvas.toDataURL("image/png");
+          a2.download = name;
+          document.body.appendChild(a2);
+          a2.click();
+          a2.remove();
+        }
+      }
+
+      function copyShareText(text) {
+        var note = $("share-note");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            note.textContent = t("shareCopied");
+          }, function () { note.textContent = text; });
+        } else {
+          note.textContent = text;
+        }
+      }
+
+      function shareNative() {
+        var p = sharePlayerData;
+        if (!p) return;
+        var text = shareText(p);
+        if (navigator.share) {
+          var canvas = buildShareCanvas(p);
+          if (canvas.toBlob && navigator.canShare) {
+            canvas.toBlob(function (blob) {
+              var shared = false;
+              if (blob) {
+                try {
+                  var file = new File([blob], "staty-wot.png", { type: "image/png" });
+                  if (navigator.canShare({ files: [file] })) {
+                    shared = true;
+                    navigator.share({ files: [file], text: text }).catch(function () { /* dismissed */ });
+                  }
+                } catch (e) { /* fall through to text share */ }
+              }
+              if (!shared) {
+                navigator.share({ text: text, url: "https://happystats-wot.pages.dev" }).catch(function () { /* dismissed */ });
+              }
+            }, "image/png");
+            return;
+          }
+          navigator.share({ text: text, url: "https://happystats-wot.pages.dev" }).catch(function () { /* dismissed */ });
+          return;
+        }
+        copyShareText(text);
+      }
+
+      $("share-download").addEventListener("click", downloadShareImage);
+      $("share-native").addEventListener("click", shareNative);
+      $("share-close").addEventListener("click", closeShareCard);
+      $("share-overlay").addEventListener("click", function (e) {
+        if (e.target === $("share-overlay")) closeShareCard();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !$("share-overlay").classList.contains("hidden")) closeShareCard();
+      });
+
+      // ------------------------------------------------------------------
+      // Language switching: static strings via data-i18n, dynamic
+      // sections re-rendered from their cached data.
+
+      function applyStaticI18n() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+          el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+        });
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = LANG;
+        var plBtn = $("lang-pl"), enBtn = $("lang-en");
+        plBtn.classList.toggle("active", LANG === "pl");
+        plBtn.setAttribute("aria-pressed", LANG === "pl" ? "true" : "false");
+        enBtn.classList.toggle("active", LANG === "en");
+        enBtn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+        applyStaticI18n();
+        if (lastPlayer) renderPlayer(lastPlayer);
+        if (topCache) {
+          renderTop(topCache.data);
+          renderClan(topCache.data);
+          renderActivity(topCache.data);
+          renderCommand(topCache.data);
+          renderDistribution(topCache.data);
+        } else if (topLoading) {
+          setClanProgress(t("clanStatusLoading"));
+        } else if (topError && !topError.classList.contains("hidden")) {
+          // A failed clan load left its error in the previous language —
+          // reload so the message comes back translated.
+          loadClanTop(true);
+        }
+        if (shCache) renderStronghold(shCache);
+        else if (!shLoading && shError && !shError.classList.contains("hidden")) loadStronghold(true);
+        shStatusText.textContent = t("shStatusLoading");
+        if (currentTab === "discord" && !discordLoading) loadDiscord();
+        renderRecentChips();
+        moveTabIndicator(currentTab, true);
+      }
+
+      function setLang(lang) {
+        if (lang !== "pl" && lang !== "en") return;
+        LANG = lang;
+        try { localStorage.setItem("szept_lang", LANG); } catch (e) { /* private mode */ }
+        applyLanguage();
+      }
+      $("lang-pl").addEventListener("click", function () { setLang("pl"); });
+      $("lang-en").addEventListener("click", function () { setLang("en"); });
+
+      // Wire up the distribution panel handles and the initial language.
+      distStatus = $("dist-status");
+      distStatusText = $("dist-status-text");
+      distSlot = $("dist-slot");
+      if (distStatusText) distStatusText.textContent = t("clanStatusLoading");
+      renderRecentChips();
+      applyLanguage();
     </script>
   </body>
 </html>
