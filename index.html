@@ -411,18 +411,20 @@
         }
       }
 
-      /* Changelog tab: a simple dated list, newest first, gold dates */
-      .changelog { list-style: none; margin: 1rem 0 0; padding: 0; }
+      /* Changelog tab: every change as its own dated entry, newest
+         first, gold dates, one entry per row */
+      .changelog { list-style: none; margin: 0.75rem 0 0; padding: 0; }
       .changelog li {
-        display: flex; gap: 1rem; align-items: baseline;
-        padding: 0.7rem 0; border-top: 1px solid var(--border);
+        display: flex; gap: 1.1rem; align-items: baseline;
+        padding: 0.85rem 0.25rem; border-top: 1px solid var(--border);
       }
-      .changelog li:first-child { border-top: none; padding-top: 0.15rem; }
+      .changelog li:first-child { border-top: none; }
       .changelog .ch-date {
-        flex: 0 0 11rem; color: var(--gold);
-        font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+        flex: 0 0 11.5rem; color: var(--gold);
+        font-size: 0.85rem; font-weight: 800; white-space: nowrap;
+        letter-spacing: 0.01em;
       }
-      .changelog .ch-text { color: var(--text); font-size: 0.92rem; line-height: 1.55; }
+      .changelog .ch-text { flex: 1; min-width: 0; color: var(--text); font-size: 0.94rem; line-height: 1.55; }
       @media (max-width: 639px) {
         .changelog li { flex-direction: column; gap: 0.2rem; }
         .changelog .ch-date { flex: none; white-space: normal; }
@@ -1270,43 +1272,103 @@
             </li>
             <li>
               <span class="ch-date" data-i18n="ch2Date">9 grudnia 2026, 02:23</span>
-              <span class="ch-text" data-i18n="ch2Text">Symulator WN8 „co jeśli”, Klanowicz dnia nad podium TOP 10, zakładki w jednym równym rzędzie.</span>
+              <span class="ch-text" data-i18n="ch2Text">Symulator WN8 „co jeśli”.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch3Date">9 grudnia 2026, 02:05</span>
-              <span class="ch-text" data-i18n="ch3Text">Klanowicze: WN8 policzone dla wszystkich 100 członków klanu.</span>
+              <span class="ch-date" data-i18n="ch3Date">9 grudnia 2026, 02:23</span>
+              <span class="ch-text" data-i18n="ch3Text">Klanowicz dnia nad podium TOP 10.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch4Date">9 grudnia 2026, 01:47</span>
-              <span class="ch-text" data-i18n="ch4Text">Karta gracza do udostępniania („Udostępnij moje staty”), pasek WN8 do następnego koloru, rozkład WN8 w klanie, ostatnio sprawdzeni gracze, przełącznik języka PL/EN, podgląd linku strony, polskie nazwy ról w Dowództwie.</span>
+              <span class="ch-date" data-i18n="ch4Date">9 grudnia 2026, 02:23</span>
+              <span class="ch-text" data-i18n="ch4Text">Zakładki w jednym równym rzędzie.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch5Date">9 grudnia 2026, 01:09</span>
-              <span class="ch-text" data-i18n="ch5Text">Zdjęcie czołgów na pustyni jako przyciemnione tło strony.</span>
+              <span class="ch-date" data-i18n="ch5Date">9 grudnia 2026, 02:05</span>
+              <span class="ch-text" data-i18n="ch5Text">Klanowicze: WN8 policzone dla wszystkich 100 członków klanu.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch6Date">9 grudnia 2026, 00:38</span>
-              <span class="ch-text" data-i18n="ch6Text">Zakładka Dowództwo (dowódca i oficerowie klanu).</span>
+              <span class="ch-date" data-i18n="ch6Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch6Text">Karta gracza do udostępniania („Udostępnij moje staty”).</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch7Date">9 grudnia 2026, 00:31</span>
-              <span class="ch-text" data-i18n="ch7Text">Zakładki Aktywność (ostatnie bitwy klanowiczów) i Pojedynek (porównanie dwóch graczy).</span>
+              <span class="ch-date" data-i18n="ch7Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch7Text">Pasek WN8 do następnego koloru.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch8Date">8 grudnia 2026, 23:55</span>
-              <span class="ch-text" data-i18n="ch8Text">Strona przeniesiona na nowy adres happystats-wot.pages.dev; podium TOP 10 z koronkami dla trzech pierwszych miejsc, filtr TOP 10 powyżej 2000 bitew, zakładka Statystyki klanu.</span>
+              <span class="ch-date" data-i18n="ch8Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch8Text">Rozkład WN8 w klanie.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch9Date">8 grudnia 2026, wieczór</span>
-              <span class="ch-text" data-i18n="ch9Text">Tag [SZEPT] na złoto, nick Czarnyy02 na czerwono, emblemat klanu w nagłówku, naprawa WN8 dla czołgów XI poziomu.</span>
+              <span class="ch-date" data-i18n="ch9Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch9Text">Ostatnio sprawdzeni gracze.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch10Date">8 grudnia 2026, wieczór</span>
-              <span class="ch-text" data-i18n="ch10Text">Zakładki Czołgi, Discord i Klanowicze.</span>
+              <span class="ch-date" data-i18n="ch10Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch10Text">Przełącznik języka PL/EN.</span>
             </li>
             <li>
-              <span class="ch-date" data-i18n="ch11Date">8 grudnia 2026, 19:30</span>
-              <span class="ch-text" data-i18n="ch11Text">Pierwsza publiczna wersja strony: wyszukiwarka graczy, WN8, procent zwycięstw, bitwy i DPG, wykres WN8 po tierach, najczęściej grane czołgi, TOP 5 klanu.</span>
+              <span class="ch-date" data-i18n="ch11Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch11Text">Podgląd linku strony (Open Graph).</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch12Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-text" data-i18n="ch12Text">Polskie nazwy ról w Dowództwie.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch13Date">9 grudnia 2026, 01:09</span>
+              <span class="ch-text" data-i18n="ch13Text">Zdjęcie czołgów na pustyni jako przyciemnione tło strony.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch14Date">9 grudnia 2026, 00:38</span>
+              <span class="ch-text" data-i18n="ch14Text">Zakładka Dowództwo (dowódca i oficerowie klanu).</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch15Date">9 grudnia 2026, 00:31</span>
+              <span class="ch-text" data-i18n="ch15Text">Zakładka Aktywność (ostatnie bitwy klanowiczów).</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch16Date">9 grudnia 2026, 00:31</span>
+              <span class="ch-text" data-i18n="ch16Text">Zakładka Pojedynek (porównanie dwóch graczy).</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch17Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-text" data-i18n="ch17Text">Strona przeniesiona na nowy adres happystats-wot.pages.dev.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch18Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-text" data-i18n="ch18Text">Podium TOP 10 z koronkami dla trzech pierwszych miejsc.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch19Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-text" data-i18n="ch19Text">Filtr TOP 10 powyżej 2000 bitew.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch20Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-text" data-i18n="ch20Text">Zakładka Statystyki klanu.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch21Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-text" data-i18n="ch21Text">Emblemat klanu w nagłówku strony.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch22Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-text" data-i18n="ch22Text">Naprawa WN8 dla czołgów XI poziomu.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch23Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-text" data-i18n="ch23Text">Zakładka Czołgi.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch24Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-text" data-i18n="ch24Text">Zakładka Discord.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch25Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-text" data-i18n="ch25Text">Zakładka Klanowicze.</span>
+            </li>
+            <li>
+              <span class="ch-date" data-i18n="ch26Date">8 grudnia 2026, 19:30</span>
+              <span class="ch-text" data-i18n="ch26Text">Pierwsza publiczna wersja strony: wyszukiwarka graczy, WN8, procent zwycięstw, bitwy i DPG, wykres WN8 po tierach, najczęściej grane czołgi, TOP 5 klanu.</span>
             </li>
           </ul>
         </section>
@@ -1426,25 +1488,55 @@
           ch1Date: "9 grudnia 2026, 03:37",
           ch1Text: "Turniej 3v3: odliczanie do 19 grudnia 18:00, zapisy na turniej, losowanie drużyn po 3, drabinka turniejowa.",
           ch2Date: "9 grudnia 2026, 02:23",
-          ch2Text: "Symulator WN8 „co jeśli”, Klanowicz dnia nad podium TOP 10, zakładki w jednym równym rzędzie.",
-          ch3Date: "9 grudnia 2026, 02:05",
-          ch3Text: "Klanowicze: WN8 policzone dla wszystkich 100 członków klanu.",
-          ch4Date: "9 grudnia 2026, 01:47",
-          ch4Text: "Karta gracza do udostępniania („Udostępnij moje staty”), pasek WN8 do następnego koloru, rozkład WN8 w klanie, ostatnio sprawdzeni gracze, przełącznik języka PL/EN, podgląd linku strony, polskie nazwy ról w Dowództwie.",
-          ch5Date: "9 grudnia 2026, 01:09",
-          ch5Text: "Zdjęcie czołgów na pustyni jako przyciemnione tło strony.",
-          ch6Date: "9 grudnia 2026, 00:38",
-          ch6Text: "Zakładka Dowództwo (dowódca i oficerowie klanu).",
-          ch7Date: "9 grudnia 2026, 00:31",
-          ch7Text: "Zakładki Aktywność (ostatnie bitwy klanowiczów) i Pojedynek (porównanie dwóch graczy).",
-          ch8Date: "8 grudnia 2026, 23:55",
-          ch8Text: "Strona przeniesiona na nowy adres happystats-wot.pages.dev; podium TOP 10 z koronkami dla trzech pierwszych miejsc, filtr TOP 10 powyżej 2000 bitew, zakładka Statystyki klanu.",
-          ch9Date: "8 grudnia 2026, wieczór",
-          ch9Text: "Tag [SZEPT] na złoto, nick Czarnyy02 na czerwono, emblemat klanu w nagłówku, naprawa WN8 dla czołgów XI poziomu.",
-          ch10Date: "8 grudnia 2026, wieczór",
-          ch10Text: "Zakładki Czołgi, Discord i Klanowicze.",
-          ch11Date: "8 grudnia 2026, 19:30",
-          ch11Text: "Pierwsza publiczna wersja strony: wyszukiwarka graczy, WN8, procent zwycięstw, bitwy i DPG, wykres WN8 po tierach, najczęściej grane czołgi, TOP 5 klanu.",
+          ch2Text: "Symulator WN8 „co jeśli”.",
+          ch3Date: "9 grudnia 2026, 02:23",
+          ch3Text: "Klanowicz dnia nad podium TOP 10.",
+          ch4Date: "9 grudnia 2026, 02:23",
+          ch4Text: "Zakładki w jednym równym rzędzie.",
+          ch5Date: "9 grudnia 2026, 02:05",
+          ch5Text: "Klanowicze: WN8 policzone dla wszystkich 100 członków klanu.",
+          ch6Date: "9 grudnia 2026, 01:47",
+          ch6Text: "Karta gracza do udostępniania („Udostępnij moje staty”).",
+          ch7Date: "9 grudnia 2026, 01:47",
+          ch7Text: "Pasek WN8 do następnego koloru.",
+          ch8Date: "9 grudnia 2026, 01:47",
+          ch8Text: "Rozkład WN8 w klanie.",
+          ch9Date: "9 grudnia 2026, 01:47",
+          ch9Text: "Ostatnio sprawdzeni gracze.",
+          ch10Date: "9 grudnia 2026, 01:47",
+          ch10Text: "Przełącznik języka PL/EN.",
+          ch11Date: "9 grudnia 2026, 01:47",
+          ch11Text: "Podgląd linku strony (Open Graph).",
+          ch12Date: "9 grudnia 2026, 01:47",
+          ch12Text: "Polskie nazwy ról w Dowództwie.",
+          ch13Date: "9 grudnia 2026, 01:09",
+          ch13Text: "Zdjęcie czołgów na pustyni jako przyciemnione tło strony.",
+          ch14Date: "9 grudnia 2026, 00:38",
+          ch14Text: "Zakładka Dowództwo (dowódca i oficerowie klanu).",
+          ch15Date: "9 grudnia 2026, 00:31",
+          ch15Text: "Zakładka Aktywność (ostatnie bitwy klanowiczów).",
+          ch16Date: "9 grudnia 2026, 00:31",
+          ch16Text: "Zakładka Pojedynek (porównanie dwóch graczy).",
+          ch17Date: "8 grudnia 2026, 23:55",
+          ch17Text: "Strona przeniesiona na nowy adres happystats-wot.pages.dev.",
+          ch18Date: "8 grudnia 2026, 23:55",
+          ch18Text: "Podium TOP 10 z koronkami dla trzech pierwszych miejsc.",
+          ch19Date: "8 grudnia 2026, 23:55",
+          ch19Text: "Filtr TOP 10 powyżej 2000 bitew.",
+          ch20Date: "8 grudnia 2026, 23:55",
+          ch20Text: "Zakładka Statystyki klanu.",
+          ch21Date: "8 grudnia 2026, wieczór",
+          ch21Text: "Emblemat klanu w nagłówku strony.",
+          ch22Date: "8 grudnia 2026, wieczór",
+          ch22Text: "Naprawa WN8 dla czołgów XI poziomu.",
+          ch23Date: "8 grudnia 2026, wieczór",
+          ch23Text: "Zakładka Czołgi.",
+          ch24Date: "8 grudnia 2026, wieczór",
+          ch24Text: "Zakładka Discord.",
+          ch25Date: "8 grudnia 2026, wieczór",
+          ch25Text: "Zakładka Klanowicze.",
+          ch26Date: "8 grudnia 2026, 19:30",
+          ch26Text: "Pierwsza publiczna wersja strony: wyszukiwarka graczy, WN8, procent zwycięstw, bitwy i DPG, wykres WN8 po tierach, najczęściej grane czołgi, TOP 5 klanu.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -1639,25 +1731,55 @@
           ch1Date: "9 December 2026, 03:37",
           ch1Text: "3v3 Tournament: countdown to 19 December 6:00 PM, tournament sign-ups, drawing teams of 3, tournament bracket.",
           ch2Date: "9 December 2026, 02:23",
-          ch2Text: "WN8 “what if” simulator, Clan member of the day above the TOP 10 podium, tabs in one even row.",
-          ch3Date: "9 December 2026, 02:05",
-          ch3Text: "Clan members: WN8 computed for all 100 clan members.",
-          ch4Date: "9 December 2026, 01:47",
-          ch4Text: "Shareable player card (“Share my stats”), WN8 bar to the next colour, WN8 distribution in the clan, recently checked players, PL/EN language switch, page link preview, Polish role names in Command.",
-          ch5Date: "9 December 2026, 01:09",
-          ch5Text: "Photo of tanks in the desert as the dimmed page background.",
-          ch6Date: "9 December 2026, 00:38",
-          ch6Text: "Command tab (clan commander and officers).",
-          ch7Date: "9 December 2026, 00:31",
-          ch7Text: "Activity tab (clan members' recent battles) and Duel tab (comparing two players).",
-          ch8Date: "8 December 2026, 23:55",
-          ch8Text: "Page moved to the new address happystats-wot.pages.dev; TOP 10 podium with crowns for the top three places, TOP 10 filter above 2000 battles, Clan statistics tab.",
-          ch9Date: "8 December 2026, evening",
-          ch9Text: "[SZEPT] tag in gold, Czarnyy02 nickname in red, clan emblem in the header, WN8 fix for tier XI tanks.",
-          ch10Date: "8 December 2026, evening",
-          ch10Text: "Tanks, Discord and Clan members tabs.",
-          ch11Date: "8 December 2026, 19:30",
-          ch11Text: "First public version of the page: player search, WN8, win rate, battles and DPG, WN8 chart by tier, most played tanks, clan TOP 5.",
+          ch2Text: "WN8 “what if” simulator.",
+          ch3Date: "9 December 2026, 02:23",
+          ch3Text: "Clan member of the day above the TOP 10 podium.",
+          ch4Date: "9 December 2026, 02:23",
+          ch4Text: "Tabs in one even row.",
+          ch5Date: "9 December 2026, 02:05",
+          ch5Text: "Clan members: WN8 computed for all 100 clan members.",
+          ch6Date: "9 December 2026, 01:47",
+          ch6Text: "Shareable player card (“Share my stats”).",
+          ch7Date: "9 December 2026, 01:47",
+          ch7Text: "WN8 bar to the next colour.",
+          ch8Date: "9 December 2026, 01:47",
+          ch8Text: "WN8 distribution in the clan.",
+          ch9Date: "9 December 2026, 01:47",
+          ch9Text: "Recently checked players.",
+          ch10Date: "9 December 2026, 01:47",
+          ch10Text: "PL/EN language switch.",
+          ch11Date: "9 December 2026, 01:47",
+          ch11Text: "Page link preview (Open Graph).",
+          ch12Date: "9 December 2026, 01:47",
+          ch12Text: "Polish role names in Command.",
+          ch13Date: "9 December 2026, 01:09",
+          ch13Text: "Photo of tanks in the desert as the dimmed page background.",
+          ch14Date: "9 December 2026, 00:38",
+          ch14Text: "Command tab (clan commander and officers).",
+          ch15Date: "9 December 2026, 00:31",
+          ch15Text: "Activity tab (clan members' recent battles).",
+          ch16Date: "9 December 2026, 00:31",
+          ch16Text: "Duel tab (comparing two players).",
+          ch17Date: "8 December 2026, 23:55",
+          ch17Text: "Page moved to the new address happystats-wot.pages.dev.",
+          ch18Date: "8 December 2026, 23:55",
+          ch18Text: "TOP 10 podium with crowns for the top three places.",
+          ch19Date: "8 December 2026, 23:55",
+          ch19Text: "TOP 10 filter above 2000 battles.",
+          ch20Date: "8 December 2026, 23:55",
+          ch20Text: "Clan statistics tab.",
+          ch21Date: "8 December 2026, evening",
+          ch21Text: "Clan emblem in the page header.",
+          ch22Date: "8 December 2026, evening",
+          ch22Text: "WN8 fix for tier XI tanks.",
+          ch23Date: "8 December 2026, evening",
+          ch23Text: "Tanks tab.",
+          ch24Date: "8 December 2026, evening",
+          ch24Text: "Discord tab.",
+          ch25Date: "8 December 2026, evening",
+          ch25Text: "Clan members tab.",
+          ch26Date: "8 December 2026, 19:30",
+          ch26Text: "First public version of the page: player search, WN8, win rate, battles and DPG, WN8 chart by tier, most played tanks, clan TOP 5.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
