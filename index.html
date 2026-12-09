@@ -347,7 +347,7 @@
       .sh-wr { margin-top: 0.55rem; font-size: 2.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
       .sh-sub { margin-top: 0.5rem; font-size: 0.85rem; color: var(--dim); }
 
-      /* Tabs: all nine in ONE row of equal widths — no wrapping to a
+      /* Tabs: all ten in ONE row of equal widths — no wrapping to a
          second row and no empty slot at the end. On narrow screens the
          row keeps its single line and scrolls sideways instead (each
          button has a minimum width, so the row overflows the card and
@@ -386,15 +386,28 @@
       .tab-btn:active { transform: scale(0.96); }
       .tab-btn.active { background: transparent; color: #101114; }
       .tab-btn.active:hover { color: #101114; }
-      /* With 9 tabs in one row the labels no longer fit the desktop
+      /* Tournament 3v3 tab: gold accent so it stands out first in the row */
+      .tab-btn.tab-gold {
+        color: var(--gold);
+        border-color: rgba(227, 179, 65, 0.55);
+        background: rgba(227, 179, 65, 0.1);
+      }
+      .tab-btn.tab-gold:hover { color: var(--gold); border-color: var(--gold); }
+      .tab-btn.tab-gold.active {
+        background: var(--gold); color: #14171a; border-color: transparent;
+      }
+      .tab-btn.tab-gold.active:hover { color: #14171a; }
+      /* With 10 tabs in one row the labels no longer fit the desktop
          columns at the base size — tighten type and padding so every
          label stays fully visible. This rule must come after the
          base .tab-btn rule above, or the base font-size wins. */
       @media (min-width: 640px) {
         .tab-btn {
-          font-size: 0.72rem; min-width: 4.6rem;
+          font-size: 0.68rem; min-width: 3.95rem;
           padding-left: 0.05rem; padding-right: 0.05rem;
           white-space: normal;
+          /* Labels may wrap between words, never inside one */
+          overflow-wrap: normal; word-break: normal;
         }
       }
 
@@ -695,6 +708,103 @@
       .share-actions .btn-accent, .share-actions .btn-ghost { flex: 1 1 auto; justify-content: center; }
       .share-note { margin-top: 0.7rem; font-size: 0.82rem; color: var(--ok); min-height: 1.1em; }
 
+      /* Tournament 3v3 (Turniej 3v3): countdown, sign-ups, drawn teams
+         and the clickable single-elimination bracket */
+      .tour-starts {
+        margin: 1rem 0 0; font-size: 0.82rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim);
+      }
+      .tour-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+      .tour-count-box {
+        background: var(--surface-alt); border-radius: 10px;
+        border: 1px solid rgba(227, 179, 65, 0.35);
+        padding: 0.9rem 0.25rem 0.7rem; text-align: center;
+      }
+      .tour-count-num { font-size: 2.1rem; font-weight: 800; line-height: 1; color: var(--gold); }
+      @media (min-width: 640px) { .tour-count-num { font-size: 2.9rem; } }
+      .tour-count-label {
+        margin-top: 0.45rem; font-size: 0.64rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim);
+      }
+      .tour-live { margin: 1rem 0 0; text-align: center; font-size: 1.25rem; font-weight: 800; color: var(--gold); }
+      .tour-players-head { margin-top: 1rem; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+      .tour-player-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--border); }
+      .tour-player-row:first-child { border-top: none; }
+      .tour-player-num { width: 1.7rem; flex-shrink: 0; text-align: center; font-weight: 800; color: var(--dim); }
+      .tour-player-nick { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+      .tour-remove {
+        flex-shrink: 0; min-height: 2.1rem; padding: 0.25rem 0.6rem; cursor: pointer;
+        border: 1px solid var(--border); border-radius: 8px;
+        background: transparent; color: var(--dim); font-family: inherit;
+        font-size: 0.82rem; font-weight: 700;
+      }
+      .tour-remove:hover { border-color: var(--danger); color: var(--danger); }
+      .tour-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+      .tour-actions .btn-accent { min-height: 2.7rem; }
+      .btn-danger {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        min-height: 2.5rem; padding: 0.4rem 1rem; flex-shrink: 0;
+        border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+        background: var(--danger); color: #14171a;
+        font-family: inherit; font-size: 0.95rem; font-weight: 700;
+      }
+      .btn-danger:hover { background: #fca5a5; }
+      .tour-confirm {
+        margin-top: 1rem; padding: 0.9rem;
+        border: 1px solid rgba(248, 113, 113, 0.5); border-radius: 10px;
+        background: rgba(248, 113, 113, 0.07);
+      }
+      .tour-confirm p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
+      .tour-confirm-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .tour-teams { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.75rem; }
+      @media (min-width: 640px) { .tour-teams { grid-template-columns: 1fr 1fr; } }
+      .tour-team {
+        background: var(--surface-alt); border: 1px solid var(--border);
+        border-radius: 10px; padding: 0.8rem 0.9rem;
+      }
+      .tour-team-name { font-weight: 800; color: var(--gold); font-size: 1rem; }
+      .tour-team-members { margin-top: 0.35rem; font-size: 0.92rem; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+      .tour-sub-title { margin: 1.25rem 0 0; font-size: 1rem; font-weight: 700; color: var(--text); }
+      .tour-champion {
+        margin-top: 1rem; padding: 1.1rem 1rem; text-align: center;
+        background: var(--surface-alt); border-radius: 10px;
+        border: 1px solid rgba(227, 179, 65, 0.55);
+        box-shadow: 0 0 24px rgba(227, 179, 65, 0.12);
+      }
+      .tour-champion-crown { color: var(--gold); filter: drop-shadow(0 0 9px rgba(227, 179, 65, 0.6)); }
+      .tour-champion-label {
+        margin-top: 0.4rem; font-size: 0.72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold);
+      }
+      .tour-champion-name { margin-top: 0.3rem; font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+      .tour-champion-members { margin-top: 0.4rem; font-size: 0.92rem; color: var(--dim); overflow-wrap: anywhere; }
+      .tour-rounds { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+      .tour-round { flex: 1 1 12.5rem; min-width: 0; display: flex; flex-direction: column; }
+      .tour-round-title {
+        font-size: 0.78rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim);
+      }
+      .tour-matches { display: flex; flex-direction: column; gap: 0.7rem; justify-content: space-around; flex: 1; margin-top: 0.6rem; }
+      .tour-match { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-alt); }
+      .tour-slot {
+        display: block; width: 100%; text-align: left;
+        padding: 0.6rem 0.75rem; margin: 0;
+        background: transparent; border: none; color: var(--text);
+        font-family: inherit; font-size: 0.95rem;
+      }
+      button.tour-slot { cursor: pointer; }
+      button.tour-slot:hover { background: rgba(227, 179, 65, 0.08); }
+      .tour-slot + .tour-slot { border-top: 1px solid var(--border); }
+      .tour-slot .ts-name { font-weight: 800; }
+      .tour-slot .ts-members { display: block; margin-top: 0.15rem; font-size: 0.75rem; line-height: 1.45; color: var(--dim); overflow-wrap: anywhere; }
+      .tour-slot.tbd { color: var(--dim); font-weight: 800; text-align: center; font-size: 1.15rem; }
+      .tour-slot.bye-slot { color: var(--dim); font-style: italic; font-size: 0.88rem; }
+      .tour-slot.win { background: rgba(227, 179, 65, 0.16); }
+      .tour-slot.win .ts-name { color: var(--gold); }
+      .tour-slot.lost { opacity: 0.45; }
+      .tour-third { margin-top: 1.25rem; max-width: 22rem; }
+      .tour-third-note { margin-top: 0.5rem; font-size: 0.88rem; font-weight: 700; color: var(--gold); }
+
       /* Clan WN8 distribution chart */
       .dist-chart { display: flex; align-items: flex-end; gap: 5px; height: 170px; margin-top: 1rem; border-bottom: 1px solid var(--border); }
       .dist-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
@@ -730,6 +840,7 @@
       <!-- Tabs -->
       <nav class="card tabs" role="tablist" aria-label="Zakładki strony">
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+        <button type="button" class="tab-btn font-display tab-gold" role="tab" aria-selected="false" data-tab="tournament" data-i18n="tabTournament">Turniej 3v3</button>
         <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player" data-i18n="tabPlayer">Statystyki</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks" data-i18n="tabTanks">Czołgi</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan" data-i18n="tabClan">Klanowicze</button>
@@ -740,6 +851,61 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="discord">Discord</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command" data-i18n="tabCommand">Dowództwo</button>
       </nav>
+
+      <!-- Tournament 3v3 tab -->
+      <div id="tab-tournament" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display"><span data-i18n="tourTitle">Turniej 3v3</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="top-note" style="margin-top:0.5rem" data-i18n="tourDateNote">Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00</p>
+          <p class="tour-starts" data-i18n="tourStartsIn">Do startu turnieju pozostało:</p>
+          <div class="tour-count" id="tour-count" role="timer" aria-label="Odliczanie do turnieju">
+            <div class="tour-count-box"><div class="tour-count-num font-display" id="tour-cd-d">–</div><div class="tour-count-label" data-i18n="tourDays">Dni</div></div>
+            <div class="tour-count-box"><div class="tour-count-num font-display" id="tour-cd-h">–</div><div class="tour-count-label" data-i18n="tourHours">Godziny</div></div>
+            <div class="tour-count-box"><div class="tour-count-num font-display" id="tour-cd-m">–</div><div class="tour-count-label" data-i18n="tourMinutes">Minuty</div></div>
+            <div class="tour-count-box"><div class="tour-count-num font-display" id="tour-cd-s">–</div><div class="tour-count-label" data-i18n="tourSeconds">Sekundy</div></div>
+          </div>
+          <p class="tour-live hidden" id="tour-live" data-i18n="tourLive">Turniej trwa — powodzenia!</p>
+        </section>
+
+        <section class="card panel" style="margin-top:1rem">
+          <h2 class="font-display" data-i18n="tourSignupsTitle">Zapisy na turniej</h2>
+          <form class="duel-form" id="tour-form" novalidate>
+            <input
+              type="text"
+              id="tour-nick"
+              aria-label="Nick gracza zapisującego się na turniej"
+              data-i18n-aria="tourNickAria"
+              data-i18n-ph="tourNickPh"
+              placeholder="Nick gracza…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn-accent" data-i18n="tourAddBtn">Dodaj gracza</button>
+          </form>
+          <p class="error hidden" id="tour-error" role="alert"></p>
+          <div id="tour-players"></div>
+          <div class="tour-actions">
+            <button type="button" class="btn-accent" id="tour-draw" data-i18n="tourDrawBtn">Losuj drużyny</button>
+            <button type="button" class="btn-ghost" id="tour-clear" data-i18n="tourClearBtn">Wyczyść turniej</button>
+          </div>
+          <div class="tour-confirm hidden" id="tour-confirm">
+            <p data-i18n="tourConfirmText">Na pewno wyczyścić cały turniej? Zapisy, drużyny i wyniki zostaną usunięte.</p>
+            <div class="tour-confirm-actions">
+              <button type="button" class="btn-danger" id="tour-confirm-yes" data-i18n="tourConfirmYes">Tak, wyczyść</button>
+              <button type="button" class="btn-ghost" id="tour-confirm-no" data-i18n="tourConfirmNo">Anuluj</button>
+            </div>
+          </div>
+          <div id="tour-teams-slot"></div>
+        </section>
+
+        <section class="card panel" style="margin-top:1rem">
+          <h2 class="font-display" data-i18n="tourBracketTitle">Drabinka turniejowa</h2>
+          <p class="top-note" style="margin-top:0.5rem" data-i18n="tourBracketHint">Kliknij drużynę w meczu, żeby oznaczyć ją jako zwycięzcę — sama przejdzie do następnej rundy.</p>
+          <div id="tour-champion-slot"></div>
+          <div id="tour-bracket-slot"></div>
+        </section>
+      </div>
 
       <div id="tab-player">
       <!-- Search -->
@@ -1184,6 +1350,43 @@
           simNoData: "Ten gracz nie ma jeszcze bitew z policzonym WN8 — nie da się wykonać symulacji.",
           dayTitle: "Klanowicz dnia",
           dayView: "Zobacz statystyki",
+          tabTournament: "Turniej 3v3",
+          tourTitle: "Turniej 3v3",
+          tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
+          tourStartsIn: "Do startu turnieju pozostało:",
+          tourDays: "Dni", tourHours: "Godziny", tourMinutes: "Minuty", tourSeconds: "Sekundy",
+          tourLive: "Turniej trwa — powodzenia!",
+          tourSignupsTitle: "Zapisy na turniej",
+          tourNickAria: "Nick gracza zapisującego się na turniej",
+          tourNickPh: "Nick gracza…",
+          tourAddBtn: "Dodaj gracza",
+          tourPlayersCount: "Zapisani gracze: {n}",
+          tourNoPlayers: "Nikt się jeszcze nie zapisał — dodaj pierwszy nick powyżej.",
+          tourRemove: "Usuń",
+          tourRemoveAria: "Usuń gracza {nick} z zapisów",
+          tourErrEmpty: "Wpisz nick gracza.",
+          tourErrDup: "Gracz „{nick}” jest już zapisany.",
+          tourErrFew: "Do losowania potrzeba co najmniej 6 zapisanych graczy (2 drużyny po 3).",
+          tourDrawBtn: "Losuj drużyny",
+          tourDrawAgainBtn: "Losuj ponownie",
+          tourClearBtn: "Wyczyść turniej",
+          tourConfirmText: "Na pewno wyczyścić cały turniej? Zapisy, drużyny i wyniki zostaną usunięte.",
+          tourConfirmYes: "Tak, wyczyść",
+          tourConfirmNo: "Anuluj",
+          tourTeamsTitle: "Drużyny",
+          tourTeamName: "Drużyna {l}",
+          tourReservesTitle: "Rezerwowi",
+          tourBracketTitle: "Drabinka turniejowa",
+          tourBracketHint: "Kliknij drużynę w meczu, żeby oznaczyć ją jako zwycięzcę — sama przejdzie do następnej rundy.",
+          tourRoundQF: "Ćwierćfinały",
+          tourRoundSF: "Półfinały",
+          tourRoundF: "Finał",
+          tourRoundR16: "1/8 finału",
+          tourRoundR32: "1/16 finału",
+          tourThirdTitle: "Mecz o 3. miejsce",
+          tourThirdPlace: "3. miejsce: ",
+          tourChampion: "Mistrz turnieju",
+          tourBye: "wolny los",
           // dynamic strings
           clanStatusLoading: "Pobieram ranking klanu z API Wargaming…",
           shStatusLoading: "Pobieram statystyki twierdzy z API Wargaming…",
@@ -1337,6 +1540,43 @@
           simNoData: "This player has no battles with a computed WN8 yet — the simulation cannot be run.",
           dayTitle: "Clan member of the day",
           dayView: "View stats",
+          tabTournament: "3v3 Tournament",
+          tourTitle: "3v3 Tournament",
+          tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
+          tourStartsIn: "Time until the tournament starts:",
+          tourDays: "Days", tourHours: "Hours", tourMinutes: "Minutes", tourSeconds: "Seconds",
+          tourLive: "The tournament is on — good luck!",
+          tourSignupsTitle: "Tournament sign-ups",
+          tourNickAria: "Nickname of the player signing up for the tournament",
+          tourNickPh: "Player nickname…",
+          tourAddBtn: "Add player",
+          tourPlayersCount: "Signed-up players: {n}",
+          tourNoPlayers: "Nobody has signed up yet — add the first nickname above.",
+          tourRemove: "Remove",
+          tourRemoveAria: "Remove player {nick} from the sign-ups",
+          tourErrEmpty: "Type a player nickname.",
+          tourErrDup: "Player “{nick}” is already signed up.",
+          tourErrFew: "At least 6 signed-up players are needed for the draw (2 teams of 3).",
+          tourDrawBtn: "Draw teams",
+          tourDrawAgainBtn: "Draw again",
+          tourClearBtn: "Clear tournament",
+          tourConfirmText: "Clear the whole tournament? Sign-ups, teams and results will be removed.",
+          tourConfirmYes: "Yes, clear it",
+          tourConfirmNo: "Cancel",
+          tourTeamsTitle: "Teams",
+          tourTeamName: "Team {l}",
+          tourReservesTitle: "Substitutes",
+          tourBracketTitle: "Tournament bracket",
+          tourBracketHint: "Click a team in a match to mark it as the winner — it moves to the next round on its own.",
+          tourRoundQF: "Quarter-finals",
+          tourRoundSF: "Semi-finals",
+          tourRoundF: "Final",
+          tourRoundR16: "Round of 16",
+          tourRoundR32: "Round of 32",
+          tourThirdTitle: "Third-place match",
+          tourThirdPlace: "3rd place: ",
+          tourChampion: "Tournament champion",
+          tourBye: "bye",
           clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
           shStatusLoading: "Fetching Stronghold stats from the Wargaming API…",
           clanProgressMembers: "Fetching stats of {n} clan players…",
@@ -2663,6 +2903,7 @@
       // Tabs
 
       var TAB_PANELS = {
+        tournament: $("tab-tournament"),
         player: $("tab-player"),
         tanks: $("tab-tanks"),
         clan: $("tab-clan"),
@@ -2678,7 +2919,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "activity", "duel", "simulator", "discord", "command"];
+      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "stronghold", "activity", "duel", "simulator", "discord", "command"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -3505,6 +3746,439 @@
       });
 
       // ------------------------------------------------------------------
+      // Tournament 3v3: live countdown to 19 Dec 2026, 18:00 CET,
+      // sign-ups kept in localStorage, a random draw into teams of 3
+      // (leftovers become substitutes) and a clickable
+      // single-elimination bracket. The whole tournament state lives
+      // in localStorage, so it survives a page refresh.
+
+      var TOUR_KEY = "szept_tournament_v1";
+      var TOUR_START = new Date("2026-12-19T18:00:00+01:00").getTime();
+      var tourState = { players: [], teams: null, reserves: [], bracket: null };
+
+      function tourLoad() {
+        try {
+          var raw = localStorage.getItem(TOUR_KEY);
+          if (!raw) return;
+          var v = JSON.parse(raw);
+          if (v && Array.isArray(v.players)) {
+            tourState.players = v.players.filter(function (p) {
+              return typeof p === "string" && p.length > 0;
+            });
+            tourState.teams = Array.isArray(v.teams) ? v.teams : null;
+            tourState.reserves = Array.isArray(v.reserves) ? v.reserves : [];
+            tourState.bracket =
+              v.bracket && Array.isArray(v.bracket.rounds) ? v.bracket : null;
+          }
+        } catch (e) { /* private mode / bad data — start empty */ }
+      }
+      function tourSave() {
+        try {
+          localStorage.setItem(TOUR_KEY, JSON.stringify(tourState));
+        } catch (e) { /* private mode */ }
+      }
+      function tourLetter(i) {
+        var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        if (i < 26) return letters.charAt(i);
+        return letters.charAt(Math.floor(i / 26) - 1) + letters.charAt(i % 26);
+      }
+      function tourTeamName(i) { return tf("tourTeamName", { l: tourLetter(i) }); }
+
+      // Countdown — ticks every second; once the start time passes it
+      // flips to the "tournament is on" note.
+      function tourPad2(n) { return (n < 10 ? "0" : "") + n; }
+      function tourTick() {
+        var dEl = $("tour-cd-d");
+        if (!dEl) return;
+        var diff = TOUR_START - Date.now();
+        if (diff <= 0) {
+          dEl.textContent = "0";
+          $("tour-cd-h").textContent = "00";
+          $("tour-cd-m").textContent = "00";
+          $("tour-cd-s").textContent = "00";
+          show($("tour-live"));
+          return;
+        }
+        hide($("tour-live"));
+        var s = Math.floor(diff / 1000);
+        dEl.textContent = String(Math.floor(s / 86400));
+        $("tour-cd-h").textContent = tourPad2(Math.floor((s % 86400) / 3600));
+        $("tour-cd-m").textContent = tourPad2(Math.floor((s % 3600) / 60));
+        $("tour-cd-s").textContent = tourPad2(s % 60);
+      }
+
+      // Changing the roster after a draw invalidates the draw — the
+      // teams and bracket no longer match the signed-up players.
+      function tourInvalidateDraw() {
+        tourState.teams = null;
+        tourState.reserves = [];
+        tourState.bracket = null;
+      }
+
+      function tourAddPlayer() {
+        var input = $("tour-nick");
+        var err = $("tour-error");
+        var nick = input.value.trim();
+        if (!nick) {
+          err.textContent = t("tourErrEmpty");
+          show(err);
+          input.focus();
+          return;
+        }
+        var dup = tourState.players.some(function (p) {
+          return p.toLowerCase() === nick.toLowerCase();
+        });
+        if (dup) {
+          err.textContent = tf("tourErrDup", { nick: nick });
+          show(err);
+          input.focus();
+          return;
+        }
+        hide(err);
+        tourState.players.push(nick);
+        tourInvalidateDraw();
+        tourSave();
+        input.value = "";
+        input.focus();
+        renderTournament();
+      }
+
+      function tourRemovePlayer(idx) {
+        if (idx < 0 || idx >= tourState.players.length) return;
+        tourState.players.splice(idx, 1);
+        tourInvalidateDraw();
+        tourSave();
+        renderTournament();
+      }
+
+      function tourDraw() {
+        var err = $("tour-error");
+        if (tourState.players.length < 6) {
+          err.textContent = t("tourErrFew");
+          show(err);
+          return;
+        }
+        hide(err);
+        var pool = tourState.players.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        var teams = [];
+        var k = 0;
+        for (; k + 3 <= pool.length; k += 3) {
+          teams.push({ members: pool.slice(k, k + 3) });
+        }
+        tourState.teams = teams;
+        tourState.reserves = pool.slice(k);
+        tourBuildBracket(teams.length);
+        tourSave();
+        renderTournament();
+      }
+
+      // Standard single-elimination seeding order (1v8, 4v5, 2v7, 3v6…)
+      // so the strongest-looking pairs meet late, not in round one.
+      function tourSeedOrder(size) {
+        var order = [1, 2];
+        while (order.length < size) {
+          var n = order.length * 2;
+          var next = [];
+          order.forEach(function (s) { next.push(s, n + 1 - s); });
+          order = next;
+        }
+        return order;
+      }
+
+      function tourBuildBracket(teamCount) {
+        var size = 2;
+        while (size < teamCount) size *= 2;
+        var order = tourSeedOrder(size);
+        var first = [];
+        for (var i = 0; i < order.length; i += 2) {
+          var a = order[i] <= teamCount ? order[i] - 1 : null;
+          var b = order[i + 1] <= teamCount ? order[i + 1] - 1 : null;
+          var m = { a: a, b: b, winner: null, bye: (a == null) !== (b == null) };
+          if (m.bye) m.winner = a != null ? a : b;
+          first.push(m);
+        }
+        var rounds = [first];
+        var count = size / 4;
+        while (count >= 1) {
+          var round = [];
+          for (var j = 0; j < count; j++) {
+            round.push({ a: null, b: null, winner: null, bye: false });
+          }
+          rounds.push(round);
+          count = count / 2;
+        }
+        tourState.bracket = {
+          rounds: rounds,
+          champion: null,
+          thirdPlace: rounds.length >= 2 ? { a: null, b: null, winner: null } : null
+        };
+        for (var k = 0; k < first.length; k++) {
+          if (first[k].winner != null) tourPropagate(0, k);
+        }
+        tourSyncDerived();
+      }
+
+      // Push a match result into the next round. Whenever a slot in the
+      // next match changes occupant, that match's result is cleared
+      // (it was played against a different opponent) and the clearing
+      // cascades down the bracket.
+      function tourPropagate(r, i) {
+        var B = tourState.bracket;
+        if (!B || r >= B.rounds.length - 1) return;
+        var m = B.rounds[r][i];
+        var nm = B.rounds[r + 1][Math.floor(i / 2)];
+        var key = i % 2 === 0 ? "a" : "b";
+        var old = nm[key];
+        nm[key] = m.winner;
+        if (old !== nm[key] && nm.winner != null) {
+          nm.winner = null;
+          tourPropagate(r + 1, Math.floor(i / 2));
+        }
+      }
+
+      function tourLoser(m) {
+        if (!m || m.winner == null || m.a == null || m.b == null) return null;
+        return m.winner === m.a ? m.b : m.a;
+      }
+
+      // Champion = final winner; the third-place match is contested by
+      // the two semi-final losers.
+      function tourSyncDerived() {
+        var B = tourState.bracket;
+        if (!B) return;
+        var rounds = B.rounds;
+        B.champion = rounds[rounds.length - 1][0].winner;
+        if (B.thirdPlace && rounds.length >= 2) {
+          var semis = rounds[rounds.length - 2];
+          var la = tourLoser(semis[0]);
+          var lb = tourLoser(semis[1]);
+          B.thirdPlace.a = la;
+          B.thirdPlace.b = lb;
+          // A semi-final settled by a bye has no loser — the other
+          // semi's loser then takes 3rd place automatically.
+          if (la == null && lb != null && semis[0].bye) {
+            B.thirdPlace.winner = lb;
+          } else if (lb == null && la != null && semis[1].bye) {
+            B.thirdPlace.winner = la;
+          } else if (B.thirdPlace.winner != null &&
+              B.thirdPlace.winner !== la && B.thirdPlace.winner !== lb) {
+            B.thirdPlace.winner = null;
+          }
+        }
+      }
+
+      function tourPickWinner(r, i, teamIdx) {
+        var B = tourState.bracket;
+        if (!B) return;
+        var m = B.rounds[r] && B.rounds[r][i];
+        if (!m || m.a == null || m.b == null || teamIdx == null) return;
+        if (m.winner === teamIdx) return;
+        m.winner = teamIdx;
+        tourPropagate(r, i);
+        tourSyncDerived();
+        tourSave();
+        renderTournament();
+      }
+
+      function tourPickThird(teamIdx) {
+        var B = tourState.bracket;
+        if (!B || !B.thirdPlace) return;
+        if (B.thirdPlace.a == null || B.thirdPlace.b == null) return;
+        B.thirdPlace.winner = teamIdx;
+        tourSave();
+        renderTournament();
+      }
+
+      function tourClearAll() {
+        tourState = { players: [], teams: null, reserves: [], bracket: null };
+        tourSave();
+        hide($("tour-confirm"));
+        hide($("tour-error"));
+        $("tour-nick").value = "";
+        renderTournament();
+      }
+
+      function tourRoundName(r, total) {
+        var fromEnd = total - 1 - r;
+        if (fromEnd === 0) return t("tourRoundF");
+        if (fromEnd === 1) return t("tourRoundSF");
+        if (fromEnd === 2) return t("tourRoundQF");
+        if (fromEnd === 3) return t("tourRoundR16");
+        return t("tourRoundR32");
+      }
+
+      function tourSlotHtml(idx, m, clickAttr) {
+        if (idx == null) {
+          if (m.bye) {
+            return '<div class="tour-slot bye-slot">' + esc(t("tourBye")) + "</div>";
+          }
+          return '<div class="tour-slot tbd">?</div>';
+        }
+        var team = tourState.teams && tourState.teams[idx];
+        if (!team) return '<div class="tour-slot tbd">?</div>';
+        var cls = "tour-slot";
+        if (m.winner != null) cls += m.winner === idx ? " win" : " lost";
+        var inner =
+          '<span class="ts-name">' + esc(tourTeamName(idx)) + "</span>" +
+          '<span class="ts-members">' +
+          team.members.map(function (n) { return nickHtml(n); }).join(", ") +
+          "</span>";
+        if (m.a != null && m.b != null && clickAttr) {
+          return '<button type="button" class="' + cls + '" ' + clickAttr + '="' + idx + '">' +
+            inner + "</button>";
+        }
+        return '<div class="' + cls + '">' + inner + "</div>";
+      }
+
+      function tourMatchHtml(m, clickAttr) {
+        return '<div class="tour-match">' +
+          tourSlotHtml(m.a, m, clickAttr) +
+          tourSlotHtml(m.b, m, clickAttr) +
+          "</div>";
+      }
+
+      // Before the draw the bracket shows an empty 8-team skeleton —
+      // quarter-finals, semi-finals, final and the third-place match,
+      // every slot a "?".
+      function tourSkeleton() {
+        function M() { return { a: null, b: null, winner: null, bye: false }; }
+        return {
+          rounds: [[M(), M(), M(), M()], [M(), M()], [M()]],
+          champion: null,
+          thirdPlace: { a: null, b: null, winner: null }
+        };
+      }
+
+      function renderTournament() {
+        // Sign-ups
+        var playersSlot = $("tour-players");
+        if (tourState.players.length === 0) {
+          playersSlot.innerHTML =
+            '<p class="top-note" style="margin-top:0.75rem">' +
+            esc(t("tourNoPlayers")) + "</p>";
+        } else {
+          var html = '<div class="tour-players-head">' +
+            esc(tf("tourPlayersCount", { n: tourState.players.length })) + "</div>";
+          tourState.players.forEach(function (p, i) {
+            html += '<div class="tour-player-row">' +
+              '<span class="tour-player-num">' + (i + 1) + "</span>" +
+              '<span class="tour-player-nick">' + nickHtml(p) + "</span>" +
+              '<button type="button" class="tour-remove" data-tour-remove="' + i + '"' +
+              ' aria-label="' + esc(tf("tourRemoveAria", { nick: p })) + '">' +
+              esc(t("tourRemove")) + "</button>" +
+              "</div>";
+          });
+          playersSlot.innerHTML = html;
+        }
+        $("tour-draw").textContent =
+          tourState.teams ? t("tourDrawAgainBtn") : t("tourDrawBtn");
+
+        // Drawn teams + substitutes
+        var teamsSlot = $("tour-teams-slot");
+        if (tourState.teams && tourState.teams.length) {
+          var th = '<h3 class="tour-sub-title">' + esc(t("tourTeamsTitle")) + "</h3>" +
+            '<div class="tour-teams">';
+          tourState.teams.forEach(function (team, i) {
+            th += '<div class="tour-team">' +
+              '<div class="tour-team-name font-display">' + esc(tourTeamName(i)) + "</div>" +
+              '<div class="tour-team-members">' +
+              team.members.map(function (n) { return nickHtml(n); }).join("<br />") +
+              "</div></div>";
+          });
+          th += "</div>";
+          if (tourState.reserves.length) {
+            th += '<h3 class="tour-sub-title">' + esc(t("tourReservesTitle")) + "</h3>" +
+              '<p class="top-note" style="margin-top:0.4rem">' +
+              tourState.reserves.map(function (n) { return nickHtml(n); }).join(", ") +
+              "</p>";
+          }
+          teamsSlot.innerHTML = th;
+        } else {
+          teamsSlot.innerHTML = "";
+        }
+
+        // Champion banner
+        var B = tourState.bracket || tourSkeleton();
+        var champSlot = $("tour-champion-slot");
+        if (B.champion != null && tourState.teams && tourState.teams[B.champion]) {
+          var champ = tourState.teams[B.champion];
+          champSlot.innerHTML =
+            '<div class="tour-champion">' +
+            '<svg class="tour-champion-crown" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8.2 7.6 11 12 4.6 16.4 11 21 8.2l-1.7 9.6H4.7L3 8.2Zm1.9 11.3h14.2v1.9H4.9v-1.9Z"/></svg>' +
+            '<div class="tour-champion-label">' + esc(t("tourChampion")) + "</div>" +
+            '<div class="tour-champion-name font-display">' + esc(tourTeamName(B.champion)) + "</div>" +
+            '<div class="tour-champion-members">' +
+            champ.members.map(function (n) { return nickHtml(n); }).join(", ") +
+            "</div></div>";
+        } else {
+          champSlot.innerHTML = "";
+        }
+
+        // Bracket rounds
+        var bh = '<div class="tour-rounds">';
+        B.rounds.forEach(function (round, r) {
+          bh += '<div class="tour-round">' +
+            '<div class="tour-round-title">' +
+            esc(tourRoundName(r, B.rounds.length)) + "</div>" +
+            '<div class="tour-matches">';
+          round.forEach(function (m, i) {
+            bh += tourMatchHtml(m, 'data-tour-win="' + r + ":" + i + '" data-tour-team');
+          });
+          bh += "</div></div>";
+        });
+        bh += "</div>";
+        if (B.thirdPlace) {
+          bh += '<div class="tour-third">' +
+            '<div class="tour-round-title">' + esc(t("tourThirdTitle")) + "</div>" +
+            '<div class="tour-matches">' +
+            tourMatchHtml(B.thirdPlace, 'data-tour-third') +
+            "</div>";
+          if (B.thirdPlace.winner != null) {
+            bh += '<p class="tour-third-note">' + esc(t("tourThirdPlace")) +
+              esc(tourTeamName(B.thirdPlace.winner)) + "</p>";
+          }
+          bh += "</div>";
+        }
+        $("tour-bracket-slot").innerHTML = bh;
+      }
+
+      $("tour-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        tourAddPlayer();
+      });
+      $("tour-draw").addEventListener("click", tourDraw);
+      $("tour-clear").addEventListener("click", function () { show($("tour-confirm")); });
+      $("tour-confirm-no").addEventListener("click", function () { hide($("tour-confirm")); });
+      $("tour-confirm-yes").addEventListener("click", tourClearAll);
+      $("tour-players").addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-tour-remove]") : null;
+        if (!btn) return;
+        tourRemovePlayer(parseInt(btn.getAttribute("data-tour-remove"), 10));
+      });
+      $("tour-bracket-slot").addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("button.tour-slot") : null;
+        if (!btn) return;
+        if (btn.hasAttribute("data-tour-third")) {
+          tourPickThird(parseInt(btn.getAttribute("data-tour-third"), 10));
+          return;
+        }
+        var win = btn.getAttribute("data-tour-win");
+        var team = btn.getAttribute("data-tour-team");
+        if (win == null || team == null) return;
+        var parts = win.split(":");
+        tourPickWinner(parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(team, 10));
+      });
+
+      tourLoad();
+      renderTournament();
+      tourTick();
+      setInterval(tourTick, 1000);
+
+      // ------------------------------------------------------------------
       // Language switching: static strings via data-i18n, dynamic
       // sections re-rendered from their cached data.
 
@@ -3548,6 +4222,7 @@
         shStatusText.textContent = t("shStatusLoading");
         if (currentTab === "discord" && !discordLoading) loadDiscord();
         if (simPlayer) { renderSimHead(); runSimulation(); }
+        renderTournament();
         renderRecentChips();
         moveTabIndicator(currentTab, true);
       }
