@@ -194,6 +194,37 @@
       @media (min-width: 640px) { .stat-value { font-size: 1.8rem; } }
       .stat-label { margin-top: 0.4rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); }
 
+      /* Recent WN8 (30 days) next to the big overall WN8, and the
+         recent-periods table (unicum.gg) under the main stat grid:
+         battles / WN8 / WR / DPG for overall, last 24 h, 7 days and
+         30 days. The table is a real table with short numeric cells,
+         so it fits phone widths without any sideways scrolling. */
+      .recent-wn8 { padding-bottom: 0.25rem; }
+      .recent-wn8-value { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+      @media (min-width: 640px) { .recent-wn8-value { font-size: 2.4rem; } }
+      .recent-wn8-label {
+        display: inline-block; margin-top: 0.45rem;
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--dim);
+      }
+      .recent-wrap { padding: 0.9rem 0.75rem 0.3rem; border-top: 1px solid var(--border); }
+      @media (min-width: 640px) { .recent-wrap { padding: 1rem 1rem 0.4rem; } }
+      .recent-table { width: 100%; border-collapse: collapse; }
+      .recent-table th, .recent-table td { padding: 0.45rem 0.3rem; text-align: right; font-size: 0.95rem; }
+      .recent-table thead th {
+        font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+        color: var(--dim); border-bottom: 1px solid var(--border); white-space: nowrap;
+      }
+      .recent-table tbody th {
+        font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+        color: var(--dim); white-space: nowrap;
+      }
+      .recent-table tbody td { font-weight: 700; color: var(--text); white-space: nowrap; }
+      .recent-table tbody tr + tr th, .recent-table tbody tr + tr td { border-top: 1px solid var(--border); }
+      .recent-table th:first-child, .recent-table td:first-child { text-align: left; padding-left: 0; }
+      .recent-table th:last-child, .recent-table td:last-child { padding-right: 0; }
+      .recent-source { margin: 0.55rem 0 0.3rem; font-size: 0.72rem; color: var(--dim); text-align: right; }
+
       .panel { padding: 1rem; }
       @media (min-width: 640px) { .panel { padding: 1.25rem; } }
       .panel h3, .panel h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text); }
@@ -1790,6 +1821,15 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch45Date">9 grudnia 2026, 11:30</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch45Text">Tabela recent w karcie gracza: bitwy, WN8, WR i DPG ogólnie oraz z ostatnich 24 h, 7 dni i 30 dni, a obok WN8 overall także recent WN8 (30 dni) — dane z unicum.gg.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch44Date">9 grudnia 2026, 08:22</h3>
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
@@ -2310,6 +2350,15 @@
           ch41Text: "Efekt wybuchu iskier po kliknięciu emblematu klanu w nagłówku.",
           ch44Date: "9 grudnia 2026, 08:22",
           ch44Text: "Napis [SZEPT] w nagłówku zastąpiony większym logo klanu po lewej stronie.",
+          ch45Date: "9 grudnia 2026, 11:30",
+          ch45Text: "Tabela recent w karcie gracza: bitwy, WN8, WR i DPG ogólnie oraz z ostatnich 24 h, 7 dni i 30 dni, a obok WN8 overall także recent WN8 (30 dni) — dane z unicum.gg.",
+          recentTitle: "Ostatnie okresy",
+          recentColOverall: "Ogólnie",
+          recentCol24h: "24 h",
+          recentCol7d: "7 dni",
+          recentCol30d: "30 dni",
+          recentWn8Label: "Recent WN8 · 30 dni",
+          recentSource: "Dane recent: unicum.gg",
           ch43Date: "9 grudnia 2026, 08:20",
           ch43Text: "Ikonka „i” rezerw w nagłówku zmieniona na ikonę rezerwy z World of Tanks.",
           ch42Date: "9 grudnia 2026, 07:58",
@@ -2619,6 +2668,15 @@
           ch41Text: "Spark explosion effect when the clan emblem in the header is clicked.",
           ch44Date: "9 December 2026, 08:22",
           ch44Text: "The [SZEPT] text in the header replaced with a larger clan logo on the left side.",
+          ch45Date: "9 December 2026, 11:30",
+          ch45Text: "Recent table in the player card: battles, WN8, WR and DPG overall and for the last 24 h, 7 days and 30 days, plus recent WN8 (30 days) next to the overall WN8 — data from unicum.gg.",
+          recentTitle: "Recent periods",
+          recentColOverall: "Overall",
+          recentCol24h: "24 h",
+          recentCol7d: "7 days",
+          recentCol30d: "30 days",
+          recentWn8Label: "Recent WN8 · 30 days",
+          recentSource: "Recent data: unicum.gg",
           ch43Date: "9 December 2026, 08:20",
           ch43Text: "The reserves “i” icon in the header replaced with the World of Tanks reserve icon.",
           ch42Date: "9 December 2026, 07:58",
@@ -3295,6 +3353,97 @@
         });
       }
 
+      // ------------------------------------------------------------------
+      // Recent periods from unicum.gg (free public API, no key):
+      // GET /api/eu/players/{nick} returns "current" (overall totals),
+      // "periods" (h24 / d7 / d30 battle stats) and "derived.wn8"
+      // (overall + per-period WN8). Any failure (404, network, nick
+      // mismatch) resolves to null and the card simply shows "—".
+      function fetchUnicum(nickname) {
+        return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname))
+          .then(function (r) {
+            if (!r.ok) throw new Error("unicum " + r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            if (!d || !d.player || !d.periods || !d.derived || !d.current) return null;
+            if (String(d.player.nickname || "").toLowerCase() !== nickname.toLowerCase()) return null;
+            function per(stats, wn8) {
+              var b = stats && typeof stats.battles === "number" ? stats.battles : 0;
+              if (b <= 0) return { battles: 0, wn8: null, wr: null, dpg: null };
+              return {
+                battles: b,
+                wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
+                wr: round2((stats.wins / b) * 100),
+                dpg: Math.round(stats.damageDealt / b)
+              };
+            }
+            var w = d.derived.wn8 || {};
+            return {
+              overall: per(d.current, w.total),
+              h24: per(d.periods.h24, w.h24),
+              d7: per(d.periods.d7, w.d7),
+              d30: per(d.periods.d30, w.d30)
+            };
+          })
+          .catch(function () { return null; });
+      }
+
+      // Recent WN8 (30 days) block shown next to the big overall WN8.
+      function recentWn8Html(p) {
+        var v = null;
+        if (p.recent && typeof p.recent === "object" && p.recent.d30) v = p.recent.d30.wn8;
+        var color = v == null ? "var(--dim)" : wn8Tier(v).bg;
+        return '<div class="font-display recent-wn8-value" style="color:' + color + '">' +
+          (v == null ? "—" : fmtInt(v)) + "</div>" +
+          '<span class="recent-wn8-label">' + esc(t("recentWn8Label")) + "</span>";
+      }
+
+      // The recent-periods table. p.recent states: undefined / "loading"
+      // (spinner note), null (no unicum data — all cells "—"), object
+      // (real numbers; a period with 0 battles shows "—" too).
+      function recentTableHtml(p) {
+        if (p.recent === undefined || p.recent === "loading") {
+          return '<div class="recent-wrap"><div class="loading-note" style="padding:0.35rem 0 0.6rem">' +
+            '<span class="spinner"></span><span>' + esc(t("recentTitle")) + "…</span></div></div>";
+        }
+        var r = p.recent;
+        var cols = ["overall", "h24", "d7", "d30"];
+        function cell(col, key) {
+          if (!r) return "—";
+          var c = r[col];
+          if (!c || c.battles <= 0) return "—";
+          if (key === "battles") return fmtInt(c.battles);
+          if (key === "wn8") return c.wn8 == null ? "—" :
+            '<span style="color:' + wn8Tier(c.wn8).bg + '">' + fmtInt(c.wn8) + "</span>";
+          if (key === "wr") return c.wr == null ? "—" :
+            '<span style="color:' + wrColor(c.wr) + '">' + fmtPct(c.wr) + "</span>";
+          if (key === "dpg") return c.dpg == null ? "—" : fmtInt(c.dpg);
+          return "—";
+        }
+        var rows = [
+          ["battles", t("statBattles")],
+          ["wn8", "WN8"],
+          ["wr", "WR"],
+          ["dpg", "DPG"]
+        ];
+        var html = '<div class="recent-wrap"><table class="recent-table"><thead><tr>' +
+          '<th scope="col">' + esc(t("recentTitle")) + "</th>" +
+          '<th scope="col">' + esc(t("recentColOverall")) + "</th>" +
+          '<th scope="col">' + esc(t("recentCol24h")) + "</th>" +
+          '<th scope="col">' + esc(t("recentCol7d")) + "</th>" +
+          '<th scope="col">' + esc(t("recentCol30d")) + "</th>" +
+          "</tr></thead><tbody>";
+        rows.forEach(function (row) {
+          html += '<tr><th scope="row">' + esc(row[1]) + "</th>";
+          cols.forEach(function (c) { html += "<td>" + cell(c, row[0]) + "</td>"; });
+          html += "</tr>";
+        });
+        html += "</tbody></table>" +
+          '<p class="recent-source">' + esc(t("recentSource")) + "</p></div>";
+        return html;
+      }
+
       function renderPlayer(p) {
         var tier = wn8Tier(p.wn8);
         var isSzept = p.clanTag && p.clanTag.toUpperCase() === CLAN_TAG;
@@ -3316,6 +3465,7 @@
         html += '<span class="wn8-badge" style="background-color:' + tier.bg + ";color:" + tier.fg + '">WN8 · ' +
           esc(tier.label.toUpperCase()) + "</span>";
         html += "</div>";
+        html += '<div class="recent-wn8" id="recent-wn8-slot">' + recentWn8Html(p) + "</div>";
         html += '<p class="fetched-note">' +
           esc(tf("fetchedFrom", { d: fmtDateTime(p.fetchedAt) })) + "</p>";
         html += "</div></div>";
@@ -3324,6 +3474,7 @@
           '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(p.battles) + '</div><div class="stat-label">' + esc(t("statBattles")) + '</div></div>' +
           '<div class="stat-box"><div class="font-display stat-value">' + fmtInt(p.dpg) + '</div><div class="stat-label">' + esc(t("dpgFull")) + '</div></div>' +
           "</div>";
+        html += '<div id="recent-slot">' + recentTableHtml(p) + "</div>";
         html += wn8ProgressHtml(p.wn8);
         html += '<div class="share-row"><button type="button" class="btn-share" id="share-open-btn">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>' +
@@ -3378,6 +3529,20 @@
         var shareBtn = $("share-open-btn");
         if (shareBtn) shareBtn.addEventListener("click", function () { openShareCard(p); });
         renderTanks();
+        // Recent periods load in the background and fill their two
+        // slots in place; a failure just leaves the "—" placeholders.
+        if (p.recent === undefined) {
+          p.recent = "loading";
+          fetchUnicum(p.nickname).then(function (data) {
+            p.recent = data;
+            if (lastPlayer === p) {
+              var w = $("recent-wn8-slot");
+              if (w) w.innerHTML = recentWn8Html(p);
+              var s = $("recent-slot");
+              if (s) s.innerHTML = recentTableHtml(p);
+            }
+          });
+        }
       }
 
       var searchForm = $("search-form");
