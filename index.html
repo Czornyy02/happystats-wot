@@ -1504,20 +1504,46 @@
 
       // tanks/stats rejects any multi-account request (INVALID_ACCOUNT_ID),
       // so per-tank stats go one account at a time through a small pool.
+      // The API also caps how many requests per second one application may
+      // make: on a fast connection an unthrottled burst of ~100 requests
+      // gets the later ones rejected (HTTP 429 / REQUEST_LIMIT_EXCEEDED),
+      // and those players silently ended up with no WN8 — with the list
+      // sorted by WN8 they sank to the bottom, so from some rank down
+      // nobody had a WN8. The pool therefore paces request starts and
+      // retries each account with backoff until its stats arrive.
       function fetchTanksStats(base, ids, onProgress) {
         var out = {};
         var next = 0, done = 0;
-        var CONCURRENCY = 8;
+        var CONCURRENCY = 4;
+        var MIN_GAP_MS = 130; // at most ~7-8 request starts per second
+        var lastStart = 0;
+        function pace() {
+          var now = Date.now();
+          var wait = Math.max(0, lastStart + MIN_GAP_MS - now);
+          lastStart = now + wait;
+          if (wait === 0) return Promise.resolve();
+          return new Promise(function (res) { setTimeout(res, wait); });
+        }
+        function fetchOne(id, attempt) {
+          return pace().then(function () {
+            return wgGet(base, "/wot/tanks/stats/", {
+              application_id: APP_ID, account_id: id
+            });
+          }).then(function (data) {
+            return data[id] || null;
+          }).catch(function () {
+            if (attempt >= 5) return null;
+            var delay = 900 * Math.pow(2, attempt - 1); // 0.9s, 1.8s, 3.6s, 7.2s
+            return new Promise(function (res) { setTimeout(res, delay); }).then(function () {
+              return fetchOne(id, attempt + 1);
+            });
+          });
+        }
         function worker() {
           if (next >= ids.length) return Promise.resolve();
           var id = ids[next++];
-          return wgGet(base, "/wot/tanks/stats/", {
-            application_id: APP_ID, account_id: id
-          }).then(function (data) {
-            out[id] = data[id] || null;
-          }).catch(function () {
-            out[id] = null;
-          }).then(function () {
+          return fetchOne(id, 1).then(function (stats) {
+            out[id] = stats;
             done++;
             if (onProgress) onProgress(done, ids.length);
             return worker();
