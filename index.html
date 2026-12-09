@@ -700,6 +700,37 @@
         text-decoration: none;
       }
       .header-discord:hover { border-color: #5865f2; color: #aab6ff; }
+      /* Calendar shortcut in the header: a round icon button like the
+         Discord one, opening the clan events calendar as a modal.
+         When the month currently shown in the calendar contains an
+         event, the button pulses with an animated gold glow —
+         December 2026 holds the 3v3 Tournament, so the glow is on
+         from the start. */
+      .header-cal {
+        margin-left: 0.55rem; align-self: center; flex-shrink: 0;
+        width: 36px; height: 36px; border-radius: 50%; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--border); color: var(--dim);
+        background: rgba(18, 19, 23, 0.6);
+        cursor: pointer; font-family: inherit;
+      }
+      .header-cal:hover { border-color: var(--border-strong); color: var(--text); }
+      .header-cal.has-event {
+        color: var(--gold); border-color: rgba(227, 179, 65, 0.65);
+        animation: calGlowPulse 2.2s ease-in-out infinite;
+      }
+      @keyframes calGlowPulse {
+        0%, 100% { box-shadow: 0 0 4px rgba(227, 179, 65, 0.25); }
+        50% { box-shadow: 0 0 16px rgba(227, 179, 65, 0.8), 0 0 32px rgba(227, 179, 65, 0.35); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .header-cal.has-event { animation: none; box-shadow: 0 0 12px rgba(227, 179, 65, 0.55); }
+      }
+      /* Calendar modal (same overlay family as the changelog) */
+      .calendar-dialog { max-width: 36rem; }
+      .calendar-dialog .cal-head { margin-top: 0; }
+      .calendar-dialog h3.cal-month { margin: 0; }
+      .calendar-dialog h3.cal-up-h { margin: 1.4rem 0 0.25rem; }
       footer.site p { margin: 0; font-size: 0.95rem; color: var(--dim); }
       footer.site .who { font-weight: 800; color: var(--owner-red); }
       footer.site .clan { font-weight: 700; color: var(--gold); }
@@ -735,6 +766,7 @@
         .brand-sub { font-size: 0.68rem; letter-spacing: 0.12em; }
         .lang-btn { padding: 0.3rem 0.45rem; }
         .lang-switch + .clan-emblem { margin-left: 0.4rem; }
+        .header-cal { margin-left: 0.4rem; }
         .header-discord { margin-left: 0.4rem; }
       }
 
@@ -901,6 +933,89 @@
       .tour-slot.lost { opacity: 0.45; }
       .tour-third { margin-top: 1.25rem; max-width: 22rem; }
       .tour-third-note { margin-top: 0.5rem; font-size: 0.88rem; font-weight: 700; color: var(--gold); }
+
+      /* Clan events calendar (Kalendarz): month grid, Monday first.
+         Days with events carry a gold dot and a gold tint; clicking one
+         shows the event's details under the grid. Under the calendar an
+         "Upcoming events" list, sorted by date. The 3v3 Tournament is a
+         prize event: gold highlight everywhere plus a small WoT-gold
+         icon (gold coins / bar, the game's premium currency). */
+      .cal-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .cal-month { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text); text-transform: capitalize; text-align: center; }
+      .cal-nav {
+        width: 2.5rem; height: 2.5rem; min-height: 2.5rem; padding: 0; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; margin-top: 0.3rem; }
+      .cal-grid.cal-weekdays { margin-top: 0.95rem; }
+      .cal-weekday {
+        text-align: center; font-size: 0.7rem; font-weight: 700;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim);
+        padding: 0.2rem 0;
+      }
+      .cal-day {
+        position: relative; aspect-ratio: 1; min-width: 0;
+        display: flex; align-items: center; justify-content: center;
+        border: 1px solid var(--border); border-radius: 9px;
+        background: var(--surface-alt); color: var(--text);
+        font-family: inherit; font-size: 0.92rem; font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .cal-day.empty { background: transparent; border-color: transparent; }
+      .cal-day.today { border-color: var(--border-strong); box-shadow: inset 0 0 0 1px var(--border-strong); }
+      button.cal-day { cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+      .cal-day.has-event { border-color: rgba(227, 179, 65, 0.55); background: rgba(227, 179, 65, 0.09); }
+      .cal-day.has-event:hover { border-color: var(--gold); background: rgba(227, 179, 65, 0.16); }
+      .cal-day.selected {
+        background: linear-gradient(160deg, #f0cd72, var(--gold));
+        color: #14171a; border-color: transparent;
+        box-shadow: 0 0 18px rgba(227, 179, 65, 0.35);
+      }
+      .cal-dot {
+        position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%);
+        width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+        box-shadow: 0 0 6px rgba(227, 179, 65, 0.8);
+      }
+      .cal-day.selected .cal-dot { background: #14171a; box-shadow: none; }
+      .cal-detail { margin-top: 1rem; }
+      .cal-detail:empty { margin-top: 0; }
+      .cal-event-card {
+        border: 1px solid rgba(227, 179, 65, 0.45); border-radius: var(--radius);
+        padding: 1rem; background: rgba(227, 179, 65, 0.06);
+      }
+      .cal-event-head { display: flex; align-items: center; gap: 0.6rem; }
+      .cal-event-head h3 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+      .cal-gold-icon { flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(227, 179, 65, 0.55)); }
+      .cal-event-when { color: var(--gold); font-weight: 700; margin: 0.45rem 0 0; font-size: 0.95rem; }
+      .cal-event-desc { color: var(--dim); margin: 0.5rem 0 0; line-height: 1.55; font-size: 0.92rem; }
+      .cal-event-card .btn-accent { margin-top: 0.9rem; }
+      .cal-up-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+      .cal-up-item {
+        width: 100%; display: flex; align-items: center; gap: 0.9rem; text-align: left;
+        padding: 0.75rem 0.25rem; cursor: pointer; font-family: inherit;
+        background: transparent; border: none; border-top: 1px solid var(--border);
+        color: var(--text);
+      }
+      .cal-up-item:first-child { border-top: none; }
+      .cal-up-item:hover .cal-up-title { color: var(--gold); }
+      .cal-up-date {
+        flex-shrink: 0; width: 3.1rem; padding: 0.45rem 0 0.4rem;
+        border: 1px solid rgba(227, 179, 65, 0.5); border-radius: 9px;
+        background: rgba(227, 179, 65, 0.08);
+        display: flex; flex-direction: column; align-items: center; line-height: 1.15;
+      }
+      .cal-up-day { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+      .cal-up-mon { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+      .cal-up-info { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+      .cal-up-title { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; font-size: 0.98rem; transition: color 0.2s ease; }
+      .cal-up-when { color: var(--dim); font-size: 0.85rem; }
+      .cal-up-note { color: var(--dim); font-size: 0.9rem; line-height: 1.55; margin: 0.75rem 0 0; }
+      @media (prefers-reduced-motion: reduce) {
+        button.cal-day, .cal-up-title { transition: none; }
+      }
 
       /* Clan WN8 distribution chart */
       .dist-chart { display: flex; align-items: flex-end; gap: 5px; height: 170px; margin-top: 1rem; border-bottom: 1px solid var(--border); }
@@ -1108,6 +1223,9 @@
           <button type="button" class="lang-btn" id="lang-en" aria-pressed="false">EN</button>
         </div>
         <img class="clan-emblem hidden" id="clan-emblem" alt="Emblemat klanu [SZEPT]" width="36" height="36" />
+        <button type="button" class="header-cal" id="calendar-open" data-i18n-aria="calTitle" aria-label="Kalendarz wydarzeń klanu" title="Kalendarz">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        </button>
         <a class="header-discord" href="https://discord.gg/mkqaxkVkMn" target="_blank" rel="noopener" aria-label="Discord — dołącz do serwera klanu [SZEPT]" title="Discord">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
         </a>
@@ -1580,6 +1698,15 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch36Date">9 grudnia 2026, 07:16</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch36Text">Kalendarz wydarzeń klanu — otwiera go nowa ikonka w nagłówku strony.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch35Date">9 grudnia 2026, 07:01</h3>
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
@@ -1782,6 +1909,36 @@
       </div>
     </div>
 
+    <!-- Calendar overlay, opened from the calendar shortcut button in
+         the header — clan events calendar in the same modal style as
+         the changelog: month view (Monday first) with prev/next month
+         buttons, gold-marked event days, the selected event's details
+         under the grid and an "Upcoming events" list below. Events
+         live in CAL_EVENTS in the script (tournament first; clan
+         meetings and future tournaments get added there). -->
+    <div class="share-overlay hidden" id="calendar-overlay" role="dialog" aria-modal="true" aria-labelledby="calendar-title">
+      <div class="share-dialog calendar-dialog">
+        <h3 class="font-display" id="calendar-title" data-i18n="calTitle">Kalendarz wydarzeń klanu</h3>
+        <div class="cal-head">
+          <button type="button" class="btn-ghost cal-nav" id="cal-prev" data-i18n-aria="calPrev" aria-label="Poprzedni miesiąc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>
+          </button>
+          <h3 class="font-display cal-month" id="cal-month-label"></h3>
+          <button type="button" class="btn-ghost cal-nav" id="cal-next" data-i18n-aria="calNext" aria-label="Następny miesiąc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg>
+          </button>
+        </div>
+        <div class="cal-grid cal-weekdays" id="cal-weekdays" aria-hidden="true"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-detail" id="cal-detail"></div>
+        <h3 class="font-display cal-up-h" data-i18n="calUpcomingTitle">Najbliższe wydarzenia</h3>
+        <div id="cal-upcoming"></div>
+        <div class="share-actions">
+          <button type="button" class="btn-ghost" id="calendar-close" data-i18n="shareClose">Zamknij</button>
+        </div>
+      </div>
+    </div>
+
     <script>
       "use strict";
 
@@ -1879,6 +2036,16 @@
           wheelLoading: "Pobieram listę klanowiczów z API Wargaming…",
           wheelNoData: "Nie udało się pobrać listy klanowiczów — odśwież stronę i spróbuj ponownie.",
           wheelHistoryTitle: "Ostatnio wylosowani",
+          tabCalendar: "Kalendarz",
+          calTitle: "Kalendarz wydarzeń klanu",
+          calPrev: "Poprzedni miesiąc",
+          calNext: "Następny miesiąc",
+          calWeekdays: ["Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Niedz"],
+          calUpcomingTitle: "Najbliższe wydarzenia",
+          calNoUpcoming: "Brak nadchodzących wydarzeń — nowe terminy pojawią się tutaj, gdy tylko zostaną ustalone.",
+          calTourTitle: "Turniej 3v3",
+          calTourDesc: "Wewnętrzny turniej klanu [SZEPT] z nagrodami w złocie. Zapisy są otwarte — dodaj swój nick w zakładce Turniej 3v3, a drużyny zostaną wylosowane przed startem.",
+          calTourBtn: "Zapisz się na turniej",
           tabTournament: "Turniej 3v3",
           tabChangelog: "Zmiany",
           chCatAdded: "Dodaliśmy",
@@ -1952,6 +2119,8 @@
           ch34Text: "Usunięto zbędną informację o widżecie serwera Discord ze stopki.",
           ch35Date: "9 grudnia 2026, 07:01",
           ch35Text: "Koło fortuny jako podzakładka w zakładce Turniej 3v3 — koło losujące losowego klanowicza.",
+          ch36Date: "9 grudnia 2026, 07:16",
+          ch36Text: "Kalendarz wydarzeń klanu — otwiera go nowa ikonka w nagłówku strony.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -2153,6 +2322,16 @@
           wheelLoading: "Loading the clan member list from the Wargaming API…",
           wheelNoData: "Could not load the clan member list — refresh the page and try again.",
           wheelHistoryTitle: "Recently drawn",
+          tabCalendar: "Calendar",
+          calTitle: "Clan events calendar",
+          calPrev: "Previous month",
+          calNext: "Next month",
+          calWeekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          calUpcomingTitle: "Upcoming events",
+          calNoUpcoming: "No upcoming events — new dates will appear here as soon as they are set.",
+          calTourTitle: "3v3 Tournament",
+          calTourDesc: "Internal [SZEPT] clan tournament with gold prizes. Sign-ups are open — add your nickname in the 3v3 Tournament tab and the teams will be drawn before the start.",
+          calTourBtn: "Sign up for the tournament",
           tabTournament: "3v3 Tournament",
           tabChangelog: "Changelog",
           chCatAdded: "Added",
@@ -2226,6 +2405,8 @@
           ch34Text: "Removed the unnecessary note about the Discord server widget from the footer.",
           ch35Date: "9 December 2026, 07:01",
           ch35Text: "Wheel of Fortune as a sub-tab inside the 3v3 Tournament tab — a wheel that draws a random clan member.",
+          ch36Date: "9 December 2026, 07:16",
+          ch36Text: "Clan events calendar — opened from the new icon in the page header.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
@@ -3787,6 +3968,205 @@
       }
 
       // ------------------------------------------------------------------
+      // Calendar (Kalendarz): clan events on a month grid, shown in a
+      // modal opened from the calendar shortcut button in the header.
+      // While the displayed month contains an event, that header
+      // button pulses with a gold glow.
+      // Events are plain data — clan meetings, future tournaments etc.
+      // get added to CAL_EVENTS and everything (grid marks, details,
+      // upcoming list) follows. "gold: true" marks a prize event: gold
+      // highlight plus the WoT gold icon (gold coins / bar — the game's
+      // premium currency), so prizes are obvious at a glance.
+
+      var CAL_EVENTS = [
+        {
+          y: 2026, m: 11, d: 19, time: "18:00",
+          titleKey: "calTourTitle", descKey: "calTourDesc",
+          btnKey: "calTourBtn", tab: "tournament", gold: true
+        }
+      ];
+
+      // WoT gold icon: a gold bar on two gold coins, drawn as a small
+      // inline SVG in the style of the game's premium-currency icon.
+      var CAL_GOLD_ICON =
+        '<svg class="cal-gold-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<ellipse cx="8" cy="17.6" rx="5.4" ry="2.5" fill="#8a5f14"/>' +
+        '<ellipse cx="8" cy="16.4" rx="5.4" ry="2.5" fill="#c99327"/>' +
+        '<ellipse cx="8" cy="15.4" rx="5.4" ry="2.5" fill="#f0cd72"/>' +
+        '<ellipse cx="8" cy="15.4" rx="3.4" ry="1.4" fill="none" stroke="#b8860b" stroke-width="0.9"/>' +
+        '<ellipse cx="16.6" cy="18.6" rx="5" ry="2.3" fill="#8a5f14"/>' +
+        '<ellipse cx="16.6" cy="17.5" rx="5" ry="2.3" fill="#e3b341"/>' +
+        '<ellipse cx="16.6" cy="17.5" rx="3.1" ry="1.25" fill="none" stroke="#a8741a" stroke-width="0.9"/>' +
+        '<path d="M7.2 11.2 9.8 6.6a1.6 1.6 0 0 1 1.4-.8h4.1a1.6 1.6 0 0 1 1.4.8l2.6 4.6a1.4 1.4 0 0 1-1.2 2.1H8.4a1.4 1.4 0 0 1-1.2-2.1Z" fill="#e3b341"/>' +
+        '<path d="M9.7 11.1 11.6 7.7h3.3l1.9 3.4Z" fill="#f6dd8f"/>' +
+        '<path d="M8.4 13.3h9.7" stroke="#a8741a" stroke-width="0.9"/>' +
+        "</svg>";
+      var CAL_GOLD_ICON_SM =
+        CAL_GOLD_ICON.replace('width="24" height="24"', 'width="19" height="19"');
+
+      function calKey(y, m, d) {
+        return y + "-" + (m + 1 < 10 ? "0" : "") + (m + 1) + "-" + (d < 10 ? "0" : "") + d;
+      }
+      function calEventOn(key) {
+        for (var i = 0; i < CAL_EVENTS.length; i++) {
+          var ev = CAL_EVENTS[i];
+          if (calKey(ev.y, ev.m, ev.d) === key) return ev;
+        }
+        return null;
+      }
+      function calEventDate(ev) { return new Date(ev.y, ev.m, ev.d); }
+      function calWhenText(ev) {
+        var s = calEventDate(ev).toLocaleDateString(localeTag(), {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+        s = s.charAt(0).toUpperCase() + s.slice(1);
+        return s + " · " + ev.time;
+      }
+
+      var calNow = new Date();
+      var calViewY = calNow.getFullYear();
+      var calViewM = calNow.getMonth();
+      // The tournament day starts selected, so its details are visible
+      // as soon as the December view opens.
+      var calSelected = calKey(2026, 11, 19);
+
+      function renderCalDetail() {
+        var slot = $("cal-detail");
+        var ev = calSelected ? calEventOn(calSelected) : null;
+        if (!ev) { slot.innerHTML = ""; return; }
+        var desc = esc(t(ev.descKey)).split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>');
+        slot.innerHTML =
+          '<div class="cal-event-card">' +
+          '<div class="cal-event-head">' + (ev.gold ? CAL_GOLD_ICON : "") +
+          '<h3 class="font-display">' + esc(t(ev.titleKey)) + "</h3></div>" +
+          '<p class="cal-event-when">' + esc(calWhenText(ev)) + "</p>" +
+          '<p class="cal-event-desc">' + desc + "</p>" +
+          (ev.tab && ev.btnKey
+            ? '<button type="button" class="btn-accent" id="cal-event-goto">' + esc(t(ev.btnKey)) + "</button>"
+            : "") +
+          "</div>";
+        var go = $("cal-event-goto");
+        if (go) go.addEventListener("click", function () {
+          closeCalendar();
+          selectTab(ev.tab);
+        });
+      }
+
+      function renderCalUpcoming() {
+        var slot = $("cal-upcoming");
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var upcoming = CAL_EVENTS.filter(function (ev) {
+          return calEventDate(ev) >= today;
+        }).sort(function (a, b) { return calEventDate(a) - calEventDate(b); });
+        if (!upcoming.length) {
+          slot.innerHTML = '<p class="cal-up-note">' + esc(t("calNoUpcoming")) + "</p>";
+          return;
+        }
+        var html = '<ul class="cal-up-list">';
+        upcoming.forEach(function (ev, i) {
+          var d = calEventDate(ev);
+          var mon = d.toLocaleDateString(localeTag(), { month: "short" }).replace(".", "");
+          html +=
+            '<li><button type="button" class="cal-up-item" data-cal-up="' + i + '">' +
+            '<span class="cal-up-date"><span class="cal-up-day">' + ev.d + "</span>" +
+            '<span class="cal-up-mon">' + esc(mon) + "</span></span>" +
+            '<span class="cal-up-info"><span class="cal-up-title">' +
+            esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "") + "</span>" +
+            '<span class="cal-up-when">' + esc(calWhenText(ev)) + "</span></span>" +
+            "</button></li>";
+        });
+        html += "</ul>";
+        slot.innerHTML = html;
+        slot.querySelectorAll("[data-cal-up]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var ev = upcoming[Number(btn.getAttribute("data-cal-up"))];
+            if (!ev) return;
+            calViewY = ev.y; calViewM = ev.m;
+            calSelected = calKey(ev.y, ev.m, ev.d);
+            renderCalendar();
+          });
+        });
+      }
+
+      // The header shortcut glows while the month on display holds an
+      // event — December 2026 (the tournament) does, so it glows from
+      // the moment the page loads.
+      function updateCalGlow() {
+        var btn = $("calendar-open");
+        if (!btn) return;
+        var has = CAL_EVENTS.some(function (ev) {
+          return ev.y === calViewY && ev.m === calViewM;
+        });
+        btn.classList.toggle("has-event", has);
+      }
+
+      function renderCalendar() {
+        var label = $("cal-month-label");
+        if (!label) return;
+        updateCalGlow();
+        label.textContent = new Date(calViewY, calViewM, 1).toLocaleDateString(localeTag(), {
+          month: "long", year: "numeric"
+        });
+        var wd = t("calWeekdays");
+        var wdHtml = "";
+        (Array.isArray(wd) ? wd : []).forEach(function (name) {
+          wdHtml += '<span class="cal-weekday">' + esc(name) + "</span>";
+        });
+        $("cal-weekdays").innerHTML = wdHtml;
+
+        // Monday-first offset of the 1st, and the month's length.
+        var first = (new Date(calViewY, calViewM, 1).getDay() + 6) % 7;
+        var days = new Date(calViewY, calViewM + 1, 0).getDate();
+        var todayKey = calKey(calNow.getFullYear(), calNow.getMonth(), calNow.getDate());
+        var html = "";
+        for (var i = 0; i < first; i++) html += '<span class="cal-day empty"></span>';
+        for (var d = 1; d <= days; d++) {
+          var key = calKey(calViewY, calViewM, d);
+          var ev = calEventOn(key);
+          var cls = "cal-day" + (key === todayKey ? " today" : "");
+          if (ev) {
+            html +=
+              '<button type="button" class="' + cls + " has-event" +
+              (key === calSelected ? " selected" : "") + '" data-cal-day="' + key + '">' +
+              d + '<span class="cal-dot" aria-hidden="true"></span></button>';
+          } else {
+            html += '<span class="' + cls + '">' + d + "</span>";
+          }
+        }
+        var grid = $("cal-grid");
+        grid.innerHTML = html;
+        grid.querySelectorAll("[data-cal-day]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            calSelected = btn.getAttribute("data-cal-day");
+            renderCalendar();
+          });
+        });
+        renderCalDetail();
+        renderCalUpcoming();
+      }
+
+      $("cal-prev").addEventListener("click", function () {
+        calViewM--; if (calViewM < 0) { calViewM = 11; calViewY--; }
+        renderCalendar();
+      });
+      $("cal-next").addEventListener("click", function () {
+        calViewM++; if (calViewM > 11) { calViewM = 0; calViewY++; }
+        renderCalendar();
+      });
+
+      // Calendar modal: opened from the header shortcut button, closed
+      // like the changelog modal (button, backdrop click, Escape).
+      function openCalendar() { show($("calendar-overlay")); }
+      function closeCalendar() { hide($("calendar-overlay")); }
+      $("calendar-open").addEventListener("click", openCalendar);
+      $("calendar-close").addEventListener("click", closeCalendar);
+      $("calendar-overlay").addEventListener("click", function (e) {
+        if (e.target === $("calendar-overlay")) closeCalendar();
+      });
+      renderCalendar();
+
+      // ------------------------------------------------------------------
       // Tanks tab (per-tank stats of the last searched player)
 
       var lastPlayer = null;
@@ -4729,6 +5109,7 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !$("share-overlay").classList.contains("hidden")) closeShareCard();
         if (e.key === "Escape" && !$("changelog-overlay").classList.contains("hidden")) closeChangelog();
+        if (e.key === "Escape" && !$("calendar-overlay").classList.contains("hidden")) closeCalendar();
       });
 
       // ------------------------------------------------------------------
@@ -5239,6 +5620,7 @@
         if (simPlayer) { renderSimHead(); runSimulation(); }
         renderWheel();
         renderTournament();
+        renderCalendar();
         renderRecentChips();
         moveTabIndicator(currentTab, true);
       }
