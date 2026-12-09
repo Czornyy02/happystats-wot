@@ -425,9 +425,20 @@
         letter-spacing: 0.01em;
       }
       .changelog .ch-text { flex: 1; min-width: 0; color: var(--text); font-size: 0.94rem; line-height: 1.55; }
+      /* Category badge on every changelog entry */
+      .changelog .ch-cat {
+        flex: none; align-self: center;
+        font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em;
+        padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid;
+        white-space: nowrap; line-height: 1.4;
+      }
+      .changelog .ch-cat-added { color: #5fd068; background: rgba(95, 208, 104, 0.12); border-color: rgba(95, 208, 104, 0.45); }
+      .changelog .ch-cat-changed { color: #6cb6ff; background: rgba(88, 166, 255, 0.12); border-color: rgba(88, 166, 255, 0.45); }
+      .changelog .ch-cat-refreshed { color: #bc8cff; background: rgba(163, 113, 247, 0.13); border-color: rgba(163, 113, 247, 0.5); }
       @media (max-width: 639px) {
-        .changelog li { flex-direction: column; gap: 0.2rem; }
+        .changelog li { flex-direction: column; gap: 0.35rem; }
         .changelog .ch-date { flex: none; white-space: normal; }
+        .changelog .ch-cat { align-self: flex-start; }
       }
 
       /* Panel transitions: the old panel slips out, the new one slides in
@@ -1268,106 +1279,132 @@
           <ul class="changelog">
             <li>
               <span class="ch-date" data-i18n="ch1Date">9 grudnia 2026, 03:37</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch1Text">Turniej 3v3: odliczanie do 19 grudnia 18:00, zapisy na turniej, losowanie drużyn po 3, drabinka turniejowa.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch2Date">9 grudnia 2026, 02:23</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch2Text">Symulator WN8 „co jeśli”.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch3Date">9 grudnia 2026, 02:23</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch3Text">Klanowicz dnia nad podium TOP 10.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch4Date">9 grudnia 2026, 02:23</span>
+              <span class="ch-cat ch-cat-changed" data-i18n="chCatChanged">ZMIENIONE</span>
               <span class="ch-text" data-i18n="ch4Text">Zakładki w jednym równym rzędzie.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch5Date">9 grudnia 2026, 02:05</span>
+              <span class="ch-cat ch-cat-refreshed" data-i18n="chCatRefreshed">ODŚWIEŻONE</span>
               <span class="ch-text" data-i18n="ch5Text">Klanowicze: WN8 policzone dla wszystkich 100 członków klanu.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch6Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch6Text">Karta gracza do udostępniania („Udostępnij moje staty”).</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch7Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch7Text">Pasek WN8 do następnego koloru.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch8Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch8Text">Rozkład WN8 w klanie.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch9Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch9Text">Ostatnio sprawdzeni gracze.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch10Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch10Text">Przełącznik języka PL/EN.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch11Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch11Text">Podgląd linku strony (Open Graph).</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch12Date">9 grudnia 2026, 01:47</span>
+              <span class="ch-cat ch-cat-changed" data-i18n="chCatChanged">ZMIENIONE</span>
               <span class="ch-text" data-i18n="ch12Text">Polskie nazwy ról w Dowództwie.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch13Date">9 grudnia 2026, 01:09</span>
+              <span class="ch-cat ch-cat-changed" data-i18n="chCatChanged">ZMIENIONE</span>
               <span class="ch-text" data-i18n="ch13Text">Zdjęcie czołgów na pustyni jako przyciemnione tło strony.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch14Date">9 grudnia 2026, 00:38</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch14Text">Zakładka Dowództwo (dowódca i oficerowie klanu).</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch15Date">9 grudnia 2026, 00:31</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch15Text">Zakładka Aktywność (ostatnie bitwy klanowiczów).</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch16Date">9 grudnia 2026, 00:31</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch16Text">Zakładka Pojedynek (porównanie dwóch graczy).</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch17Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-cat ch-cat-changed" data-i18n="chCatChanged">ZMIENIONE</span>
               <span class="ch-text" data-i18n="ch17Text">Strona przeniesiona na nowy adres happystats-wot.pages.dev.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch18Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch18Text">Podium TOP 10 z koronkami dla trzech pierwszych miejsc.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch19Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch19Text">Filtr TOP 10 powyżej 2000 bitew.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch20Date">8 grudnia 2026, 23:55</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch20Text">Zakładka Statystyki klanu.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch21Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch21Text">Emblemat klanu w nagłówku strony.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch22Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-cat ch-cat-refreshed" data-i18n="chCatRefreshed">ODŚWIEŻONE</span>
               <span class="ch-text" data-i18n="ch22Text">Naprawa WN8 dla czołgów XI poziomu.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch23Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch23Text">Zakładka Czołgi.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch24Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch24Text">Zakładka Discord.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch25Date">8 grudnia 2026, wieczór</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch25Text">Zakładka Klanowicze.</span>
             </li>
             <li>
               <span class="ch-date" data-i18n="ch26Date">8 grudnia 2026, 19:30</span>
+              <span class="ch-cat ch-cat-added" data-i18n="chCatAdded">DODANE</span>
               <span class="ch-text" data-i18n="ch26Text">Pierwsza publiczna wersja strony: wyszukiwarka graczy, WN8, procent zwycięstw, bitwy i DPG, wykres WN8 po tierach, najczęściej grane czołgi, TOP 5 klanu.</span>
             </li>
           </ul>
@@ -1485,6 +1522,9 @@
           dayView: "Zobacz statystyki",
           tabTournament: "Turniej 3v3",
           tabChangelog: "Zmiany",
+          chCatAdded: "DODANE",
+          chCatChanged: "ZMIENIONE",
+          chCatRefreshed: "ODŚWIEŻONE",
           ch1Date: "9 grudnia 2026, 03:37",
           ch1Text: "Turniej 3v3: odliczanie do 19 grudnia 18:00, zapisy na turniej, losowanie drużyn po 3, drabinka turniejowa.",
           ch2Date: "9 grudnia 2026, 02:23",
@@ -1728,6 +1768,9 @@
           dayView: "View stats",
           tabTournament: "3v3 Tournament",
           tabChangelog: "Changelog",
+          chCatAdded: "ADDED",
+          chCatChanged: "CHANGED",
+          chCatRefreshed: "REFRESHED",
           ch1Date: "9 December 2026, 03:37",
           ch1Text: "3v3 Tournament: countdown to 19 December 6:00 PM, tournament sign-ups, drawing teams of 3, tournament bracket.",
           ch2Date: "9 December 2026, 02:23",
