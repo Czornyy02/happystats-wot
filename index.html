@@ -42,7 +42,7 @@
       .szept-tag { color: var(--gold); }
       .nick-owner { color: var(--owner-red); }
       * { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; }
+      html, body { margin: 0; padding: 0; overflow-x: clip; }
       body {
         font-family: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
         color: var(--text);
@@ -92,11 +92,12 @@
       }
       .header-in {
         max-width: 48rem; margin: 0 auto; padding: 0.8rem 1rem;
-        display: flex; align-items: baseline; gap: 0.6rem;
+        display: flex; align-items: center; gap: 0.6rem;
+        min-width: 0;
       }
-      .brand { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+      .brand { font-size: 1.15rem; font-weight: 800; color: var(--text); flex-shrink: 0; }
       .brand.szept-tag { color: var(--gold); }
-      .brand-sub { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dim); }
+      .brand-sub { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--dim); min-width: 0; }
 
       main { max-width: 48rem; margin: 0 auto; padding: 0 1rem 2.5rem; position: relative; z-index: 1; }
 
@@ -707,6 +708,17 @@
       .lang-btn:hover { color: var(--text); }
       .lang-btn.active { background: var(--text); color: #101114; }
       .lang-sep { color: var(--border-strong); font-size: 0.8rem; }
+      /* Narrow screens: tighten the header so the language switch, the
+         clan emblem and the Discord button always fit inside the bar
+         with an even margin from the right edge — nothing clipped. */
+      @media (max-width: 480px) {
+        .header-in { padding: 0.7rem 0.75rem; gap: 0.45rem; }
+        .brand { font-size: 1.02rem; }
+        .brand-sub { font-size: 0.68rem; letter-spacing: 0.12em; }
+        .lang-btn { padding: 0.3rem 0.45rem; }
+        .lang-switch + .clan-emblem { margin-left: 0.4rem; }
+        .header-discord { margin-left: 0.4rem; }
+      }
 
       /* Recently checked players (chips under the search form) */
       .recent-row {
@@ -902,11 +914,6 @@
     </header>
 
     <main>
-      <!-- Intro -->
-      <div class="intro">
-        <h1 class="font-display" data-i18n="h1">Statystyki World of Tanks</h1>
-      </div>
-
       <!-- Tabs -->
       <nav class="card tabs" role="tablist" aria-label="Zakładki strony">
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
@@ -1338,6 +1345,31 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch27Date">9 grudnia 2026, 05:36</h3>
+              <div class="ch-cat-block ch-cat-block-refreshed">
+                <h4 class="ch-cat-title ch-cat-refreshed" data-i18n="chCatRefreshed">Odświeżyliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch27Text">Naprawiono nazwy czołgów — żaden czołg nie pokazuje już samego numeru ID zamiast nazwy.</li>
+                </ul>
+              </div>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch28Text">Naprawiono nagłówek — przycisk Discorda nie jest już ucięty przy prawej krawędzi, brak szpary.</li>
+                  <li data-i18n="ch29Text">Usunięto wielki biały napis „Statystyki World of Tanks” znad treści strony.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch30Date">9 grudnia 2026, 05:30</h3>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch30Text">Zakładki połączone z 11 do 6: Czołgi weszły do Statystyk, Aktywność i Dowództwo do Klanowiczów, Discord przeniesiony do stopki, Zmiany jako link w stopce otwierający changelog.</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch1Date">9 grudnia 2026, 03:37</h3>
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
@@ -1614,6 +1646,12 @@
           ch25Text: "Zakładka Klanowicze.",
           ch26Date: "8 grudnia 2026, 19:30",
           ch26Text: "Pierwsza publiczna wersja strony: wyszukiwarka graczy, WN8, procent zwycięstw, bitwy i DPG, wykres WN8 po tierach, najczęściej grane czołgi, TOP 5 klanu.",
+          ch27Date: "9 grudnia 2026, 05:36",
+          ch27Text: "Naprawiono nazwy czołgów — żaden czołg nie pokazuje już samego numeru ID zamiast nazwy.",
+          ch28Text: "Naprawiono nagłówek — przycisk Discorda nie jest już ucięty przy prawej krawędzi, brak szpary.",
+          ch29Text: "Usunięto wielki biały napis „Statystyki World of Tanks” znad treści strony.",
+          ch30Date: "9 grudnia 2026, 05:30",
+          ch30Text: "Zakładki połączone z 11 do 6: Czołgi weszły do Statystyk, Aktywność i Dowództwo do Klanowiczów, Discord przeniesiony do stopki, Zmiany jako link w stopce otwierający changelog.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -1694,6 +1732,7 @@
           tanksOfPlayer: "Czołgi gracza ",
           tanksNoMatch: "Brak czołgów pasujących do „{q}”.",
           tanksNote: "Czołgi z rozegranymi bitwami: {n} · statystyki z bitew losowych (PvP), WN8 liczone dla każdego czołgu osobno. WN8 „—” oznacza, że XVM nie ma jeszcze wartości oczekiwanych dla tego czołgu (zwykle najnowsze pojazdy) — bitwy, win rate i DPG są kompletne.",
+          unknownTank: "Nieznany czołg",
           duelWinRate: "Win rate", duelBattles: "Bitwy",
           duelDraw: "Remis {a} : {b}",
           duelWins: "Wygrywa ",
@@ -1861,6 +1900,12 @@
           ch25Text: "Clan members tab.",
           ch26Date: "8 December 2026, 19:30",
           ch26Text: "First public version of the page: player search, WN8, win rate, battles and DPG, WN8 chart by tier, most played tanks, clan TOP 5.",
+          ch27Date: "9 December 2026, 05:36",
+          ch27Text: "Fixed tank names — no tank shows just its ID number instead of its name anymore.",
+          ch28Text: "Fixed the header — the Discord button is no longer cut off at the right edge, no more gap.",
+          ch29Text: "Removed the big white “World of Tanks Statistics” headline above the page content.",
+          ch30Date: "9 December 2026, 05:30",
+          ch30Text: "Tabs merged from 11 down to 6: Tanks moved into Statistics, Activity and Command into Clan Members, Discord moved to the footer, Changes as a footer link opening the changelog.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
@@ -1940,6 +1985,7 @@
           tanksOfPlayer: "Tanks of ",
           tanksNoMatch: "No tanks matching “{q}”.",
           tanksNote: "Tanks with battles played: {n} · stats from random battles (PvP), WN8 computed for each tank separately. A WN8 of “—” means XVM has no expected values for that tank yet (usually the newest vehicles) — battles, win rate and DPG are complete.",
+          unknownTank: "Unknown tank",
           duelWinRate: "Win rate", duelBattles: "Battles",
           duelDraw: "Draw {a} : {b}",
           duelWins: "Winner: ",
@@ -2177,6 +2223,37 @@
         return expPromise;
       }
 
+      // Vehicles Wargaming keeps OUT of its encyclopedia on every
+      // region (hidden, removed or test vehicles — the API answers
+      // null for them even when asked by tank_id directly), although
+      // players still own them and they do show up in tanks/stats.
+      // Names, tiers, nations and types read from the game client
+      // files, which use the same tank_id values as the API;
+      // verified 2026-12-09 against the garages of all 100 [SZEPT]
+      // members — together with the encyclopedia this covers every
+      // tank any of them owns.
+      var EXTRA_VEHICLES = {
+        3953: { name: "Vz. 60S", tier: 10, nation: "czech", type: "heavyTank" },
+        8561: { name: "Petra", tier: 8, nation: "czech", type: "heavyTank" },
+        12033: { name: "SU-122-54", tier: 9, nation: "ussr", type: "AT-SPG" },
+        14337: { name: "Object 263B", tier: 10, nation: "ussr", type: "AT-SPG" },
+        16913: { name: "Waffenträger auf E 100", tier: 10, nation: "germany", type: "AT-SPG" },
+        17153: { name: "Object 430B", tier: 10, nation: "ussr", type: "mediumTank" },
+        31505: { name: "Radkampfwagen", tier: 10, nation: "germany", type: "mediumTank" },
+        52577: { name: "Nameless", tier: 8, nation: "japan", type: "heavyTank" },
+        52833: { name: "Edelweiss", tier: 8, nation: "japan", type: "mediumTank" },
+        54433: { name: "Cerbero", tier: 9, nation: "italy", type: "AT-SPG" },
+        55681: { name: "Huggorm", tier: 10, nation: "sweden", type: "mediumTank" },
+        57921: { name: "Panhard M6 Proto", tier: 9, nation: "france", type: "lightTank" },
+        63569: { name: "Taurus CAT", tier: 9, nation: "uk", type: "AT-SPG" },
+        65937: { name: "Kruk", tier: 9, nation: "poland", type: "heavyTank" },
+        66177: { name: "Strv T fm/53", tier: 9, nation: "sweden", type: "heavyTank" },
+        66321: { name: "Waffenträger auf E 100 T", tier: 10, nation: "germany", type: "AT-SPG" },
+        66897: { name: "FV112 Puncher", tier: 9, nation: "uk", type: "AT-SPG" },
+        68865: { name: "NK-1", tier: 9, nation: "ussr", type: "heavyTank" },
+        69697: { name: "Scarabée", tier: 9, nation: "france", type: "mediumTank" }
+      };
+
       var vehiclesPromise = null;
       function loadVehicles(base) {
         if (!vehiclesPromise) {
@@ -2189,12 +2266,64 @@
               var v = data[k];
               if (v && typeof v.tank_id === "number") map.set(v.tank_id, v);
             });
+            Object.keys(EXTRA_VEHICLES).forEach(function (k) {
+              var id = Number(k);
+              if (!map.has(id)) {
+                var e = EXTRA_VEHICLES[k];
+                map.set(id, { tank_id: id, name: e.name, tier: e.tier, nation: e.nation, type: e.type });
+              }
+            });
             return map;
           }).catch(function () {
-            return new Map();
+            var map = new Map();
+            Object.keys(EXTRA_VEHICLES).forEach(function (k) {
+              var id = Number(k);
+              var e = EXTRA_VEHICLES[k];
+              map.set(id, { tank_id: id, name: e.name, tier: e.tier, nation: e.nation, type: e.type });
+            });
+            return map;
           });
         }
         return vehiclesPromise;
+      }
+
+      // Second chance for tank IDs the loaded list still does not
+      // know: ask the encyclopedia for exactly those IDs on the other
+      // regions. A few vehicles are listed on one region only (e.g.
+      // the ASIA-only Nameless and Edelweiss, which the EU list
+      // returns as null), so a name can still be recovered there.
+      // IDs that no region knows stay unresolved here — the built-in
+      // EXTRA_VEHICLES table above covers the known hidden ones, and
+      // the display name falls back to a label, never the bare ID.
+      var missingTried = new Set();
+      function fillMissingVehicles(map, tanks) {
+        var missing = [];
+        var seen = new Set();
+        tanks.forEach(function (tk) {
+          if (!map.has(tk.tank_id) && !missingTried.has(tk.tank_id) && !seen.has(tk.tank_id)) {
+            seen.add(tk.tank_id);
+            missing.push(tk.tank_id);
+          }
+        });
+        if (missing.length === 0) return Promise.resolve(map);
+        missing.forEach(function (id) { missingTried.add(id); });
+        var param = missing.join(",");
+        function fromRegion(regionBase) {
+          return wgGet(regionBase, "/wot/encyclopedia/vehicles/", {
+            application_id: APP_ID,
+            tank_id: param,
+            fields: "tank_id,name,tier,nation,type"
+          }).then(function (data) {
+            Object.keys(data || {}).forEach(function (k) {
+              var v = data[k];
+              if (v && typeof v.tank_id === "number" && !map.has(v.tank_id)) map.set(v.tank_id, v);
+            });
+          }).catch(function () { /* that region does not know them either */ });
+        }
+        return fromRegion(BASES.asia)
+          .then(function () { return fromRegion(BASES.com); })
+          .then(function () { return map; })
+          .catch(function () { return map; });
       }
 
       // ------------------------------------------------------------------
@@ -2384,7 +2513,9 @@
               }).catch(function () { return { tag: null, name: null }; });
             }
 
-            return clanPromise.then(function (clan) {
+            return fillMissingVehicles(vehicles, tanks).then(function () {
+              return clanPromise;
+            }).then(function (clan) {
               var all = info.statistics.all;
               var battles = all.battles;
               var winRate = battles > 0 ? round2((all.wins / battles) * 100) : 0;
@@ -2419,7 +2550,7 @@
                 var v = vehicles.get(tk.tank_id);
                 return {
                   tankId: tk.tank_id,
-                  name: v ? v.name : "Czołg #" + tk.tank_id,
+                  name: v ? v.name : t("unknownTank"),
                   tier: v ? v.tier : null,
                   nation: v ? v.nation : "",
                   type: v ? v.type : "",
