@@ -1328,7 +1328,6 @@
           <div id="discord-slot">
             <p class="top-note" data-i18n="discordLoading">Ładuję dane serwera Discord…</p>
           </div>
-          <p class="top-note" data-i18n="discordWidgetInfo">Lista online pochodzi z widżetu serwera Discord — jeśli nazwiska się nie pokazują, właściciel serwera musi włączyć widżet: Ustawienia serwera → Widżet → Włącz widżet serwera.</p>
         </section>
       </div>
         <p class="footer-links" style="margin-top:1.5rem">
@@ -1361,6 +1360,15 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch34Date">9 grudnia 2026, 06:16</h3>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch34Text">Usunięto zbędną informację o widżecie serwera Discord ze stopki.</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch33Date">9 grudnia 2026, 06:07</h3>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -1702,6 +1710,8 @@
           ch32Text: "Fioletowa poświata przy linku Zmiany w stopce.",
           ch33Date: "9 grudnia 2026, 06:07",
           ch33Text: "Sekcja Discord usunięta z dołu każdej zakładki — Discord jest teraz tylko raz, w stopce strony.",
+          ch34Date: "9 grudnia 2026, 06:16",
+          ch34Text: "Usunięto zbędną informację o widżecie serwera Discord ze stopki.",
           tourTitle: "Turniej 3v3",
           tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
           tourStartsIn: "Do startu turnieju pozostało:",
@@ -1809,9 +1819,6 @@
           discordMembersSuffix: "{n} członków serwera",
           discordNoOnline: "W tej chwili nikt nie jest online na serwerze.",
           discordPlaying: "gra w: ",
-          discordNote: "Lista z widżetu serwera Discord · odświeżana przyciskiem powyżej.",
-          discordNoWidget: "Liczba graczy online powyżej jest aktualna, ale nazwisk nie da się pobrać — serwer ma wyłączony widżet Discorda. Żeby lista online pojawiała się tutaj z nazwiskami, właściciel serwera musi włączyć: Ustawienia serwera → Widżet → Włącz widżet serwera.",
-          discordWidgetInfo: "Lista online pochodzi z widżetu serwera Discord — jeśli nazwiska się nie pokazują, właściciel serwera musi włączyć widżet: Ustawienia serwera → Widżet → Włącz widżet serwera.",
           discordErr: "Nie udało się pobrać danych z Discorda. Sprawdź połączenie i spróbuj ponownie.",
           discordNamePrefix: "Discord klanu ",
           statusOnline: "Dostępny", statusIdle: "Zaraz wracam",
@@ -1965,6 +1972,8 @@
           ch32Text: "Purple glow on the Changes link in the footer.",
           ch33Date: "9 December 2026, 06:07",
           ch33Text: "Removed the Discord section from the bottom of every tab — Discord now appears only once, in the page footer.",
+          ch34Date: "9 December 2026, 06:16",
+          ch34Text: "Removed the unnecessary note about the Discord server widget from the footer.",
           tourTitle: "3v3 Tournament",
           tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
           tourStartsIn: "Time until the tournament starts:",
@@ -2069,9 +2078,6 @@
           discordMembersSuffix: "{n} server members",
           discordNoOnline: "Nobody is online on the server right now.",
           discordPlaying: "playing: ",
-          discordNote: "List from the Discord server widget · refreshed with the button above.",
-          discordNoWidget: "The online player count above is up to date, but names cannot be fetched — the server has the Discord widget disabled. For the online list to appear here with names, the server owner must enable: Server Settings → Widget → Enable server widget.",
-          discordWidgetInfo: "The online list comes from the Discord server widget — if names do not show up, the server owner must enable the widget: Server Settings → Widget → Enable server widget.",
           discordErr: "Could not fetch data from Discord. Check your connection and try again.",
           discordNamePrefix: "Discord · ",
           statusOnline: "Online", statusIdle: "Idle",
@@ -3625,13 +3631,12 @@
             "</div>";
         });
         html += "</div>";
-        html += '<p class="top-note">' + esc(t("discordNote")) + '</p>';
         discordSlot.innerHTML = html;
       }
 
       function renderDiscordNoWidget() {
         discordSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
-          esc(t("discordNoWidget")) + "</p>";
+          esc(t("discordNoOnline")) + "</p>";
       }
 
       function loadDiscord() {
