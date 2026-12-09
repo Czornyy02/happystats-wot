@@ -347,13 +347,19 @@
       .sh-wr { margin-top: 0.55rem; font-size: 2.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
       .sh-sub { margin-top: 0.5rem; font-size: 0.85rem; color: var(--dim); }
 
-      /* Tabs */
+      /* Tabs: all nine in ONE row of equal widths — no wrapping to a
+         second row and no empty slot at the end. On narrow screens the
+         row keeps its single line and scrolls sideways instead (each
+         button has a minimum width, so the row overflows the card and
+         the card scrolls horizontally; the scrollbar itself is hidden). */
       .tabs {
         position: relative;
-        display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem;
+        display: flex; gap: 0.35rem;
         padding: 0.4rem; margin-top: 1.5rem;
+        overflow-x: auto; overflow-y: hidden;
+        scrollbar-width: none; -ms-overflow-style: none;
       }
-      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(8, 1fr); } }
+      .tabs::-webkit-scrollbar { display: none; }
       /* Sliding pill behind the active tab button */
       .tab-indicator {
         position: absolute; left: 0; top: 0; z-index: 0;
@@ -367,23 +373,29 @@
       .tab-indicator.no-trans { transition: none; }
       .tab-btn {
         position: relative; z-index: 1;
-        min-height: 2.7rem; padding: 0.5rem 0.4rem; cursor: pointer;
+        flex: 1 0 0; min-width: 8.25rem;
+        white-space: nowrap;
+        min-height: 2.7rem; padding: 0.5rem 0.25rem; cursor: pointer;
         border: 1px solid transparent; border-radius: 8px;
         background: transparent; color: var(--dim);
         font-family: inherit;
-        font-size: 0.95rem; font-weight: 700;
+        font-size: 0.8rem; font-weight: 700; line-height: 1.25;
         transition: color 0.25s ease, transform 0.12s ease;
       }
       .tab-btn:hover { color: var(--text); }
       .tab-btn:active { transform: scale(0.96); }
       .tab-btn.active { background: transparent; color: #101114; }
       .tab-btn.active:hover { color: #101114; }
-      /* With 8 tabs the one-word labels ("Dowództwo") no longer fit the
-         desktop columns at the base size — tighten type and padding so
-         every label stays fully visible. This rule must come after the
+      /* With 9 tabs in one row the labels no longer fit the desktop
+         columns at the base size — tighten type and padding so every
+         label stays fully visible. This rule must come after the
          base .tab-btn rule above, or the base font-size wins. */
       @media (min-width: 640px) {
-        .tab-btn { font-size: 0.82rem; padding-left: 0.1rem; padding-right: 0.1rem; }
+        .tab-btn {
+          font-size: 0.72rem; min-width: 4.6rem;
+          padding-left: 0.05rem; padding-right: 0.05rem;
+          white-space: normal;
+        }
       }
 
       /* Panel transitions: the old panel slips out, the new one slides in
@@ -508,6 +520,50 @@
       .duel-val.win { background: var(--surface-alt); font-weight: 800; box-shadow: inset 0 0 0 1px var(--border-strong); }
       .duel-check { color: var(--gold); vertical-align: -0.12em; }
       .duel-verdict { margin: 1rem 0 0; text-align: center; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+
+      /* Simulator (Symulator WN8): per-battle average inputs + result */
+      .sim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 1rem; }
+      @media (min-width: 640px) { .sim-grid { grid-template-columns: repeat(3, 1fr); } }
+      .sim-field label {
+        display: block; margin-bottom: 0.3rem;
+        font-size: 0.7rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim);
+      }
+      .sim-field input {
+        width: 100%; min-height: 2.7rem;
+        border: 1px solid var(--border); border-radius: 8px;
+        background: #0c0d10; color: var(--text);
+        padding: 0 0.8rem; font-size: 1rem; font-family: inherit;
+      }
+      .sim-field input:focus { outline: none; border-color: #4a5058; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07); }
+      .sim-head-nick { margin-top: 1.25rem; font-size: 1.35rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+      .sim-result { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); text-align: center; }
+      .sim-wn8 { margin-top: 0.35rem; font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+      .sim-result-meta { margin-top: 0.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.9rem; }
+      .sim-diff { font-size: 1.05rem; font-weight: 800; }
+      .sim-after { margin-top: 0.6rem; font-size: 0.9rem; color: var(--dim); }
+      .sim-result .wn8-progress { margin-left: 0; margin-right: 0; text-align: left; }
+
+      /* Clan member of the day (Klanowicz dnia): gold-framed highlight
+         card on the Statystyki tab, above the TOP 10 podium */
+      .day-card {
+        border: 1px solid rgba(227, 179, 65, 0.55);
+        box-shadow: 0 0 26px rgba(227, 179, 65, 0.1);
+      }
+      .day-badge {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        background: var(--gold); color: #14171a;
+        border-radius: 999px; padding: 0.32rem 0.85rem;
+        font-size: 0.78rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.1em;
+      }
+      .day-body {
+        display: flex; flex-wrap: wrap; align-items: center;
+        gap: 0.6rem 1.1rem; margin-top: 1rem;
+      }
+      .day-nick { font-size: 1.55rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+      .day-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.95rem; color: var(--dim); }
+      .day-view-btn { margin-left: auto; }
 
       /* Command (Dowództwo): the clan commander highlighted on top,
          officers grouped by their role from clans/info below */
@@ -680,6 +736,7 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold" data-i18n="tabStronghold">Statystyki klanu</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="activity" data-i18n="tabActivity">Aktywność</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="discord">Discord</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command" data-i18n="tabCommand">Dowództwo</button>
       </nav>
@@ -750,6 +807,19 @@
           <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label">DPG</div></div>
         </div>
       </div>
+
+      <!-- Clan member of the day -->
+      <section class="card panel day-card" id="day-card" style="margin-top:2rem">
+        <span class="day-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.36 6.95.72-5.17 4.73 1.42 6.83L12 17.77l-6.15 3.37 1.42-6.83L2.1 9.58l6.95-.72z"/></svg>
+          <span data-i18n="dayTitle">Klanowicz dnia</span>
+        </span>
+        <div class="top-status" id="day-status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="day-status-text">Pobieram ranking klanu z API Wargaming…</span>
+        </div>
+        <div id="day-slot"></div>
+      </section>
 
       <!-- Clan TOP 10 -->
       <p class="error hidden" id="top-error" role="alert" style="margin-top:2rem"></p>
@@ -893,6 +963,72 @@
         </section>
       </div>
 
+      <!-- WN8 simulator tab -->
+      <div id="tab-simulator" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display" data-i18n="simTitle">Symulator WN8 „co jeśli”</h2>
+          <p class="top-note" style="margin-top:0.75rem" data-i18n="simNote">
+            Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie
+            na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po
+            tych bitwach.
+          </p>
+          <form class="duel-form" id="sim-form" novalidate>
+            <input
+              type="text"
+              id="sim-nick"
+              aria-label="Nick gracza do symulacji"
+              data-i18n-aria="simNickAria"
+              data-i18n-ph="simNickPh"
+              placeholder="Nick gracza…"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn-accent" id="sim-btn" data-i18n="simBtn">Wczytaj gracza</button>
+          </form>
+          <p class="error hidden" id="sim-error" role="alert"></p>
+          <p class="loading-note hidden" id="sim-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-i18n="simLoading">Pobieram statystyki gracza z API Wargaming…</span>
+          </p>
+          <div id="sim-body" class="hidden">
+            <div id="sim-head"></div>
+            <div class="sort-row" role="group" aria-label="Presety symulatora">
+              <span class="sort-label" data-i18n="simPresetsLabel">Presety:</span>
+              <button type="button" class="sort-btn" id="sim-preset-same" data-i18n="simPresetSame">Gram jak teraz</button>
+              <button type="button" class="sort-btn" id="sim-preset-better" data-i18n="simPresetBetter">Gram lepiej</button>
+            </div>
+            <div class="sim-grid">
+              <div class="sim-field">
+                <label for="sim-in-battles" data-i18n="simBattles">Planowane bitwy</label>
+                <input type="number" id="sim-in-battles" min="0" max="100000" step="1" inputmode="numeric" value="100" />
+              </div>
+              <div class="sim-field">
+                <label for="sim-in-dmg" data-i18n="simDmg">Śr. obrażenia / bitwę</label>
+                <input type="number" id="sim-in-dmg" min="0" step="1" inputmode="numeric" />
+              </div>
+              <div class="sim-field">
+                <label for="sim-in-frags" data-i18n="simFrags">Śr. fragi / bitwę</label>
+                <input type="number" id="sim-in-frags" min="0" step="0.01" inputmode="decimal" />
+              </div>
+              <div class="sim-field">
+                <label for="sim-in-spots" data-i18n="simSpots">Śr. spoty / bitwę</label>
+                <input type="number" id="sim-in-spots" min="0" step="0.01" inputmode="decimal" />
+              </div>
+              <div class="sim-field">
+                <label for="sim-in-def" data-i18n="simDef">Śr. obrona / bitwę</label>
+                <input type="number" id="sim-in-def" min="0" step="0.01" inputmode="decimal" />
+              </div>
+              <div class="sim-field">
+                <label for="sim-in-wr" data-i18n="simWr">Win rate (%)</label>
+                <input type="number" id="sim-in-wr" min="0" max="100" step="0.1" inputmode="decimal" />
+              </div>
+            </div>
+            <div id="sim-slot"></div>
+          </div>
+        </section>
+      </div>
+
       <!-- Discord tab -->
       <div id="tab-discord" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
@@ -1027,6 +1163,27 @@
           shareTitle: "Karta gracza",
           shareDownload: "Pobierz obrazek", shareNative: "Udostępnij", shareClose: "Zamknij",
           shareBtn: "Udostępnij moje staty",
+          tabSimulator: "Symulator",
+          simTitle: "Symulator WN8 „co jeśli”",
+          simNote: "Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po tych bitwach (wartości oczekiwane przyszłych bitew liczone z obecnej średniej oczekiwanej gracza).",
+          simNickAria: "Nick gracza do symulacji", simNickPh: "Nick gracza…",
+          simBtn: "Wczytaj gracza",
+          simLoading: "Pobieram statystyki gracza z API Wargaming…",
+          simPresetsLabel: "Presety:",
+          simPresetSame: "Gram jak teraz",
+          simPresetBetter: "Gram lepiej",
+          simBattles: "Planowane bitwy",
+          simDmg: "Śr. obrażenia / bitwę",
+          simFrags: "Śr. fragi / bitwę",
+          simSpots: "Śr. spoty / bitwę",
+          simDef: "Śr. obrona / bitwę",
+          simWr: "Win rate (%)",
+          simNewWn8: "WN8 po tych bitwach",
+          simVsCurrent: "względem obecnego WN8",
+          simAfter: "Po symulacji: {b} bitew · win rate {wr}",
+          simNoData: "Ten gracz nie ma jeszcze bitew z policzonym WN8 — nie da się wykonać symulacji.",
+          dayTitle: "Klanowicz dnia",
+          dayView: "Zobacz statystyki",
           // dynamic strings
           clanStatusLoading: "Pobieram ranking klanu z API Wargaming…",
           shStatusLoading: "Pobieram statystyki twierdzy z API Wargaming…",
@@ -1159,6 +1316,27 @@
           shareTitle: "Player card",
           shareDownload: "Download image", shareNative: "Share", shareClose: "Close",
           shareBtn: "Share my stats",
+          tabSimulator: "Simulator",
+          simTitle: "WN8 “what if” simulator",
+          simNote: "Load a player, type how many battles they plan to play and the per-battle averages they expect — the page computes what their WN8 will be after those battles (the expected values of the future battles use the player's current average expected value).",
+          simNickAria: "Nickname of the player to simulate", simNickPh: "Player nickname…",
+          simBtn: "Load player",
+          simLoading: "Fetching the player's stats from the Wargaming API…",
+          simPresetsLabel: "Presets:",
+          simPresetSame: "Playing like now",
+          simPresetBetter: "Playing better",
+          simBattles: "Planned battles",
+          simDmg: "Avg. damage / battle",
+          simFrags: "Avg. frags / battle",
+          simSpots: "Avg. spots / battle",
+          simDef: "Avg. defence / battle",
+          simWr: "Win rate (%)",
+          simNewWn8: "WN8 after those battles",
+          simVsCurrent: "vs current WN8",
+          simAfter: "After the simulation: {b} battles · win rate {wr}",
+          simNoData: "This player has no battles with a computed WN8 yet — the simulation cannot be run.",
+          dayTitle: "Clan member of the day",
+          dayView: "View stats",
           clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
           shStatusLoading: "Fetching Stronghold stats from the Wargaming API…",
           clanProgressMembers: "Fetching stats of {n} clan players…",
@@ -1461,31 +1639,43 @@
       // ------------------------------------------------------------------
       // WN8 (standard formula, same as the previous version)
 
-      function computeWn8(tanks, exp) {
-        var battles = 0, dmg = 0, frags = 0, spot = 0, def = 0, wins = 0;
-        var eDmg = 0, eFrag = 0, eSpot = 0, eDef = 0, eWin = 0;
+      // Raw totals behind a WN8: the player's actual sums (battles,
+      // damage, frags, spots, defence points, wins) and the matching
+      // expected sums (XVM expected value × battles, per tank). The
+      // WN8 simulator reuses these sums to project a player's WN8
+      // after extra battles.
+      function sumStats(tanks, exp) {
+        var s = {
+          battles: 0, dmg: 0, frags: 0, spot: 0, def: 0, wins: 0,
+          eDmg: 0, eFrag: 0, eSpot: 0, eDef: 0, eWin: 0
+        };
         tanks.forEach(function (tk) {
           var e = exp.get(tk.tank_id);
           var b = (tk.all && tk.all.battles) || 0;
           if (!e || b <= 0) return;
-          battles += b;
-          dmg += tk.all.damage_dealt;
-          frags += tk.all.frags;
-          spot += tk.all.spotted;
-          def += tk.all.dropped_capture_points;
-          wins += tk.all.wins;
-          eDmg += b * e.expDamage;
-          eFrag += b * e.expFrag;
-          eSpot += b * e.expSpot;
-          eDef += b * e.expDef;
-          eWin += b * e.expWinRate;
+          s.battles += b;
+          s.dmg += tk.all.damage_dealt;
+          s.frags += tk.all.frags;
+          s.spot += tk.all.spotted;
+          s.def += tk.all.dropped_capture_points;
+          s.wins += tk.all.wins;
+          s.eDmg += b * e.expDamage;
+          s.eFrag += b * e.expFrag;
+          s.eSpot += b * e.expSpot;
+          s.eDef += b * e.expDef;
+          s.eWin += b * e.expWinRate;
         });
-        if (battles === 0) return null;
-        var rDamage = dmg / eDmg;
-        var rFrag = frags / eFrag;
-        var rSpot = spot / eSpot;
-        var rDef = def / eDef;
-        var rWin = ((wins / battles) * 100) / (eWin / battles);
+        return s;
+      }
+
+      function wn8FromSums(s) {
+        if (!s || s.battles === 0) return null;
+        var battles = s.battles;
+        var rDamage = s.dmg / s.eDmg;
+        var rFrag = s.frags / s.eFrag;
+        var rSpot = s.spot / s.eSpot;
+        var rDef = s.def / s.eDef;
+        var rWin = ((s.wins / battles) * 100) / (s.eWin / battles);
         var rDamageC = Math.max(0, (rDamage - 0.22) / (1 - 0.22));
         var rWinC = Math.max(0, (rWin - 0.71) / (1 - 0.71));
         var rFragC = Math.max(0, Math.min(rDamageC + 0.2, (rFrag - 0.12) / (1 - 0.12)));
@@ -1498,6 +1688,10 @@
           75 * rDefC * rFragC +
           145 * Math.min(1.8, rWinC);
         return Math.round(wn8);
+      }
+
+      function computeWn8(tanks, exp) {
+        return wn8FromSums(sumStats(tanks, exp));
       }
 
       var round2 = function (n) { return Math.round(n * 100) / 100; };
@@ -1858,6 +2052,8 @@
         actStatusText.textContent = text;
         cmdStatusText.textContent = text;
         if (distStatusText) distStatusText.textContent = text;
+        var dayText = $("day-status-text");
+        if (dayText) dayText.textContent = text;
       }
 
       // Clan emblem from clans/info, shown in the header's top-right corner.
@@ -2068,6 +2264,51 @@
         cmdSlot.innerHTML = html;
       }
 
+      // ------------------------------------------------------------------
+      // Clan member of the day (Klanowicz dnia): one clan member picked
+      // deterministically from the calendar date — an FNV-1a hash of
+      // "YYYY-M-D" seeds the pick, so every visitor sees the same member
+      // all day and the pick changes at midnight. The pool is the clan
+      // members with battles and a computed WN8 (data.allPlayers).
+
+      function renderMemberOfDay(data) {
+        var card = $("day-card");
+        var status = $("day-status");
+        var slot = $("day-slot");
+        if (!card || !slot) return;
+        if (status) hide(status);
+        var pool = (data && data.allPlayers ? data.allPlayers : []).filter(function (p) {
+          return p.battles > 0 && p.wn8 != null;
+        });
+        if (pool.length === 0) { hide(card); return; }
+        show(card);
+        var now = new Date();
+        var key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+        var h = 2166136261;
+        for (var i = 0; i < key.length; i++) {
+          h ^= key.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        var p = pool[(h >>> 0) % pool.length];
+        slot.innerHTML = '<div class="day-body">' +
+          '<span class="day-nick font-display">' + nickHtml(p.nickname) + "</span>" +
+          wn8Chip(p.wn8) +
+          '<span class="day-stats"><span>WR ' + wrHtml(p.winRate) + "</span>" +
+          "<span>" + fmtInt(p.battles) + " " + esc(t("battlesWord")) + "</span>" +
+          "<span>" + fmtInt(p.dpg) + " DPG</span></span>" +
+          '<button type="button" class="btn-ghost day-view-btn" id="day-view-btn">' +
+          esc(t("dayView")) + "</button></div>";
+        var btn = $("day-view-btn");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            selectTab("player");
+            nickInput.value = p.nickname;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (searchForm.requestSubmit) searchForm.requestSubmit();
+          });
+        }
+      }
+
       function renderTop(data) {
         if (!data || data.players.length === 0) {
           topSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("topEmpty")) + '</p>';
@@ -2122,7 +2363,7 @@
 
       function loadClanTop(force) {
         if (topLoading) return;
-        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); renderDistribution(topCache.data); return; }
+        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); renderDistribution(topCache.data); renderMemberOfDay(topCache.data); return; }
         topLoading = true;
         hide(topError);
         hide(clanError);
@@ -2133,6 +2374,12 @@
         clanSlot.innerHTML = "";
         actSlot.innerHTML = "";
         cmdSlot.innerHTML = "";
+        var daySlotEl = $("day-slot");
+        if (daySlotEl) daySlotEl.innerHTML = "";
+        var dayStatusEl = $("day-status");
+        if (dayStatusEl) show(dayStatusEl);
+        var dayCardEl = $("day-card");
+        if (dayCardEl) show(dayCardEl);
         hide(clanFilter);
         if (distSlot) distSlot.innerHTML = "";
         if (distStatus) show(distStatus);
@@ -2178,6 +2425,7 @@
             renderActivity(empty);
             renderCommand(empty);
             renderDistribution(empty);
+            renderMemberOfDay(empty);
             return null;
           }
           setClanProgress(tf("clanProgressMembers", { n: clan.members.length }));
@@ -2258,6 +2506,7 @@
                 renderActivity(data);
                 renderCommand(data);
                 renderDistribution(data);
+                renderMemberOfDay(data);
               });
             });
           });
@@ -2266,6 +2515,7 @@
           hide(clanStatus);
           hide(actStatus);
           hide(cmdStatus);
+          renderMemberOfDay(null);
           if (distStatus) hide(distStatus);
           if (distSlot) distSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' + esc(t("distWaiting")) + "</p>";
           var msg = tf("errTopLoad", { msg: err && err.message ? err.message : t("errGeneric") });
@@ -2419,6 +2669,7 @@
         stronghold: $("tab-stronghold"),
         activity: $("tab-activity"),
         duel: $("tab-duel"),
+        simulator: $("tab-simulator"),
         discord: $("tab-discord"),
         command: $("tab-command")
       };
@@ -2427,7 +2678,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "activity", "duel", "discord", "command"];
+      var TAB_ORDER = ["player", "tanks", "clan", "stronghold", "activity", "duel", "simulator", "discord", "command"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -2460,12 +2711,26 @@
 
       function selectTab(name) {
         if (!TAB_PANELS[name]) return;
+        var activeBtn = null;
         tabBtns.forEach(function (b) {
           var on = b.getAttribute("data-tab") === name;
           b.classList.toggle("active", on);
           b.setAttribute("aria-selected", on ? "true" : "false");
+          if (on) activeBtn = b;
         });
         moveTabIndicator(name, false);
+        // On narrow screens the tab row scrolls sideways — bring the
+        // newly active button into view inside the row.
+        if (activeBtn && tabIndicator && tabIndicator.parentElement) {
+          var nav = tabIndicator.parentElement;
+          var target = activeBtn.offsetLeft - (nav.clientWidth - activeBtn.offsetWidth) / 2;
+          if (target < 0) target = 0;
+          try {
+            nav.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
+          } catch (e) {
+            nav.scrollLeft = target;
+          }
+        }
         if (name === "discord") loadDiscord();
         if (name === "stronghold") loadStronghold(false);
         if (name === currentTab) return;
@@ -2779,6 +3044,197 @@
       });
 
       // ------------------------------------------------------------------
+      // WN8 simulator (Symulator): load a player, then project their
+      // WN8 after N extra battles at assumed per-battle averages. The
+      // projection adds the simulated battles to the player's actual
+      // sums AND to the expected sums — future battles are expected at
+      // the player's current average expected value per battle — and
+      // runs the very same WN8 formula (wn8FromSums) the page uses
+      // everywhere else.
+
+      var simForm = $("sim-form");
+      var simInput = $("sim-nick");
+      var simBtn = $("sim-btn");
+      var simError = $("sim-error");
+      var simLoading = $("sim-loading");
+      var simBody = $("sim-body");
+      var simHead = $("sim-head");
+      var simSlot = $("sim-slot");
+      var simPlayer = null; // { nickname, sums, wn8 }
+      var simBusy = false;
+
+      var SIM_INPUT_IDS = ["sim-in-battles", "sim-in-dmg", "sim-in-frags", "sim-in-spots", "sim-in-def", "sim-in-wr"];
+      function simNum(id) {
+        var el = $(id);
+        if (!el) return 0;
+        var v = parseFloat(String(el.value).replace(",", "."));
+        return isNaN(v) || v < 0 ? 0 : v;
+      }
+      function simSet(id, v) {
+        var el = $(id);
+        if (el) el.value = String(v);
+      }
+
+      function fetchSimPlayer(nickname) {
+        var base = currentBase();
+        var region = regionSelect.value;
+        var found;
+        return wgGet(base, "/wot/account/list/", {
+          application_id: APP_ID, search: nickname, type: "exact", limit: "1"
+        }).then(function (exact) {
+          found = exact[0];
+          if (found) return null;
+          return wgGet(base, "/wot/account/list/", {
+            application_id: APP_ID, search: nickname, type: "startswith", limit: "5"
+          }).then(function (partial) {
+            found = partial.find(function (p) {
+              return p.nickname.toLowerCase() === nickname.toLowerCase();
+            });
+          });
+        }).then(function () {
+          if (!found) {
+            throw new Error(tf("errNotFound", { nick: nickname, region: REGION_LABELS[region] }));
+          }
+          var accountId = String(found.account_id);
+          return Promise.all([
+            wgGet(base, "/wot/account/info/", { application_id: APP_ID, account_id: accountId }),
+            wgGet(base, "/wot/tanks/stats/", { application_id: APP_ID, account_id: accountId }),
+            loadExpected()
+          ]).then(function (res) {
+            var info = res[0][accountId];
+            if (!info) throw new Error(t("errNoAccountData"));
+            var tanks = (res[1][accountId] || []).filter(function (tk) {
+              return ((tk.all && tk.all.battles) || 0) > 0;
+            });
+            var sums = sumStats(tanks, res[2]);
+            if (sums.battles === 0) throw new Error(t("simNoData"));
+            return { nickname: info.nickname, sums: sums, wn8: wn8FromSums(sums) };
+          });
+        });
+      }
+
+      function simAverages() {
+        var s = simPlayer.sums;
+        return {
+          dmg: s.dmg / s.battles,
+          frags: s.frags / s.battles,
+          spot: s.spot / s.battles,
+          def: s.def / s.battles,
+          wr: (s.wins / s.battles) * 100
+        };
+      }
+
+      function fillSimPreset(better) {
+        if (!simPlayer) return;
+        var a = simAverages();
+        var k = better ? 1.15 : 1;
+        simSet("sim-in-dmg", Math.round(a.dmg * k));
+        simSet("sim-in-frags", round2(a.frags * k));
+        simSet("sim-in-spots", round2(a.spot * k));
+        simSet("sim-in-def", round2(a.def * k));
+        simSet("sim-in-wr", Math.round(Math.min(80, a.wr + (better ? 3 : 0)) * 10) / 10);
+        runSimulation();
+      }
+
+      function renderSimHead() {
+        if (!simPlayer) return;
+        var s = simPlayer.sums;
+        var tier = wn8Tier(simPlayer.wn8);
+        var wr = round2((s.wins / s.battles) * 100);
+        var dpg = Math.round(s.dmg / s.battles);
+        simHead.innerHTML =
+          '<div class="sim-head-nick font-display">' + nickHtml(simPlayer.nickname) + "</div>" +
+          '<div class="wn8-row" style="margin-top:0.9rem"><div>' +
+          '<div class="font-display wn8-big" style="font-size:2.6rem;color:' + tier.bg + '">' +
+          (simPlayer.wn8 == null ? "—" : fmtInt(simPlayer.wn8)) + "</div>" +
+          '<span class="wn8-badge" style="background-color:' + tier.bg + ";color:" + tier.fg + '">WN8 · ' +
+          esc(tier.label.toUpperCase()) + "</span></div>" +
+          '<p class="fetched-note">' + fmtInt(s.battles) + " " + esc(t("battlesWord")) +
+          " · WR " + fmtPct(wr) + " · " + fmtInt(dpg) + " DPG</p></div>";
+      }
+
+      function runSimulation() {
+        if (!simPlayer) return;
+        var s = simPlayer.sums;
+        var n = Math.min(100000, Math.round(simNum("sim-in-battles")));
+        var wrIn = Math.min(100, simNum("sim-in-wr"));
+        var ns = {
+          battles: s.battles + n,
+          dmg: s.dmg + n * simNum("sim-in-dmg"),
+          frags: s.frags + n * simNum("sim-in-frags"),
+          spot: s.spot + n * simNum("sim-in-spots"),
+          def: s.def + n * simNum("sim-in-def"),
+          wins: s.wins + n * (wrIn / 100),
+          eDmg: s.eDmg + n * (s.eDmg / s.battles),
+          eFrag: s.eFrag + n * (s.eFrag / s.battles),
+          eSpot: s.eSpot + n * (s.eSpot / s.battles),
+          eDef: s.eDef + n * (s.eDef / s.battles),
+          eWin: s.eWin + n * (s.eWin / s.battles)
+        };
+        var newWn8 = wn8FromSums(ns);
+        var tier = wn8Tier(newWn8);
+        var diff = (newWn8 == null || simPlayer.wn8 == null) ? null : newWn8 - simPlayer.wn8;
+        var newWr = ns.battles > 0 ? round2((ns.wins / ns.battles) * 100) : 0;
+        var html = '<div class="sim-result">' +
+          '<div class="stat-label">' + esc(t("simNewWn8")) + "</div>" +
+          '<div class="font-display sim-wn8" style="color:' + tier.bg + '">' +
+          (newWn8 == null ? "—" : fmtInt(newWn8)) + "</div>" +
+          '<div class="sim-result-meta">' +
+          '<span class="wn8-badge" style="background-color:' + tier.bg + ";color:" + tier.fg + '">WN8 · ' +
+          esc(tier.label.toUpperCase()) + "</span>";
+        if (diff != null) {
+          html += '<span class="sim-diff" style="color:' + (diff >= 0 ? "var(--ok)" : "var(--danger)") + '">' +
+            (diff >= 0 ? "+" : "−") + fmtInt(Math.abs(diff)) + "</span>" +
+            '<span style="color:var(--dim);font-size:0.9rem">' + esc(t("simVsCurrent")) + "</span>";
+        }
+        html += "</div>";
+        html += '<p class="sim-after">' +
+          esc(tf("simAfter", { b: fmtInt(ns.battles), wr: fmtPct(newWr) })) + "</p>";
+        html += wn8ProgressHtml(newWn8);
+        html += "</div>";
+        simSlot.innerHTML = html;
+      }
+
+      SIM_INPUT_IDS.forEach(function (id) {
+        var el = $(id);
+        if (el) el.addEventListener("input", runSimulation);
+      });
+      $("sim-preset-same").addEventListener("click", function () { fillSimPreset(false); });
+      $("sim-preset-better").addEventListener("click", function () { fillSimPreset(true); });
+
+      simForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (simBusy) return;
+        var nick = simInput.value.trim();
+        hide(simError);
+        if (nick.length < 3) {
+          simError.textContent = t("errNickShort");
+          show(simError);
+          return;
+        }
+        simBusy = true;
+        simBtn.disabled = true;
+        hide(simBody);
+        show(simLoading);
+        fetchSimPlayer(nick).then(function (p) {
+          hide(simLoading);
+          simPlayer = p;
+          renderSimHead();
+          simSet("sim-in-battles", 100);
+          fillSimPreset(false);
+          show(simBody);
+        }).catch(function (err) {
+          hide(simLoading);
+          simError.textContent = err && err.message ? err.message : t("errGeneric");
+          show(simError);
+          if (simPlayer) show(simBody);
+        }).then(function () {
+          simBusy = false;
+          simBtn.disabled = false;
+        });
+      });
+
+      // ------------------------------------------------------------------
       // "How far to the next WN8 colour" progress bar (player result)
 
       function wn8ProgressHtml(wn8) {
@@ -3079,6 +3535,7 @@
           renderActivity(topCache.data);
           renderCommand(topCache.data);
           renderDistribution(topCache.data);
+          renderMemberOfDay(topCache.data);
         } else if (topLoading) {
           setClanProgress(t("clanStatusLoading"));
         } else if (topError && !topError.classList.contains("hidden")) {
@@ -3090,6 +3547,7 @@
         else if (!shLoading && shError && !shError.classList.contains("hidden")) loadStronghold(true);
         shStatusText.textContent = t("shStatusLoading");
         if (currentTab === "discord" && !discordLoading) loadDiscord();
+        if (simPlayer) { renderSimHead(); runSimulation(); }
         renderRecentChips();
         moveTabIndicator(currentTab, true);
       }
