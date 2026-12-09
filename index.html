@@ -194,11 +194,12 @@
       @media (min-width: 640px) { .stat-value { font-size: 1.8rem; } }
       .stat-label { margin-top: 0.4rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); }
 
-      /* Recent WN8 (30 days) next to the big overall WN8, and the
-         recent-periods table (unicum.gg) under the main stat grid:
-         battles / WN8 / WR / DPG for overall, last 24 h, 7 days and
-         30 days. The table is a real table with short numeric cells,
-         so it fits phone widths without any sideways scrolling. */
+      /* WNX overall and recent WN8 (30 days) next to the big overall
+         WN8, and the recent-periods table (unicum.gg) under the main
+         stat grid: battles / WN8 / WNX / WR / DPG for overall, last
+         24 h, 7 days and 30 days. The table is a real table with
+         short numeric cells, so it fits phone widths without any
+         sideways scrolling. */
       .recent-wn8 { padding-bottom: 0.25rem; }
       .recent-wn8-value { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
       @media (min-width: 640px) { .recent-wn8-value { font-size: 2.4rem; } }
@@ -669,6 +670,8 @@
         gap: 0.6rem 1.1rem; margin-top: 1rem;
       }
       .day-nick { font-size: 1.55rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+      .day-recent { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+      .day-recent-value { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
       .day-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.95rem; color: var(--dim); }
       .day-view-btn { margin-left: auto; }
 
@@ -1830,6 +1833,15 @@
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
             <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch46Date">9 grudnia 2026, 12:34</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch46Text">Nowy los Klanowicza dnia: na złotej karcie pokazuje się teraz inna osoba, a obok jej WN8 overall stoi recent WN8 (30 dni). W wyszukiwarce gracza dodaliśmy WNX — obok WN8 overall oraz jako wiersz w tabeli ostatnich okresów (dane z unicum.gg).</li>
+                </ul>
+              </div>
+            </section>
+            <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch45Date">9 grudnia 2026, 11:30</h3>
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
@@ -2359,6 +2371,8 @@
           ch41Text: "Efekt wybuchu iskier po kliknięciu emblematu klanu w nagłówku.",
           ch44Date: "9 grudnia 2026, 08:22",
           ch44Text: "Napis [SZEPT] w nagłówku zastąpiony większym logo klanu po lewej stronie.",
+          ch46Date: "9 grudnia 2026, 12:34",
+          ch46Text: "Nowy los Klanowicza dnia: na złotej karcie pokazuje się teraz inna osoba, a obok jej WN8 overall stoi recent WN8 (30 dni). W wyszukiwarce gracza dodaliśmy WNX — obok WN8 overall oraz jako wiersz w tabeli ostatnich okresów (dane z unicum.gg).",
           ch45Date: "9 grudnia 2026, 11:30",
           ch45Text: "Tabela recent w karcie gracza: bitwy, WN8, WR i DPG ogólnie oraz z ostatnich 24 h, 7 dni i 30 dni, a obok WN8 overall także recent WN8 (30 dni) — dane z unicum.gg.",
           recentTitle: "Ostatnie okresy",
@@ -2677,6 +2691,8 @@
           ch41Text: "Spark explosion effect when the clan emblem in the header is clicked.",
           ch44Date: "9 December 2026, 08:22",
           ch44Text: "The [SZEPT] text in the header replaced with a larger clan logo on the left side.",
+          ch46Date: "9 December 2026, 12:34",
+          ch46Text: "A fresh Clan member of the day draw: the gold card now highlights a different member, with their recent WN8 (30 days) next to the overall WN8. Player search now includes WNX — next to the overall WN8 and as a row in the recent-periods table (data from unicum.gg).",
           ch45Date: "9 December 2026, 11:30",
           ch45Text: "Recent table in the player card: battles, WN8, WR and DPG overall and for the last 24 h, 7 days and 30 days, plus recent WN8 (30 days) next to the overall WN8 — data from unicum.gg.",
           recentTitle: "Recent periods",
@@ -3365,9 +3381,10 @@
       // ------------------------------------------------------------------
       // Recent periods from unicum.gg (free public API, no key):
       // GET /api/eu/players/{nick} returns "current" (overall totals),
-      // "periods" (h24 / d7 / d30 battle stats) and "derived.wn8"
-      // (overall + per-period WN8). Any failure (404, network, nick
-      // mismatch) resolves to null and the card simply shows "—".
+      // "periods" (h24 / d7 / d30 battle stats) and "derived.wn8" /
+      // "derived.wnx" (overall + per-period WN8 and WNX). Any failure
+      // (404, network, nick mismatch) resolves to null and the card
+      // simply shows "—".
       function fetchUnicum(nickname) {
         return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname))
           .then(function (r) {
@@ -3377,22 +3394,24 @@
           .then(function (d) {
             if (!d || !d.player || !d.periods || !d.derived || !d.current) return null;
             if (String(d.player.nickname || "").toLowerCase() !== nickname.toLowerCase()) return null;
-            function per(stats, wn8) {
+            function per(stats, wn8, wnx) {
               var b = stats && typeof stats.battles === "number" ? stats.battles : 0;
-              if (b <= 0) return { battles: 0, wn8: null, wr: null, dpg: null };
+              if (b <= 0) return { battles: 0, wn8: null, wnx: null, wr: null, dpg: null };
               return {
                 battles: b,
                 wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
+                wnx: typeof wnx === "number" && isFinite(wnx) ? Math.round(wnx) : null,
                 wr: round2((stats.wins / b) * 100),
                 dpg: Math.round(stats.damageDealt / b)
               };
             }
             var w = d.derived.wn8 || {};
+            var x = d.derived.wnx || {};
             return {
-              overall: per(d.current, w.total),
-              h24: per(d.periods.h24, w.h24),
-              d7: per(d.periods.d7, w.d7),
-              d30: per(d.periods.d30, w.d30)
+              overall: per(d.current, w.total, x.total),
+              h24: per(d.periods.h24, w.h24, x.h24),
+              d7: per(d.periods.d7, w.d7, x.d7),
+              d30: per(d.periods.d30, w.d30, x.d30)
             };
           })
           .catch(function () { return null; });
@@ -3406,6 +3425,18 @@
         return '<div class="font-display recent-wn8-value" style="color:' + color + '">' +
           (v == null ? "—" : fmtInt(v)) + "</div>" +
           '<span class="recent-wn8-label">' + esc(t("recentWn8Label")) + "</span>";
+      }
+
+      // WNX overall block (unicum.gg derived.wnx.total), shown next to
+      // the big overall WN8 and coloured with the same XVM scale.
+      // "—" while unicum.gg has not answered or has no data.
+      function wnxHtml(p) {
+        var v = null;
+        if (p.recent && typeof p.recent === "object" && p.recent.overall) v = p.recent.overall.wnx;
+        var color = v == null ? "var(--dim)" : wn8Tier(v).bg;
+        return '<div class="font-display recent-wn8-value" style="color:' + color + '">' +
+          (v == null ? "—" : fmtInt(v)) + "</div>" +
+          '<span class="recent-wn8-label">WNX</span>';
       }
 
       // The recent-periods table. p.recent states: undefined / "loading"
@@ -3425,6 +3456,8 @@
           if (key === "battles") return fmtInt(c.battles);
           if (key === "wn8") return c.wn8 == null ? "—" :
             '<span style="color:' + wn8Tier(c.wn8).bg + '">' + fmtInt(c.wn8) + "</span>";
+          if (key === "wnx") return c.wnx == null ? "—" :
+            '<span style="color:' + wn8Tier(c.wnx).bg + '">' + fmtInt(c.wnx) + "</span>";
           if (key === "wr") return c.wr == null ? "—" :
             '<span style="color:' + wrColor(c.wr) + '">' + fmtPct(c.wr) + "</span>";
           if (key === "dpg") return c.dpg == null ? "—" : fmtInt(c.dpg);
@@ -3433,6 +3466,7 @@
         var rows = [
           ["battles", t("statBattles")],
           ["wn8", "WN8"],
+          ["wnx", "WNX"],
           ["wr", "WR"],
           ["dpg", "DPG"]
         ];
@@ -3474,6 +3508,7 @@
         html += '<span class="wn8-badge" style="background-color:' + tier.bg + ";color:" + tier.fg + '">WN8 · ' +
           esc(tier.label.toUpperCase()) + "</span>";
         html += "</div>";
+        html += '<div class="recent-wn8" id="wnx-slot">' + wnxHtml(p) + "</div>";
         html += '<div class="recent-wn8" id="recent-wn8-slot">' + recentWn8Html(p) + "</div>";
         html += '<p class="fetched-note">' +
           esc(tf("fetchedFrom", { d: fmtDateTime(p.fetchedAt) })) + "</p>";
@@ -3545,6 +3580,8 @@
           fetchUnicum(p.nickname).then(function (data) {
             p.recent = data;
             if (lastPlayer === p) {
+              var x = $("wnx-slot");
+              if (x) x.innerHTML = wnxHtml(p);
               var w = $("recent-wn8-slot");
               if (w) w.innerHTML = recentWn8Html(p);
               var s = $("recent-slot");
@@ -3929,10 +3966,26 @@
           h ^= key.charCodeAt(i);
           h = Math.imul(h, 16777619);
         }
-        var p = pool[(h >>> 0) % pool.length];
+        // Re-drawn on 9 Dec 2026: the pick is seeded with the date plus
+        // a "#2" salt, and if the salted draw lands on the same member
+        // the original draw picked, it steps to the next one — so the
+        // highlighted member is a different person than the previous
+        // pick, while staying deterministic for every visitor all day.
+        var prevIdx = (h >>> 0) % pool.length;
+        var key2 = key + "#2";
+        var h2 = 2166136261;
+        for (var j = 0; j < key2.length; j++) {
+          h2 ^= key2.charCodeAt(j);
+          h2 = Math.imul(h2, 16777619);
+        }
+        var idx = (h2 >>> 0) % pool.length;
+        if (pool.length > 1 && idx === prevIdx) idx = (idx + 1) % pool.length;
+        var p = pool[idx];
         slot.innerHTML = '<div class="day-body">' +
           '<span class="day-nick font-display">' + nickHtml(p.nickname) + "</span>" +
           wn8Chip(p.wn8) +
+          '<span class="day-recent" id="day-recent-slot">' + esc(t("recentWn8Label")) +
+          ' <span class="day-recent-value font-display" style="color:var(--dim)">…</span></span>' +
           '<span class="day-stats"><span>WR ' + wrHtml(p.winRate) + "</span>" +
           "<span>" + fmtInt(p.battles) + " " + esc(t("battlesWord")) + "</span>" +
           "<span>" + fmtInt(p.dpg) + " DPG</span></span>" +
@@ -3945,6 +3998,20 @@
             nickInput.value = p.nickname;
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (searchForm.requestSubmit) searchForm.requestSubmit();
+          });
+        }
+        // Recent WN8 (30 days) for the highlighted member, from
+        // unicum.gg; "—" when unicum.gg has no data for them. The
+        // captured element goes stale if the card re-renders first.
+        var dayRecentEl = $("day-recent-slot");
+        if (dayRecentEl) {
+          fetchUnicum(p.nickname).then(function (data) {
+            if (!dayRecentEl.isConnected) return;
+            var v = data && data.d30 ? data.d30.wn8 : null;
+            var color = v == null ? "var(--dim)" : wn8Tier(v).bg;
+            dayRecentEl.innerHTML = esc(t("recentWn8Label")) +
+              ' <span class="day-recent-value font-display" style="color:' + color + '">' +
+              (v == null ? "—" : fmtInt(v)) + "</span>";
           });
         }
       }
