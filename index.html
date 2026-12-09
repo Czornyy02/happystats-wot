@@ -1464,16 +1464,16 @@
       function computeWn8(tanks, exp) {
         var battles = 0, dmg = 0, frags = 0, spot = 0, def = 0, wins = 0;
         var eDmg = 0, eFrag = 0, eSpot = 0, eDef = 0, eWin = 0;
-        tanks.forEach(function (t) {
-          var e = exp.get(t.tank_id);
-          var b = (t.all && t.all.battles) || 0;
+        tanks.forEach(function (tk) {
+          var e = exp.get(tk.tank_id);
+          var b = (tk.all && tk.all.battles) || 0;
           if (!e || b <= 0) return;
           battles += b;
-          dmg += t.all.damage_dealt;
-          frags += t.all.frags;
-          spot += t.all.spotted;
-          def += t.all.dropped_capture_points;
-          wins += t.all.wins;
+          dmg += tk.all.damage_dealt;
+          frags += tk.all.frags;
+          spot += tk.all.spotted;
+          def += tk.all.dropped_capture_points;
+          wins += tk.all.wins;
           eDmg += b * e.expDamage;
           eFrag += b * e.expFrag;
           eSpot += b * e.expSpot;
@@ -1549,9 +1549,9 @@
       })();
 
       function wn8Chip(wn8) {
-        var t = wn8Tier(wn8);
-        return '<span class="wn8-chip font-display" style="background-color:' + t.bg + ";color:" + t.fg +
-          '" title="WN8: ' + (wn8 == null ? t("actNoDataShort") : fmtInt(wn8)) + " (" + esc(t.label) + ')">' +
+        var tier = wn8Tier(wn8);
+        return '<span class="wn8-chip font-display" style="background-color:' + tier.bg + ";color:" + tier.fg +
+          '" title="WN8: ' + (wn8 == null ? t("actNoDataShort") : fmtInt(wn8)) + " (" + esc(tier.label) + ')">' +
           (wn8 == null ? "—" : fmtInt(wn8)) + "</span>";
       }
 
@@ -1591,7 +1591,7 @@
             var infoData = res[0], tanksData = res[1], exp = res[2], vehicles = res[3];
             var info = infoData[accountId];
             if (!info) throw new Error(t("errNoAccountData"));
-            var tanks = (tanksData[accountId] || []).filter(function (t) { return ((t.all && t.all.battles) || 0) > 0; });
+            var tanks = (tanksData[accountId] || []).filter(function (tk) { return ((tk.all && tk.all.battles) || 0) > 0; });
 
             var clanPromise = Promise.resolve({ tag: null, name: null });
             if (info.clan_id) {
@@ -1618,34 +1618,34 @@
               // and returns null when a tier has none, so such a tier still
               // shows up (with its battle count and a "—" WN8).
               var byTier = new Map();
-              tanks.forEach(function (t) {
-                var v = vehicles.get(t.tank_id);
+              tanks.forEach(function (tk) {
+                var v = vehicles.get(tk.tank_id);
                 if (!v || !v.tier) return;
                 if (!byTier.has(v.tier)) byTier.set(v.tier, []);
-                byTier.get(v.tier).push(t);
+                byTier.get(v.tier).push(tk);
               });
               var tiers = Array.from(byTier.entries()).map(function (entry) {
                 return {
                   tier: entry[0],
-                  battles: entry[1].reduce(function (s, t) { return s + t.all.battles; }, 0),
+                  battles: entry[1].reduce(function (s, tk) { return s + tk.all.battles; }, 0),
                   wn8: computeWn8(entry[1], exp)
                 };
               }).sort(function (a, b) { return a.tier - b.tier; });
 
               var allTanks = tanks.slice().sort(function (a, b) {
                 return b.all.battles - a.all.battles;
-              }).map(function (t) {
-                var v = vehicles.get(t.tank_id);
+              }).map(function (tk) {
+                var v = vehicles.get(tk.tank_id);
                 return {
-                  tankId: t.tank_id,
-                  name: v ? v.name : "Czołg #" + t.tank_id,
+                  tankId: tk.tank_id,
+                  name: v ? v.name : "Czołg #" + tk.tank_id,
                   tier: v ? v.tier : null,
                   nation: v ? v.nation : "",
                   type: v ? v.type : "",
-                  battles: t.all.battles,
-                  winRate: round2((t.all.wins / t.all.battles) * 100),
-                  dpg: Math.round(t.all.damage_dealt / t.all.battles),
-                  wn8: computeWn8([t], exp)
+                  battles: tk.all.battles,
+                  winRate: round2((tk.all.wins / tk.all.battles) * 100),
+                  dpg: Math.round(tk.all.damage_dealt / tk.all.battles),
+                  wn8: computeWn8([tk], exp)
                 };
               });
               var topTanks = allTanks.slice(0, 15);
@@ -1669,7 +1669,7 @@
       }
 
       function renderPlayer(p) {
-        var t = wn8Tier(p.wn8);
+        var tier = wn8Tier(p.wn8);
         var isSzept = p.clanTag && p.clanTag.toUpperCase() === CLAN_TAG;
         var html = "";
 
@@ -1684,10 +1684,10 @@
         html += "</div>";
 
         html += '<div class="wn8-row"><div>';
-        html += '<div class="font-display wn8-big" style="color:' + t.bg + '">' +
+        html += '<div class="font-display wn8-big" style="color:' + tier.bg + '">' +
           (p.wn8 == null ? "—" : fmtInt(p.wn8)) + "</div>";
-        html += '<span class="wn8-badge" style="background-color:' + t.bg + ";color:" + t.fg + '">WN8 · ' +
-          esc(t.label.toUpperCase()) + "</span>";
+        html += '<span class="wn8-badge" style="background-color:' + tier.bg + ";color:" + tier.fg + '">WN8 · ' +
+          esc(tier.label.toUpperCase()) + "</span>";
         html += "</div>";
         html += '<p class="fetched-note">' +
           esc(tf("fetchedFrom", { d: fmtDateTime(p.fetchedAt) })) + "</p>";
@@ -2195,8 +2195,8 @@
                     rows.push({ nickname: info.nickname, battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: info.last_battle_time || 0, role: m.role || "" });
                     return;
                   }
-                  var tanks = (tanksById[String(m.account_id)] || []).filter(function (t) {
-                    return ((t.all && t.all.battles) || 0) > 0;
+                  var tanks = (tanksById[String(m.account_id)] || []).filter(function (tk) {
+                    return ((tk.all && tk.all.battles) || 0) > 0;
                   });
                   rows.push({
                     nickname: info.nickname,
@@ -2302,11 +2302,11 @@
         if (d.tiers.length > 0) {
           html += '<h3 class="font-display discord-sub">' + esc(t("shTiersTitle")) + '</h3>';
           html += '<ol class="rows" style="list-style:none;padding:0">';
-          d.tiers.forEach(function (t) {
+          d.tiers.forEach(function (tier) {
             html += "<li>" +
-              '<div class="row-main"><div class="row-name font-display">Tier ' + (ROMAN[t.tier] || t.tier) + "</div>" +
-              '<div class="row-sub">' + fmtInt(t.total) + " " + esc(t("battlesWord")) + " · " + fmtInt(t.win) + " " + esc(t("shWinsWord")) + "</div></div>" +
-              '<span style="font-weight:700">' + (t.wr == null ? "—" : wrHtml(t.wr)) + "</span>" +
+              '<div class="row-main"><div class="row-name font-display">Tier ' + (ROMAN[tier.tier] || tier.tier) + "</div>" +
+              '<div class="row-sub">' + fmtInt(tier.total) + " " + esc(t("battlesWord")) + " · " + fmtInt(tier.win) + " " + esc(t("shWinsWord")) + "</div></div>" +
+              '<span style="font-weight:700">' + (tier.wr == null ? "—" : wrHtml(tier.wr)) + "</span>" +
               "</li>";
           });
           html += "</ol>";
@@ -2348,18 +2348,18 @@
           var sk = info.skirmish_statistics || {};
           var tiers = [];
           var skTotal = 0, skWin = 0;
-          [6, 8, 10, 11].forEach(function (t) {
-            var total = sk["total_" + t] || 0;
-            var win = sk["win_" + t] || 0;
-            if (total > 0) tiers.push({ tier: t, total: total, win: win, wr: shWr(total, win) });
+          [6, 8, 10, 11].forEach(function (tierNum) {
+            var total = sk["total_" + tierNum] || 0;
+            var win = sk["win_" + tierNum] || 0;
+            if (total > 0) tiers.push({ tier: tierNum, total: total, win: win, wr: shWr(total, win) });
             skTotal += total;
             skWin += win;
           });
           var adv = info.battles_for_strongholds_statistics || {};
           var advTotal = 0, advWin = 0;
-          [10, 11].forEach(function (t) {
-            advTotal += adv["total_" + t] || 0;
-            advWin += adv["win_" + t] || 0;
+          [10, 11].forEach(function (tierNum) {
+            advTotal += adv["total_" + tierNum] || 0;
+            advWin += adv["win_" + tierNum] || 0;
           });
           shCache = {
             level: info.stronghold_level != null ? info.stronghold_level : null,
@@ -2506,8 +2506,8 @@
         hide(tanksNote);
         show(tanksControls);
         var q = tanksFilter.value.trim().toLowerCase();
-        var list = lastPlayer.allTanks.filter(function (t) {
-          return !q || t.name.toLowerCase().indexOf(q) >= 0;
+        var list = lastPlayer.allTanks.filter(function (tk) {
+          return !q || tk.name.toLowerCase().indexOf(q) >= 0;
         }).slice().sort(function (a, b) {
           var av = a[tankSort] == null ? -1 : a[tankSort];
           var bv = b[tankSort] == null ? -1 : b[tankSort];
