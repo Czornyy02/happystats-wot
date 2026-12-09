@@ -43,17 +43,6 @@
       }
       .font-display { font-family: "Manrope", "Segoe UI", system-ui, sans-serif; letter-spacing: -0.01em; }
 
-      /* Forged-steel sparks: fixed canvas behind all content */
-      #forge-sparks {
-        position: fixed; inset: 0;
-        width: 100%; height: 100%;
-        z-index: 0; pointer-events: none;
-        opacity: 0.62;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #forge-sparks { display: none; }
-      }
-
       header.site {
         position: sticky; top: 0; z-index: 20;
         border-bottom: 1px solid var(--border);
@@ -526,7 +515,6 @@
     </style>
   </head>
   <body>
-    <canvas id="forge-sparks" aria-hidden="true"></canvas>
     <header class="site">
       <div class="header-in">
         <span class="font-display brand szept-tag">[SZEPT]</span>
@@ -2250,156 +2238,6 @@
           duelBtn.disabled = false;
         });
       });
-    </script>
-    <script>
-      "use strict";
-      // Forged-steel sparks — subtle embers rising like from a forge,
-      // drawn on a fixed canvas behind the page content. Low count,
-      // dimmed oranges, capped DPR and paused when the tab is hidden,
-      // so it stays smooth on phones. Fully off for reduced motion.
-      (function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        if (reduceMotion.matches) return;
-        var canvas = document.getElementById("forge-sparks");
-        if (!canvas || !canvas.getContext) return;
-        var ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        var W = 0, H = 0, dpr = 1;
-        var sparks = [];
-        var rafId = null;
-        var lastTime = 0;
-
-        // Dim forge palette: deep ember -> amber -> pale straw
-        var COLORS = [
-          { r: 255, g: 106, b: 0 },
-          { r: 255, g: 138, b: 0 },
-          { r: 255, g: 166, b: 66 },
-          { r: 255, g: 196, b: 110 },
-          { r: 227, g: 179, b: 65 }
-        ];
-
-        function targetCount() {
-          // Sparse on purpose: ~1 spark per 26k px, clamped 18–44
-          var n = Math.round((W * H) / 26000);
-          return Math.max(18, Math.min(44, n));
-        }
-
-        function makeSpark(initial) {
-          var c = COLORS[Math.floor(Math.random() * COLORS.length)];
-          return {
-            x: Math.random() * W,
-            y: initial ? Math.random() * H : H + 6 + Math.random() * 24,
-            r: 0.6 + Math.random() * 1.7,
-            vy: 0.18 + Math.random() * 0.42,       // slow rise (px/frame @60fps)
-            swayPhase: Math.random() * Math.PI * 2,
-            swaySpeed: 0.004 + Math.random() * 0.010,
-            swayAmp: 6 + Math.random() * 16,
-            baseX: 0,
-            alpha: 0.14 + Math.random() * 0.42,     // dimmed, never full blast
-            flickerPhase: Math.random() * Math.PI * 2,
-            flickerSpeed: 0.02 + Math.random() * 0.05,
-            life: 0,
-            maxLife: 420 + Math.random() * 480,
-            color: c,
-            glow: Math.random() < 0.22             // only a few get a halo
-          };
-        }
-
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          W = window.innerWidth;
-          H = window.innerHeight;
-          canvas.width = Math.round(W * dpr);
-          canvas.height = Math.round(H * dpr);
-          canvas.style.width = W + "px";
-          canvas.style.height = H + "px";
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          var want = targetCount();
-          while (sparks.length < want) {
-            var s = makeSpark(true);
-            s.baseX = s.x;
-            sparks.push(s);
-          }
-          if (sparks.length > want) sparks.length = want;
-        }
-
-        function step(now) {
-          rafId = requestAnimationFrame(step);
-          var dt = lastTime ? Math.min(32, now - lastTime) : 16.7;
-          lastTime = now;
-          var scale = dt / 16.7;
-          ctx.clearRect(0, 0, W, H);
-
-          for (var i = 0; i < sparks.length; i++) {
-            var p = sparks[i];
-            p.life += scale;
-            p.y -= p.vy * scale;
-            p.swayPhase += p.swaySpeed * dt;
-            p.flickerPhase += p.flickerSpeed * dt;
-            p.x = p.baseX + Math.sin(p.swayPhase) * p.swayAmp;
-
-            // Fade in/out over lifetime + gentle flicker like a real ember
-            var lifeT = p.life / p.maxLife;
-            var fade = lifeT < 0.12 ? lifeT / 0.12 : (lifeT > 0.75 ? Math.max(0, 1 - (lifeT - 0.75) / 0.25) : 1);
-            var flicker = 0.72 + 0.28 * Math.sin(p.flickerPhase);
-            var a = p.alpha * fade * flicker;
-            if (a <= 0.003) {
-              sparks[i] = makeSpark(false);
-              sparks[i].baseX = sparks[i].x;
-              continue;
-            }
-            if (p.y < -8 || p.life >= p.maxLife) {
-              sparks[i] = makeSpark(false);
-              sparks[i].baseX = sparks[i].x;
-              continue;
-            }
-
-            var col = p.color;
-            if (p.glow) {
-              var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-              grad.addColorStop(0, "rgba(" + col.r + "," + col.g + "," + col.b + "," + (a * 0.55).toFixed(3) + ")");
-              grad.addColorStop(1, "rgba(" + col.r + "," + col.g + "," + col.b + ",0)");
-              ctx.fillStyle = grad;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.fillStyle = "rgba(" + col.r + "," + col.g + "," + col.b + "," + a.toFixed(3) + ")";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        function start() {
-          if (rafId == null && !document.hidden && !reduceMotion.matches) {
-            lastTime = 0;
-            rafId = requestAnimationFrame(step);
-          }
-        }
-        function stop() {
-          if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
-        }
-
-        var resizeTimer = null;
-        window.addEventListener("resize", function () {
-          if (resizeTimer) clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(resize, 120);
-        }, { passive: true });
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) stop(); else start();
-        });
-        if (reduceMotion.addEventListener) {
-          reduceMotion.addEventListener("change", function (e) {
-            if (e.matches) { stop(); canvas.style.display = "none"; }
-            else { canvas.style.display = ""; start(); }
-          });
-        }
-
-        resize();
-        start();
-      })();
     </script>
   </body>
 </html>
