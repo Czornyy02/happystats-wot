@@ -237,24 +237,48 @@
 
       /* "WN8 w czasie" chart (unicum.gg ratingHistory) under the
          recent-periods table: a hand-drawn SVG — the line is the
-         overall WN8 day by day, split into per-day segments each
-         coloured with the XVM colour of its value; the dots are the
-         daily session WN8, only on days the player actually played.
-         Range pills mirror the sub-tab buttons. */
-      .wn8h-wrap { padding: 0.9rem 0.75rem 0.3rem; border-top: 1px solid var(--border); }
-      @media (min-width: 640px) { .wn8h-wrap { padding: 1rem 1rem 0.4rem; } }
+         overall WN8 day by day as a smooth spline curve, split into
+         per-day segments each coloured with the XVM colour of its
+         value; the dots are the daily session WN8, only on days the
+         player actually played. */
+      /* The chart container is a liquid-glass panel in the Wheel of
+         Fortune style: frosted translucent glass with backdrop blur,
+         a hairline light border, a glossy sheen across the top and a
+         soft glow; the range pills are glass too, the active one in
+         gold glass like the wheel's spin button. */
+      #wn8-history-slot {
+        margin-top: 1rem; padding: 0.9rem 0.75rem 0.55rem;
+        border-radius: 16px; position: relative;
+        background:
+          radial-gradient(ellipse 70% 45% at 28% 0%, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 60%),
+          linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02) 55%, rgba(227, 179, 65, 0.05));
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        backdrop-filter: blur(16px) saturate(1.4);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), 0 0 26px rgba(227, 179, 65, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      }
+      @media (min-width: 640px) { #wn8-history-slot { padding: 1rem 1rem 0.65rem; } }
+      .wn8h-wrap { padding: 0; }
       .wn8h-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
       .wn8h-title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text); }
       .wn8h-ranges { display: flex; gap: 0.3rem; flex-wrap: wrap; }
       .wn8h-range-btn {
         padding: 0.32rem 0.7rem; cursor: pointer;
-        border: 1px solid var(--border); border-radius: 999px;
-        background: transparent; color: var(--dim);
+        border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        color: var(--dim);
         font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.2;
-        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       }
-      .wn8h-range-btn:hover { color: var(--text); }
-      .wn8h-range-btn.active { background: var(--text); color: #101114; border-color: transparent; }
+      .wn8h-range-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
+      .wn8h-range-btn.active {
+        background: linear-gradient(160deg, rgba(240, 205, 114, 0.95), rgba(227, 179, 65, 0.78));
+        color: #14171a; border-color: rgba(255, 255, 255, 0.35);
+        box-shadow: 0 6px 18px rgba(227, 179, 65, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
       @media (prefers-reduced-motion: reduce) { .wn8h-range-btn { transition: none; } }
       .wn8h-chart { position: relative; margin-top: 0.55rem; }
       .wn8h-chart svg { display: block; width: 100%; height: auto; }
@@ -598,6 +622,15 @@
       }
       .filter-input:focus { outline: none; border-color: #4a5058; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07); }
       .filter-input::placeholder { color: var(--dim); }
+      .filter-wrap { position: relative; margin-top: 0.75rem; }
+      .filter-wrap .filter-input { margin-top: 0; padding-right: 2.6rem; }
+      .filter-clear {
+        position: absolute; top: 50%; right: 0.45rem; transform: translateY(-50%);
+        width: 1.9rem; height: 1.9rem; display: flex; align-items: center; justify-content: center;
+        border: none; border-radius: 50%; background: transparent; color: var(--dim);
+        font-size: 1.25rem; line-height: 1; cursor: pointer; font-family: inherit; padding: 0;
+      }
+      .filter-clear:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
       .scroll-list { max-height: 560px; overflow-y: auto; padding-right: 0.25rem; }
 
       /* Discord */
@@ -1699,6 +1732,10 @@
             <span id="form-status-text">Pobieram ranking klanu z API Wargaming…</span>
           </div>
           <p class="error hidden" id="form-error" role="alert"></p>
+          <div class="filter-wrap hidden" id="form-filter-wrap">
+            <input type="text" class="filter-input" id="form-filter" data-i18n-ph="formFilterPh" placeholder="Szukaj gracza po nicku…" autocomplete="off" spellcheck="false" />
+            <button type="button" class="filter-clear hidden" id="form-filter-clear" data-i18n-aria="formFilterClear" aria-label="Wyczyść wyszukiwanie">&times;</button>
+          </div>
           <div id="form-slot"></div>
         </section>
       </div>
@@ -1934,6 +1971,13 @@
                 <ul class="ch-list">
                   <li data-i18n="ch47Text">Forma miesiąca — ranking klanowiczów wg recent WN8 z 30 dni (dane: unicum.gg)</li>
                   <li data-i18n="ch48Text">WN8 w czasie — wykres WN8 gracza w czasie (dane: unicum.gg)</li>
+                  <li data-i18n="ch49Text">Wyszukiwanie gracza po nicku w rankingu Forma miesiąca</li>
+                </ul>
+              </div>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch50Text">Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.</li>
                 </ul>
               </div>
             </section>
@@ -2501,6 +2545,11 @@
           formProgress: "Policzono formę: {done}/{total}",
           formNote: "Do rankingu wchodzą tylko gracze z minimum 20 bitwami w ostatnich 30 dniach.",
           formEmpty: "Nikt z klanu nie ma jeszcze minimum 20 bitew w ostatnich 30 dniach.",
+          formFilterPh: "Szukaj gracza po nicku…",
+          formFilterClear: "Wyczyść wyszukiwanie",
+          formNoMatch: "Nie znaleziono gracza o takim nicku",
+          ch49Text: "Wyszukiwanie gracza po nicku w rankingu Forma miesiąca",
+          ch50Text: "Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.",
           ch47Date: "10 grudnia 2026",
           ch47Text: "Forma miesiąca — ranking klanowiczów wg recent WN8 z 30 dni (dane: unicum.gg)",
           ch43Date: "9 grudnia 2026, 08:20",
@@ -2837,6 +2886,11 @@
           formProgress: "Form counted: {done}/{total}",
           formNote: "Only players with at least 20 battles in the last 30 days enter the ranking.",
           formEmpty: "No clan member has the minimum 20 battles in the last 30 days yet.",
+          formFilterPh: "Search player by nick…",
+          formFilterClear: "Clear search",
+          formNoMatch: "No player with this nick",
+          ch49Text: "Search a player by nick in the Form of the month ranking",
+          ch50Text: "The WN8 over time chart has a new liquid-glass look and a smooth, rounded line.",
           ch47Date: "December 10, 2026",
           ch47Text: "Form of the month — a clan ranking by recent WN8 over the last 30 days (data: unicum.gg)",
           ch43Date: "9 December 2026, 08:20",
@@ -3670,10 +3724,11 @@
       }
 
       // Hand-built SVG (no chart library): horizontal gridlines with
-      // WN8 labels, date labels on the time axis, the overall-WN8 line
-      // split into per-day segments coloured by the XVM colour of
-      // each segment's value, session-WN8 dots in XVM colours, and
-      // invisible wider hit circles feeding the hover tooltip.
+      // WN8 labels, date labels on the time axis, the overall-WN8
+      // line as a smooth spline curve split into per-day segments
+      // coloured by the XVM colour of each segment's value,
+      // session-WN8 dots in XVM colours, and invisible wider hit
+      // circles feeding the hover tooltip.
       function wn8HistorySvg(pts) {
         var W = 720, H = 250, PL = 48, PR = 12, PT = 14, PB = 28;
         var iw = W - PL - PR, ih = H - PT - PB;
@@ -3708,10 +3763,17 @@
           var anchor = idx === 0 ? "start" : (idx === pts.length - 1 ? "end" : "middle");
           s += '<text x="' + n2(X(pts[idx].t)) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="11" style="fill:var(--dim)">' + esc(wn8hFmtDay(pts[idx].t)) + "</text>";
         }
-        for (var k = 1; k < pts.length; k++) {
-          var a = pts[k - 1], b = pts[k];
-          var col = wn8Tier(Math.round((a.life + b.life) / 2)).bg;
-          s += '<line x1="' + n2(X(a.t)) + '" y1="' + n2(Y(a.life)) + '" x2="' + n2(X(b.t)) + '" y2="' + n2(Y(b.life)) + '" stroke="' + col + '" stroke-width="2.5" stroke-linecap="round"/>';
+        // The overall-WN8 line is a smooth rounded curve through the
+        // points: each day-to-day segment is a cubic Bezier from a
+        // Catmull-Rom spline, still drawn per segment so every piece
+        // keeps the XVM colour of its value.
+        var lp = pts.map(function (pt) { return { x: X(pt.t), y: Y(pt.life) }; });
+        for (var k = 1; k < lp.length; k++) {
+          var p0 = lp[Math.max(0, k - 2)], p1 = lp[k - 1], p2 = lp[k], p3 = lp[Math.min(lp.length - 1, k + 1)];
+          var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+          var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+          var col = wn8Tier(Math.round((pts[k - 1].life + pts[k].life) / 2)).bg;
+          s += '<path d="M' + n2(p1.x) + " " + n2(p1.y) + "C" + n2(c1x) + " " + n2(c1y) + " " + n2(c2x) + " " + n2(c2y) + " " + n2(p2.x) + " " + n2(p2.y) + '" fill="none" stroke="' + col + '" stroke-width="2.5" stroke-linecap="round"/>';
         }
         if (pts.length === 1) {
           s += '<circle cx="' + n2(X(pts[0].t)) + '" cy="' + n2(Y(pts[0].life)) + '" r="4.5" fill="' + wn8Tier(pts[0].life).bg + '"/>';
@@ -4297,6 +4359,9 @@
       var formStatusText = $("form-status-text");
       var formSlot = $("form-slot");
       var formError = $("form-error");
+      var formFilterWrap = $("form-filter-wrap");
+      var formFilter = $("form-filter");
+      var formFilterClear = $("form-filter-clear");
       var formCache = null; // ranked rows, kept for the whole session
       var formLoading = false;
       var formWanted = false; // tab opened before the clan list arrived
@@ -4346,28 +4411,57 @@
 
       function renderForm() {
         if (!formCache) return;
+        // Nick search: the field filters the loaded ranking rows by
+        // a case-insensitive nickname fragment. The query lives in
+        // the input, so a filter typed while the ranking is still
+        // loading applies to the rows when they land, and rows keep
+        // their real rank numbers when filtered.
+        var q = formFilter.value.trim().toLowerCase();
+        if (q) show(formFilterClear); else hide(formFilterClear);
         var html = "";
         if (formCache.length === 0) {
+          hide(formFilterWrap);
           html += '<p class="top-note" style="padding:0.5rem 0">' + esc(t("formEmpty")) + "</p>";
         } else {
-          html += '<div class="form-scroll"><ol class="rows" style="list-style:none;padding:0">';
+          show(formFilterWrap);
+          var visible = [];
           formCache.forEach(function (p, idx) {
-            var sub = fmtInt(p.battles) + " " + t("battlesWord") + " · WR " +
-              (p.wr == null ? "—" : wrHtml(p.wr)) + " · " +
-              (p.dpg == null ? "—" : fmtInt(p.dpg)) + " DPG";
-            html += "<li>" +
-              '<span class="rank-num font-display" style="color:' + (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span>" +
-              '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
-              '<div class="row-sub">' + sub + "</div></div>" +
-              wn8Chip(p.wn8) +
-              "</li>";
+            if (!q || p.nickname.toLowerCase().indexOf(q) >= 0) visible.push({ p: p, idx: idx });
           });
-          html += "</ol></div>";
+          if (visible.length === 0) {
+            html += '<p class="top-note" style="padding:0.5rem 0">' + esc(t("formNoMatch")) + "</p>";
+          } else {
+            html += '<div class="form-scroll"><ol class="rows" style="list-style:none;padding:0">';
+            visible.forEach(function (e) {
+              var p = e.p, idx = e.idx;
+              var sub = fmtInt(p.battles) + " " + t("battlesWord") + " · WR " +
+                (p.wr == null ? "—" : wrHtml(p.wr)) + " · " +
+                (p.dpg == null ? "—" : fmtInt(p.dpg)) + " DPG";
+              html += "<li>" +
+                '<span class="rank-num font-display" style="color:' + (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span>" +
+                '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
+                '<div class="row-sub">' + sub + "</div></div>" +
+                wn8Chip(p.wn8) +
+                "</li>";
+            });
+            html += "</ol></div>";
+          }
         }
         html += '<p class="top-note">' + esc(t("formNote")) + " " + esc(t("recentSource")) + ".</p>";
         formSlot.innerHTML = html;
         fitFormScroll();
       }
+
+      formFilter.addEventListener("input", function () {
+        if (formFilter.value.trim()) show(formFilterClear); else hide(formFilterClear);
+        renderForm();
+      });
+      formFilterClear.addEventListener("click", function () {
+        formFilter.value = "";
+        hide(formFilterClear);
+        renderForm();
+        formFilter.focus();
+      });
 
       // Cap the Forma miesiąca list at exactly 9 visible rows: the
       // container height is the top edge of the 10th row, measured
@@ -4407,6 +4501,9 @@
         formLoading = true;
         hide(formError);
         show(formStatus);
+        // The search field is usable while the ranking loads — a
+        // query typed now filters the rows as soon as they land.
+        show(formFilterWrap);
         var players = topCache.data.allPlayers || [];
         var total = players.length;
         var results = [];
