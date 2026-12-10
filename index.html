@@ -284,15 +284,38 @@
       .wn8h-chart { position: relative; margin-top: 0.55rem; }
       .wn8h-chart svg { display: block; width: 100%; height: auto; }
       .wn8h-hit { cursor: pointer; }
+      /* Day tooltip in the same liquid glass as the chart panel:
+         frosted translucent layers, a hairline light border and a
+         glossy sheen; inside, the day's stats sit in label/value
+         rows grouped under small section captions (session day
+         first, then the overall ratings). */
       .wn8h-tip {
         position: absolute; z-index: 5; pointer-events: none;
         transform: translate(-50%, calc(-100% - 10px));
-        background: var(--surface-alt); border: 1px solid var(--border-strong);
-        border-radius: 8px; padding: 0.45rem 0.6rem;
+        min-width: 188px;
+        background:
+          radial-gradient(ellipse 80% 50% at 30% 0%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%),
+          linear-gradient(155deg, rgba(38, 42, 50, 0.92), rgba(18, 20, 25, 0.94));
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        backdrop-filter: blur(14px) saturate(1.4);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px; padding: 0.55rem 0.7rem 0.6rem;
         font-size: 0.78rem; line-height: 1.45; color: var(--text);
-        white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        white-space: nowrap;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       }
-      .wn8h-tip-date { font-weight: 700; margin-bottom: 0.1rem; }
+      .wn8h-tip-date { font-weight: 700; margin-bottom: 0.15rem; }
+      .wn8h-tip-sec {
+        margin-top: 0.4rem; padding-top: 0.35rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.66rem; font-weight: 800; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--gold);
+      }
+      .wn8h-tip-date + .wn8h-tip-sec { margin-top: 0.25rem; }
+      .wn8h-tip-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1.4rem; }
+      .wn8h-tip-row span { color: var(--dim); }
+      .wn8h-tip-row strong { font-weight: 700; }
+      .wn8h-tip-load { margin-top: 0.3rem; color: var(--dim); font-style: italic; }
       .wn8h-legend { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 0.4rem; font-size: 0.74rem; color: var(--dim); }
       .wn8h-leg { display: inline-flex; align-items: center; gap: 0.4rem; }
       .wn8h-leg-line { display: inline-block; width: 22px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #930D0D, #FF8A00, #77E812, #2AE4FF, #C64CFF); box-shadow: 0 0 6px rgba(255, 255, 255, 0.18); }
@@ -1980,6 +2003,7 @@
                 <ul class="ch-list">
                   <li data-i18n="ch50Text">Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.</li>
                   <li data-i18n="ch51Text">Krzywa WN8 na wykresie „WN8 w czasie” jest teraz gładka i elegancka: płynne przejścia kolorów XVM wzdłuż linii, delikatna poświata i wypełnienie pod krzywą oraz oś dopasowana do zakresu danych, dzięki czemu widać nawet małe wahania WN8.</li>
+                  <li data-i18n="ch52Text">Tooltip wykresu „WN8 w czasie” pokazuje teraz wszystkie statystyki z danego dnia: bitwy, WN8, WNX i WN7 sesji, WR, DPG, fragi, spoty i obrażenia oraz oceny overall z tego dnia (dane: unicum.gg).</li>
                 </ul>
               </div>
             </section>
@@ -2542,6 +2566,13 @@
           histSession: "WN8 sesji",
           histEmpty: "Brak jeszcze historii WN8 — unicum.gg dopiero zaczyna śledzić tego gracza.",
           histSource: "Dane: unicum.gg — historia od pierwszego śledzenia gracza",
+          tipSessionSec: "Sesja",
+          tipOverallSec: "Ogólnie",
+          tipLoading: "Ładowanie…",
+          tipDamage: "Obrażenia",
+          tipFrags: "Fragi / bitwę",
+          tipSpots: "Spoty / bitwę",
+          ch52Text: "Tooltip wykresu „WN8 w czasie” pokazuje teraz wszystkie statystyki z danego dnia: bitwy, WN8, WNX i WN7 sesji, WR, DPG, fragi, spoty i obrażenia oraz oceny overall z tego dnia (dane: unicum.gg).",
           ch48Text: "WN8 w czasie — wykres WN8 gracza w czasie (dane: unicum.gg)",
           formTitle: "Forma miesiąca",
           formProgress: "Policzono formę: {done}/{total}",
@@ -2884,6 +2915,13 @@
           histSession: "Session WN8",
           histEmpty: "No WN8 history yet — unicum.gg has only just started tracking this player.",
           histSource: "Data: unicum.gg — history since the player was first tracked",
+          tipSessionSec: "Session",
+          tipOverallSec: "Overall",
+          tipLoading: "Loading…",
+          tipDamage: "Damage",
+          tipFrags: "Frags / battle",
+          tipSpots: "Spots / battle",
+          ch52Text: "The “WN8 over time” chart tooltip now shows all the stats for that day: battles, session WN8, WNX and WN7, WR, DPG, frags, spots and damage, plus the day's overall ratings (data: unicum.gg).",
           ch48Text: "WN8 over time — a chart of the player's WN8 over time (data: unicum.gg)",
           formTitle: "Form of the month",
           formProgress: "Form counted: {done}/{total}",
@@ -3579,10 +3617,11 @@
       // "periods" (h24 / d7 / d30 battle stats), "derived.wn8" /
       // "derived.wnx" (overall + per-period WN8 and WNX) and
       // "ratingHistory" — a per-day list back to the day unicum.gg
-      // first tracked the player: lifetime.wn8 is the overall WN8
-      // that day, session.wn8 the WN8 of that day's session (null on
-      // days without battles). Any failure (404, network, nick
-      // mismatch) resolves to null and the card simply shows "—".
+      // first tracked the player: lifetime holds the overall ratings
+      // that day (wn8 / wnx / wn7), session the ratings of that day's
+      // session (null on days without battles). Any failure (404,
+      // network, nick mismatch) resolves to null and the card simply
+      // shows "—".
       function fetchUnicum(nickname) {
         return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname))
           .then(function (r) {
@@ -3608,6 +3647,9 @@
             var history = null;
             if (Array.isArray(d.ratingHistory)) {
               var parsed = [];
+              function rating(v) {
+                return typeof v === "number" && isFinite(v) ? Math.round(v) : null;
+              }
               d.ratingHistory.forEach(function (e) {
                 if (!e || !e.lifetime || typeof e.lifetime.wn8 !== "number" || !isFinite(e.lifetime.wn8)) return;
                 var ts = Date.parse(e.day);
@@ -3615,8 +3657,11 @@
                 parsed.push({
                   t: ts,
                   life: Math.round(e.lifetime.wn8),
-                  sess: e.session && typeof e.session.wn8 === "number" && isFinite(e.session.wn8)
-                    ? Math.round(e.session.wn8) : null
+                  lifeWnx: rating(e.lifetime.wnx),
+                  lifeWn7: rating(e.lifetime.wn7),
+                  sess: e.session ? rating(e.session.wn8) : null,
+                  sessWnx: e.session ? rating(e.session.wnx) : null,
+                  sessWn7: e.session ? rating(e.session.wn7) : null
                 });
               });
               parsed.sort(function (a, b) { return a.t - b.t; });
@@ -3631,6 +3676,62 @@
             };
           })
           .catch(function () { return null; });
+      }
+
+      // Daily session summaries from the same free unicum.gg API:
+      // GET /api/eu/players/{nick}/sessions returns one entry per
+      // played day ("period": "YYYY-MM-DD", granularity "daily")
+      // with top-level aggregates — battles, winrate (a fraction),
+      // avgDamage, avgFrags and avgSpotted per battle. The payload
+      // is sizeable (a per-tank breakdown rides along), so it is
+      // fetched LAZILY — only when a chart tooltip first asks for a
+      // day's battle stats — and cached per player for the rest of
+      // the page session. The cache value is the promise itself, so
+      // concurrent hovers share one request; any failure resolves
+      // to null and the tooltip just keeps the rating rows.
+      var unicumSessionsCache = {};
+      var unicumSessionsDone = {};
+      function fetchUnicumSessions(nickname) {
+        var key = String(nickname || "").toLowerCase();
+        if (unicumSessionsCache[key]) return unicumSessionsCache[key];
+        var promise = fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname) + "/sessions")
+          .then(function (r) {
+            if (!r.ok) throw new Error("unicum sessions " + r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            if (!d || !Array.isArray(d.sessions)) return null;
+            var byDay = {};
+            d.sessions.forEach(function (s) {
+              if (!s || typeof s.period !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s.period)) return;
+              var b = typeof s.battles === "number" ? s.battles : 0;
+              if (b <= 0) return;
+              byDay[s.period] = {
+                battles: b,
+                wr: typeof s.winrate === "number" ? round2(s.winrate * 100) : null,
+                dpg: typeof s.avgDamage === "number" ? Math.round(s.avgDamage) : null,
+                dmg: typeof s.avgDamage === "number" ? Math.round(s.avgDamage * b) : null,
+                frags: typeof s.avgFrags === "number" ? round2(s.avgFrags) : null,
+                spots: typeof s.avgSpotted === "number" ? round2(s.avgSpotted) : null
+              };
+            });
+            return byDay;
+          })
+          .catch(function () { return null; })
+          .then(function (byDay) {
+            unicumSessionsDone[key] = byDay;
+            return byDay;
+          });
+        unicumSessionsCache[key] = promise;
+        return promise;
+      }
+      // The landed per-day map for a player: undefined while the
+      // lazy fetch is still in flight, the map (or null on failure)
+      // once it has resolved.
+      function sessionsByDay(nickname) {
+        var key = String(nickname || "").toLowerCase();
+        return Object.prototype.hasOwnProperty.call(unicumSessionsDone, key)
+          ? unicumSessionsDone[key] : undefined;
       }
 
       // Recent WN8 (30 days) block shown next to the big overall WN8.
@@ -3979,18 +4080,71 @@
         var svg = slot.querySelector("svg");
         if (!pts || !chart || !tip || !svg) return;
         var mark = svg.querySelector(".wn8h-mark");
+        var tipIndex = -1;
         function hideTip() {
+          tipIndex = -1;
           tip.classList.add("hidden");
           if (mark) mark.classList.add("hidden");
         }
+        function tipRow(label, valueHtml) {
+          return '<div class="wn8h-tip-row"><span>' + esc(label) + "</span><strong>" + valueHtml + "</strong></div>";
+        }
+        function tipRating(label, v) {
+          if (v == null) return "";
+          return tipRow(label, '<span style="color:' + wn8Tier(v).bg + '">' + fmtInt(v) + "</span>");
+        }
+        function fmt2(n) {
+          return n.toLocaleString(localeTag(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        // The tooltip shows ALL of the day's stats. On a session day:
+        // the session ratings (WN8 / WNX / WN7) from ratingHistory,
+        // the day's battle stats (battles, WR, DPG, total damage,
+        // frags and spots per battle) from the daily sessions — the
+        // sessions payload loads lazily on this first hover, shows a
+        // "loading" line meanwhile and re-renders the open tooltip
+        // when it lands — and the overall ratings for that day. On a
+        // day without a session only the overall ratings show.
         function showTip(i) {
           var pt = pts[i];
           if (!pt) return;
-          var html = '<div class="wn8h-tip-date">' + esc(wn8hFmtDayFull(pt.t)) + "</div>" +
-            "<div>" + esc(t("histOverall")) + ': <strong style="color:' + wn8Tier(pt.life).bg + '">' + fmtInt(pt.life) + "</strong></div>";
+          tipIndex = i;
+          var html = '<div class="wn8h-tip-date">' + esc(wn8hFmtDayFull(pt.t)) + "</div>";
           if (pt.sess != null) {
-            html += "<div>" + esc(t("histSession")) + ': <strong style="color:' + wn8Tier(pt.sess).bg + '">' + fmtInt(pt.sess) + "</strong></div>";
+            html += '<div class="wn8h-tip-sec">' + esc(t("tipSessionSec")) + "</div>";
+            html += tipRating("WN8", pt.sess);
+            html += tipRating("WNX", pt.sessWnx);
+            html += tipRating("WN7", pt.sessWn7);
+            var byDay = sessionsByDay(p.nickname);
+            if (byDay === undefined) {
+              html += '<div class="wn8h-tip-load">' + esc(t("tipLoading")) + "</div>";
+              fetchUnicumSessions(p.nickname).then(function () {
+                if (tipIndex === i && document.contains(tip)) showTip(i);
+              });
+            } else if (byDay) {
+              // The two unicum.gg feeds do not always label the
+              // same session with the same date: ratingHistory is a
+              // snapshot-to-snapshot delta while /sessions is keyed
+              // by calendar day, so the day's summary can sit under
+              // the neighbouring date. Exact date first, then the
+              // day before, then the day after.
+              var dayKey = new Date(pt.t).toISOString().slice(0, 10);
+              var day = byDay[dayKey] ||
+                byDay[new Date(pt.t - 86400000).toISOString().slice(0, 10)] ||
+                byDay[new Date(pt.t + 86400000).toISOString().slice(0, 10)];
+              if (day) {
+                html += tipRow(t("statBattles"), fmtInt(day.battles));
+                if (day.wr != null) html += tipRow("WR", '<span style="color:' + wrColor(day.wr) + '">' + fmtPct(day.wr) + "</span>");
+                if (day.dpg != null) html += tipRow("DPG", fmtInt(day.dpg));
+                if (day.dmg != null) html += tipRow(t("tipDamage"), fmtInt(day.dmg));
+                if (day.frags != null) html += tipRow(t("tipFrags"), fmt2(day.frags));
+                if (day.spots != null) html += tipRow(t("tipSpots"), fmt2(day.spots));
+              }
+            }
           }
+          html += '<div class="wn8h-tip-sec">' + esc(t("tipOverallSec")) + "</div>";
+          html += tipRating("WN8", pt.life);
+          html += tipRating("WNX", pt.lifeWnx);
+          html += tipRating("WN7", pt.lifeWn7);
           tip.innerHTML = html;
           tip.classList.remove("hidden");
           var vb = svg.viewBox.baseVal;
