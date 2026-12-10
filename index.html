@@ -265,6 +265,16 @@
         text-align: center; font-size: 0.9rem; font-weight: 700;
       }
       .rank-num { width: 2rem; flex-shrink: 0; text-align: center; font-size: 1.25rem; font-weight: 800; }
+      /* Forma miesiąca: the ranking list shows exactly 9 rows; the
+         rest scrolls inside the section. renderForm sets the exact
+         pixel height from the real rows; this is the fallback. */
+      .form-scroll {
+        position: relative; overflow-y: auto; max-height: 33rem;
+        scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+      }
+      .form-scroll::-webkit-scrollbar { width: 6px; }
+      .form-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+      .form-scroll::-webkit-scrollbar-track { background: transparent; }
       /* Podium (TOP 10): classic steps — crowns in gold, silver and
          bronze for 1st, 2nd and 3rd; places 4–10 stay a plain list */
       .podium { position: relative; margin-top: 1.25rem; padding-top: 0.25rem; }
@@ -4079,7 +4089,7 @@
         if (formCache.length === 0) {
           html += '<p class="top-note" style="padding:0.5rem 0">' + esc(t("formEmpty")) + "</p>";
         } else {
-          html += '<ol class="rows" style="list-style:none;padding:0">';
+          html += '<div class="form-scroll"><ol class="rows" style="list-style:none;padding:0">';
           formCache.forEach(function (p, idx) {
             var sub = fmtInt(p.battles) + " " + t("battlesWord") + " · WR " +
               (p.wr == null ? "—" : wrHtml(p.wr)) + " · " +
@@ -4091,10 +4101,34 @@
               wn8Chip(p.wn8) +
               "</li>";
           });
-          html += "</ol>";
+          html += "</ol></div>";
         }
         html += '<p class="top-note">' + esc(t("formNote")) + " " + esc(t("recentSource")) + ".</p>";
         formSlot.innerHTML = html;
+        fitFormScroll();
+      }
+
+      // Cap the Forma miesiąca list at exactly 9 visible rows: the
+      // container height is the top edge of the 10th row, measured
+      // from the rendered rows, so it stays exact at any font size.
+      function fitFormScroll() {
+        var scroller = formSlot.querySelector(".form-scroll");
+        if (!scroller) return;
+        var items = scroller.querySelectorAll(".rows > li");
+        if (items.length > 9) {
+          // offsetTop is 0 while the tab is hidden — keep the CSS
+          // fallback then; opening the tab re-renders and re-fits.
+          if (items[9].offsetTop > 0) scroller.style.maxHeight = items[9].offsetTop + "px";
+        } else {
+          scroller.style.maxHeight = "none";
+          scroller.style.overflowY = "visible";
+        }
+      }
+
+      // The webfont can land after the first render and change row
+      // heights slightly — re-measure once it is ready.
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { fitFormScroll(); });
       }
 
       function loadForm() {
