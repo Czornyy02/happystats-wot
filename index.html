@@ -362,6 +362,35 @@
       .form-scroll::-webkit-scrollbar { width: 6px; }
       .form-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
       .form-scroll::-webkit-scrollbar-track { background: transparent; }
+      /* Rekord dnia: the day's best session highlighted on a gold
+         card (same gold framing as Klanowicz dnia), top 5 below it
+         as a plain rows list */
+      .record-best {
+        margin-top: 1rem; padding: 1.25rem 1rem 1.1rem; text-align: center;
+        background: var(--surface-alt); border-radius: 10px;
+        border: 1px solid rgba(227, 179, 65, 0.45);
+        box-shadow: 0 0 24px rgba(227, 179, 65, 0.08);
+      }
+      .record-best-crown {
+        color: var(--gold);
+        filter: drop-shadow(0 0 9px rgba(227, 179, 65, 0.6));
+      }
+      .record-best-label {
+        margin-top: 0.45rem;
+        font-size: 0.72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold);
+      }
+      .record-best-nick {
+        margin-top: 0.3rem; font-size: 1.6rem; font-weight: 800; line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+      @media (min-width: 640px) { .record-best-nick { font-size: 1.9rem; } }
+      .record-best-stats {
+        margin-top: 0.6rem; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: center; gap: 0.5rem 0.9rem;
+        font-size: 0.95rem; color: var(--dim);
+      }
+      .record-best-wn8 { font-size: 1.6rem; font-weight: 800; line-height: 1; }
       /* Podium (TOP 10): classic steps — crowns in gold, silver and
          bronze for 1st, 2nd and 3rd; places 4–10 stay a plain list */
       .podium { position: relative; margin-top: 1.25rem; padding-top: 0.25rem; }
@@ -1763,6 +1792,20 @@
           <div id="form-slot"></div>
         </section>
       </div>
+      <!-- Record of the day: a section of the Klanowicze tab — the
+           best single session played TODAY in the clan, from
+           unicum.gg. It loads lazily, only when this tab is opened. -->
+      <div id="clan-record" style="margin-top:1rem">
+        <section class="card panel">
+          <h2 class="font-display"><span data-i18n="recordTitle">Rekord dnia</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status" id="record-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="record-status-text">Pobieram ranking klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="record-error" role="alert"></p>
+          <div id="record-slot"></div>
+        </section>
+      </div>
       <!-- Activity: a section of the Klanowicze tab (former Aktywnosc tab) -->
       <div id="clan-activity" style="margin-top:1rem">
         <section class="card panel">
@@ -1996,6 +2039,7 @@
                   <li data-i18n="ch47Text">Forma miesiąca — ranking klanowiczów wg recent WN8 z 30 dni (dane: unicum.gg)</li>
                   <li data-i18n="ch48Text">WN8 w czasie — wykres WN8 gracza w czasie (dane: unicum.gg)</li>
                   <li data-i18n="ch49Text">Wyszukiwanie gracza po nicku w rankingu Forma miesiąca</li>
+                  <li data-i18n="ch53Text">Rekord dnia — najlepszy pojedynczy dzień gracza w klanie (dane: unicum.gg)</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -2581,6 +2625,13 @@
           formFilterPh: "Szukaj gracza po nicku…",
           formFilterClear: "Wyczyść wyszukiwanie",
           formNoMatch: "Nie znaleziono gracza o takim nicku",
+          recordTitle: "Rekord dnia",
+          recordBestLabel: "Najlepsza sesja dziś",
+          recordProgress: "Policzono rekord dnia: {done}/{total}",
+          recordNote: "Do rankingu wchodzą tylko gracze z minimum 5 bitwami rozegranymi dziś.",
+          recordEmpty: "Dziś nikt jeszcze nie grał",
+          recordSource: "Dane: unicum.gg",
+          ch53Text: "Rekord dnia — najlepszy pojedynczy dzień gracza w klanie (dane: unicum.gg)",
           ch49Text: "Wyszukiwanie gracza po nicku w rankingu Forma miesiąca",
           ch50Text: "Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.",
           ch51Text: "Krzywa WN8 na wykresie „WN8 w czasie” jest teraz gładka i elegancka: płynne przejścia kolorów XVM wzdłuż linii, delikatna poświata i wypełnienie pod krzywą oraz oś dopasowana do zakresu danych, dzięki czemu widać nawet małe wahania WN8.",
@@ -2930,6 +2981,13 @@
           formFilterPh: "Search player by nick…",
           formFilterClear: "Clear search",
           formNoMatch: "No player with this nick",
+          recordTitle: "Record of the day",
+          recordBestLabel: "Best session today",
+          recordProgress: "Day record counted: {done}/{total}",
+          recordNote: "Only players with at least 5 battles played today enter the ranking.",
+          recordEmpty: "Nobody has played yet today",
+          recordSource: "Data: unicum.gg",
+          ch53Text: "Record of the day — the best single day of a clan player (data: unicum.gg)",
           ch49Text: "Search a player by nick in the Form of the month ranking",
           ch50Text: "The WN8 over time chart has a new liquid-glass look and a smooth, rounded line.",
           ch51Text: "The WN8 curve on the “WN8 over time” chart is now smooth and elegant: fluid XVM colour transitions along the line, a soft glow and a fill under the curve, and an axis fitted to the data range, so even small WN8 fluctuations are visible.",
@@ -4827,6 +4885,176 @@
       // loading, the form ranking starts now.
       function maybeStartForm() {
         if (formWanted) loadForm();
+        maybeStartRecord();
+      }
+
+      // ------------------------------------------------------------------
+      // Record of the day (Rekord dnia): the best single session
+      // played TODAY in the clan — one daily session per player, not
+      // an average over 30 days. For every member we take today's
+      // entry of the unicum.gg ratingHistory (the session WN8 of the
+      // day) and the day's battle stats (battles / WR / DPG) from
+      // the daily /sessions feed — strictly the entry dated today
+      // (the viewer's local calendar day) in both feeds; a member
+      // with no entry dated today in either feed has not played
+      // today and stays out of the ranking. Only players with at
+      // least 5 battles today enter the ranking. Loading is lazy
+      // like Forma miesiąca: it starts when the Klanowicze tab is
+      // opened, with the same pacing (max 4 requests in parallel,
+      // ~8 starts per second, retries with backoff), a progress
+      // counter, and the result is cached for the session.
+
+      var recordStatus = $("record-status");
+      var recordStatusText = $("record-status-text");
+      var recordSlot = $("record-slot");
+      var recordError = $("record-error");
+      var recordCache = null; // ranked rows, kept for the whole session
+      var recordLoading = false;
+      var recordWanted = false; // tab opened before the clan list arrived
+      var RECORD_MIN_BATTLES = 5;
+
+      // "Today" is the viewer's LOCAL calendar day (the clan plays
+      // in Poland), built from the local date parts — not UTC — and
+      // used as the day key for both unicum.gg feeds.
+      function recordDayKey() {
+        var d = new Date();
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      }
+
+      // One member's session of today from unicum.gg: the session
+      // WN8 from today's ratingHistory entry plus battles / WR /
+      // DPG of the day from the /sessions feed. Resolves to null
+      // when the member has not played today, played fewer than
+      // RECORD_MIN_BATTLES battles, or unicum.gg has no data for
+      // the nick (404, unknown nick, malformed answer).
+      function fetchRecordOne(nickname, attempt) {
+        return formPace().then(function () {
+          return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname));
+        }).then(function (r) {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error("unicum " + r.status);
+          return r.json();
+        }).then(function (d) {
+          if (!d || !d.player || !Array.isArray(d.ratingHistory)) return null;
+          if (String(d.player.nickname || "").toLowerCase() !== nickname.toLowerCase()) return null;
+          var today = recordDayKey();
+          var sessWn8 = null;
+          d.ratingHistory.forEach(function (e) {
+            if (e && e.day === today && e.session &&
+                typeof e.session.wn8 === "number" && isFinite(e.session.wn8)) {
+              sessWn8 = Math.round(e.session.wn8);
+            }
+          });
+          if (sessWn8 == null) return null;
+          return fetchUnicumSessions(nickname).then(function (byDay) {
+            if (!byDay) return null;
+            // Strictly today's entry: no neighbouring-day fallback,
+            // so yesterday's battles can never pose as today's.
+            var day = byDay[today];
+            if (!day || day.battles < RECORD_MIN_BATTLES) return null;
+            return {
+              nickname: nickname,
+              wn8: sessWn8,
+              battles: day.battles,
+              wr: day.wr,
+              dpg: day.dpg
+            };
+          });
+        }).catch(function () {
+          if (attempt >= 4) return null;
+          var delay = 900 * Math.pow(2, attempt - 1); // 0.9s, 1.8s, 3.6s
+          return new Promise(function (res) { setTimeout(res, delay); }).then(function () {
+            return fetchRecordOne(nickname, attempt + 1);
+          });
+        });
+      }
+
+      function recordSub(p) {
+        return fmtInt(p.battles) + " " + t("battlesWord") + " · WR " +
+          (p.wr == null ? "—" : wrHtml(p.wr)) + " · " +
+          (p.dpg == null ? "—" : fmtInt(p.dpg)) + " DPG";
+      }
+
+      function renderRecord() {
+        if (!recordCache) return;
+        var html = "";
+        if (recordCache.length === 0) {
+          html += '<p class="top-note" style="padding:0.5rem 0">' + esc(t("recordEmpty")) + "</p>";
+        } else {
+          // The best session of the day on a gold card, then the
+          // top 5 of today as a plain rows list (place 1 included).
+          var best = recordCache[0];
+          html += '<div class="record-best">' +
+            '<svg class="record-best-crown" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>' +
+            '<div class="record-best-label">' + esc(t("recordBestLabel")) + "</div>" +
+            '<div class="record-best-nick font-display">' + nickHtml(best.nickname) + "</div>" +
+            '<div class="record-best-stats">' +
+            '<span class="record-best-wn8 font-display" style="color:' + wn8Tier(best.wn8).bg + '">' + fmtInt(best.wn8) + "</span>" +
+            "<span>" + recordSub(best) + "</span>" +
+            "</div></div>";
+          html += '<ol class="rows" style="list-style:none;padding:0">';
+          recordCache.slice(0, 5).forEach(function (p, idx) {
+            html += "<li>" +
+              '<span class="rank-num font-display" style="color:' + (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span>" +
+              '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
+              '<div class="row-sub">' + recordSub(p) + "</div></div>" +
+              wn8Chip(p.wn8) +
+              "</li>";
+          });
+          html += "</ol>";
+        }
+        html += '<p class="top-note">' + esc(t("recordNote")) + " " + esc(t("recordSource")) + ".</p>";
+        recordSlot.innerHTML = html;
+      }
+
+      function loadRecord() {
+        if (recordCache) { renderRecord(); return; }
+        if (recordLoading) return;
+        if (!topCache || !topCache.data) {
+          // The clan member list has not arrived yet — loadClanTop
+          // starts the record ranking when it lands (maybeStartRecord).
+          recordWanted = true;
+          show(recordStatus);
+          recordStatusText.textContent = t("clanStatusLoading");
+          return;
+        }
+        recordWanted = false;
+        recordLoading = true;
+        hide(recordError);
+        show(recordStatus);
+        var players = topCache.data.allPlayers || [];
+        var total = players.length;
+        var results = [];
+        var next = 0, done = 0;
+        recordStatusText.textContent = tf("recordProgress", { done: 0, total: total });
+        function worker() {
+          if (next >= players.length) return Promise.resolve();
+          var p = players[next++];
+          return fetchRecordOne(p.nickname, 1).then(function (r) {
+            if (r) results.push(r);
+            done++;
+            recordStatusText.textContent = tf("recordProgress", { done: done, total: total });
+            return worker();
+          });
+        }
+        var workers = [];
+        for (var i = 0; i < Math.min(4, total); i++) workers.push(worker());
+        Promise.all(workers).then(function () {
+          recordLoading = false;
+          recordCache = results.sort(function (a, b) {
+            return (b.wn8 - a.wn8) || (b.battles - a.battles);
+          });
+          hide(recordStatus);
+          renderRecord();
+        });
+      }
+
+      // Called by loadClanTop (via maybeStartForm) when the clan
+      // data lands: if the Klanowicze tab was opened while the
+      // member list was still loading, the record ranking starts now.
+      function maybeStartRecord() {
+        if (recordWanted) loadRecord();
       }
 
       // ------------------------------------------------------------------
@@ -5331,7 +5559,7 @@
           }
         }
         if (name === "stronghold") loadStronghold(false);
-        if (name === "clan") loadForm();
+        if (name === "clan") { loadForm(); loadRecord(); }
         if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
         if (name === currentTab) return;
 
@@ -7228,6 +7456,7 @@
           renderDistribution(topCache.data);
           renderMemberOfDay(topCache.data);
           if (formCache) renderForm();
+          if (recordCache) renderRecord();
         } else if (topLoading) {
           setClanProgress(t("clanStatusLoading"));
         } else if (topError && !topError.classList.contains("hidden")) {
