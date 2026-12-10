@@ -2278,6 +2278,7 @@
                   <li data-i18n="ch54Text">Nowy motyw strony — liquid glass z gradientem aurora, poświatą za kursorem i świątecznymi particlesami</li>
                   <li data-i18n="ch56Text">Tier turnieju 3v3 zmieniony z VIII na X</li>
                   <li data-i18n="ch57Text">Pełna tabela statystyk gracza w stylu unicum.gg (wszystkie wiersze: bitwy, obrażenia, ratingi) w miejsce krótkiej tabeli</li>
+                  <li data-i18n="ch59Text">Tabela statystyk gracza skrócona do 9 wierszy (bitwy, DPG, WN8, WNX, wygrane, przegrane, remisy, doświadczenie, klasyfikacja osobista)</li>
                 </ul>
               </div>
             </section>
@@ -2873,32 +2874,19 @@
           fullCol24h: "Ostatnie 24h",
           fullCol7d: "Ostatnie 7 dn.",
           fullCol30d: "Ostatnie 30 dn.",
-          fullRowTier: "Średni tier",
           fullRowWins: "Wygrane",
           fullRowLosses: "Przegrane",
           fullRowDraws: "Remisy",
-          fullRowSurvived: "Przetrwał bitew",
-          fullRowFrags: "Zniszczone czołgi",
-          fullRowKillRatio: "Współczynnik zniszczeń",
-          fullRowSpotted: "Wykryte czołgi",
-          fullRowDamage: "Obrażenia",
-          fullRowTrackDmg: "Obrażenia torów",
-          fullRowSpotDmg: "Obrażenia wykrywania",
-          fullRowAssistDmg: "Obrażenia wspomagania",
-          fullRowCombDmg: "Obrażenia łączne",
-          fullRowCapture: "Przejęcie bazy",
-          fullRowDefence: "Obrona bazy",
+          fullRowDpg: "DPG",
           fullRowXp: "Doświadczenie",
-          fullRowHitRatio: "Skuteczność trafień",
           fullRowPersonal: "Klasyfikacja osobista",
-          fullRowWtr: "Ranking World of Tanks",
-          fullRowVehicles: "Rozegrane pojazdy",
           wgLogin: "Zaloguj przez WG",
           wgLoggedAs: "Zalogowany:",
           wgLogout: "Wyloguj",
           wgLoginError: "Logowanie przez Wargaming nie powiodło się. Spróbuj ponownie.",
           ch57Text: "Pełna tabela statystyk gracza w stylu unicum.gg (wszystkie wiersze: bitwy, obrażenia, ratingi) w miejsce krótkiej tabeli",
           ch58Text: "Logowanie przez konto Wargaming (automatyczne wczytywanie własnych statystyk)",
+          ch59Text: "Tabela statystyk gracza skrócona do 9 wierszy (bitwy, DPG, WN8, WNX, wygrane, przegrane, remisy, doświadczenie, klasyfikacja osobista)",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3270,35 +3258,22 @@
           recentSource: "Recent data: unicum.gg",
           fullColStat: "Statistic",
           fullColTotal: "Total",
-          fullCol24h: "Last 24 h",
-          fullCol7d: "Last 7 days",
-          fullCol30d: "Last 30 days",
-          fullRowTier: "Average tier",
+          fullCol24h: "Last 24h",
+          fullCol7d: "Last 7d",
+          fullCol30d: "Last 30d",
           fullRowWins: "Wins",
           fullRowLosses: "Losses",
           fullRowDraws: "Draws",
-          fullRowSurvived: "Battles survived",
-          fullRowFrags: "Tanks destroyed",
-          fullRowKillRatio: "Kill ratio",
-          fullRowSpotted: "Tanks spotted",
-          fullRowDamage: "Damage",
-          fullRowTrackDmg: "Track damage",
-          fullRowSpotDmg: "Spotting damage",
-          fullRowAssistDmg: "Assistance damage",
-          fullRowCombDmg: "Combined damage",
-          fullRowCapture: "Base capture",
-          fullRowDefence: "Base defence",
+          fullRowDpg: "DPG",
           fullRowXp: "Experience",
-          fullRowHitRatio: "Hit ratio",
-          fullRowPersonal: "Personal rating",
-          fullRowWtr: "World of Tanks Ranking",
-          fullRowVehicles: "Vehicles played",
+          fullRowPersonal: "Personal Rating",
           wgLogin: "Sign in with WG",
           wgLoggedAs: "Signed in:",
           wgLogout: "Sign out",
           wgLoginError: "Wargaming sign-in failed. Please try again.",
           ch57Text: "Full player statistics table in the style of unicum.gg (all rows: battles, damage, ratings) replacing the short table",
           ch58Text: "Sign-in with a Wargaming account (your own statistics load automatically)",
+          ch59Text: "Player statistics table trimmed to 9 rows (battles, DPG, WN8, WNX, wins, losses, draws, experience, personal rating)",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -4230,14 +4205,14 @@
           '<span class="recent-wn8-label">WNX</span>';
       }
 
-      // The full recent-periods table, modelled on the unicum.gg
-      // player table: every stat row for the total and the last
-      // 24 h / 7 days / 30 days. Count cells carry the total with
-      // the per-battle average or percentage under it; a window
+      // The recent-periods table: nine rows only (battles, wins,
+      // losses, draws, DPG, experience, personal rating, WN8, WNX)
+      // for the total and the last 24 h / 7 days / 30 days. Count
+      // cells carry the total with the percentage under it; a window
       // without battles shows 0 and "—" for the average. The win
       // rate (the percentage under "Wygrane") and the rating rows
-      // (personal rating, WoT Ranking, WN7, WN8, WNX) are coloured
-      // chips on the XVM scale. p.recent states: undefined /
+      // (personal rating, WN8, WNX) are coloured chips on the XVM
+      // scale. p.recent states: undefined /
       // "loading" (spinner note), null (no unicum data — all cells
       // "—"), object (real numbers).
       function recentTableHtml(p) {
@@ -4282,7 +4257,6 @@
         }
         var rows = [
           [t("statBattles"), function (c) { return c ? fmtInt(c.battles) : "—"; }],
-          [t("fullRowTier"), function (c) { return avgCell(c, c ? c.tier : null); }],
           [t("fullRowWins"), function (c) {
             if (!c) return "—";
             var sub = c.battles > 0 && c.wr != null
@@ -4291,39 +4265,15 @@
           }],
           [t("fullRowLosses"), function (c) { return cntCell(c, "losses", pctOf("losses")); }],
           [t("fullRowDraws"), function (c) { return cntCell(c, "draws", pctOf("draws")); }],
-          [t("fullRowSurvived"), function (c) { return cntCell(c, "survived", pctOf("survived")); }],
-          [t("fullRowFrags"), function (c) { return cntCell(c, "frags", avgOf("frags")); }],
-          [t("fullRowKillRatio"), function (c) {
-            if (!c || c.battles <= 0 || c.battles - c.survived <= 0) return "—";
-            return fmtDec(c.frags / (c.battles - c.survived));
-          }],
-          [t("fullRowSpotted"), function (c) { return cntCell(c, "spotted", avgOf("spotted")); }],
-          [t("fullRowDamage"), function (c) { return avgCell(c, c && c.battles > 0 ? c.damageDealt / c.battles : null); }],
-          [t("fullRowTrackDmg"), function (c) { return avgCell(c, c ? c.trackDmg : null); }],
-          [t("fullRowSpotDmg"), function (c) { return avgCell(c, c ? c.spotDmg : null); }],
-          [t("fullRowAssistDmg"), function (c) { return avgCell(c, c ? c.assistDmg : null); }],
-          [t("fullRowCombDmg"), function (c) { return avgCell(c, c ? c.combDmg : null); }],
-          [t("fullRowCapture"), function (c) { return cntCell(c, "capture", avgOf("capture")); }],
-          [t("fullRowDefence"), function (c) { return cntCell(c, "defence", avgOf("defence")); }],
+          [t("fullRowDpg"), function (c) { return avgCell(c, c && c.battles > 0 ? c.damageDealt / c.battles : null); }],
           [t("fullRowXp"), function (c) { return avgCell(c, c && c.battles > 0 ? c.xp / c.battles : null); }],
-          [t("fullRowHitRatio"), function (c) {
-            if (!c || c.battles <= 0 || c.shots <= 0) return "—";
-            return fmtPct(round2((c.hits / c.shots) * 100));
-          }],
           [t("fullRowPersonal"), function (c, col) {
             if (!c) return "—";
             if (col === "overall") return c.battles > 0 ? chip(fmtInt(c.globalRating), grTier(c.globalRating)) : fmtInt(c.globalRating);
             return fmtInt(c.globalRating);
           }],
-          [t("fullRowWtr"), function (c, col) {
-            if (!c) return "—";
-            if (col === "overall") return c.battles > 0 ? chip(fmtInt(c.wtr), wtrTier(c.wtr)) : fmtInt(c.wtr);
-            return fmtInt(c.wtr);
-          }],
-          ["WN7", function (c) { return wnCell(c, c ? c.wn7 : null); }],
           ["WN8", function (c) { return wnCell(c, c ? c.wn8f : null); }],
-          ["WNX", function (c) { return wnCell(c, c ? c.wnxf : null); }],
-          [t("fullRowVehicles"), function (c) { return c && c.vehicles != null ? fmtInt(c.vehicles) : "—"; }]
+          ["WNX", function (c) { return wnCell(c, c ? c.wnxf : null); }]
         ];
         var html = '<div class="recent-wrap"><div class="recent-title">' + esc(t("recentTitle")) + "</div>" +
           '<div class="recent-scroll"><table class="recent-table"><thead><tr>' +
