@@ -1341,6 +1341,38 @@
       }
       .wheel-winner-actions .btn-accent { min-height: 2.7rem; }
       .wheel-history-title { margin: 1.5rem 0 0; font-size: 1rem; font-weight: 700; color: var(--text); }
+
+      /* Wide screens (desktop): the content column widens and the
+         sections inside a tab lay out in two columns side by side
+         instead of one long centred column, so there is less
+         scrolling — in Klanowicze the members ranking stands next
+         to Forma miesiąca and Aktywność next to Dowództwo, in
+         Statystyki klanu the two panels pair up, and in Statystyki
+         Klanowicz dnia stands next to TOP 10. Phones and tablets
+         keep the single column, exactly as before. (.hidden is
+         display:none !important, so a hidden panel never shows
+         as a grid.) */
+      @media (min-width: 1024px) {
+        .header-in, main { max-width: 72rem; }
+        #tab-player:not(.hidden),
+        #tab-clan:not(.hidden),
+        #tab-stronghold:not(.hidden) {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          align-items: start;
+        }
+        /* The sections' own top margins are replaced by the grid gap */
+        #tab-player > *, #tab-clan > *, #tab-stronghold > * { margin-top: 0 !important; }
+        /* Statystyki: search, the player result and the tanks table
+           keep the full width; Klanowicz dnia and TOP 10 pair up */
+        #tab-player > .search-wrap,
+        #tab-player > #search-loading,
+        #tab-player > #result-slot,
+        #tab-player > #empty-state,
+        #tab-player > #player-tanks,
+        #tab-player > #top-error { grid-column: 1 / -1; }
+      }
     </style>
   </head>
   <body>
@@ -1607,6 +1639,20 @@
           <input type="text" class="filter-input hidden" id="clan-filter" data-i18n-ph="clanFilterPh" placeholder="Szukaj klanowicza po nicku…" autocomplete="off" spellcheck="false" />
           <div id="clan-slot"></div>
         </section>
+      <!-- Form of the month: a section of the Klanowicze tab — a clan
+           ranking by recent WN8 (last 30 days) from unicum.gg. It
+           loads lazily, only when this tab is opened. -->
+      <div id="clan-form" style="margin-top:1rem">
+        <section class="card panel">
+          <h2 class="font-display"><span data-i18n="formTitle">Forma miesiąca</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status" id="form-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="form-status-text">Pobieram ranking klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="form-error" role="alert"></p>
+          <div id="form-slot"></div>
+        </section>
+      </div>
       <!-- Activity: a section of the Klanowicze tab (former Aktywnosc tab) -->
       <div id="clan-activity" style="margin-top:1rem">
         <section class="card panel">
@@ -1832,6 +1878,15 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch47Date">10 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch47Text">Forma miesiąca — ranking klanowiczów wg recent WN8 z 30 dni (dane: unicum.gg)</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch46Date">9 grudnia 2026, 12:34</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -2382,6 +2437,12 @@
           recentCol30d: "30 dni",
           recentWn8Label: "Recent WN8 · 30 dni",
           recentSource: "Dane recent: unicum.gg",
+          formTitle: "Forma miesiąca",
+          formProgress: "Policzono formę: {done}/{total}",
+          formNote: "Do rankingu wchodzą tylko gracze z minimum 20 bitwami w ostatnich 30 dniach.",
+          formEmpty: "Nikt z klanu nie ma jeszcze minimum 20 bitew w ostatnich 30 dniach.",
+          ch47Date: "10 grudnia 2026",
+          ch47Text: "Forma miesiąca — ranking klanowiczów wg recent WN8 z 30 dni (dane: unicum.gg)",
           ch43Date: "9 grudnia 2026, 08:20",
           ch43Text: "Ikonka „i” rezerw w nagłówku zmieniona na ikonę rezerwy z World of Tanks.",
           ch42Date: "9 grudnia 2026, 07:58",
@@ -2702,6 +2763,12 @@
           recentCol30d: "30 days",
           recentWn8Label: "Recent WN8 · 30 days",
           recentSource: "Recent data: unicum.gg",
+          formTitle: "Form of the month",
+          formProgress: "Form counted: {done}/{total}",
+          formNote: "Only players with at least 20 battles in the last 30 days enter the ranking.",
+          formEmpty: "No clan member has the minimum 20 battles in the last 30 days yet.",
+          ch47Date: "December 10, 2026",
+          ch47Text: "Form of the month — a clan ranking by recent WN8 over the last 30 days (data: unicum.gg)",
           ch43Date: "9 December 2026, 08:20",
           ch43Text: "The reserves “i” icon in the header replaced with the World of Tanks reserve icon.",
           ch42Date: "9 December 2026, 07:58",
@@ -3942,6 +4009,147 @@
       }
 
       // ------------------------------------------------------------------
+      // Form of the month (Forma miesiąca): a clan ranking by recent
+      // WN8 from the last 30 days, from the free unicum.gg API (the
+      // same source as the recent table in the player card) — an
+      // extra table next to the overall-WN8 ranking, which it does
+      // not replace. It loads lazily: fetching starts only when the
+      // Klanowicze tab is opened, with the same pacing as the clan
+      // WN8 computation (max 4 requests in parallel, ~8 starts per
+      // second, retries with backoff) and a progress counter; the
+      // result is cached for the session. Only members with at
+      // least 20 battles in the last 30 days enter the ranking; a
+      // member unicum.gg has no data for is skipped (any missing
+      // value shows "—") and the rest of the list still renders.
+
+      var formStatus = $("form-status");
+      var formStatusText = $("form-status-text");
+      var formSlot = $("form-slot");
+      var formError = $("form-error");
+      var formCache = null; // ranked rows, kept for the whole session
+      var formLoading = false;
+      var formWanted = false; // tab opened before the clan list arrived
+      var FORM_MIN_BATTLES = 20;
+      var formLastStart = 0;
+
+      function formPace() {
+        var now = Date.now();
+        var wait = Math.max(0, formLastStart + 130 - now);
+        formLastStart = now + wait;
+        if (wait === 0) return Promise.resolve();
+        return new Promise(function (res) { setTimeout(res, wait); });
+      }
+
+      // One member's last-30-days line from unicum.gg: recent WN8
+      // (derived.wn8.d30) plus battles / wins / damage dealt from
+      // periods.d30. Resolves to null when unicum.gg has no data
+      // for the nick (404, unknown nick, malformed answer).
+      function fetchFormOne(nickname, attempt) {
+        return formPace().then(function () {
+          return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname));
+        }).then(function (r) {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error("unicum " + r.status);
+          return r.json();
+        }).then(function (d) {
+          if (!d || !d.player || !d.periods || !d.derived) return null;
+          if (String(d.player.nickname || "").toLowerCase() !== nickname.toLowerCase()) return null;
+          var p = d.periods.d30 || {};
+          var b = typeof p.battles === "number" ? p.battles : 0;
+          var w = (d.derived.wn8 || {}).d30;
+          return {
+            nickname: nickname,
+            battles: b,
+            wn8: typeof w === "number" && isFinite(w) ? Math.round(w) : null,
+            wr: b > 0 && typeof p.wins === "number" ? round2((p.wins / b) * 100) : null,
+            dpg: b > 0 && typeof p.damageDealt === "number" ? Math.round(p.damageDealt / b) : null
+          };
+        }).catch(function () {
+          if (attempt >= 4) return null;
+          var delay = 900 * Math.pow(2, attempt - 1); // 0.9s, 1.8s, 3.6s
+          return new Promise(function (res) { setTimeout(res, delay); }).then(function () {
+            return fetchFormOne(nickname, attempt + 1);
+          });
+        });
+      }
+
+      function renderForm() {
+        if (!formCache) return;
+        var html = "";
+        if (formCache.length === 0) {
+          html += '<p class="top-note" style="padding:0.5rem 0">' + esc(t("formEmpty")) + "</p>";
+        } else {
+          html += '<ol class="rows" style="list-style:none;padding:0">';
+          formCache.forEach(function (p, idx) {
+            var sub = fmtInt(p.battles) + " " + t("battlesWord") + " · WR " +
+              (p.wr == null ? "—" : wrHtml(p.wr)) + " · " +
+              (p.dpg == null ? "—" : fmtInt(p.dpg)) + " DPG";
+            html += "<li>" +
+              '<span class="rank-num font-display" style="color:' + (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span>" +
+              '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
+              '<div class="row-sub">' + sub + "</div></div>" +
+              wn8Chip(p.wn8) +
+              "</li>";
+          });
+          html += "</ol>";
+        }
+        html += '<p class="top-note">' + esc(t("formNote")) + " " + esc(t("recentSource")) + ".</p>";
+        formSlot.innerHTML = html;
+      }
+
+      function loadForm() {
+        if (formCache) { renderForm(); return; }
+        if (formLoading) return;
+        if (!topCache || !topCache.data) {
+          // The clan member list has not arrived yet — loadClanTop
+          // starts the form ranking when it lands (maybeStartForm).
+          formWanted = true;
+          show(formStatus);
+          formStatusText.textContent = t("clanStatusLoading");
+          return;
+        }
+        formWanted = false;
+        formLoading = true;
+        hide(formError);
+        show(formStatus);
+        var players = topCache.data.allPlayers || [];
+        var total = players.length;
+        var results = [];
+        var next = 0, done = 0;
+        formStatusText.textContent = tf("formProgress", { done: 0, total: total });
+        function worker() {
+          if (next >= players.length) return Promise.resolve();
+          var p = players[next++];
+          return fetchFormOne(p.nickname, 1).then(function (r) {
+            if (r) results.push(r);
+            done++;
+            formStatusText.textContent = tf("formProgress", { done: done, total: total });
+            return worker();
+          });
+        }
+        var workers = [];
+        for (var i = 0; i < Math.min(4, total); i++) workers.push(worker());
+        Promise.all(workers).then(function () {
+          formLoading = false;
+          formCache = results.filter(function (r) {
+            return r.battles >= FORM_MIN_BATTLES;
+          }).sort(function (a, b) {
+            var aw = a.wn8 == null ? -1 : a.wn8, bw = b.wn8 == null ? -1 : b.wn8;
+            return (bw - aw) || (b.battles - a.battles);
+          });
+          hide(formStatus);
+          renderForm();
+        });
+      }
+
+      // Called by loadClanTop when the clan data lands: if the
+      // Klanowicze tab was opened while the member list was still
+      // loading, the form ranking starts now.
+      function maybeStartForm() {
+        if (formWanted) loadForm();
+      }
+
+      // ------------------------------------------------------------------
       // Clan member of the day (Klanowicz dnia): one clan member picked
       // deterministically from the calendar date — an FNV-1a hash of
       // "YYYY-M-D" seeds the pick, so every visitor sees the same member
@@ -4070,7 +4278,7 @@
 
       function loadClanTop(force) {
         if (topLoading) return;
-        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); renderDistribution(topCache.data); renderMemberOfDay(topCache.data); return; }
+        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); renderDistribution(topCache.data); renderMemberOfDay(topCache.data); maybeStartForm(); return; }
         topLoading = true;
         hide(topError);
         hide(clanError);
@@ -4133,6 +4341,7 @@
             renderCommand(empty);
             renderDistribution(empty);
             renderMemberOfDay(empty);
+            maybeStartForm();
             return null;
           }
           setClanProgress(tf("clanProgressMembers", { n: clan.members.length }));
@@ -4214,6 +4423,7 @@
                 renderCommand(data);
                 renderDistribution(data);
                 renderMemberOfDay(data);
+                maybeStartForm();
               });
             });
           });
@@ -4234,6 +4444,11 @@
           show(actError);
           cmdError.textContent = msg;
           show(cmdError);
+          if (formWanted) {
+            hide(formStatus);
+            formError.textContent = msg;
+            show(formError);
+          }
         }).then(function () {
           topLoading = false;
           topRefreshBtn.disabled = false;
@@ -4436,6 +4651,7 @@
           }
         }
         if (name === "stronghold") loadStronghold(false);
+        if (name === "clan") loadForm();
         if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
         if (name === currentTab) return;
 
@@ -6331,6 +6547,7 @@
           renderCommand(topCache.data);
           renderDistribution(topCache.data);
           renderMemberOfDay(topCache.data);
+          if (formCache) renderForm();
         } else if (topLoading) {
           setClanProgress(t("clanStatusLoading"));
         } else if (topError && !topError.classList.contains("hidden")) {
