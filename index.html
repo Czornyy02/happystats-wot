@@ -309,11 +309,15 @@
       .stat-label { margin-top: 0.4rem; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); }
 
       /* WNX overall and recent WN8 (30 days) next to the big overall
-         WN8, and the recent-periods table (unicum.gg) under the main
-         stat grid: battles / WN8 / WNX / WR / DPG for overall, last
-         24 h, 7 days and 30 days. The table is a real table with
-         short numeric cells, so it fits phone widths without any
-         sideways scrolling. */
+         WN8, and the full recent-periods table (unicum.gg) under the
+         main stat grid: every stat row from the unicum.gg table
+         (battles, average tier, wins/losses/draws with percentages,
+         damage breakdown, base points, ratings) for the total,
+         last 24 h, 7 days and 30 days. Cells carry the total and
+         the per-battle average / percentage under it; WR and the
+         rating rows are coloured chips on the XVM scale. The table
+         is wider than a phone, so it scrolls sideways inside the
+         card (the card itself never scrolls). */
       .recent-wn8 { padding-bottom: 0.25rem; }
       .recent-wn8-value { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
       @media (min-width: 640px) { .recent-wn8-value { font-size: 2.4rem; } }
@@ -324,29 +328,40 @@
       }
       .recent-wrap { padding: 0.9rem 0.75rem 0.3rem; border-top: 1px solid var(--border); }
       @media (min-width: 640px) { .recent-wrap { padding: 1rem 1rem 0.4rem; } }
-      .recent-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-      .recent-table th, .recent-table td { padding: 0.45rem 0.12rem; text-align: right; font-size: 0.82rem; }
-      @media (min-width: 640px) {
-        .recent-table th, .recent-table td { padding: 0.45rem 0.3rem; font-size: 0.95rem; }
+      .recent-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.35rem; }
+      .recent-scroll {
+        overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
       }
-      .recent-table th:first-child, .recent-table td:first-child { width: 21%; }
+      .recent-scroll::-webkit-scrollbar { height: 6px; }
+      .recent-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+      .recent-scroll::-webkit-scrollbar-track { background: transparent; }
+      .recent-table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+      .recent-table th, .recent-table td { padding: 0.45rem 0.35rem; text-align: right; font-size: 0.85rem; }
+      @media (min-width: 640px) {
+        .recent-table th, .recent-table td { padding: 0.5rem 0.45rem; font-size: 0.92rem; }
+      }
       .recent-table thead th {
-        font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+        font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
         color: var(--dim); border-bottom: 1px solid var(--border); white-space: nowrap;
       }
       @media (min-width: 640px) {
-        .recent-table thead th { font-size: 0.66rem; letter-spacing: 0.09em; }
+        .recent-table thead th { font-size: 0.68rem; letter-spacing: 0.08em; }
       }
-      .recent-table thead th:first-child { white-space: normal; }
       .recent-table tbody th {
-        font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
-        color: var(--dim); white-space: nowrap;
+        font-size: 0.78rem; font-weight: 600; color: var(--dim); white-space: nowrap; padding-right: 0.9rem;
       }
-      .recent-table tbody td { font-weight: 700; color: var(--text); white-space: nowrap; }
-      .recent-table td { white-space: nowrap; }
+      @media (min-width: 640px) { .recent-table tbody th { font-size: 0.85rem; } }
+      .recent-table tbody td { font-weight: 700; color: var(--text); white-space: nowrap; vertical-align: top; }
       .recent-table tbody tr + tr th, .recent-table tbody tr + tr td { border-top: 1px solid var(--border); }
       .recent-table th:first-child, .recent-table td:first-child { text-align: left; padding-left: 0; }
       .recent-table th:last-child, .recent-table td:last-child { padding-right: 0; }
+      .cell-sub { display: block; margin-top: 0.12rem; font-size: 0.74rem; font-weight: 600; color: var(--dim); }
+      .rate-chip {
+        display: inline-block; padding: 0.1rem 0.5rem; border-radius: 6px;
+        font-weight: 800; line-height: 1.35;
+      }
+      .cell-sub .rate-chip { font-size: 0.74rem; padding: 0.05rem 0.45rem; }
       .recent-source { margin: 0.55rem 0 0.3rem; font-size: 0.72rem; color: var(--dim); text-align: right; }
 
       /* "WN8 w czasie" chart (unicum.gg ratingHistory) under the
@@ -1140,6 +1155,36 @@
       .lang-btn:hover { color: var(--text); }
       .lang-btn.active { background: rgba(255, 255, 255, 0.14); color: var(--text); }
       .lang-sep { color: var(--border-strong); font-size: 0.66rem; }
+
+      /* Wargaming sign-in in the header, right before the language
+         switch: a small pill button while signed out; once signed
+         in, "Zalogowany: nick" with a sign-out pill. The error note
+         (a failed WG redirect) wraps under the row. */
+      .wg-auth {
+        margin-left: 0.55rem; align-self: center; min-width: 0;
+        display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;
+      }
+      .wg-login-btn {
+        border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); cursor: pointer;
+        color: var(--text); font-family: inherit;
+        font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+        padding: 0.32rem 0.7rem; border-radius: 999px; min-height: 1.7rem;
+      }
+      .wg-login-btn:hover { border-color: var(--gold); color: var(--gold); }
+      .wg-user {
+        font-size: 0.76rem; color: var(--dim); white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis; max-width: 13rem;
+      }
+      .wg-user strong { color: var(--text); font-weight: 700; }
+      .wg-auth-error {
+        flex-basis: 100%; margin: 0.1rem 0 0; text-align: right;
+        font-size: 0.74rem; font-weight: 600; color: #ff8a7a;
+      }
+      @media (max-width: 560px) {
+        .header-in { flex-wrap: wrap; }
+        .wg-auth { margin-left: 0.4rem; }
+        .wg-user { max-width: 9.5rem; }
+      }
       /* Narrow screens: tighten the header so the language switch, the
          clan emblem and the Discord button always fit inside the bar
          with an even margin from the right edge — nothing clipped. */
@@ -1699,13 +1744,12 @@
         }
         /* The sections' own top margins are replaced by the grid gap */
         #tab-player > *, #tab-clan > *, #tab-stronghold > * { margin-top: 0 !important; }
-        /* Statystyki: search, the player result and the tanks table
-           keep the full width; Klanowicz dnia and TOP 10 pair up */
+        /* Statystyki: search and the player result keep the full
+           width; Klanowicz dnia and TOP 10 pair up */
         #tab-player > .search-wrap,
         #tab-player > #search-loading,
         #tab-player > #result-slot,
         #tab-player > #empty-state,
-        #tab-player > #player-tanks,
         #tab-player > #top-error { grid-column: 1 / -1; }
       }
     </style>
@@ -1726,6 +1770,12 @@
         <a class="header-discord" href="https://discord.gg/mkqaxkVkMn" target="_blank" rel="noopener" aria-label="Discord — dołącz do serwera klanu [SZEPT]" title="Discord">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
         </a>
+        <div class="wg-auth" id="wg-auth">
+          <button type="button" class="wg-login-btn" id="wg-login" data-i18n="wgLogin">Zaloguj przez WG</button>
+          <span class="wg-user hidden" id="wg-user"><span data-i18n="wgLoggedAs">Zalogowany:</span> <strong id="wg-nick"></strong></span>
+          <button type="button" class="wg-login-btn hidden" id="wg-logout" data-i18n="wgLogout">Wyloguj</button>
+          <p class="wg-auth-error hidden" id="wg-auth-error" role="alert"></p>
+        </div>
         <div class="lang-switch" role="group" aria-label="Język / Language">
           <button type="button" class="lang-btn active" id="lang-pl" aria-pressed="true">PL</button>
           <span class="lang-sep" aria-hidden="true">|</span>
@@ -1902,31 +1952,6 @@
           <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label" data-i18n="statBattles">Bitwy</div></div>
           <div class="stat-box"><div class="font-display stat-value">—</div><div class="stat-label">DPG</div></div>
         </div>
-      </div>
-
-      <!-- Tanks of the searched player: a section of the Statystyki
-           tab under the search results (former Czolgi tab) -->
-      <div id="player-tanks" style="margin-top:2rem">
-        <section class="card panel">
-          <h2 class="font-display" id="tanks-title" data-i18n="tanksTitle">Czołgi gracza</h2>
-          <p class="top-note" id="tanks-empty-note" style="margin-top:0.75rem" data-i18n="tanksEmptyNote">
-            Najpierw wyszukaj gracza powyżej — tutaj pojawią się
-            statystyki każdego jego czołgu: bitwy, win rate, średnie obrażenia
-            i WN8 w kolorze skali.
-          </p>
-          <div id="tanks-controls" class="hidden">
-            <div class="sort-row" role="group" aria-label="Sortowanie czołgów" data-i18n-aria="sortAria">
-              <span class="sort-label" data-i18n="sortLabel">Sortuj:</span>
-              <button type="button" class="sort-btn active" data-sort="battles" data-i18n="sortBattles">Bitwy</button>
-              <button type="button" class="sort-btn" data-sort="wn8">WN8</button>
-              <button type="button" class="sort-btn" data-sort="dpg" data-i18n="sortDamage">Obrażenia</button>
-              <button type="button" class="sort-btn" data-sort="winRate">Win rate</button>
-              <button type="button" class="sort-btn" data-sort="tier">Tier</button>
-            </div>
-            <input type="text" class="filter-input" id="tanks-filter" data-i18n-ph="tankFilterPh" placeholder="Filtruj po nazwie czołgu…" autocomplete="off" spellcheck="false" />
-          </div>
-          <div id="tanks-slot"></div>
-        </section>
       </div>
 
       <!-- Clan member of the day -->
@@ -2241,6 +2266,7 @@
                   <li data-i18n="ch49Text">Wyszukiwanie gracza po nicku w rankingu Forma miesiąca</li>
                   <li data-i18n="ch53Text">Rekord dnia — najlepszy pojedynczy dzień gracza w klanie (dane: unicum.gg)</li>
                   <li data-i18n="ch55Text">Przypomnienie o zapisach na Turniej 3v3 przy wejściu na stronę</li>
+                  <li data-i18n="ch58Text">Logowanie przez konto Wargaming (automatyczne wczytywanie własnych statystyk)</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -2251,6 +2277,7 @@
                   <li data-i18n="ch52Text">Tooltip wykresu „WN8 w czasie” pokazuje teraz wszystkie statystyki z danego dnia: bitwy, WN8, WNX i WN7 sesji, WR, DPG, fragi, spoty i obrażenia oraz oceny overall z tego dnia (dane: unicum.gg).</li>
                   <li data-i18n="ch54Text">Nowy motyw strony — liquid glass z gradientem aurora, poświatą za kursorem i świątecznymi particlesami</li>
                   <li data-i18n="ch56Text">Tier turnieju 3v3 zmieniony z VIII na X</li>
+                  <li data-i18n="ch57Text">Pełna tabela statystyk gracza w stylu unicum.gg (wszystkie wiersze: bitwy, obrażenia, ratingi) w miejsce krótkiej tabeli</li>
                 </ul>
               </div>
             </section>
@@ -2841,6 +2868,37 @@
           recentCol30d: "30 dni",
           recentWn8Label: "Recent WN8 · 30 dni",
           recentSource: "Dane recent: unicum.gg",
+          fullColStat: "Statystyka",
+          fullColTotal: "Suma",
+          fullCol24h: "Ostatnie 24h",
+          fullCol7d: "Ostatnie 7 dn.",
+          fullCol30d: "Ostatnie 30 dn.",
+          fullRowTier: "Średni tier",
+          fullRowWins: "Wygrane",
+          fullRowLosses: "Przegrane",
+          fullRowDraws: "Remisy",
+          fullRowSurvived: "Przetrwał bitew",
+          fullRowFrags: "Zniszczone czołgi",
+          fullRowKillRatio: "Współczynnik zniszczeń",
+          fullRowSpotted: "Wykryte czołgi",
+          fullRowDamage: "Obrażenia",
+          fullRowTrackDmg: "Obrażenia torów",
+          fullRowSpotDmg: "Obrażenia wykrywania",
+          fullRowAssistDmg: "Obrażenia wspomagania",
+          fullRowCombDmg: "Obrażenia łączne",
+          fullRowCapture: "Przejęcie bazy",
+          fullRowDefence: "Obrona bazy",
+          fullRowXp: "Doświadczenie",
+          fullRowHitRatio: "Skuteczność trafień",
+          fullRowPersonal: "Klasyfikacja osobista",
+          fullRowWtr: "Ranking World of Tanks",
+          fullRowVehicles: "Rozegrane pojazdy",
+          wgLogin: "Zaloguj przez WG",
+          wgLoggedAs: "Zalogowany:",
+          wgLogout: "Wyloguj",
+          wgLoginError: "Logowanie przez Wargaming nie powiodło się. Spróbuj ponownie.",
+          ch57Text: "Pełna tabela statystyk gracza w stylu unicum.gg (wszystkie wiersze: bitwy, obrażenia, ratingi) w miejsce krótkiej tabeli",
+          ch58Text: "Logowanie przez konto Wargaming (automatyczne wczytywanie własnych statystyk)",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3210,6 +3268,37 @@
           recentCol30d: "30 days",
           recentWn8Label: "Recent WN8 · 30 days",
           recentSource: "Recent data: unicum.gg",
+          fullColStat: "Statistic",
+          fullColTotal: "Total",
+          fullCol24h: "Last 24 h",
+          fullCol7d: "Last 7 days",
+          fullCol30d: "Last 30 days",
+          fullRowTier: "Average tier",
+          fullRowWins: "Wins",
+          fullRowLosses: "Losses",
+          fullRowDraws: "Draws",
+          fullRowSurvived: "Battles survived",
+          fullRowFrags: "Tanks destroyed",
+          fullRowKillRatio: "Kill ratio",
+          fullRowSpotted: "Tanks spotted",
+          fullRowDamage: "Damage",
+          fullRowTrackDmg: "Track damage",
+          fullRowSpotDmg: "Spotting damage",
+          fullRowAssistDmg: "Assistance damage",
+          fullRowCombDmg: "Combined damage",
+          fullRowCapture: "Base capture",
+          fullRowDefence: "Base defence",
+          fullRowXp: "Experience",
+          fullRowHitRatio: "Hit ratio",
+          fullRowPersonal: "Personal rating",
+          fullRowWtr: "World of Tanks Ranking",
+          fullRowVehicles: "Vehicles played",
+          wgLogin: "Sign in with WG",
+          wgLoggedAs: "Signed in:",
+          wgLogout: "Sign out",
+          wgLoginError: "Wargaming sign-in failed. Please try again.",
+          ch57Text: "Full player statistics table in the style of unicum.gg (all rows: battles, damage, ratings) replacing the short table",
+          ch58Text: "Sign-in with a Wargaming account (your own statistics load automatically)",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -3468,6 +3557,45 @@
       }
       function wrHtml(wr) {
         return '<span style="color:' + wrColor(wr) + '">' + fmtPct(wr) + "</span>";
+      }
+      // Readable text colour on a filled win-rate chip: dark text on
+      // the light XVM colours, white on the dark ones (same split as
+      // the wn8Tier foregrounds).
+      function wrFg(wr) {
+        var bg = wrColor(wr);
+        return (bg === "#FF8A00" || bg === "#E6DF27" || bg === "#77E812" || bg === "#2AE4FF")
+          ? "#14171a" : "#ffffff";
+      }
+      // XVM-palette scales for the two Wargaming ratings in the full
+      // recent table: the personal rating (globalRating) and the
+      // World of Tanks Ranking (wtr). Same hex colours as the WN8
+      // scale, thresholds fitted to each rating's range; both return
+      // a { bg, fg } pair like wn8Tier.
+      function grTier(v) {
+        if (v == null) return { bg: "#3a3f45", fg: "#eceef1" };
+        if (v < 2000) return { bg: "#930D0D", fg: "#ffffff" };
+        if (v < 3000) return { bg: "#F11919", fg: "#ffffff" };
+        if (v < 4000) return { bg: "#FF8A00", fg: "#14171a" };
+        if (v < 4700) return { bg: "#E6DF27", fg: "#14171a" };
+        if (v < 5400) return { bg: "#77E812", fg: "#14171a" };
+        if (v < 6200) return { bg: "#459300", fg: "#ffffff" };
+        if (v < 7000) return { bg: "#2AE4FF", fg: "#14171a" };
+        if (v < 7800) return { bg: "#00A0B8", fg: "#14171a" };
+        if (v < 8600) return { bg: "#C64CFF", fg: "#ffffff" };
+        return { bg: "#8225AD", fg: "#ffffff" };
+      }
+      function wtrTier(v) {
+        if (v == null) return { bg: "#3a3f45", fg: "#eceef1" };
+        if (v < 2000) return { bg: "#930D0D", fg: "#ffffff" };
+        if (v < 3000) return { bg: "#F11919", fg: "#ffffff" };
+        if (v < 4000) return { bg: "#FF8A00", fg: "#14171a" };
+        if (v < 5600) return { bg: "#E6DF27", fg: "#14171a" };
+        if (v < 6500) return { bg: "#77E812", fg: "#14171a" };
+        if (v < 7400) return { bg: "#459300", fg: "#ffffff" };
+        if (v < 8300) return { bg: "#2AE4FF", fg: "#14171a" };
+        if (v < 9200) return { bg: "#00A0B8", fg: "#14171a" };
+        if (v < 10100) return { bg: "#C64CFF", fg: "#ffffff" };
+        return { bg: "#8225AD", fg: "#ffffff" };
       }
       var NATIONS = {
         pl: {
@@ -3938,14 +4066,15 @@
       // ------------------------------------------------------------------
       // Recent periods from unicum.gg (free public API, no key):
       // GET /api/eu/players/{nick} returns "current" (overall totals),
-      // "periods" (h24 / d7 / d30 battle stats), "derived.wn8" /
-      // "derived.wnx" (overall + per-period WN8 and WNX) and
-      // "ratingHistory" — a per-day list back to the day unicum.gg
-      // first tracked the player: lifetime holds the overall ratings
-      // that day (wn8 / wnx / wn7), session the ratings of that day's
-      // session (null on days without battles). Any failure (404,
-      // network, nick mismatch) resolves to null and the card simply
-      // shows "—".
+      // "periods" (h24 / d7 / d30 battle stats — the same raw fields
+      // as "current"), "derived" (per-period averages and ratings:
+      // tier, the damage breakdown, wn7 / wn8 / wnx, vehicles played)
+      // and "ratingHistory" — a per-day list back to the day
+      // unicum.gg first tracked the player: lifetime holds the
+      // overall ratings that day (wn8 / wnx / wn7), session the
+      // ratings of that day's session (null on days without
+      // battles). Any failure (404, network, nick mismatch) resolves
+      // to null and the card simply shows "—".
       function fetchUnicum(nickname) {
         return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname))
           .then(function (r) {
@@ -3955,19 +4084,40 @@
           .then(function (d) {
             if (!d || !d.player || !d.periods || !d.derived || !d.current) return null;
             if (String(d.player.nickname || "").toLowerCase() !== nickname.toLowerCase()) return null;
-            function per(stats, wn8, wnx) {
-              var b = stats && typeof stats.battles === "number" ? stats.battles : 0;
-              if (b <= 0) return { battles: 0, wn8: null, wnx: null, wr: null, dpg: null };
+            // One column of the full recent table: the raw totals
+            // from "current" / "periods" plus this period's derived
+            // averages and ratings. The short fields (wn8 / wnx
+            // rounded, wr, dpg) keep their old meaning for the blocks
+            // next to the big WN8; the rest feeds the full table.
+            function per(stats, der, key) {
+              var s = stats || {};
+              function cnt(k) { return typeof s[k] === "number" && isFinite(s[k]) ? s[k] : 0; }
+              function dv(k) {
+                var o = der && der[k];
+                var v = o ? o[key] : null;
+                return typeof v === "number" && isFinite(v) ? v : null;
+              }
+              var b = cnt("battles");
+              var wn8 = dv("wn8"), wnx = dv("wnx");
               return {
                 battles: b,
-                wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
-                wnx: typeof wnx === "number" && isFinite(wnx) ? Math.round(wnx) : null,
-                wr: round2((stats.wins / b) * 100),
-                dpg: Math.round(stats.damageDealt / b)
+                wn8: b > 0 && wn8 != null ? Math.round(wn8) : null,
+                wnx: b > 0 && wnx != null ? Math.round(wnx) : null,
+                wr: b > 0 ? round2((cnt("wins") / b) * 100) : null,
+                dpg: b > 0 ? Math.round(cnt("damageDealt") / b) : null,
+                wins: cnt("wins"), losses: cnt("losses"), draws: cnt("draws"),
+                survived: cnt("survivedBattles"), frags: cnt("frags"),
+                damageDealt: cnt("damageDealt"), xp: cnt("xp"),
+                spotted: cnt("spotted"), capture: cnt("capturePoints"),
+                defence: cnt("droppedCapturePoints"),
+                hits: cnt("hits"), shots: cnt("shots"),
+                globalRating: cnt("globalRating"), wtr: cnt("wtr"),
+                tier: dv("tier"), trackDmg: dv("trackDamage"),
+                spotDmg: dv("spottingDamage"), assistDmg: dv("assistingDamage"),
+                combDmg: dv("combinedDamage"), wn7: dv("wn7"),
+                wn8f: wn8, wnxf: wnx, vehicles: dv("vehicles")
               };
             }
-            var w = d.derived.wn8 || {};
-            var x = d.derived.wnx || {};
             var history = null;
             if (Array.isArray(d.ratingHistory)) {
               var parsed = [];
@@ -3992,10 +4142,10 @@
               if (parsed.length) history = parsed;
             }
             return {
-              overall: per(d.current, w.total, x.total),
-              h24: per(d.periods.h24, w.h24, x.h24),
-              d7: per(d.periods.d7, w.d7, x.d7),
-              d30: per(d.periods.d30, w.d30, x.d30),
+              overall: per(d.current, d.derived, "total"),
+              h24: per(d.periods.h24, d.derived, "h24"),
+              d7: per(d.periods.d7, d.derived, "d7"),
+              d30: per(d.periods.d30, d.derived, "d30"),
               history: history
             };
           })
@@ -4080,9 +4230,16 @@
           '<span class="recent-wn8-label">WNX</span>';
       }
 
-      // The recent-periods table. p.recent states: undefined / "loading"
-      // (spinner note), null (no unicum data — all cells "—"), object
-      // (real numbers; a period with 0 battles shows "—" too).
+      // The full recent-periods table, modelled on the unicum.gg
+      // player table: every stat row for the total and the last
+      // 24 h / 7 days / 30 days. Count cells carry the total with
+      // the per-battle average or percentage under it; a window
+      // without battles shows 0 and "—" for the average. The win
+      // rate (the percentage under "Wygrane") and the rating rows
+      // (personal rating, WoT Ranking, WN7, WN8, WNX) are coloured
+      // chips on the XVM scale. p.recent states: undefined /
+      // "loading" (spinner note), null (no unicum data — all cells
+      // "—"), object (real numbers).
       function recentTableHtml(p) {
         if (p.recent === undefined || p.recent === "loading") {
           return '<div class="recent-wrap"><div class="loading-note" style="padding:0.35rem 0 0.6rem">' +
@@ -4090,40 +4247,98 @@
         }
         var r = p.recent;
         var cols = ["overall", "h24", "d7", "d30"];
-        function cell(col, key) {
-          if (!r) return "—";
-          var c = r[col];
-          if (!c || c.battles <= 0) return "—";
-          if (key === "battles") return fmtInt(c.battles);
-          if (key === "wn8") return c.wn8 == null ? "—" :
-            '<span style="color:' + wn8Tier(c.wn8).bg + '">' + fmtInt(c.wn8) + "</span>";
-          if (key === "wnx") return c.wnx == null ? "—" :
-            '<span style="color:' + wn8Tier(c.wnx).bg + '">' + fmtInt(c.wnx) + "</span>";
-          if (key === "wr") return c.wr == null ? "—" :
-            '<span style="color:' + wrColor(c.wr) + '">' + fmtPct(c.wr) + "</span>";
-          if (key === "dpg") return c.dpg == null ? "—" : fmtInt(c.dpg);
-          return "—";
+        function fmtDec(n) {
+          return n.toLocaleString(localeTag(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function chip(text, tier) {
+          return '<span class="rate-chip" style="background:' + tier.bg + ";color:" + tier.fg + '">' + text + "</span>";
+        }
+        function pair(main, sub) {
+          return main + (sub != null ? '<span class="cell-sub">' + sub + "</span>" : "");
+        }
+        // Count row: total, with a per-battle average / percentage
+        // under it ("—" when the window has no battles).
+        function cntCell(c, field, subFn) {
+          if (!c) return "—";
+          var sub = null;
+          if (subFn) sub = c.battles > 0 ? subFn(c) : "—";
+          return pair(fmtInt(c[field] || 0), sub);
+        }
+        function pctOf(field) {
+          return function (c) { return fmtPct(round2((c[field] / c.battles) * 100)); };
+        }
+        function avgOf(field) {
+          return function (c) { return fmtDec(c[field] / c.battles); };
+        }
+        // Average-only row (damage, XP…): the value itself is the
+        // per-battle average, "—" without battles.
+        function avgCell(c, value) {
+          if (!c || c.battles <= 0 || value == null) return "—";
+          return fmtDec(value);
+        }
+        function wnCell(c, raw) {
+          if (!c || c.battles <= 0 || raw == null) return "—";
+          return chip(fmtDec(raw), wn8Tier(raw));
         }
         var rows = [
-          ["battles", t("statBattles")],
-          ["wn8", "WN8"],
-          ["wnx", "WNX"],
-          ["wr", "WR"],
-          ["dpg", "DPG"]
+          [t("statBattles"), function (c) { return c ? fmtInt(c.battles) : "—"; }],
+          [t("fullRowTier"), function (c) { return avgCell(c, c ? c.tier : null); }],
+          [t("fullRowWins"), function (c) {
+            if (!c) return "—";
+            var sub = c.battles > 0 && c.wr != null
+              ? chip(fmtPct(c.wr), { bg: wrColor(c.wr), fg: wrFg(c.wr) }) : "—";
+            return pair(fmtInt(c.wins), sub);
+          }],
+          [t("fullRowLosses"), function (c) { return cntCell(c, "losses", pctOf("losses")); }],
+          [t("fullRowDraws"), function (c) { return cntCell(c, "draws", pctOf("draws")); }],
+          [t("fullRowSurvived"), function (c) { return cntCell(c, "survived", pctOf("survived")); }],
+          [t("fullRowFrags"), function (c) { return cntCell(c, "frags", avgOf("frags")); }],
+          [t("fullRowKillRatio"), function (c) {
+            if (!c || c.battles <= 0 || c.battles - c.survived <= 0) return "—";
+            return fmtDec(c.frags / (c.battles - c.survived));
+          }],
+          [t("fullRowSpotted"), function (c) { return cntCell(c, "spotted", avgOf("spotted")); }],
+          [t("fullRowDamage"), function (c) { return avgCell(c, c && c.battles > 0 ? c.damageDealt / c.battles : null); }],
+          [t("fullRowTrackDmg"), function (c) { return avgCell(c, c ? c.trackDmg : null); }],
+          [t("fullRowSpotDmg"), function (c) { return avgCell(c, c ? c.spotDmg : null); }],
+          [t("fullRowAssistDmg"), function (c) { return avgCell(c, c ? c.assistDmg : null); }],
+          [t("fullRowCombDmg"), function (c) { return avgCell(c, c ? c.combDmg : null); }],
+          [t("fullRowCapture"), function (c) { return cntCell(c, "capture", avgOf("capture")); }],
+          [t("fullRowDefence"), function (c) { return cntCell(c, "defence", avgOf("defence")); }],
+          [t("fullRowXp"), function (c) { return avgCell(c, c && c.battles > 0 ? c.xp / c.battles : null); }],
+          [t("fullRowHitRatio"), function (c) {
+            if (!c || c.battles <= 0 || c.shots <= 0) return "—";
+            return fmtPct(round2((c.hits / c.shots) * 100));
+          }],
+          [t("fullRowPersonal"), function (c, col) {
+            if (!c) return "—";
+            if (col === "overall") return c.battles > 0 ? chip(fmtInt(c.globalRating), grTier(c.globalRating)) : fmtInt(c.globalRating);
+            return fmtInt(c.globalRating);
+          }],
+          [t("fullRowWtr"), function (c, col) {
+            if (!c) return "—";
+            if (col === "overall") return c.battles > 0 ? chip(fmtInt(c.wtr), wtrTier(c.wtr)) : fmtInt(c.wtr);
+            return fmtInt(c.wtr);
+          }],
+          ["WN7", function (c) { return wnCell(c, c ? c.wn7 : null); }],
+          ["WN8", function (c) { return wnCell(c, c ? c.wn8f : null); }],
+          ["WNX", function (c) { return wnCell(c, c ? c.wnxf : null); }],
+          [t("fullRowVehicles"), function (c) { return c && c.vehicles != null ? fmtInt(c.vehicles) : "—"; }]
         ];
-        var html = '<div class="recent-wrap"><table class="recent-table"><thead><tr>' +
-          '<th scope="col">' + esc(t("recentTitle")) + "</th>" +
-          '<th scope="col">' + esc(t("recentColOverall")) + "</th>" +
-          '<th scope="col">' + esc(t("recentCol24h")) + "</th>" +
-          '<th scope="col">' + esc(t("recentCol7d")) + "</th>" +
-          '<th scope="col">' + esc(t("recentCol30d")) + "</th>" +
+        var html = '<div class="recent-wrap"><div class="recent-title">' + esc(t("recentTitle")) + "</div>" +
+          '<div class="recent-scroll"><table class="recent-table"><thead><tr>' +
+          '<th scope="col">' + esc(t("fullColStat")) + "</th>" +
+          '<th scope="col">' + esc(t("fullColTotal")) + "</th>" +
+          '<th scope="col">' + esc(t("fullCol24h")) + "</th>" +
+          '<th scope="col">' + esc(t("fullCol7d")) + "</th>" +
+          '<th scope="col">' + esc(t("fullCol30d")) + "</th>" +
           "</tr></thead><tbody>";
         rows.forEach(function (row) {
-          html += '<tr><th scope="row">' + esc(row[1]) + "</th>";
-          cols.forEach(function (c) { html += "<td>" + cell(c, row[0]) + "</td>"; });
+          html += '<tr><th scope="row">' + esc(row[0]) + "</th>";
+          cols.forEach(function (col) { html += "<td>" + row[1](r ? r[col] : null, col) + "</td>"; });
           html += "</tr>";
         });
-        html += "</tbody></table>" +
+        html += "</tbody></table></div>" +
           '<p class="recent-source">' + esc(t("recentSource")) + "</p></div>";
         return html;
       }
@@ -4558,31 +4773,12 @@
           html += "</div>";
         }
 
-        if (p.topTanks.length > 0) {
-          html += '<div class="card panel"><h3 class="font-display">' + esc(t("topTanksTitle")) + '</h3><ul class="rows">';
-          p.topTanks.forEach(function (tk) {
-            var sub = "";
-            if (tk.tier != null) sub += "Tier " + (ROMAN[tk.tier] || tk.tier) + " · ";
-            sub += nationName(tk.nation);
-            if (tk.type) sub += " · " + typeName(tk.type);
-            sub += " · " + fmtInt(tk.battles) + " " + t("battlesWord");
-            html += "<li>" +
-              '<div class="row-main"><div class="row-name font-display">' + esc(tk.name) + "</div>" +
-              '<div class="row-sub">' + esc(sub) + "</div></div>" +
-              '<div class="row-side"><div style="color:' + wrColor(tk.winRate) + '">' + fmtPct(tk.winRate) + '</div><div class="sub">WR · ' + fmtInt(tk.dpg) + " DPG</div></div>" +
-              wn8Chip(tk.wn8) +
-              "</li>";
-          });
-          html += "</ul></div>";
-        }
-
         html += "</div>";
         $("result-slot").innerHTML = html;
         lastPlayer = p;
         var shareBtn = $("share-open-btn");
         if (shareBtn) shareBtn.addEventListener("click", function () { openShareCard(p); });
         wireWn8History(p);
-        renderTanks();
         // Recent periods load in the background and fill their two
         // slots in place; a failure just leaves the "—" placeholders.
         if (p.recent === undefined) {
@@ -6182,64 +6378,9 @@
       // Keep the "active now" badge fresh while the page stays open.
       setInterval(renderReserves, 30000);
 
-      // ------------------------------------------------------------------
-      // Tanks tab (per-tank stats of the last searched player)
-
+      // The last searched player (the player card re-renders in the
+      // new language on a language switch).
       var lastPlayer = null;
-      var tankSort = "battles";
-      var tanksTitle = $("tanks-title");
-      var tanksNote = $("tanks-empty-note");
-      var tanksControls = $("tanks-controls");
-      var tanksSlot = $("tanks-slot");
-      var tanksFilter = $("tanks-filter");
-
-      function renderTanks() {
-        if (!lastPlayer) return;
-        tanksTitle.innerHTML = esc(t("tanksOfPlayer")) + nickHtml(lastPlayer.nickname);
-        hide(tanksNote);
-        show(tanksControls);
-        var q = tanksFilter.value.trim().toLowerCase();
-        var list = lastPlayer.allTanks.filter(function (tk) {
-          return !q || tk.name.toLowerCase().indexOf(q) >= 0;
-        }).slice().sort(function (a, b) {
-          var av = a[tankSort] == null ? -1 : a[tankSort];
-          var bv = b[tankSort] == null ? -1 : b[tankSort];
-          return (bv - av) || (b.battles - a.battles);
-        });
-        if (list.length === 0) {
-          tanksSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
-            esc(tf("tanksNoMatch", { q: tanksFilter.value.trim() })) + '</p>';
-          return;
-        }
-        var html = '<div class="scroll-list"><ul class="rows">';
-        list.forEach(function (tk) {
-          var sub = "";
-          if (tk.tier != null) sub += "Tier " + (ROMAN[tk.tier] || tk.tier) + " · ";
-          sub += nationName(tk.nation);
-          if (tk.type) sub += " · " + typeName(tk.type);
-          sub += " · " + fmtInt(tk.battles) + " " + t("battlesWord");
-          html += "<li>" +
-            '<div class="row-main"><div class="row-name font-display">' + esc(tk.name) + "</div>" +
-            '<div class="row-sub">' + esc(sub) + "</div></div>" +
-            '<div class="row-side"><div style="color:' + wrColor(tk.winRate) + '">' + fmtPct(tk.winRate) + '</div><div class="sub">WR · ' + fmtInt(tk.dpg) + " DPG</div></div>" +
-            wn8Chip(tk.wn8) +
-            "</li>";
-        });
-        html += "</ul></div>";
-        html += '<p class="top-note">' + esc(tf("tanksNote", { n: fmtInt(lastPlayer.allTanks.length) })) + "</p>";
-        tanksSlot.innerHTML = html;
-      }
-
-      document.querySelectorAll(".sort-btn").forEach(function (b) {
-        b.addEventListener("click", function () {
-          tankSort = b.getAttribute("data-sort");
-          document.querySelectorAll(".sort-btn").forEach(function (x) {
-            x.classList.toggle("active", x === b);
-          });
-          renderTanks();
-        });
-      });
-      tanksFilter.addEventListener("input", renderTanks);
 
       // ------------------------------------------------------------------
       // Discord tab (invite counts + server widget member list)
@@ -7790,6 +7931,104 @@
       }
       $("lang-pl").addEventListener("click", function () { setLang("pl"); });
       $("lang-en").addEventListener("click", function () { setLang("en"); });
+
+      // ------------------------------------------------------------------
+      // Wargaming sign-in (OpenID). The header button sends the
+      // visitor to Wargaming's own login page with the page's
+      // built-in application_id and this page's address as the
+      // redirect target; WG sends them back with status,
+      // access_token, nickname, account_id and expires_at in the
+      // address. The session is kept in localStorage, the
+      // parameters are wiped from the address (history.replaceState)
+      // and the signed-in player's own statistics load in the
+      // Statystyki tab, as if they had typed their nick. The token
+      // is stored only in this browser and never sent anywhere but
+      // the Wargaming API. An expired token means "signed out".
+      var WG_AUTH_KEY = "szept_wg_auth";
+      var wgLoginErrorShown = false;
+      var wgJustLoggedIn = false;
+
+      function wgSession() {
+        try {
+          var raw = localStorage.getItem(WG_AUTH_KEY);
+          if (!raw) return null;
+          var s = JSON.parse(raw);
+          if (!s || !s.token || !s.nickname) return null;
+          if (s.expiresAt && (Date.now() / 1000) >= s.expiresAt) {
+            localStorage.removeItem(WG_AUTH_KEY);
+            return null;
+          }
+          return s;
+        } catch (e) { return null; }
+      }
+
+      function renderWgAuth() {
+        var loginBtn = $("wg-login"), userBox = $("wg-user"), logoutBtn = $("wg-logout");
+        if (!loginBtn || !userBox || !logoutBtn) return;
+        var s = wgSession();
+        loginBtn.classList.toggle("hidden", !!s);
+        userBox.classList.toggle("hidden", !s);
+        logoutBtn.classList.toggle("hidden", !s);
+        if (s) {
+          $("wg-nick").textContent = s.nickname;
+          // A small convenience: the tournament sign-up form starts
+          // with the signed-in nick.
+          var tn = $("tour-nick");
+          if (tn && !tn.value) tn.value = s.nickname;
+        }
+        var err = $("wg-auth-error");
+        if (err) {
+          err.textContent = wgLoginErrorShown ? t("wgLoginError") : "";
+          err.classList.toggle("hidden", !wgLoginErrorShown);
+        }
+      }
+
+      function loadOwnStats() {
+        var s = wgSession();
+        if (!s) return;
+        selectTab("player");
+        nickInput.value = s.nickname;
+        if (searchForm.requestSubmit) searchForm.requestSubmit();
+      }
+
+      // A return from the WG login page: read the parameters WG
+      // appended, keep the session on success, flag the error note
+      // on failure, and clean the address either way.
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var status = params.get("status");
+        if (status !== "ok" && status !== "error") return;
+        if (status === "ok" && params.get("access_token")) {
+          try {
+            localStorage.setItem(WG_AUTH_KEY, JSON.stringify({
+              token: params.get("access_token"),
+              nickname: params.get("nickname") || "",
+              accountId: params.get("account_id") || "",
+              expiresAt: parseInt(params.get("expires_at"), 10) || 0
+            }));
+            wgJustLoggedIn = true;
+          } catch (e) { /* private mode — stay signed out */ }
+        } else {
+          wgLoginErrorShown = true;
+        }
+        ["status", "access_token", "nickname", "account_id", "expires_at"].forEach(function (k) {
+          params.delete(k);
+        });
+        var qs = params.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      })();
+
+      $("wg-login").addEventListener("click", function () {
+        location.href = "https://api.worldoftanks.eu/wot/auth/login/?application_id=" + APP_ID +
+          "&redirect_uri=" + encodeURIComponent(location.origin + location.pathname);
+      });
+      $("wg-logout").addEventListener("click", function () {
+        try { localStorage.removeItem(WG_AUTH_KEY); } catch (e) { /* private mode */ }
+        wgLoginErrorShown = false;
+        renderWgAuth();
+      });
+      renderWgAuth();
+      if (wgJustLoggedIn || wgSession()) loadOwnStats();
 
       // Wire up the distribution panel handles and the initial language.
       distStatus = $("dist-status");
