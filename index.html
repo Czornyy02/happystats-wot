@@ -520,6 +520,39 @@
         font-size: 0.95rem; color: var(--dim);
       }
       .record-best-wn8 { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+      /* Weterani i rocznice: upcoming account anniversaries and the
+         oldest accounts in the clan, from account/info created_at.
+         Today's anniversary and the oldest veteran get the same gold
+         framing as the record-of-the-day card. */
+      .vet-medal { color: var(--gold); vertical-align: -0.16em; margin-right: 0.45rem; }
+      .vet-sub-title {
+        margin: 1.1rem 0 0; font-size: 0.72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold);
+      }
+      .vet-sub-title:first-child { margin-top: 0.9rem; }
+      .rows > li.vet-gold {
+        background: rgba(201, 164, 92, 0.10);
+        box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45);
+        border-radius: 8px; padding-left: 0.6rem; padding-right: 0.6rem;
+      }
+      .vet-date {
+        width: 3.4rem; flex-shrink: 0; text-align: center;
+        font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums;
+      }
+      li.vet-gold .vet-date { color: var(--gold-bright); }
+      .vet-years { flex-shrink: 0; font-weight: 600; color: var(--dim); white-space: nowrap; }
+      .vet-today-badge {
+        display: inline-block; margin-left: 0.5rem; vertical-align: 0.12em;
+        background: var(--gold); color: #14171a; border-radius: 999px;
+        padding: 0.1rem 0.45rem; font-size: 0.62rem; font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .vet-side { flex-shrink: 0; text-align: right; font-size: 0.9rem; }
+      .vet-side .sub { font-size: 0.75rem; color: var(--dim); }
+      .vet-rookie { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--dim); line-height: 1.5; }
+      .vet-rookie strong { color: var(--text); }
+      /* Account age line under the player card header */
+      .vet-age { margin: 0.45rem 0 0; font-size: 0.85rem; color: var(--dim); }
       /* Podium (TOP 10): classic steps — crowns in gold, silver and
          bronze for 1st, 2nd and 3rd; places 4–10 stay a plain list */
       .podium { position: relative; margin-top: 1.25rem; padding-top: 0.25rem; }
@@ -1752,7 +1785,8 @@
          sections inside a tab lay out in two columns side by side
          instead of one long centred column, so there is less
          scrolling — in Klanowicze the members ranking stands next
-         to Forma miesiąca and Aktywność next to Dowództwo, in
+         to Forma miesiąca, Rekord dnia next to Aktywność and
+         Weterani i rocznice next to Dowództwo, in
          Statystyki klanu the two panels pair up, and in Statystyki
          Klanowicz dnia stands next to TOP 10. Phones and tablets
          keep the single column, exactly as before. (.hidden is
@@ -2069,6 +2103,19 @@
           <div id="act-slot"></div>
         </section>
       </div>
+      <!-- Veterans & anniversaries: a section of the Klanowicze tab —
+           account ages from created_at in account/info. It loads
+           lazily, only when this tab is opened. -->
+      <div id="clan-veterans" style="margin-top:1rem">
+        <section class="card panel">
+          <h2 class="font-display"><svg class="vet-medal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L13.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg><span data-i18n="vetTitle">Weterani i rocznice</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status" id="vet-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="vet-status-text">Ładowanie weteranów…</span>
+          </div>
+          <div id="vet-slot"></div>
+        </section>
+      </div>
       <!-- Command: a section of the Klanowicze tab (former Dowodztwo tab) -->
       <div id="clan-command" style="margin-top:1rem">
         <section class="card panel">
@@ -2301,6 +2348,7 @@
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
                   <li data-i18n="ch60Text">Licznik odwiedzin w stopce strony — razem, dziś i liczba gości</li>
+                  <li data-i18n="ch61Text">Weterani i rocznice w Klanowiczach — najstarsze konta, najbliższe rocznice i staż na karcie gracza</li>
                 </ul>
               </div>
             </section>
@@ -2938,6 +2986,7 @@
           ch59Text: "Tabela statystyk gracza skrócona do 9 wierszy (bitwy, DPG, WN8, WNX, wygrane, przegrane, remisy, doświadczenie, klasyfikacja osobista)",
           ch60Date: "13 grudnia 2026",
           ch60Text: "Licznik odwiedzin w stopce strony — razem, dziś i liczba gości",
+          ch61Text: "Weterani i rocznice w Klanowiczach — najstarsze konta, najbliższe rocznice i staż na karcie gracza",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -2969,6 +3018,16 @@
           recordNote: "Do rankingu wchodzą tylko gracze z minimum 5 bitwami rozegranymi dziś.",
           recordEmpty: "Dziś nikt jeszcze nie grał",
           recordSource: "Dane: unicum.gg",
+          vetTitle: "Weterani i rocznice",
+          vetLoading: "Ładowanie weteranów…",
+          vetError: "Brak danych o datach utworzenia kont.",
+          vetAnnivTitle: "Najbliższe rocznice",
+          vetOldestTitle: "Najstarsi weterani",
+          vetToday: "DZIŚ",
+          vetInWot: "{age} w WoT",
+          vetSince: "od {date}",
+          vetRookie: "Świeżak klanu: {nick} (konto od {date})",
+          vetPlayingSince: "W grze od {date} · {age}",
           ch53Text: "Rekord dnia — najlepszy pojedynczy dzień gracza w klanie (dane: unicum.gg)",
           ch49Text: "Wyszukiwanie gracza po nicku w rankingu Forma miesiąca",
           ch50Text: "Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.",
@@ -3328,6 +3387,7 @@
           ch59Text: "Player statistics table trimmed to 9 rows (battles, DPG, WN8, WNX, wins, losses, draws, experience, personal rating)",
           ch60Date: "December 13, 2026",
           ch60Text: "Visit counter in the page footer — total, today and number of guests",
+          ch61Text: "Veterans & anniversaries in Members — oldest accounts, upcoming anniversaries and account age on the player card",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -3359,6 +3419,16 @@
           recordNote: "Only players with at least 5 battles played today enter the ranking.",
           recordEmpty: "Nobody has played yet today",
           recordSource: "Data: unicum.gg",
+          vetTitle: "Veterans & anniversaries",
+          vetLoading: "Loading veterans…",
+          vetError: "No account creation date data.",
+          vetAnnivTitle: "Upcoming anniversaries",
+          vetOldestTitle: "Oldest veterans",
+          vetToday: "TODAY",
+          vetInWot: "{age} in WoT",
+          vetSince: "since {date}",
+          vetRookie: "Clan rookie: {nick} (account since {date})",
+          vetPlayingSince: "Playing since {date} · {age}",
           ch53Text: "Record of the day — the best single day of a clan player (data: unicum.gg)",
           ch49Text: "Search a player by nick in the Form of the month ranking",
           ch50Text: "The WN8 over time chart has a new liquid-glass look and a smooth, rounded line.",
@@ -4076,6 +4146,7 @@
 
               return {
                 nickname: info.nickname,
+                createdAt: info.created_at || null,
                 clanTag: clan.tag,
                 clanName: clan.name,
                 battles: battles,
@@ -4728,6 +4799,11 @@
         if (isSzept) html += '<span class="szept-note">' + esc(t("swojak")) + SZEPT_TAG_HTML + "!</span>";
         else if (p.clanName) html += '<span class="clan-name">' + esc(p.clanName) + "</span>";
         html += "</div>";
+        if (p.createdAt) {
+          html += '<p class="vet-age">' + esc(tf("vetPlayingSince", {
+            date: fmtDateDMY(p.createdAt), age: ageText(p.createdAt, new Date())
+          })) + "</p>";
+        }
 
         html += '<div class="wn8-row"><div>';
         html += '<div class="font-display wn8-big" style="color:' + tier.bg + '">' +
@@ -5352,6 +5428,7 @@
       function maybeStartForm() {
         if (formWanted) loadForm();
         maybeStartRecord();
+        maybeStartVeterans();
       }
 
       // ------------------------------------------------------------------
@@ -5521,6 +5598,206 @@
       // member list was still loading, the record ranking starts now.
       function maybeStartRecord() {
         if (recordWanted) loadRecord();
+      }
+
+      // ------------------------------------------------------------------
+      // Veterans & anniversaries (Weterani i rocznice): account ages
+      // from the created_at timestamp in account/info — the five
+      // nearest account anniversaries, the ten oldest accounts and
+      // the clan rookie (the youngest account). Loading is lazy
+      // like Forma miesiąca: account info for every clan member
+      // (chunks of at most 100 accounts per request, the API limit)
+      // is fetched only when the Klanowicze tab is first opened,
+      // and the result is cached for the session. A failed fetch
+      // leaves a short no-data note in the section; the rest of
+      // the page works as usual.
+
+      var vetStatus = $("vet-status");
+      var vetStatusText = $("vet-status-text");
+      var vetSlot = $("vet-slot");
+      var vetCache = null; // [{ nickname, createdAt, battles }], kept for the session
+      var vetLoading = false;
+      var vetWanted = false; // tab opened before the clan list arrived
+      var vetFailed = false; // last fetch failed — the no-data note is shown
+
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function fmtDateDMY(sec) {
+        var d = new Date(sec * 1000);
+        return pad2(d.getDate()) + "." + pad2(d.getMonth() + 1) + "." + d.getFullYear();
+      }
+
+      // Year count with its unit: PL 1 rok / 2–4 lata / 5+ lat
+      // (12–14 lat), EN 1 yr / X yrs.
+      function yearsWord(n) {
+        if (LANG === "en") return n + (n === 1 ? " yr" : " yrs");
+        if (n === 1) return "1 rok";
+        var d = n % 10, h = n % 100;
+        if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return n + " lata";
+        return n + " lat";
+      }
+
+      // Account age as "12 lat 4 mies." / "12 yrs 4 mos": whole
+      // years alone when the months are 0, months alone under a year.
+      function ageText(createdSec, now) {
+        var c = new Date(createdSec * 1000);
+        var years = now.getFullYear() - c.getFullYear();
+        var months = now.getMonth() - c.getMonth();
+        if (now.getDate() < c.getDate()) months--;
+        if (months < 0) { years--; months += 12; }
+        if (years < 0) { years = 0; months = 0; }
+        var parts = [];
+        if (years > 0) parts.push(yearsWord(years));
+        if (months > 0 || years === 0) parts.push(months + (LANG === "en" ? " mos" : " mies."));
+        return parts.join(" ");
+      }
+
+      // The next occurrence (today included) of the account's
+      // creation day and month, and how many years the account
+      // turns then. An account younger than a year has its first
+      // anniversary next year, never a "0 years" one.
+      function nextAnniversary(createdSec, now) {
+        var c = new Date(createdSec * 1000);
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var y = Math.max(now.getFullYear(), c.getFullYear() + 1);
+        var cand = new Date(y, c.getMonth(), c.getDate());
+        if (cand < today) { y++; cand = new Date(y, c.getMonth(), c.getDate()); }
+        return {
+          date: cand,
+          years: y - c.getFullYear(),
+          isToday: cand.getTime() === today.getTime()
+        };
+      }
+
+      function vetNoData() {
+        vetSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+          esc(t("vetError")) + "</p>";
+      }
+
+      function renderVeterans() {
+        if (!vetCache) return;
+        if (vetCache.length === 0) { vetNoData(); return; }
+        var now = new Date();
+        var html = "";
+        var annivs = vetCache.map(function (p) {
+          var a = nextAnniversary(p.createdAt, now);
+          return {
+            nickname: p.nickname, createdAt: p.createdAt,
+            date: a.date, years: a.years, isToday: a.isToday
+          };
+        }).sort(function (a, b) {
+          return (a.date - b.date) || (a.createdAt - b.createdAt);
+        }).slice(0, 5);
+        html += '<h3 class="vet-sub-title">' + esc(t("vetAnnivTitle")) + "</h3>";
+        html += '<ol class="rows" style="list-style:none;padding:0">';
+        annivs.forEach(function (a) {
+          html += "<li" + (a.isToday ? ' class="vet-gold"' : "") + ">" +
+            '<span class="vet-date font-display">' +
+            pad2(a.date.getDate()) + "." + pad2(a.date.getMonth() + 1) + "</span>" +
+            '<div class="row-main"><div class="row-name font-display">' + nickHtml(a.nickname) +
+            (a.isToday ? '<span class="vet-today-badge">' + esc(t("vetToday")) + "</span>" : "") +
+            "</div></div>" +
+            '<span class="vet-years">' + esc(tf("vetInWot", { age: yearsWord(a.years) })) + "</span>" +
+            "</li>";
+        });
+        html += "</ol>";
+        var oldest = vetCache.slice().sort(function (a, b) {
+          return a.createdAt - b.createdAt;
+        });
+        html += '<h3 class="vet-sub-title">' + esc(t("vetOldestTitle")) + "</h3>";
+        html += '<ol class="rows" style="list-style:none;padding:0">';
+        oldest.slice(0, 10).forEach(function (p, idx) {
+          html += "<li" + (idx === 0 ? ' class="vet-gold"' : "") + ">" +
+            '<span class="rank-num font-display" style="color:' +
+            (idx === 0 ? "var(--gold)" : (RANK_STYLES[idx] || "var(--dim)")) +
+            '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span>" +
+            '<div class="row-main"><div class="row-name font-display">' + nickHtml(p.nickname) + "</div>" +
+            '<div class="row-sub">' + esc(tf("vetSince", { date: fmtDateDMY(p.createdAt) })) +
+            " · " + esc(ageText(p.createdAt, now)) + "</div></div>" +
+            '<div class="vet-side"><div>' + fmtInt(p.battles) + '</div>' +
+            '<div class="sub">' + esc(t("battlesWord")) + "</div></div>" +
+            "</li>";
+        });
+        html += "</ol>";
+        var rookie = oldest[oldest.length - 1];
+        html += '<p class="vet-rookie">' + tf("vetRookie", {
+          nick: "<strong>" + nickHtml(rookie.nickname) + "</strong>",
+          date: fmtDateDMY(rookie.createdAt)
+        }) + "</p>";
+        vetSlot.innerHTML = html;
+      }
+
+      function loadVeterans() {
+        if (vetCache) { renderVeterans(); return; }
+        if (vetLoading) return;
+        if (!topCache || !topCache.data) {
+          if (!topLoading && topError && !topError.classList.contains("hidden")) {
+            // The clan load already failed before this tab was
+            // opened — show the no-data note instead of loading
+            // forever. Reopening the tab after a successful clan
+            // refresh fetches the veterans then.
+            vetFailed = true;
+            hide(vetStatus);
+            vetNoData();
+            return;
+          }
+          // The clan member list has not arrived yet — loadClanTop
+          // starts the veterans section when it lands
+          // (maybeStartVeterans).
+          vetWanted = true;
+          show(vetStatus);
+          vetStatusText.textContent = t("vetLoading");
+          return;
+        }
+        vetWanted = false;
+        vetLoading = true;
+        vetFailed = false;
+        show(vetStatus);
+        vetStatusText.textContent = t("vetLoading");
+        var ids = (topCache.data.allPlayers || [])
+          .map(function (p) { return p.accountId; })
+          .filter(function (id) { return !!id; });
+        var chunks = [];
+        for (var i = 0; i < ids.length; i += 100) chunks.push(ids.slice(i, i + 100));
+        var rows = [];
+        var chain = Promise.resolve();
+        chunks.forEach(function (chunk) {
+          chain = chain.then(function () {
+            return wgGet(BASES.eu, "/wot/account/info/", {
+              application_id: APP_ID, account_id: chunk.join(",")
+            }).then(function (infoData) {
+              chunk.forEach(function (id) {
+                var info = infoData[String(id)];
+                if (info && info.created_at) {
+                  rows.push({
+                    nickname: info.nickname,
+                    createdAt: info.created_at,
+                    battles: (info.statistics && info.statistics.all &&
+                      info.statistics.all.battles) || 0
+                  });
+                }
+              });
+            });
+          });
+        });
+        chain.then(function () {
+          vetLoading = false;
+          vetCache = rows;
+          hide(vetStatus);
+          renderVeterans();
+        }).catch(function () {
+          vetLoading = false;
+          vetFailed = true;
+          hide(vetStatus);
+          vetNoData();
+        });
+      }
+
+      // Called by loadClanTop (via maybeStartForm) when the clan
+      // data lands: if the Klanowicze tab was opened while the
+      // member list was still loading, the veterans section
+      // starts now.
+      function maybeStartVeterans() {
+        if (vetWanted) loadVeterans();
       }
 
       // ------------------------------------------------------------------
@@ -5749,6 +6026,7 @@
                   if (!info) {
                     rows.push({
                       nickname: m.account_name || ("Gracz #" + m.account_id),
+                      accountId: String(m.account_id),
                       battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: 0,
                       role: m.role || ""
                     });
@@ -5756,7 +6034,7 @@
                   }
                   var all = info.statistics.all;
                   if (all.battles <= 0) {
-                    rows.push({ nickname: info.nickname, battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: info.last_battle_time || 0, role: m.role || "" });
+                    rows.push({ nickname: info.nickname, accountId: String(m.account_id), battles: 0, winRate: 0, dpg: 0, wn8: null, lastBattle: info.last_battle_time || 0, role: m.role || "" });
                     return;
                   }
                   var tanks = (tanksById[String(m.account_id)] || []).filter(function (tk) {
@@ -5764,6 +6042,7 @@
                   });
                   rows.push({
                     nickname: info.nickname,
+                    accountId: String(m.account_id),
                     battles: all.battles,
                     winRate: round2((all.wins / all.battles) * 100),
                     dpg: Math.round(all.damage_dealt / all.battles),
@@ -5822,6 +6101,12 @@
             hide(formStatus);
             formError.textContent = msg;
             show(formError);
+          }
+          if (vetWanted) {
+            vetWanted = false;
+            vetFailed = true;
+            hide(vetStatus);
+            vetNoData();
           }
         }).then(function () {
           topLoading = false;
@@ -6025,7 +6310,7 @@
           }
         }
         if (name === "stronghold") loadStronghold(false);
-        if (name === "clan") { loadForm(); loadRecord(); }
+        if (name === "clan") { loadForm(); loadRecord(); loadVeterans(); }
         if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
         if (name === currentTab) return;
 
@@ -7981,6 +8266,9 @@
           // reload so the message comes back translated.
           loadClanTop(true);
         }
+        if (vetCache) renderVeterans();
+        else if (vetFailed) vetNoData();
+        else if (vetLoading || vetWanted) vetStatusText.textContent = t("vetLoading");
         if (shCache) renderStronghold(shCache);
         else if (!shLoading && shError && !shError.classList.contains("hidden")) loadStronghold(true);
         shStatusText.textContent = t("shStatusLoading");
