@@ -1111,6 +1111,32 @@
       footer.site p { margin: 0; font-size: 0.95rem; color: var(--dim); }
       footer.site .who { font-weight: 800; color: var(--owner-red); }
       footer.site .clan { font-weight: 700; color: var(--gold); }
+      /* Visit counter: a centred liquid-glass pill under the footer
+         credit line — total visits, visits today and unique guests.
+         It stays hidden until the counts arrive from Supabase, and
+         on any error it never appears at all. */
+      .visit-counter {
+        margin-top: 0.95rem; max-width: 100%;
+        display: inline-flex; flex-wrap: wrap; align-items: center;
+        justify-content: center; gap: 0.3rem 0.55rem;
+        padding: 0.45rem 1rem; border-radius: 999px;
+        background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.060) 0%,
+          rgba(255, 255, 255, 0.042) 30%,
+          rgba(255, 255, 255, 0.028) 62%,
+          rgba(255, 255, 255, 0.016) 100%);
+        -webkit-backdrop-filter: blur(22px) saturate(155%);
+        backdrop-filter: blur(22px) saturate(155%);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 34px rgba(0, 0, 0, 0.30);
+        font-size: 0.88rem; color: var(--dim);
+      }
+      .visit-counter .vc-eye { display: inline-flex; color: var(--gold); }
+      .visit-counter .vc-num {
+        font-weight: 800; color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .visit-counter .vc-sep { opacity: 0.55; }
       .clan-emblem {
         margin-right: auto; align-self: center; flex-shrink: 0;
         width: 52px; height: 52px; object-fit: contain;
@@ -2233,6 +2259,19 @@
           <span data-i18n="footerA">Stronę przygotował</span> <span class="font-display who">Czarnyy02</span>
           <span data-i18n="footerB">dla klanu</span> <span class="font-display clan">[SZEPT]</span>
         </p>
+        <!-- Visit counter (total / today / unique guests), filled in
+             from Supabase on page load; hidden until the counts
+             arrive, and stays hidden if anything goes wrong -->
+        <div class="visit-counter hidden" id="visit-counter">
+          <span class="vc-eye" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span><span data-i18n="visitTotal">Odwiedzin</span>: <span class="vc-num" id="visit-total">…</span></span>
+          <span class="vc-sep" aria-hidden="true">·</span>
+          <span><span data-i18n="visitToday">Dziś</span>: <span class="vc-num" id="visit-today">…</span></span>
+          <span class="vc-sep" aria-hidden="true">·</span>
+          <span><span data-i18n="visitGuests">Gości</span>: <span class="vc-num" id="visit-guests">…</span></span>
+        </div>
       </footer>
     </main>
 
@@ -2256,6 +2295,15 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch60Date">13 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch60Text">Licznik odwiedzin w stopce strony — razem, dziś i liczba gości</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch47Date">10 grudnia 2026</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -2720,6 +2768,7 @@
           discordOnlineNow: "Teraz online",
           discordLoading: "Ładuję dane serwera Discord…",
           footerA: "Stronę przygotował", footerB: "dla klanu",
+          visitTotal: "Odwiedzin", visitToday: "Dziś", visitGuests: "Gości",
           shareTitle: "Karta gracza",
           shareDownload: "Pobierz obrazek", shareNative: "Udostępnij", shareClose: "Zamknij",
           shareBtn: "Udostępnij moje staty",
@@ -2887,6 +2936,8 @@
           ch57Text: "Pełna tabela statystyk gracza w stylu unicum.gg (wszystkie wiersze: bitwy, obrażenia, ratingi) w miejsce krótkiej tabeli",
           ch58Text: "Logowanie przez konto Wargaming (automatyczne wczytywanie własnych statystyk)",
           ch59Text: "Tabela statystyk gracza skrócona do 9 wierszy (bitwy, DPG, WN8, WNX, wygrane, przegrane, remisy, doświadczenie, klasyfikacja osobista)",
+          ch60Date: "13 grudnia 2026",
+          ch60Text: "Licznik odwiedzin w stopce strony — razem, dziś i liczba gości",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3107,6 +3158,7 @@
           discordOnlineNow: "Online now",
           discordLoading: "Loading Discord server data…",
           footerA: "Page made by", footerB: "for the clan",
+          visitTotal: "Visits", visitToday: "Today", visitGuests: "Visitors",
           shareTitle: "Player card",
           shareDownload: "Download image", shareNative: "Share", shareClose: "Close",
           shareBtn: "Share my stats",
@@ -3274,6 +3326,8 @@
           ch57Text: "Full player statistics table in the style of unicum.gg (all rows: battles, damage, ratings) replacing the short table",
           ch58Text: "Sign-in with a Wargaming account (your own statistics load automatically)",
           ch59Text: "Player statistics table trimmed to 9 rows (battles, DPG, WN8, WNX, wins, losses, draws, experience, personal rating)",
+          ch60Date: "December 13, 2026",
+          ch60Text: "Visit counter in the page footer — total, today and number of guests",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -7784,6 +7838,73 @@
       setInterval(function () {
         if (currentTab === "tournament") tourFetchRemote();
       }, 30000);
+
+      // ------------------------------------------------------------------
+      // Visit counter in the footer: total visits, visits today and
+      // unique guests, counted in the same Supabase project as the
+      // tournament sign-ups (RPC wot_visit). Each browser keeps a
+      // random guest id in localStorage so unique guests can be told
+      // apart, and a sessionStorage flag makes sure a visit is
+      // counted only once per session — refreshing the page does not
+      // inflate the numbers. On any error the pill simply stays
+      // hidden and the page works exactly as before.
+
+      (function () {
+        var pill = $("visit-counter");
+        if (!pill || typeof fetch !== "function") return;
+        function formatCount(n) {
+          // Polish formatting: a space as the thousands separator.
+          return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        var visitorId = null;
+        var alreadyCounted = false;
+        try {
+          visitorId = localStorage.getItem("wot_visitor_id");
+          if (!visitorId) {
+            visitorId = (window.crypto && typeof crypto.randomUUID === "function")
+              ? crypto.randomUUID()
+              : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+                  var r = Math.random() * 16 | 0;
+                  return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+                });
+            localStorage.setItem("wot_visitor_id", visitorId);
+          }
+        } catch (e) { /* private mode — count without a stored id */ }
+        try {
+          alreadyCounted = !!sessionStorage.getItem("wot_visit_counted");
+        } catch (e) { /* storage unavailable — count this load */ }
+        fetch(SUPABASE_URL + "/rest/v1/rpc/wot_visit", {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: "Bearer " + SUPABASE_ANON_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            p_visitor: visitorId,
+            p_count: !alreadyCounted
+          })
+        }).then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).then(function (data) {
+          if (!data || typeof data !== "object" ||
+              !isFinite(data.total) || !isFinite(data.today) ||
+              !isFinite(data.unique)) {
+            throw new Error("bad response");
+          }
+          try {
+            sessionStorage.setItem("wot_visit_counted", "1");
+          } catch (e) { /* private mode */ }
+          $("visit-total").textContent = formatCount(data.total);
+          $("visit-today").textContent = formatCount(data.today);
+          $("visit-guests").textContent = formatCount(data.unique);
+          pill.classList.remove("hidden");
+        }).catch(function () {
+          // No counter available — keep the pill hidden, no message.
+          pill.classList.add("hidden");
+        });
+      })();
 
       // ------------------------------------------------------------------
       // Tournament sign-up reminder: a modal shown once per session
