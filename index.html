@@ -1000,10 +1000,43 @@
         align-items: center; justify-content: center; gap: 0.5rem 0.9rem;
         font-size: 0.9rem; color: var(--dim);
       }
-      .cmd-group-title {
-        margin: 1.5rem 0 0; font-size: 1.05rem; font-weight: 700; color: var(--text);
+      /* Each officer rank is its own glass panel tinted with the
+         rank's colour (--rank, set inline per group), so the white
+         nicknames no longer blend into the rank headings */
+      .cmd-group {
+        margin-top: 1.25rem; padding: 0.95rem 1rem 0.55rem;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--rank) 7%, transparent);
+        border: 1px solid color-mix(in srgb, var(--rank) 30%, transparent);
+        border-left: 3px solid var(--rank);
+        box-shadow: 0 0 22px color-mix(in srgb, var(--rank) 12%, transparent);
       }
-      .cmd-group-count { font-size: 0.8rem; font-weight: 600; color: var(--dim); }
+      .cmd-group-title {
+        margin: 0; display: flex; align-items: center; gap: 0.55rem;
+        font-size: 0.98rem; font-weight: 800; color: var(--rank);
+        text-transform: uppercase; letter-spacing: 0.12em;
+        text-shadow: 0 0 14px color-mix(in srgb, var(--rank) 45%, transparent);
+      }
+      .cmd-rank-dot {
+        flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%;
+        background: var(--rank);
+        box-shadow: 0 0 10px color-mix(in srgb, var(--rank) 80%, transparent);
+      }
+      .cmd-group-count {
+        font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+        color: var(--rank); line-height: 1;
+        padding: 0.28rem 0.55rem; border-radius: 999px;
+        background: color-mix(in srgb, var(--rank) 16%, transparent);
+        border: 1px solid color-mix(in srgb, var(--rank) 45%, transparent);
+      }
+      .cmd-group .rows { margin-top: 0.35rem; }
+      .cmd-group .rows > li { position: relative; padding-left: 0.95rem; }
+      .cmd-group .rows > li::before {
+        content: ""; position: absolute; left: 0; top: 0.9rem; bottom: 0.9rem;
+        width: 3px; border-radius: 999px;
+        background: var(--rank); opacity: 0.85;
+        box-shadow: 0 0 8px color-mix(in srgb, var(--rank) 55%, transparent);
+      }
 
       footer.site {
         margin-top: 2.5rem; border-top: 1px solid var(--border);
@@ -2395,6 +2428,7 @@
                 <ul class="ch-list">
                   <li data-i18n="ch63Text">Weterani i Dowództwo mają teraz własne zakładki</li>
                   <li data-i18n="ch64Text">Rekord dnia przeniesiony na górę zakładki Statystyki</li>
+                  <li data-i18n="ch65Text">Rangi w Dowództwie wyróżnione kolorami</li>
                 </ul>
               </div>
             </section>
@@ -3039,6 +3073,7 @@
           ch62Text: "Tajemnicze wydarzenie w kalendarzu — 14.02",
           ch63Text: "Weterani i Dowództwo mają teraz własne zakładki",
           ch64Text: "Rekord dnia przeniesiony na górę zakładki Statystyki",
+          ch65Text: "Rangi w Dowództwie wyróżnione kolorami",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3446,6 +3481,7 @@
           ch62Text: "A mystery event in the calendar — 14.02",
           ch63Text: "Veterans and Command now have their own tabs",
           ch64Text: "Record of the day moved to the top of the Statistics tab",
+          ch65Text: "Ranks in Command highlighted with colours",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -5199,16 +5235,23 @@
       // so each group keeps that order. Recruits and reservists are
       // not command staff and stay only in the Klanowicze tab.
 
+      // Every rank gets its own colour so the groups stand apart
+      // from each other and from the white nicknames: deputy
+      // commanders gold, combat orange-red, recruiting blue,
+      // personnel violet, intelligence teal, quartermasters green,
+      // junior officers pale blue-grey. A rank Wargaming adds later
+      // takes the next colour from the spare palette below.
       var CMD_ROLE_GROUPS = [
-        { role: "executive_officer" },
-        { role: "combat_officer" },
-        { role: "recruiting_officer" },
-        { role: "recruitment_officer" },
-        { role: "personnel_officer" },
-        { role: "intelligence_officer" },
-        { role: "quartermaster" },
-        { role: "junior_officer" }
+        { role: "executive_officer", color: "#f2c14e" },
+        { role: "combat_officer", color: "#ff7a45" },
+        { role: "recruiting_officer", color: "#5b8cff" },
+        { role: "recruitment_officer", color: "#6ea8ff" },
+        { role: "personnel_officer", color: "#c084fc" },
+        { role: "intelligence_officer", color: "#2dd4bf" },
+        { role: "quartermaster", color: "#4ade80" },
+        { role: "junior_officer", color: "#93b8d8" }
       ];
+      var CMD_SPARE_COLORS = ["#f472b6", "#a3e635", "#22d3ee", "#fb7185", "#818cf8", "#fb923c"];
       // Group titles come from the i18n dictionary (role_<api role>), so
       // "recruitment_officer" reads "Oficer rekrutacyjny" and
       // "junior_officer" reads "Młodszy oficer" instead of the raw
@@ -5219,6 +5262,21 @@
         return v === key ? null : v;
       }
       var CMD_NON_OFFICER_ROLES = { recruit: true, reservist: true, private: true };
+
+      // One rank group: a glass panel tinted with the rank colour,
+      // the rank name in that colour with a glowing dot and a count
+      // badge, then the officers (each row carries a thin bar in
+      // the rank colour — see .cmd-group .rows > li::before).
+      function cmdGroupHtml(label, members, color) {
+        var html = '<div class="cmd-group" style="--rank:' + color + '">' +
+          '<h3 class="font-display cmd-group-title">' +
+          '<span class="cmd-rank-dot" aria-hidden="true"></span>' +
+          esc(label) +
+          ' <span class="cmd-group-count">' + members.length + "</span></h3>" +
+          '<ul class="rows">';
+        members.forEach(function (p) { html += cmdMemberRow(p); });
+        return html + "</ul></div>";
+      }
 
       function cmdMemberRow(p) {
         var sub = p.battles > 0
@@ -5267,14 +5325,12 @@
           knownRoles[g.role] = true;
           var members = byRole[g.role];
           if (!members || members.length === 0) return;
-          html += '<h3 class="font-display cmd-group-title">' + esc(cmdRoleLabel(g.role) || g.role) +
-            ' <span class="cmd-group-count">(' + members.length + ")</span></h3>";
-          html += '<ul class="rows">';
-          members.forEach(function (p) { html += cmdMemberRow(p); });
-          html += "</ul>";
+          html += cmdGroupHtml(cmdRoleLabel(g.role) || g.role, members, g.color);
         });
         // Any officer role Wargaming adds later still shows up, under a
-        // plain label made from the raw role name.
+        // plain label made from the raw role name and the next spare
+        // rank colour.
+        var spareIdx = 0;
         Object.keys(byRole).forEach(function (role) {
           if (knownRoles[role]) return;
           var members = byRole[role];
@@ -5283,11 +5339,8 @@
             label = role.replace(/_/g, " ");
             label = label.charAt(0).toUpperCase() + label.slice(1);
           }
-          html += '<h3 class="font-display cmd-group-title">' + esc(label) +
-            ' <span class="cmd-group-count">(' + members.length + ")</span></h3>";
-          html += '<ul class="rows">';
-          members.forEach(function (p) { html += cmdMemberRow(p); });
-          html += "</ul>";
+          html += cmdGroupHtml(label, members, CMD_SPARE_COLORS[spareIdx % CMD_SPARE_COLORS.length]);
+          spareIdx++;
         });
         html += '<p class="top-note">' + esc(t("cmdNote")) + "</p>";
         cmdSlot.innerHTML = html;
