@@ -1017,6 +1017,10 @@
         text-transform: uppercase; letter-spacing: 0.12em;
         text-shadow: 0 0 14px color-mix(in srgb, var(--rank) 45%, transparent);
       }
+      /* The generic ".panel h3" rule above outranks .cmd-group-title
+         and would repaint the rank name white; this more specific
+         selector keeps the heading letters in the rank colour */
+      .panel h3.cmd-group-title { color: var(--rank); }
       .cmd-rank-dot {
         flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%;
         background: var(--rank);
