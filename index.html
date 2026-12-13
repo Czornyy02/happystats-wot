@@ -677,7 +677,7 @@
       .sh-wr { margin-top: 0.55rem; font-size: 2.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
       .sh-sub { margin-top: 0.5rem; font-size: 0.85rem; color: var(--dim); }
 
-      /* Tabs: all six in ONE row of equal widths — no wrapping to a
+      /* Tabs: all eight in ONE row of equal widths — no wrapping to a
          second row and no empty slot at the end. On narrow screens the
          row keeps its single line and scrolls sideways instead (each
          button has a minimum width, so the row overflows the card and
@@ -736,7 +736,7 @@
         font-size: 0.62rem; font-weight: 600; line-height: 1.2;
         letter-spacing: 0.03em; opacity: 0.72; white-space: nowrap;
       }
-      /* With 6 tabs in one row the desktop columns are wide enough for
+      /* With 8 tabs in one row the desktop columns are wide enough for
          near-base type — just a slight tightening so the longest label
          ("Statystyki klanu") stays on one or two tidy lines. This rule
          must come after the base .tab-btn rule above, or the base
@@ -1553,6 +1553,24 @@
         box-shadow: 0 0 6px rgba(201, 164, 92, 0.8);
       }
       .cal-day.selected .cal-dot { background: #14171a; box-shadow: none; }
+      /* The mystery event (14.02.2027): a pink-red heart marks the
+         day instead of the gold dot, with a matching pink tint */
+      .cal-day.has-mystery { border-color: rgba(244, 63, 94, 0.55); background: rgba(244, 63, 94, 0.10); }
+      .cal-day.has-mystery:hover { border-color: #fb7185; background: rgba(244, 63, 94, 0.18); }
+      .cal-heart {
+        position: absolute; bottom: 0.22rem; left: 50%; transform: translateX(-50%);
+        display: inline-flex; line-height: 0;
+        filter: drop-shadow(0 0 5px rgba(244, 63, 94, 0.75));
+      }
+      .cal-event-card.mystery {
+        border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.07);
+      }
+      .cal-heart-icon { flex-shrink: 0; filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.6)); }
+      .cal-up-item.mystery .cal-up-date {
+        border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.09);
+      }
+      .cal-up-item.mystery .cal-up-day { color: #fb7185; }
+      .cal-up-item.mystery:hover .cal-up-title { color: #fb7185; }
       .cal-detail { margin-top: 1rem; }
       .cal-detail:empty { margin-top: 0; }
       .cal-event-card {
@@ -1785,10 +1803,10 @@
          sections inside a tab lay out in two columns side by side
          instead of one long centred column, so there is less
          scrolling — in Klanowicze the members ranking stands next
-         to Forma miesiąca, Rekord dnia next to Aktywność and
-         Weterani i rocznice next to Dowództwo, in
-         Statystyki klanu the two panels pair up, and in Statystyki
-         Klanowicz dnia stands next to TOP 10. Phones and tablets
+         to Forma miesiąca, in Statystyki klanu the two panels pair
+         up, and in Statystyki Rekord dnia and the search keep the
+         full width while Klanowicz dnia stands next to TOP 10.
+         Phones and tablets
          keep the single column, exactly as before. (.hidden is
          display:none !important, so a hidden panel never shows
          as a grid.) */
@@ -1804,13 +1822,22 @@
         }
         /* The sections' own top margins are replaced by the grid gap */
         #tab-player > *, #tab-clan > *, #tab-stronghold > * { margin-top: 0 !important; }
-        /* Statystyki: search and the player result keep the full
-           width; Klanowicz dnia and TOP 10 pair up */
+        /* Statystyki: Rekord dnia (centred, see below), search and
+           the player result keep the full width; Klanowicz dnia
+           and TOP 10 pair up */
+        #tab-player > #player-record,
         #tab-player > .search-wrap,
         #tab-player > #search-loading,
         #tab-player > #result-slot,
         #tab-player > #empty-state,
         #tab-player > #top-error { grid-column: 1 / -1; }
+        /* Rekord dnia sits centred in the full container width —
+           the same measure as the single-column layout, not
+           stretched edge to edge and not in the left column */
+        #tab-player > #player-record {
+          justify-self: center;
+          width: min(48rem, 100%);
+        }
       }
     </style>
   </head>
@@ -1851,6 +1878,8 @@
         <button type="button" class="tab-btn font-display tab-gold" role="tab" aria-selected="false" data-tab="tournament"><span class="tab-label" data-i18n="tabTournament">Turniej 3v3</span><span class="tab-count" id="tour-tab-count">0 zapisanych</span></button>
         <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player" data-i18n="tabPlayer">Statystyki</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan" data-i18n="tabClan">Klanowicze</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="veterans" data-i18n="tabVeterans">Weterani</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command" data-i18n="tabCommand">Dowództwo</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold" data-i18n="tabStronghold">Statystyki klanu</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
@@ -1948,6 +1977,21 @@
       </div>
 
       <div id="tab-player">
+      <!-- Record of the day: the first section of the Statystyki
+           tab — the best single session played TODAY in the clan,
+           from unicum.gg. Loading starts when this (default) tab
+           opens, i.e. as soon as the page loads. -->
+      <div id="player-record" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display"><span data-i18n="recordTitle">Rekord dnia</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status" id="record-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="record-status-text">Pobieram ranking klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="record-error" role="alert"></p>
+          <div id="record-slot"></div>
+        </section>
+      </div>
       <!-- Search -->
       <section class="search-wrap">
         <form class="search card" id="search-form" novalidate>
@@ -2077,20 +2121,6 @@
           <div id="form-slot"></div>
         </section>
       </div>
-      <!-- Record of the day: a section of the Klanowicze tab — the
-           best single session played TODAY in the clan, from
-           unicum.gg. It loads lazily, only when this tab is opened. -->
-      <div id="clan-record" style="margin-top:1rem">
-        <section class="card panel">
-          <h2 class="font-display"><span data-i18n="recordTitle">Rekord dnia</span> <span class="szept-tag">[SZEPT]</span></h2>
-          <div class="top-status" id="record-status">
-            <span class="spinner" aria-hidden="true"></span>
-            <span id="record-status-text">Pobieram ranking klanu z API Wargaming…</span>
-          </div>
-          <p class="error hidden" id="record-error" role="alert"></p>
-          <div id="record-slot"></div>
-        </section>
-      </div>
       <!-- Activity: a section of the Klanowicze tab (former Aktywnosc tab) -->
       <div id="clan-activity" style="margin-top:1rem">
         <section class="card panel">
@@ -2103,10 +2133,14 @@
           <div id="act-slot"></div>
         </section>
       </div>
-      <!-- Veterans & anniversaries: a section of the Klanowicze tab —
-           account ages from created_at in account/info. It loads
-           lazily, only when this tab is opened. -->
-      <div id="clan-veterans" style="margin-top:1rem">
+      </div>
+
+      <!-- Veterans tab -->
+      <div id="tab-veterans" class="hidden" style="margin-top:1.5rem">
+      <!-- Veterans & anniversaries: its own tab — account ages
+           from created_at in account/info. It loads lazily, only
+           when this tab is first opened. -->
+      <div id="clan-veterans">
         <section class="card panel">
           <h2 class="font-display"><svg class="vet-medal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L13.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg><span data-i18n="vetTitle">Weterani i rocznice</span> <span class="szept-tag">[SZEPT]</span></h2>
           <div class="top-status" id="vet-status">
@@ -2116,8 +2150,12 @@
           <div id="vet-slot"></div>
         </section>
       </div>
-      <!-- Command: a section of the Klanowicze tab (former Dowodztwo tab) -->
-      <div id="clan-command" style="margin-top:1rem">
+      </div>
+
+      <!-- Command tab -->
+      <div id="tab-command" class="hidden" style="margin-top:1.5rem">
+      <!-- Command: its own tab (commander + officers by role) -->
+      <div id="clan-command">
         <section class="card panel">
           <h2 class="font-display"><span data-i18n="tabCommand">Dowództwo</span> <span class="szept-tag">[SZEPT]</span></h2>
           <div class="top-status" id="cmd-status">
@@ -2349,6 +2387,14 @@
                 <ul class="ch-list">
                   <li data-i18n="ch60Text">Licznik odwiedzin w stopce strony — razem, dziś i liczba gości</li>
                   <li data-i18n="ch61Text">Weterani i rocznice w Klanowiczach — najstarsze konta, najbliższe rocznice i staż na karcie gracza</li>
+                  <li data-i18n="ch62Text">Tajemnicze wydarzenie w kalendarzu — 14.02</li>
+                </ul>
+              </div>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch63Text">Weterani i Dowództwo mają teraz własne zakładki</li>
+                  <li data-i18n="ch64Text">Rekord dnia przeniesiony na górę zakładki Statystyki</li>
                 </ul>
               </div>
             </section>
@@ -2780,6 +2826,7 @@
 
           h1: "Statystyki World of Tanks",
           tabPlayer: "Statystyki", tabTanks: "Czołgi", tabClan: "Klanowicze",
+          tabVeterans: "Weterani",
           tabStronghold: "Statystyki klanu", tabActivity: "Aktywność",
           tabDuel: "Pojedynek", tabCommand: "Dowództwo",
           nickAria: "Nick gracza", nickPh: "Nick gracza, np. Szefie…",
@@ -2861,6 +2908,8 @@
           calTourTitle: "Turniej 3v3",
           calTourDesc: "Wewnętrzny turniej klanu [SZEPT] z nagrodami w złocie. Zapisy są otwarte — dodaj swój nick w zakładce Turniej 3v3, a drużyny zostaną wylosowane przed startem.",
           calTourBtn: "Zapisz się na turniej",
+          calMysteryTitle: "Coś się szykuje…",
+          calMysteryDesc: "Szczegóły wkrótce.",
           resTitle: "Rezerwy twierdzy",
           resSub: "Kiedy włączamy rezerwy na kredyty w twierdzy (godziny CET).",
           resCredit: "Rezerwa na kredyty",
@@ -2987,6 +3036,9 @@
           ch60Date: "13 grudnia 2026",
           ch60Text: "Licznik odwiedzin w stopce strony — razem, dziś i liczba gości",
           ch61Text: "Weterani i rocznice w Klanowiczach — najstarsze konta, najbliższe rocznice i staż na karcie gracza",
+          ch62Text: "Tajemnicze wydarzenie w kalendarzu — 14.02",
+          ch63Text: "Weterani i Dowództwo mają teraz własne zakładki",
+          ch64Text: "Rekord dnia przeniesiony na górę zakładki Statystyki",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3181,6 +3233,7 @@
 
           h1: "World of Tanks Statistics",
           tabPlayer: "Statistics", tabTanks: "Tanks", tabClan: "Clan members",
+          tabVeterans: "Veterans",
           tabStronghold: "Clan statistics", tabActivity: "Activity",
           tabDuel: "Duel", tabCommand: "Command",
           nickAria: "Player nickname", nickPh: "Player nickname, e.g. Szefie…",
@@ -3262,6 +3315,8 @@
           calTourTitle: "3v3 Tournament",
           calTourDesc: "Internal [SZEPT] clan tournament with gold prizes. Sign-ups are open — add your nickname in the 3v3 Tournament tab and the teams will be drawn before the start.",
           calTourBtn: "Sign up for the tournament",
+          calMysteryTitle: "Something is coming…",
+          calMysteryDesc: "Details soon.",
           resTitle: "Stronghold reserves",
           resSub: "When we activate credit reserves in the Stronghold (CET).",
           resCredit: "Credit reserve",
@@ -3388,6 +3443,9 @@
           ch60Date: "December 13, 2026",
           ch60Text: "Visit counter in the page footer — total, today and number of guests",
           ch61Text: "Veterans & anniversaries in Members — oldest accounts, upcoming anniversaries and account age on the player card",
+          ch62Text: "A mystery event in the calendar — 14.02",
+          ch63Text: "Veterans and Command now have their own tabs",
+          ch64Text: "Record of the day moved to the top of the Statistics tab",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -4943,7 +5001,13 @@
       var actError = $("act-error");
 
       // Command tab shares the same clan load too (roles come from
-      // the members list in clans/info).
+      // the members list in clans/info), but the section itself is
+      // only rendered once the Dowództwo tab is first opened
+      // (cmdWanted); until then the clan load leaves it untouched.
+      var cmdWanted = false;
+      function maybeRenderCommand(data) {
+        if (cmdWanted) renderCommand(data);
+      }
       var cmdStatus = $("cmd-status");
       var cmdStatusText = $("cmd-status-text");
       var cmdSlot = $("cmd-slot");
@@ -5594,8 +5658,8 @@
       }
 
       // Called by loadClanTop (via maybeStartForm) when the clan
-      // data lands: if the Klanowicze tab was opened while the
-      // member list was still loading, the record ranking starts now.
+      // data lands: if Rekord dnia was requested while the member
+      // list was still loading, the record ranking starts now.
       function maybeStartRecord() {
         if (recordWanted) loadRecord();
       }
@@ -5607,7 +5671,7 @@
       // the clan rookie (the youngest account). Loading is lazy
       // like Forma miesiąca: account info for every clan member
       // (chunks of at most 100 accounts per request, the API limit)
-      // is fetched only when the Klanowicze tab is first opened,
+      // is fetched only when the Weterani tab is first opened,
       // and the result is cached for the session. A failed fetch
       // leaves a short no-data note in the section; the rest of
       // the page works as usual.
@@ -5793,7 +5857,7 @@
       }
 
       // Called by loadClanTop (via maybeStartForm) when the clan
-      // data lands: if the Klanowicze tab was opened while the
+      // data lands: if the Weterani tab was opened while the
       // member list was still loading, the veterans section
       // starts now.
       function maybeStartVeterans() {
@@ -5929,7 +5993,7 @@
 
       function loadClanTop(force) {
         if (topLoading) return;
-        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); renderCommand(topCache.data); renderDistribution(topCache.data); renderMemberOfDay(topCache.data); maybeStartForm(); return; }
+        if (!force && topCache) { renderTop(topCache.data); renderClan(topCache.data); renderActivity(topCache.data); maybeRenderCommand(topCache.data); renderDistribution(topCache.data); renderMemberOfDay(topCache.data); maybeStartForm(); return; }
         topLoading = true;
         hide(topError);
         hide(clanError);
@@ -5989,7 +6053,7 @@
             renderTop(empty);
             renderClan(empty);
             renderActivity(empty);
-            renderCommand(empty);
+            maybeRenderCommand(empty);
             renderDistribution(empty);
             renderMemberOfDay(empty);
             maybeStartForm();
@@ -6073,7 +6137,7 @@
                 renderTop(data);
                 renderClan(data);
                 renderActivity(data);
-                renderCommand(data);
+                maybeRenderCommand(data);
                 renderDistribution(data);
                 renderMemberOfDay(data);
                 maybeStartForm();
@@ -6247,6 +6311,8 @@
         tournament: $("tab-tournament"),
         player: $("tab-player"),
         clan: $("tab-clan"),
+        veterans: $("tab-veterans"),
+        command: $("tab-command"),
         stronghold: $("tab-stronghold"),
         duel: $("tab-duel"),
         simulator: $("tab-simulator")
@@ -6256,7 +6322,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "clan", "stronghold", "duel", "simulator"];
+      var TAB_ORDER = ["tournament", "player", "clan", "veterans", "command", "stronghold", "duel", "simulator"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -6310,7 +6376,13 @@
           }
         }
         if (name === "stronghold") loadStronghold(false);
-        if (name === "clan") { loadForm(); loadRecord(); loadVeterans(); }
+        if (name === "clan") { loadForm(); }
+        if (name === "player") { loadRecord(); }
+        if (name === "veterans") { loadVeterans(); }
+        if (name === "command") {
+          cmdWanted = true;
+          if (topCache) renderCommand(topCache.data);
+        }
         if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
         if (name === currentTab) return;
 
@@ -6350,6 +6422,9 @@
         b.addEventListener("click", function () { selectTab(b.getAttribute("data-tab")); });
       });
       moveTabIndicator("player", true);
+      // Statystyki is the default tab, so Rekord dnia (its first
+      // section) starts loading as soon as the page opens.
+      loadRecord();
       window.addEventListener("resize", function () {
         moveTabIndicator(currentTab, true);
       });
@@ -6375,8 +6450,24 @@
           y: 2026, m: 11, d: 19, time: "18:00",
           titleKey: "calTourTitle", descKey: "calTourDesc",
           btnKey: "calTourBtn", tab: "tournament", gold: true
+        },
+        {
+          // A mystery event: only the heart and "something is
+          // coming" are shown — no title, time or details yet.
+          y: 2027, m: 1, d: 14,
+          titleKey: "calMysteryTitle", descKey: "calMysteryDesc",
+          mystery: true
         }
       ];
+
+      // Pink-red heart marking the mystery event (grid day, detail
+      // card and the upcoming list).
+      function calHeartIcon(size) {
+        return '<svg class="cal-heart-icon" width="' + size + '" height="' + size +
+          '" viewBox="0 0 24 24" fill="#f43f5e" stroke="#fb7185" stroke-width="1.4" ' +
+          'stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+      }
 
       // WoT gold icon: a gold bar on two gold coins, drawn as a small
       // inline SVG in the style of the game's premium-currency icon.
@@ -6412,7 +6503,7 @@
           weekday: "long", day: "numeric", month: "long", year: "numeric"
         });
         s = s.charAt(0).toUpperCase() + s.slice(1);
-        return s + " · " + ev.time;
+        return ev.time ? s + " · " + ev.time : s;
       }
 
       var calNow = new Date();
@@ -6426,6 +6517,17 @@
         var slot = $("cal-detail");
         var ev = calSelected ? calEventOn(calSelected) : null;
         if (!ev) { slot.innerHTML = ""; return; }
+        if (ev.mystery) {
+          // Nothing is revealed yet: just the heart, the teaser
+          // line and "details soon" — no date, time or button.
+          slot.innerHTML =
+            '<div class="cal-event-card mystery">' +
+            '<div class="cal-event-head">' + calHeartIcon(24) +
+            '<h3 class="font-display">' + esc(t(ev.titleKey)) + "</h3></div>" +
+            '<p class="cal-event-desc">' + esc(t(ev.descKey)) + "</p>" +
+            "</div>";
+          return;
+        }
         var desc = esc(t(ev.descKey)).split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>');
         slot.innerHTML =
           '<div class="cal-event-card">' +
@@ -6459,13 +6561,21 @@
         upcoming.forEach(function (ev, i) {
           var d = calEventDate(ev);
           var mon = d.toLocaleDateString(localeTag(), { month: "short" }).replace(".", "");
+          var upTitle = ev.mystery
+            ? "???" + calHeartIcon(18)
+            : esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "");
+          var upWhen = ev.mystery
+            ? (ev.d < 10 ? "0" : "") + ev.d + "." +
+              (ev.m + 1 < 10 ? "0" : "") + (ev.m + 1) + "." + ev.y
+            : calWhenText(ev);
           html +=
-            '<li><button type="button" class="cal-up-item" data-cal-up="' + i + '">' +
+            '<li><button type="button" class="cal-up-item' + (ev.mystery ? " mystery" : "") +
+            '" data-cal-up="' + i + '">' +
             '<span class="cal-up-date"><span class="cal-up-day">' + ev.d + "</span>" +
             '<span class="cal-up-mon">' + esc(mon) + "</span></span>" +
             '<span class="cal-up-info"><span class="cal-up-title">' +
-            esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "") + "</span>" +
-            '<span class="cal-up-when">' + esc(calWhenText(ev)) + "</span></span>" +
+            upTitle + "</span>" +
+            '<span class="cal-up-when">' + esc(upWhen) + "</span></span>" +
             "</button></li>";
         });
         html += "</ul>";
@@ -6520,8 +6630,12 @@
           if (ev) {
             html +=
               '<button type="button" class="' + cls + " has-event" +
+              (ev.mystery ? " has-mystery" : "") +
               (key === calSelected ? " selected" : "") + '" data-cal-day="' + key + '">' +
-              d + '<span class="cal-dot" aria-hidden="true"></span></button>';
+              d + (ev.mystery
+                ? '<span class="cal-heart" aria-hidden="true">' + calHeartIcon(13) + "</span>"
+                : '<span class="cal-dot" aria-hidden="true"></span>') +
+              "</button>";
           } else {
             html += '<span class="' + cls + '">' + d + "</span>";
           }
@@ -8254,7 +8368,7 @@
           renderTop(topCache.data);
           renderClan(topCache.data);
           renderActivity(topCache.data);
-          renderCommand(topCache.data);
+          maybeRenderCommand(topCache.data);
           renderDistribution(topCache.data);
           renderMemberOfDay(topCache.data);
           if (formCache) renderForm();
