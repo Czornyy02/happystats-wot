@@ -1624,8 +1624,9 @@
       .dist-labels { display: flex; gap: 5px; margin-top: 0.4rem; }
       .dist-labels span { flex: 1; text-align: center; font-size: 9px; color: var(--dim); min-width: 0; line-height: 1.3; }
 
-      /* Clan strength (Siła klanu): TOP 10 by battles × average damage
-         × win rate for the selected period. Every row carries a gold
+      /* Clan strength (Siła klanu): two separate TOP 10 rankings by
+         average damage × win % / battles — skirmishes and advances,
+         from WG. Every row carries a gold
          bar behind it, as wide as the member's strength next to the
          leader's (leader = full bar), so who pulls the clan up — and
          by how much — reads at a glance. The leader also gets the
@@ -1665,6 +1666,16 @@
       }
       li.strength-gold .strength-val { color: var(--gold-bright); }
       @media (max-width: 479px) { .strength-val { font-size: 0.85rem; } }
+      /* The two mode rankings stacked in the section, each under its
+         own gold heading; the second is set off with a rule above. */
+      .panel h3.strength-mode-title {
+        margin: 1.1rem 0 0; font-size: 1rem; font-weight: 800;
+        color: var(--gold-bright);
+      }
+      .strength-mode-title-second {
+        margin-top: 1.4rem; padding-top: 1.1rem;
+        border-top: 1px solid var(--border);
+      }
 
       /* Sub-tabs inside the Tournament tab ("Turniej" / "Koło
          fortuny"): a segmented row; the Wheel sub-tab is highlighted
@@ -2235,16 +2246,16 @@
         </section>
         <section class="card panel" style="margin-top:1rem" id="strength-panel">
           <h2 class="font-display"><span data-i18n="strengthTitle">Siła klanu</span><span class="strength-test-badge" data-i18n="strengthTestBadge">FAZA TESTÓW</span></h2>
-          <div class="wn8h-ranges" id="strength-ranges" role="group" data-i18n-aria="strengthRangeAria" aria-label="Okres siły klanu" style="margin-top:0.75rem">
-            <button type="button" class="wn8h-range-btn" data-days="7" aria-pressed="false" data-i18n="strength7">7 dni</button>
-            <button type="button" class="wn8h-range-btn" data-days="14" aria-pressed="false" data-i18n="strength14">14 dni</button>
-            <button type="button" class="wn8h-range-btn active" data-days="28" aria-pressed="true" data-i18n="strength28">28 dni</button>
-          </div>
           <div class="top-status" id="strength-status">
             <span class="spinner" aria-hidden="true"></span>
             <span id="strength-status-text">Ładowanie siły klanu…</span>
           </div>
-          <div id="strength-slot"></div>
+          <p class="error hidden" id="strength-error" role="alert"></p>
+          <h3 class="strength-mode-title font-display" data-i18n="strengthSkirmishes">Potyczki</h3>
+          <div id="strength-skirmish-slot"></div>
+          <h3 class="strength-mode-title strength-mode-title-second font-display" data-i18n="strengthAdvances">Natarcia</h3>
+          <div id="strength-defense-slot"></div>
+          <p class="top-note" data-i18n="strengthModeNote">Siła = średni dmg × % wygranych / ilość bitew, z całego konta. Dane: Wargaming. Okresy dla trybów zbieramy od dziś — pierwsze rankingi 7-dniowe za tydzień.</p>
         </section>
       </div>
       <!-- Duel tab -->
@@ -2441,7 +2452,7 @@
                   <li data-i18n="ch60Text">Licznik odwiedzin w stopce strony — razem, dziś i liczba gości</li>
                   <li data-i18n="ch61Text">Weterani i rocznice w Klanowiczach — najstarsze konta, najbliższe rocznice i staż na karcie gracza</li>
                   <li data-i18n="ch62Text">Tajemnicze wydarzenie w kalendarzu — 14.02</li>
-                  <li data-i18n="ch67Text">Siła klanu w Statystykach klanu — TOP 10 z 7, 14 i 28 dni wg wzoru bitwy × średni dmg × wygrane</li>
+                  <li data-i18n="ch67Text">Siła klanu w Statystykach klanu — osobno potyczki i osobno natarcia (WG); wzór: średni dmg × % wygranych / ilość bitew</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -3098,7 +3109,7 @@
           ch64Text: "Klanowicz dnia na górze zakładki Statystyki",
           ch65Text: "Rangi w Dowództwie wyróżnione kolorami",
           ch66Text: "Rekord dnia usunięty ze strony",
-          ch67Text: "Siła klanu w Statystykach klanu — TOP 10 z 7, 14 i 28 dni wg wzoru bitwy × średni dmg × wygrane",
+          ch67Text: "Siła klanu w Statystykach klanu — osobno potyczki i osobno natarcia (WG); wzór: średni dmg × % wygranych / ilość bitew",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3272,12 +3283,11 @@
           distNote: "Klanowicze z policzonym WN8: {n} · przedziały według skali XVM powyżej (od 0 do 2900+).",
           distWaiting: "Rozkład pojawi się, gdy tylko pobiorą się dane klanu.",
           strengthLoading: "Ładowanie siły klanu…",
-          strengthProgress: "Policzono siłę: {done}/{total}",
-          strengthNote: "Siła klanu = bitwy × średni dmg × wygrane z wybranego okresu. Dane: unicum.gg.",
+          strengthModeNote: "Siła = średni dmg × % wygranych / ilość bitew, z całego konta. Dane: Wargaming. Okresy dla trybów zbieramy od dziś — pierwsze rankingi 7-dniowe za tydzień.",
           strengthNoData: "Nie udało się pobrać danych do siły klanu.",
-          strengthEmpty: "Nikt z klanu nie grał w tym okresie.",
-          strength7: "7 dni", strength14: "14 dni", strength28: "28 dni",
-          strengthRangeAria: "Okres siły klanu",
+          strengthSkirmishEmpty: "Nikt z klanu nie grał jeszcze w potyczkach.",
+          strengthAdvanceEmpty: "Nikt z klanu nie grał jeszcze w natarciach.",
+          strengthSkirmishes: "Potyczki", strengthAdvances: "Natarcia",
           strengthTestBadge: "FAZA TESTÓW",
           shareCardTitle: "Karta gracza — statystyki WoT",
           shareCopied: "Skopiowano statystyki do schowka — wklej je, gdzie chcesz.",
@@ -3511,7 +3521,7 @@
           ch64Text: "Clan member of the day at the top of the Statistics tab",
           ch65Text: "Ranks in Command highlighted with colours",
           ch66Text: "Record of the day removed from the site",
-          ch67Text: "Clan strength in Clan statistics — TOP 10 for 7, 14 and 28 days by battles × average damage × win rate",
+          ch67Text: "Clan strength in Clan statistics — skirmishes and advances separately (WG); formula: average damage × win % / battles",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -3682,12 +3692,11 @@
           distNote: "Clan members with a computed WN8: {n} · ranges follow the XVM scale above (from 0 to 2900+).",
           distWaiting: "The distribution will appear as soon as the clan data loads.",
           strengthLoading: "Loading clan strength…",
-          strengthProgress: "Strength counted: {done}/{total}",
-          strengthNote: "Clan strength = battles × average damage × win rate for the selected period. Data: unicum.gg.",
+          strengthModeNote: "Strength = average damage × win % / battles, whole account. Data: Wargaming. We are collecting period data for modes from today — first 7-day rankings in a week.",
           strengthNoData: "Could not load the data for clan strength.",
-          strengthEmpty: "No clan member played in this period.",
-          strength7: "7 days", strength14: "14 days", strength28: "28 days",
-          strengthRangeAria: "Clan strength period",
+          strengthSkirmishEmpty: "No clan member has played skirmishes yet.",
+          strengthAdvanceEmpty: "No clan member has played advances yet.",
+          strengthSkirmishes: "Skirmishes", strengthAdvances: "Advances",
           strengthTestBadge: "TESTING PHASE",
           shareCardTitle: "Player card — WoT statistics",
           shareCopied: "Stats copied to the clipboard — paste them wherever you like.",
@@ -6090,9 +6099,8 @@
           }
           if (strengthWanted) {
             strengthWanted = false;
-            strengthFailed[strengthPeriod] = true;
-            hide(strengthStatus);
-            strengthSlot.innerHTML = strengthNoteHtml("strengthNoData");
+            strengthFailed = true;
+            strengthShowError();
           }
         }).then(function () {
           topLoading = false;
@@ -7166,68 +7174,44 @@
       }
 
       // ------------------------------------------------------------------
-      // Clan strength (Siła klanu, Statystyki klanu tab): TOP 10 by
-      // battles × average damage × win rate over the last 7, 14 or
-      // 28 days (28 by default). Period stats come from unicum.gg
-      // (GET /api/eu/players/{nick}/period?days=N — stats.battles /
-      // wins / damageDealt for the window), fetched lazily: the
-      // default period when the Statystyki klanu tab first opens,
-      // the others only when their button is clicked. Each period
-      // is cached for the session; fetching uses the same pacing
-      // as Forma miesiąca (max 4 in parallel, ~8 starts per second,
-      // retries with backoff) with a progress counter. A member
-      // unicum.gg has no data for is skipped; members with no
-      // battles in the period have strength 0 and stay out.
+      // Clan strength (Siła klanu, Statystyki klanu tab): two
+      // separate TOP 10 rankings, one under the other — Skirmishes
+      // (Potyczki) and Advances (Natarcia) — by average damage
+      // × win % / battles over the whole account, from Wargaming
+      // account/info (statistics.stronghold_skirmish /
+      // stronghold_defense — battles, wins, damage_dealt). Loading
+      // is lazy: one account/info fetch for every clan member
+      // (chunks of at most 100 accounts, the API limit, like
+      // Weterani) fills both rankings when the Statystyki klanu
+      // tab first opens, and the result is cached for the session.
+      // Members with no battles in a mode stay out of that ranking
+      // (the formula divides by the battle count); there is no
+      // minimum-battles threshold.
 
       var strengthStatus = $("strength-status");
       var strengthStatusText = $("strength-status-text");
-      var strengthSlot = $("strength-slot");
-      var strengthPeriod = 28;
-      var strengthCache = {}; // days -> ranked rows, kept for the session
-      var strengthLoading = {}; // days -> true while that period loads
-      var strengthProgress = {}; // days -> { done, total }
-      var strengthFailed = {}; // days -> true when no data came back
+      var strengthError = $("strength-error");
+      var strengthSlots = {
+        skirmish: $("strength-skirmish-slot"),
+        defense: $("strength-defense-slot")
+      };
+      var strengthCache = null; // { skirmish: rows, defense: rows }
+      var strengthLoading = false;
+      var strengthFailed = false; // last fetch failed — the error note is shown
       var strengthWanted = false; // tab opened before the clan list arrived
       var strengthClanTried = false; // one retry of a failed clan load
-      var strengthLastStart = 0;
 
-      function strengthPace() {
-        var now = Date.now();
-        var wait = Math.max(0, strengthLastStart + 130 - now);
-        strengthLastStart = now + wait;
-        if (wait === 0) return Promise.resolve();
-        return new Promise(function (res) { setTimeout(res, wait); });
+      // Siła = average damage × win % / battles, from the exact
+      // counts (win % as a percentage, e.g. 55.21, not 0.5521).
+      // Callers only pass members with battles > 0.
+      function strengthValue(battles, wins, damage) {
+        return (damage / battles) * ((wins / battles) * 100) / battles;
       }
 
-      // One member's period line from unicum.gg. Resolves to null
-      // when unicum.gg has no data for the nick (404, unknown nick,
-      // malformed answer) — the member is skipped, the rest of
-      // the ranking still renders.
-      function fetchStrengthOne(nickname, days, attempt) {
-        return strengthPace().then(function () {
-          return fetch("https://unicum.gg/api/eu/players/" +
-            encodeURIComponent(nickname) + "/period?days=" + days);
-        }).then(function (r) {
-          if (r.status === 404) return null;
-          if (!r.ok) throw new Error("unicum " + r.status);
-          return r.json();
-        }).then(function (d) {
-          if (!d || !d.stats) return null;
-          if (String(d.nickname || "").toLowerCase() !== nickname.toLowerCase()) return null;
-          var s = d.stats;
-          function cnt(k) { return typeof s[k] === "number" && isFinite(s[k]) ? s[k] : 0; }
-          return {
-            nickname: nickname,
-            battles: cnt("battles"),
-            wins: cnt("wins"),
-            damage: cnt("damageDealt")
-          };
-        }).catch(function () {
-          if (attempt >= 4) return null;
-          var delay = 900 * Math.pow(2, attempt - 1); // 0.9s, 1.8s, 3.6s
-          return new Promise(function (res) { setTimeout(res, delay); }).then(function () {
-            return fetchStrengthOne(nickname, days, attempt + 1);
-          });
+      // Two decimal places, locale grouping (PL: 24 000,00).
+      function fmtStrength(n) {
+        return n.toLocaleString(localeTag(), {
+          minimumFractionDigits: 2, maximumFractionDigits: 2
         });
       }
 
@@ -7235,22 +7219,7 @@
         return '<p class="top-note" style="padding:0.5rem 0">' + esc(t(key)) + "</p>";
       }
 
-      function strengthProgressText() {
-        var p = strengthProgress[strengthPeriod];
-        strengthStatusText.textContent = p
-          ? tf("strengthProgress", { done: p.done, total: p.total })
-          : t("strengthLoading");
-      }
-
-      function renderStrength() {
-        var rows = strengthCache[strengthPeriod];
-        if (!rows) return;
-        hide(strengthStatus);
-        if (rows.length === 0) {
-          strengthSlot.innerHTML = strengthNoteHtml("strengthEmpty") +
-            '<p class="top-note">' + esc(t("strengthNote")) + "</p>";
-          return;
-        }
+      function strengthRowsHtml(rows) {
         var leader = rows[0].strength || 1;
         var crown = '<svg class="strength-crown" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>';
         var html = '<ol class="rows" style="list-style:none;padding:0">';
@@ -7268,30 +7237,44 @@
             '<div class="row-main"><div class="row-name font-display">' +
               (rank === 1 ? crown : "") + nickHtml(p.nickname) + "</div>" +
             '<div class="row-sub">' + sub + "</div></div>" +
-            '<span class="strength-val font-display">' + fmtInt(p.strength) + "</span>" +
+            '<span class="strength-val font-display">' + fmtStrength(p.strength) + "</span>" +
             "</li>";
         });
         html += "</ol>";
-        html += '<p class="top-note">' + esc(t("strengthNote")) + "</p>";
-        strengthSlot.innerHTML = html;
+        return html;
+      }
+
+      function renderStrength() {
+        if (!strengthCache) return;
+        hide(strengthStatus);
+        hide(strengthError);
+        strengthSlots.skirmish.innerHTML = strengthCache.skirmish.length
+          ? strengthRowsHtml(strengthCache.skirmish)
+          : strengthNoteHtml("strengthSkirmishEmpty");
+        strengthSlots.defense.innerHTML = strengthCache.defense.length
+          ? strengthRowsHtml(strengthCache.defense)
+          : strengthNoteHtml("strengthAdvanceEmpty");
+      }
+
+      function strengthShowError() {
+        hide(strengthStatus);
+        strengthError.textContent = t("strengthNoData");
+        show(strengthError);
       }
 
       function loadStrength() {
-        var days = strengthPeriod;
-        if (strengthCache[days]) { renderStrength(); return; }
-        if (strengthLoading[days]) {
-          strengthSlot.innerHTML = "";
+        if (strengthCache) { renderStrength(); return; }
+        if (strengthLoading) {
           show(strengthStatus);
-          strengthProgressText();
+          strengthStatusText.textContent = t("strengthLoading");
           return;
         }
         if (!topCache || !topCache.data) {
           // The clan member list has not arrived yet — loadClanTop
-          // starts the strength ranking when it lands
+          // starts the strength rankings when it lands
           // (maybeStartStrength). If the clan load already failed,
           // opening this tab retries it once.
           strengthWanted = true;
-          strengthSlot.innerHTML = "";
           show(strengthStatus);
           strengthStatusText.textContent = t("strengthLoading");
           if (!topLoading && !strengthClanTried) {
@@ -7301,73 +7284,86 @@
           return;
         }
         strengthWanted = false;
-        strengthFailed[days] = false;
-        strengthLoading[days] = true;
-        var players = topCache.data.allPlayers || [];
-        var total = players.length;
-        var results = [];
-        var answered = 0;
-        var next = 0, done = 0;
-        strengthProgress[days] = { done: 0, total: total };
-        strengthSlot.innerHTML = "";
+        strengthFailed = false;
+        strengthLoading = true;
+        hide(strengthError);
         show(strengthStatus);
-        strengthProgressText();
-        function worker() {
-          if (next >= players.length) return Promise.resolve();
-          var p = players[next++];
-          return fetchStrengthOne(p.nickname, days, 1).then(function (r) {
-            if (r) { answered++; results.push(r); }
-            done++;
-            strengthProgress[days] = { done: done, total: total };
-            if (strengthPeriod === days) strengthProgressText();
-            return worker();
+        strengthStatusText.textContent = t("strengthLoading");
+        var players = topCache.data.allPlayers || [];
+        var nickById = {};
+        var ids = [];
+        players.forEach(function (p) {
+          if (!p.accountId) return;
+          nickById[String(p.accountId)] = p.nickname;
+          ids.push(p.accountId);
+        });
+        var byMode = { skirmish: [], defense: [] };
+        var answered = 0;
+        var chunks = [];
+        for (var i = 0; i < ids.length; i += 100) chunks.push(ids.slice(i, i + 100));
+        var chain = Promise.resolve();
+        chunks.forEach(function (chunk) {
+          chain = chain.then(function () {
+            return wgGet(BASES.eu, "/wot/account/info/", {
+              application_id: APP_ID, account_id: chunk.join(",")
+            }).then(function (infoData) {
+              chunk.forEach(function (id) {
+                var info = infoData[String(id)];
+                if (!info || !info.statistics) return;
+                answered++;
+                [["skirmish", "stronghold_skirmish"],
+                 ["defense", "stronghold_defense"]].forEach(function (pair) {
+                  var s = info.statistics[pair[1]] || {};
+                  function cnt(k) {
+                    return typeof s[k] === "number" && isFinite(s[k]) ? s[k] : 0;
+                  }
+                  var battles = cnt("battles");
+                  if (battles <= 0) return;
+                  var wins = cnt("wins");
+                  var damage = cnt("damage_dealt");
+                  byMode[pair[0]].push({
+                    nickname: info.nickname || nickById[String(id)],
+                    battles: battles,
+                    wins: wins,
+                    damage: damage,
+                    strength: strengthValue(battles, wins, damage)
+                  });
+                });
+              });
+            });
           });
-        }
-        var workers = [];
-        for (var i = 0; i < Math.min(4, total); i++) workers.push(worker());
-        Promise.all(workers).then(function () {
-          strengthLoading[days] = false;
-          if (total > 0 && answered === 0) {
-            // Nothing came back at all — leave the period uncached
-            // so a later click retries, and show a short note.
-            strengthFailed[days] = true;
-            if (strengthPeriod === days) {
-              hide(strengthStatus);
-              strengthSlot.innerHTML = strengthNoteHtml("strengthNoData");
-            }
+        });
+        chain.then(function () {
+          strengthLoading = false;
+          if (ids.length > 0 && answered === 0) {
+            // Nothing came back at all — leave the rankings
+            // uncached so reopening the tab retries, and show a
+            // short error note.
+            strengthFailed = true;
+            strengthShowError();
             return;
           }
-          strengthCache[days] = results.filter(function (r) {
-            return r.battles > 0;
-          }).map(function (r) {
-            r.strength = Math.round(
-              r.battles * (r.damage / r.battles) * (r.wins / r.battles));
-            return r;
-          }).sort(function (a, b) {
-            return (b.strength - a.strength) || (b.battles - a.battles);
-          }).slice(0, 10);
-          if (strengthPeriod === days) renderStrength();
+          ["skirmish", "defense"].forEach(function (mode) {
+            byMode[mode].sort(function (a, b) {
+              return (b.strength - a.strength) || (b.battles - a.battles);
+            });
+            byMode[mode] = byMode[mode].slice(0, 10);
+          });
+          strengthCache = byMode;
+          renderStrength();
+        }).catch(function () {
+          strengthLoading = false;
+          strengthFailed = true;
+          strengthShowError();
         });
       }
 
       // Called by loadClanTop when the clan data lands: if the
       // Statystyki klanu tab was opened while the member list was
-      // still loading, the strength ranking starts now.
+      // still loading, the strength rankings start now.
       function maybeStartStrength() {
         if (strengthWanted) loadStrength();
       }
-
-      document.querySelectorAll("#strength-ranges .wn8h-range-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          strengthPeriod = parseInt(btn.getAttribute("data-days"), 10) || 28;
-          document.querySelectorAll("#strength-ranges .wn8h-range-btn").forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle("active", on);
-            b.setAttribute("aria-pressed", on ? "true" : "false");
-          });
-          loadStrength();
-        });
-      });
 
       // ------------------------------------------------------------------
       // Tournament sub-tabs ("Turniej" / "Koło fortuny") inside the
@@ -8507,13 +8503,11 @@
         if (shCache) renderStronghold(shCache);
         else if (!shLoading && shError && !shError.classList.contains("hidden")) loadStronghold(true);
         shStatusText.textContent = t("shStatusLoading");
-        if (strengthCache[strengthPeriod]) renderStrength();
-        else if (strengthLoading[strengthPeriod]) strengthProgressText();
-        else if (strengthFailed[strengthPeriod]) {
-          hide(strengthStatus);
-          strengthSlot.innerHTML = strengthNoteHtml("strengthNoData");
-        } else if (strengthWanted) {
+        if (strengthCache) renderStrength();
+        else if (strengthLoading || strengthWanted) {
           strengthStatusText.textContent = t("strengthLoading");
+        } else if (strengthFailed) {
+          strengthError.textContent = t("strengthNoData");
         }
         if (!discordLoading) loadDiscord();
         if (simPlayer) { renderSimHead(); runSimulation(); }
