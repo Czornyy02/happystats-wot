@@ -1704,9 +1704,24 @@
         border-top: 1px solid var(--border);
       }
 
-      /* Tanks tab (Czołgi): tank search results, the chosen tank's
-         header and the clan table on that tank (unicum.gg) */
-      .tank-results { margin-top: 0.5rem; display: flex; flex-direction: column; }
+      /* Tanks tab (Czołgi): tank search suggestions (a dropdown shown
+         only while typing — no permanent list under the search box),
+         the chosen tank's header and the clan table on that tank
+         (unicum.gg) */
+      .tank-search { position: relative; z-index: 40; }
+      #tank-results {
+        position: absolute; top: calc(100% + 0.35rem); left: 0; right: 0; z-index: 40;
+      }
+      .tank-results {
+        display: flex; flex-direction: column;
+        max-height: min(62vh, 27rem); overflow-y: auto; padding: 0.35rem;
+        border: 1px solid var(--border-strong); border-radius: 12px;
+        background: linear-gradient(180deg, rgba(24, 28, 40, 0.92), rgba(10, 13, 22, 0.94));
+        -webkit-backdrop-filter: blur(22px) saturate(155%);
+        backdrop-filter: blur(22px) saturate(155%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      .tank-no-match { margin: 0; padding: 0.6rem 0.65rem; }
       .tank-result {
         display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
         width: 100%; padding: 0.55rem 0.6rem; cursor: pointer; text-align: left;
@@ -1721,7 +1736,10 @@
       }
       .tank-result-name { font-weight: 700; color: var(--text); min-width: 0; }
       .tank-result-meta { font-size: 0.78rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
-      @media (max-width: 479px) { .tank-result-meta { font-size: 0.72rem; } }
+      @media (max-width: 479px) {
+        .tank-result { flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+        .tank-result-meta { font-size: 0.72rem; }
+      }
       .tank-head { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
       .panel h3.tank-head-name { font-size: 1.25rem; font-weight: 800; color: var(--text); }
       .tank-head-meta { margin-top: 0.2rem; font-size: 0.85rem; color: var(--dim); }
@@ -2241,11 +2259,13 @@
             <span id="tank-status-text"></span>
           </div>
           <p class="error hidden" id="tank-error" role="alert"></p>
-          <div class="filter-wrap hidden" id="tank-filter-wrap">
-            <input type="text" class="filter-input" id="tank-filter" data-i18n-ph="tankSearchPh" placeholder="Szukaj czołgu, np. Maus…" autocomplete="off" spellcheck="false" />
-            <button type="button" class="filter-clear hidden" id="tank-filter-clear" data-i18n-aria="tankSearchClear" aria-label="Wyczyść wyszukiwanie">&times;</button>
+          <div class="tank-search" id="tank-search">
+            <div class="filter-wrap hidden" id="tank-filter-wrap">
+              <input type="text" class="filter-input" id="tank-filter" data-i18n-ph="tankSearchPh" placeholder="Szukaj czołgu, np. Maus…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="tank-results" aria-autocomplete="list" />
+              <button type="button" class="filter-clear hidden" id="tank-filter-clear" data-i18n-aria="tankSearchClear" aria-label="Wyczyść wyszukiwanie">&times;</button>
+            </div>
+            <div id="tank-results"></div>
           </div>
-          <div id="tank-results"></div>
           <div id="tank-detail"></div>
         </section>
       </div>
@@ -5885,6 +5905,7 @@
       var tankStatus = $("tank-status");
       var tankStatusText = $("tank-status-text");
       var tankError = $("tank-error");
+      var tankSearchWrap = $("tank-search");
       var tankFilterWrap = $("tank-filter-wrap");
       var tankFilter = $("tank-filter");
       var tankFilterClear = $("tank-filter-clear");
@@ -5896,6 +5917,7 @@
       var tankWanted = false; // tab opened before the clan list arrived
       var tankFailed = false; // last load got nothing — error note shown
       var tankSelectedId = null;
+      var tankSuggestOpen = false; // suggestions dropdown: typing only
       var tankSort = "wn8"; // wn8 | battles | dpg | activity
       var tankPeriod = 7; // activity window: 7 | 30 days
       var tankMin20 = true; // hide members under 20 battles on the tank
@@ -6014,16 +6036,28 @@
         return parts.join(" · ");
       }
 
+      function closeTankSuggestions() {
+        tankSuggestOpen = false;
+        tankResults.innerHTML = "";
+        tankFilter.setAttribute("aria-expanded", "false");
+      }
+
+      // Suggestions appear only while typing: an empty search box
+      // (the default view, and right after picking a tank) shows no
+      // list at all — just the search box above the chosen tank.
       function renderTankResults() {
         if (!tankCache) return;
         var q = tankNorm(tankFilter.value.trim());
         if (tankFilter.value.trim()) show(tankFilterClear); else hide(tankFilterClear);
+        if (!q || !tankSuggestOpen) { closeTankSuggestions(); return; }
         var matches = tankCache.list.filter(function (agg) {
-          return !q || tankNorm(agg.name + " " + agg.shortName).indexOf(q) >= 0;
-        }).slice(0, 30);
+          return tankNorm(agg.name + " " + agg.shortName).indexOf(q) >= 0;
+        }).slice(0, 10);
+        tankFilter.setAttribute("aria-expanded", "true");
         if (matches.length === 0) {
-          tankResults.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
-            esc(t("tankNoMatch")) + "</p>";
+          tankResults.innerHTML = '<div class="tank-results">' +
+            '<p class="top-note tank-no-match">' +
+            esc(t("tankNoMatch")) + "</p></div>";
           return;
         }
         var html = '<div class="tank-results">';
@@ -6194,20 +6228,39 @@
       }
 
       tankFilter.addEventListener("input", function () {
+        tankSuggestOpen = !!tankFilter.value.trim();
         if (tankFilter.value.trim()) show(tankFilterClear); else hide(tankFilterClear);
         renderTankResults();
+      });
+      tankFilter.addEventListener("focus", function () {
+        if (tankFilter.value.trim()) {
+          tankSuggestOpen = true;
+          renderTankResults();
+        }
+      });
+      tankFilter.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeTankSuggestions();
       });
       tankFilterClear.addEventListener("click", function () {
         tankFilter.value = "";
         hide(tankFilterClear);
-        renderTankResults();
+        closeTankSuggestions();
         tankFilter.focus();
       });
       tankResults.addEventListener("click", function (e) {
         var btn = e.target.closest ? e.target.closest("[data-tank-id]") : null;
         if (!btn) return;
         tankSelectedId = Number(btn.getAttribute("data-tank-id"));
-        renderTanks();
+        tankFilter.value = "";
+        hide(tankFilterClear);
+        closeTankSuggestions();
+        tankFilter.blur();
+        renderTankDetail();
+      });
+      document.addEventListener("click", function (e) {
+        if (tankSuggestOpen && !tankSearchWrap.contains(e.target)) {
+          closeTankSuggestions();
+        }
       });
       tankDetail.addEventListener("click", function (e) {
         if (!e.target.closest) return;
@@ -6273,7 +6326,7 @@
           if (!background) {
             show(tankStatus);
             tankStatusText.textContent = t("clanStatusLoading");
-            tankResults.innerHTML = skeletonHtml(4);
+            tankDetail.innerHTML = skeletonHtml(4);
           }
           return;
         }
@@ -6283,7 +6336,7 @@
         hide(tankError);
         if (!background) {
           show(tankStatus);
-          tankResults.innerHTML = skeletonHtml(4);
+          tankDetail.innerHTML = skeletonHtml(4);
         }
         var players = topCache.data.allPlayers || [];
         var byId = {};
@@ -6305,7 +6358,8 @@
             // cached table instead of replacing it with an error.
             if (background) { tankRevalidated = true; return; }
             tankFailed = true;
-            tankResults.innerHTML = "";
+            closeTankSuggestions();
+            tankDetail.innerHTML = "";
             tankError.textContent = t("tankNoData");
             show(tankError);
             return;
