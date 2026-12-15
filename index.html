@@ -1677,6 +1677,66 @@
         border-top: 1px solid var(--border);
       }
 
+      /* Tanks tab (Czołgi): tank search results, the chosen tank's
+         header and the clan table on that tank (unicum.gg) */
+      .tank-results { margin-top: 0.5rem; display: flex; flex-direction: column; }
+      .tank-result {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        width: 100%; padding: 0.55rem 0.6rem; cursor: pointer; text-align: left;
+        border: none; border-top: 1px solid var(--border); border-radius: 8px;
+        background: transparent; color: var(--dim); font-family: inherit; font-size: 0.92rem;
+      }
+      .tank-result:first-child { border-top: none; }
+      .tank-result:hover { background: rgba(255, 255, 255, 0.05); }
+      .tank-result.active {
+        background: rgba(201, 164, 92, 0.10);
+        box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.45);
+      }
+      .tank-result-name { font-weight: 700; color: var(--text); min-width: 0; }
+      .tank-result-meta { font-size: 0.78rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      @media (max-width: 479px) { .tank-result-meta { font-size: 0.72rem; } }
+      .tank-head { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+      .panel h3.tank-head-name { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+      .tank-head-meta { margin-top: 0.2rem; font-size: 0.85rem; color: var(--dim); }
+      .tank-controls {
+        display: flex; flex-wrap: wrap; align-items: center;
+        gap: 0.4rem 1.1rem; margin-top: 0.9rem;
+      }
+      .tank-controls .sort-row { margin-top: 0; }
+      .tank-scroll {
+        overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+      }
+      .tank-scroll::-webkit-scrollbar { height: 6px; }
+      .tank-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+      .tank-scroll::-webkit-scrollbar-track { background: transparent; }
+      .tank-table { width: 100%; min-width: 35rem; border-collapse: collapse; margin-top: 0.6rem; }
+      .tank-table th, .tank-table td {
+        padding: 0.45rem 0.4rem; text-align: right; font-size: 0.88rem;
+        white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
+      .tank-table thead th {
+        font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+        color: var(--dim); border-bottom: 1px solid var(--border);
+      }
+      .tank-table tbody td { font-weight: 700; color: var(--text); }
+      .tank-table tbody tr + tr td { border-top: 1px solid var(--border); }
+      .tank-table th:first-child, .tank-table td:first-child { text-align: left; padding-left: 0; color: var(--dim); }
+      .tank-table th.tank-col-player, .tank-table td.tank-col-player { text-align: left; }
+      .tank-table th:last-child, .tank-table td:last-child { padding-right: 0; }
+      .moe-stars { color: var(--gold); letter-spacing: 0.08em; }
+      .moe-stars .off { color: rgba(255, 255, 255, 0.22); }
+      .mom-badge {
+        display: inline-block; margin-left: 0.45rem; padding: 0.08rem 0.45rem;
+        border-radius: 999px; border: 1px solid var(--border-strong);
+        font-size: 0.72rem; font-weight: 800; color: var(--dim); vertical-align: 0.08em;
+      }
+      .mom-badge.ace {
+        border-color: rgba(201, 164, 92, 0.65); background: rgba(201, 164, 92, 0.14);
+        color: var(--gold-bright);
+      }
+      .tank-act-on { color: var(--gold-bright); }
+
       /* Sub-tabs inside the Tournament tab ("Turniej" / "Koło
          fortuny"): a segmented row; the Wheel sub-tab is highlighted
          with a gold liquid-glass accent, a soft glow and a slowly
@@ -1941,6 +2001,7 @@
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
         <button type="button" class="tab-btn font-display tab-gold" role="tab" aria-selected="false" data-tab="tournament"><span class="tab-label" data-i18n="tabTournament">Turniej 3v3</span><span class="tab-count" id="tour-tab-count">0 zapisanych</span></button>
         <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player" data-i18n="tabPlayer">Statystyki</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks" data-i18n="tabTanks">Czołgi</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan" data-i18n="tabClan">Klanowicze</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="veterans" data-i18n="tabVeterans">Weterani</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="command" data-i18n="tabCommand">Dowództwo</button>
@@ -2143,6 +2204,25 @@
       </section>
       </div><!-- /tab-player -->
       <!-- Clan members tab -->
+      <!-- Tanks tab: clan members' stats on a chosen tank (unicum.gg),
+           lazy-loaded on first open -->
+      <div id="tab-tanks" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel">
+          <h2 class="font-display"><span data-i18n="tabTanks">Czołgi</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <div class="top-status hidden" id="tank-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="tank-status-text"></span>
+          </div>
+          <p class="error hidden" id="tank-error" role="alert"></p>
+          <div class="filter-wrap hidden" id="tank-filter-wrap">
+            <input type="text" class="filter-input" id="tank-filter" data-i18n-ph="tankSearchPh" placeholder="Szukaj czołgu, np. Maus…" autocomplete="off" spellcheck="false" />
+            <button type="button" class="filter-clear hidden" id="tank-filter-clear" data-i18n-aria="tankSearchClear" aria-label="Wyczyść wyszukiwanie">&times;</button>
+          </div>
+          <div id="tank-results"></div>
+          <div id="tank-detail"></div>
+        </section>
+      </div>
+
       <div id="tab-clan" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
           <h2 class="font-display"><span data-i18n="clanMembersTitle">Klanowicze</span> <span class="szept-tag">[SZEPT]</span></h2>
@@ -2444,6 +2524,15 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch68Date">15 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch68Text">Nowa zakładka Czołgi — statystyki klanowiczów na wybranym czołgu i aktywność z 7/30 dni</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch60Date">13 grudnia 2026</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -3110,6 +3199,22 @@
           ch65Text: "Rangi w Dowództwie wyróżnione kolorami",
           ch66Text: "Rekord dnia usunięty ze strony",
           ch67Text: "Siła klanu w Statystykach klanu — osobno potyczki i osobno natarcia (WG); wzór: średni dmg × % wygranych / ilość bitew",
+          ch68Date: "15 grudnia 2026",
+          ch68Text: "Nowa zakładka Czołgi — statystyki klanowiczów na wybranym czołgu i aktywność z 7/30 dni",
+          tankSearchPh: "Szukaj czołgu, np. Maus…",
+          tankSearchClear: "Wyczyść wyszukiwanie",
+          tankProgress: "Pobrano czołgi: {done}/{total}",
+          tankNoData: "Nie udało się pobrać statystyk czołgów z unicum.gg. Spróbuj ponownie za chwilę.",
+          tankNoMatch: "Nie znaleziono czołgu o takiej nazwie",
+          tankSortActivity: "Aktywność",
+          tankPeriod7: "7 dni", tankPeriod30: "30 dni",
+          tankMin20: "min. 20 bitew",
+          tankColPlayer: "Gracz",
+          tankColMarks: "Odznaki",
+          tankColActivity7: "Aktywność 7d", tankColActivity30: "Aktywność 30d",
+          tankAce: "As",
+          tankEmptyRows: "Nikt nie ma tu jeszcze minimum 20 bitew — wyłącz filtr „min. 20 bitew”.",
+          tankNote: "Dane: unicum.gg. Aktywność to bitwy na tym czołgu z wybranego okresu.",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3522,6 +3627,22 @@
           ch65Text: "Ranks in Command highlighted with colours",
           ch66Text: "Record of the day removed from the site",
           ch67Text: "Clan strength in Clan statistics — skirmishes and advances separately (WG); formula: average damage × win % / battles",
+          ch68Date: "December 15, 2026",
+          ch68Text: "New Tanks tab — clan members' stats on a chosen tank and 7/30-day activity",
+          tankSearchPh: "Search for a tank, e.g. Maus…",
+          tankSearchClear: "Clear search",
+          tankProgress: "Tanks fetched: {done}/{total}",
+          tankNoData: "Could not fetch tank statistics from unicum.gg. Try again in a moment.",
+          tankNoMatch: "No tank with this name",
+          tankSortActivity: "Activity",
+          tankPeriod7: "7 days", tankPeriod30: "30 days",
+          tankMin20: "min. 20 battles",
+          tankColPlayer: "Player",
+          tankColMarks: "Marks",
+          tankColActivity7: "Activity 7d", tankColActivity30: "Activity 30d",
+          tankAce: "Ace",
+          tankEmptyRows: "Nobody has the minimum 20 battles here yet — turn off the “min. 20 battles” filter.",
+          tankNote: "Data: unicum.gg. Activity is battles on this tank in the selected period.",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -5585,8 +5706,410 @@
       // loading, the form ranking starts now.
       function maybeStartForm() {
         if (formWanted) loadForm();
+        maybeStartTanks();
         maybeStartVeterans();
         maybeStartStrength();
+      }
+
+      // ------------------------------------------------------------------
+      // Tanks (Czołgi): pick a tank, see every clan member's stats on
+      // it — battles, WR, DPG, WN8 on the tank, marks of excellence
+      // (moe stars) and mastery class (mom) — plus recent activity:
+      // battles on that tank in the last 7 / 30 days. Data comes from
+      // the free unicum.gg API (columnar answers: parallel arrays
+      // under "tanks"). Loading is lazy like Forma miesiąca: on first
+      // opening the tab every member's lifetime tanks and last-7-days
+      // tanks are fetched (paced, 4 workers, retries), the 30-day
+      // activity only when first switched to; all cached for the
+      // session. Members unicum.gg has no data for are skipped.
+
+      var tankStatus = $("tank-status");
+      var tankStatusText = $("tank-status-text");
+      var tankError = $("tank-error");
+      var tankFilterWrap = $("tank-filter-wrap");
+      var tankFilter = $("tank-filter");
+      var tankFilterClear = $("tank-filter-clear");
+      var tankResults = $("tank-results");
+      var tankDetail = $("tank-detail");
+      var tankCache = null; // { list: [agg...], byId: { id: agg } }
+      var tankLoading = false;
+      var tankWanted = false; // tab opened before the clan list arrived
+      var tankFailed = false; // last load got nothing — error note shown
+      var tankSelectedId = null;
+      var tankSort = "wn8"; // wn8 | battles | dpg | activity
+      var tankPeriod = 7; // activity window: 7 | 30 days
+      var tankMin20 = true; // hide members under 20 battles on the tank
+      var tank30Loaded = false;
+      var tank30Loading = false;
+      var tankLastStart = 0;
+
+      function tankPace() {
+        var now = Date.now();
+        var wait = Math.max(0, tankLastStart + 130 - now);
+        tankLastStart = now + wait;
+        if (wait === 0) return Promise.resolve();
+        return new Promise(function (res) { setTimeout(res, wait); });
+      }
+
+      // One member's tank columns from unicum.gg: lifetime when days
+      // is null, otherwise only tanks played in that window (battles
+      // = battles in the window). Resolves to null when unicum.gg
+      // has no data for the nick.
+      function fetchTankCols(nickname, days, attempt) {
+        var url = "https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname) +
+          "/tanks" + (days ? "?days=" + days : "");
+        return tankPace().then(function () {
+          return fetch(url);
+        }).then(function (r) {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error("unicum " + r.status);
+          return r.json();
+        }).then(function (d) {
+          if (!d || !d.tanks || !Array.isArray(d.tanks.tankId)) return null;
+          return d.tanks;
+        }).catch(function () {
+          if (attempt >= 4) return null;
+          var delay = 900 * Math.pow(2, attempt - 1); // 0.9s, 1.8s, 3.6s
+          return new Promise(function (res) { setTimeout(res, delay); }).then(function () {
+            return fetchTankCols(nickname, days, attempt + 1);
+          });
+        });
+      }
+
+      function tankAgg(byId, id) {
+        if (!byId[id]) {
+          byId[id] = {
+            id: id, name: "", shortName: "", tier: null, nation: "", type: "",
+            isPremium: false, totalBattles: 0, players: {}, act7: {}, act30: {}
+          };
+        }
+        return byId[id];
+      }
+
+      function tankCol(cols, name, i) {
+        var a = cols[name];
+        return Array.isArray(a) ? a[i] : null;
+      }
+
+      function ingestTankLifetime(byId, nickname, cols) {
+        if (!cols) return;
+        for (var i = 0; i < cols.tankId.length; i++) {
+          var battles = tankCol(cols, "battles", i);
+          if (typeof battles !== "number" || battles <= 0) continue;
+          var agg = tankAgg(byId, cols.tankId[i]);
+          if (!agg.name) {
+            agg.name = tankCol(cols, "name", i) || "";
+            agg.shortName = tankCol(cols, "shortName", i) || "";
+            agg.tier = tankCol(cols, "tier", i);
+            agg.nation = tankCol(cols, "nation", i) || "";
+            agg.type = tankCol(cols, "type", i) || "";
+            agg.isPremium = !!tankCol(cols, "isPremium", i);
+          }
+          var wr = tankCol(cols, "winrate", i);
+          var wn8 = tankCol(cols, "wn8", i);
+          var dpg = tankCol(cols, "avgDamage", i);
+          agg.players[nickname] = {
+            battles: battles,
+            wr: typeof wr === "number" ? round2(wr * 100) : null,
+            dpg: typeof dpg === "number" ? Math.round(dpg) : null,
+            wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
+            moe: tankCol(cols, "moe", i),
+            mom: tankCol(cols, "mom", i)
+          };
+          agg.totalBattles += battles;
+        }
+      }
+
+      function ingestTankActivity(byId, nickname, cols, days) {
+        if (!cols) return;
+        var key = days === 30 ? "act30" : "act7";
+        for (var i = 0; i < cols.tankId.length; i++) {
+          var battles = tankCol(cols, "battles", i);
+          if (typeof battles !== "number" || battles <= 0) continue;
+          tankAgg(byId, cols.tankId[i])[key][nickname] = battles;
+        }
+      }
+
+      // Case- and diacritics-insensitive tank search ("belier" finds
+      // "AMX 29 Bélier").
+      function tankNorm(s) {
+        return String(s || "").toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/ł/g, "l");
+      }
+
+      function tankPlayersWord(n) {
+        if (LANG === "en") return n === 1 ? "player" : "players";
+        if (n === 1) return "gracz";
+        var d = n % 10, h = n % 100;
+        if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return "gracze";
+        return "graczy";
+      }
+
+      function tankMeta(agg) {
+        var parts = [];
+        if (agg.tier != null) parts.push(ROMAN[agg.tier] || agg.tier);
+        if (agg.nation) parts.push(nationName(agg.nation));
+        if (agg.type) parts.push(typeName(agg.type));
+        return parts.join(" · ");
+      }
+
+      function renderTankResults() {
+        if (!tankCache) return;
+        var q = tankNorm(tankFilter.value.trim());
+        if (tankFilter.value.trim()) show(tankFilterClear); else hide(tankFilterClear);
+        var matches = tankCache.list.filter(function (agg) {
+          return !q || tankNorm(agg.name + " " + agg.shortName).indexOf(q) >= 0;
+        }).slice(0, 30);
+        if (matches.length === 0) {
+          tankResults.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("tankNoMatch")) + "</p>";
+          return;
+        }
+        var html = '<div class="tank-results">';
+        matches.forEach(function (agg) {
+          var n = Object.keys(agg.players).length;
+          html += '<button type="button" class="tank-result' +
+            (agg.id === tankSelectedId ? " active" : "") +
+            '" data-tank-id="' + agg.id + '">' +
+            '<span class="tank-result-name font-display">' + esc(agg.name) + "</span>" +
+            '<span class="tank-result-meta">' + esc(tankMeta(agg)) + " · " +
+            fmtInt(n) + " " + tankPlayersWord(n) + " · " +
+            fmtInt(agg.totalBattles) + " " + t("battlesWord") + "</span></button>";
+        });
+        html += "</div>";
+        tankResults.innerHTML = html;
+      }
+
+      function tankMarksHtml(p) {
+        var html = "";
+        if (typeof p.moe === "number") {
+          var filled = Math.max(0, Math.min(3, p.moe));
+          html += '<span class="moe-stars" aria-label="MoE ' + filled + '/3">' +
+            "★★★".slice(0, filled) +
+            (filled < 3 ? '<span class="off">' + "★★★".slice(0, 3 - filled) + "</span>" : "") +
+            "</span>";
+        }
+        if (typeof p.mom === "number" && p.mom > 0) {
+          var label = p.mom >= 4 ? t("tankAce") : ["", "III", "II", "I"][p.mom];
+          html += '<span class="mom-badge' + (p.mom >= 4 ? " ace" : "") + '">' +
+            esc(label) + "</span>";
+        }
+        return html || "—";
+      }
+
+      function renderTankDetail() {
+        if (!tankCache || tankSelectedId == null) { tankDetail.innerHTML = ""; return; }
+        var agg = tankCache.byId[tankSelectedId];
+        if (!agg) { tankDetail.innerHTML = ""; return; }
+        var actKey = tankPeriod === 30 ? "act30" : "act7";
+        var n = Object.keys(agg.players).length;
+        var rows = Object.keys(agg.players).map(function (nick) {
+          var p = agg.players[nick];
+          return {
+            nickname: nick, battles: p.battles, wr: p.wr, dpg: p.dpg,
+            wn8: p.wn8, moe: p.moe, mom: p.mom,
+            activity: agg[actKey][nick] || 0
+          };
+        }).filter(function (r) {
+          return !tankMin20 || r.battles >= 20;
+        }).sort(function (a, b) {
+          var av = a[tankSort] == null ? -1 : a[tankSort];
+          var bv = b[tankSort] == null ? -1 : b[tankSort];
+          return (bv - av) || (b.battles - a.battles) ||
+            a.nickname.localeCompare(b.nickname);
+        });
+
+        function sortBtn(key, label) {
+          return '<button type="button" class="sort-btn' +
+            (tankSort === key ? " active" : "") +
+            '" data-tank-sort="' + key + '" aria-pressed="' +
+            (tankSort === key ? "true" : "false") + '">' + esc(label) + "</button>";
+        }
+        function periodBtn(days, label) {
+          return '<button type="button" class="sort-btn' +
+            (tankPeriod === days ? " active" : "") +
+            '" data-tank-period="' + days + '" aria-pressed="' +
+            (tankPeriod === days ? "true" : "false") + '">' + esc(label) + "</button>";
+        }
+
+        var html = '<div class="tank-head">' +
+          '<h3 class="tank-head-name font-display">' + esc(agg.name) + "</h3>" +
+          '<p class="tank-head-meta">' + esc(tankMeta(agg)) + " · " +
+          fmtInt(agg.totalBattles) + " " + t("battlesWord") + " · " +
+          fmtInt(n) + " " + tankPlayersWord(n) + "</p>" +
+          '<div class="tank-controls">' +
+          '<div class="sort-row"><span class="sort-label">' + esc(t("sortLabel")) + "</span>" +
+          sortBtn("wn8", "WN8") + sortBtn("battles", t("statBattles")) +
+          sortBtn("dpg", "DPG") + sortBtn("activity", t("tankSortActivity")) +
+          "</div>" +
+          '<div class="sort-row">' +
+          periodBtn(7, t("tankPeriod7")) + periodBtn(30, t("tankPeriod30")) +
+          '<button type="button" class="sort-btn' + (tankMin20 ? " active" : "") +
+          '" data-tank-min20="1" aria-pressed="' + (tankMin20 ? "true" : "false") + '">' +
+          esc(t("tankMin20")) + "</button>" +
+          "</div></div>";
+
+        if (rows.length === 0) {
+          html += '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("tankEmptyRows")) + "</p>";
+        } else {
+          html += '<div class="tank-scroll"><table class="tank-table"><thead><tr>' +
+            "<th>#</th>" +
+            '<th class="tank-col-player">' + esc(t("tankColPlayer")) + "</th>" +
+            "<th>" + esc(t("statBattles")) + "</th><th>WR</th><th>DPG</th><th>WN8</th>" +
+            "<th>" + esc(t("tankColMarks")) + "</th>" +
+            "<th>" + esc(t(tankPeriod === 30 ? "tankColActivity30" : "tankColActivity7")) + "</th>" +
+            "</tr></thead><tbody>";
+          rows.forEach(function (r, idx) {
+            html += "<tr>" +
+              '<td><span class="font-display" style="color:' +
+              (RANK_STYLES[idx] || "var(--dim)") + '" aria-label="' +
+              esc(t("place")) + " " + (idx + 1) + '">' + (idx + 1) + "</span></td>" +
+              '<td class="tank-col-player font-display">' + nickHtml(r.nickname) + "</td>" +
+              "<td>" + fmtInt(r.battles) + "</td>" +
+              "<td>" + (r.wr == null ? "—" : wrHtml(r.wr)) + "</td>" +
+              "<td>" + (r.dpg == null ? "—" : fmtInt(r.dpg)) + "</td>" +
+              "<td>" + wn8Chip(r.wn8) + "</td>" +
+              "<td>" + tankMarksHtml(r) + "</td>" +
+              "<td>" + (r.activity > 0
+                ? '<span class="tank-act-on">' + fmtInt(r.activity) + "</span>"
+                : "—") + "</td>" +
+              "</tr>";
+          });
+          html += "</tbody></table></div>";
+        }
+        html += '<p class="top-note">' + esc(t("tankNote")) + "</p></div>";
+        tankDetail.innerHTML = html;
+      }
+
+      function renderTanks() {
+        renderTankResults();
+        renderTankDetail();
+      }
+
+      tankFilter.addEventListener("input", function () {
+        if (tankFilter.value.trim()) show(tankFilterClear); else hide(tankFilterClear);
+        renderTankResults();
+      });
+      tankFilterClear.addEventListener("click", function () {
+        tankFilter.value = "";
+        hide(tankFilterClear);
+        renderTankResults();
+        tankFilter.focus();
+      });
+      tankResults.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-tank-id]") : null;
+        if (!btn) return;
+        tankSelectedId = Number(btn.getAttribute("data-tank-id"));
+        renderTanks();
+      });
+      tankDetail.addEventListener("click", function (e) {
+        if (!e.target.closest) return;
+        var sort = e.target.closest("[data-tank-sort]");
+        var period = e.target.closest("[data-tank-period]");
+        var min20 = e.target.closest("[data-tank-min20]");
+        if (sort) {
+          tankSort = sort.getAttribute("data-tank-sort");
+          renderTankDetail();
+        } else if (period) {
+          tankPeriod = Number(period.getAttribute("data-tank-period"));
+          if (tankPeriod === 30 && !tank30Loaded) loadTank30();
+          renderTankDetail();
+        } else if (min20) {
+          tankMin20 = !tankMin20;
+          renderTankDetail();
+        }
+      });
+
+      // Shared worker pool: run fn(member) for every clan member,
+      // 4 at a time, reporting progress in the status line.
+      function tankPool(players, fn) {
+        var total = players.length;
+        var next = 0, done = 0;
+        tankStatusText.textContent = tf("tankProgress", { done: 0, total: total });
+        function worker() {
+          if (next >= players.length) return Promise.resolve();
+          var p = players[next++];
+          return fn(p).then(function () {
+            done++;
+            tankStatusText.textContent = tf("tankProgress", { done: done, total: total });
+            return worker();
+          });
+        }
+        var workers = [];
+        for (var i = 0; i < Math.min(4, total); i++) workers.push(worker());
+        return Promise.all(workers);
+      }
+
+      function loadTanks() {
+        if (tankCache) { renderTanks(); return; }
+        if (tankLoading) return;
+        if (!topCache || !topCache.data) {
+          // The clan member list has not arrived yet — loadClanTop
+          // starts the tanks load when it lands (maybeStartTanks).
+          tankWanted = true;
+          show(tankStatus);
+          tankStatusText.textContent = t("clanStatusLoading");
+          return;
+        }
+        tankWanted = false;
+        tankLoading = true;
+        tankFailed = false;
+        hide(tankError);
+        show(tankStatus);
+        var players = topCache.data.allPlayers || [];
+        var byId = {};
+        tankPool(players, function (p) {
+          return fetchTankCols(p.nickname, null, 1).then(function (cols) {
+            ingestTankLifetime(byId, p.nickname, cols);
+            return fetchTankCols(p.nickname, 7, 1);
+          }).then(function (cols) {
+            ingestTankActivity(byId, p.nickname, cols, 7);
+          });
+        }).then(function () {
+          tankLoading = false;
+          hide(tankStatus);
+          var list = Object.keys(byId).map(function (id) { return byId[id]; })
+            .filter(function (agg) { return Object.keys(agg.players).length > 0; })
+            .sort(function (a, b) { return b.totalBattles - a.totalBattles; });
+          if (list.length === 0) {
+            tankFailed = true;
+            tankError.textContent = t("tankNoData");
+            show(tankError);
+            return;
+          }
+          tankCache = { list: list, byId: byId };
+          tankSelectedId = list[0].id;
+          show(tankFilterWrap);
+          renderTanks();
+        });
+      }
+
+      // The 30-day activity loads only when first switched to.
+      function loadTank30() {
+        if (tank30Loaded || tank30Loading || !tankCache) return;
+        if (!topCache || !topCache.data) return;
+        tank30Loading = true;
+        show(tankStatus);
+        var players = topCache.data.allPlayers || [];
+        tankPool(players, function (p) {
+          return fetchTankCols(p.nickname, 30, 1).then(function (cols) {
+            ingestTankActivity(tankCache.byId, p.nickname, cols, 30);
+          });
+        }).then(function () {
+          tank30Loading = false;
+          tank30Loaded = true;
+          hide(tankStatus);
+          renderTankDetail();
+        });
+      }
+
+      // Called by loadClanTop (via maybeStartForm) when the clan data
+      // lands: if the Czołgi tab was opened while the member list was
+      // still loading, the tanks load starts now.
+      function maybeStartTanks() {
+        if (tankWanted) loadTanks();
       }
 
       // ------------------------------------------------------------------
@@ -6240,6 +6763,7 @@
       var TAB_PANELS = {
         tournament: $("tab-tournament"),
         player: $("tab-player"),
+        tanks: $("tab-tanks"),
         clan: $("tab-clan"),
         veterans: $("tab-veterans"),
         command: $("tab-command"),
@@ -6252,7 +6776,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "clan", "veterans", "command", "stronghold", "duel", "simulator"];
+      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -6307,6 +6831,7 @@
         }
         if (name === "stronghold") { loadStronghold(false); loadStrength(); }
         if (name === "clan") { loadForm(); }
+        if (name === "tanks") { loadTanks(); }
         if (name === "veterans") { loadVeterans(); }
         if (name === "command") {
           cmdWanted = true;
@@ -8497,6 +9022,9 @@
           // reload so the message comes back translated.
           loadClanTop(true);
         }
+        if (tankCache) renderTanks();
+        else if (tankFailed) tankError.textContent = t("tankNoData");
+        else if (tankLoading || tankWanted) tankStatusText.textContent = t("clanStatusLoading");
         if (vetCache) renderVeterans();
         else if (vetFailed) vetNoData();
         else if (vetLoading || vetWanted) vetStatusText.textContent = t("vetLoading");
