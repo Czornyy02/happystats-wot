@@ -2395,8 +2395,10 @@
       </section>
       </div><!-- /tab-player -->
       <!-- Clan members tab -->
-      <!-- Tanks tab: clan members' stats on a chosen tank (unicum.gg),
-           lazy-loaded on first open -->
+      <!-- Tanks tab: clan members' stats on a chosen tank (unicum.gg).
+           Opening the tab only shows the search box (suggestions come
+           from the WG encyclopedia); members' tank data is fetched
+           only after a tank is picked. -->
       <div id="tab-tanks" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
           <h2 class="font-display"><span data-i18n="tabTanks">Czołgi</span> <span class="szept-tag">[SZEPT]</span></h2>
@@ -2406,12 +2408,13 @@
           </div>
           <p class="error hidden" id="tank-error" role="alert"></p>
           <div class="tank-search" id="tank-search">
-            <div class="filter-wrap hidden" id="tank-filter-wrap">
+            <div class="filter-wrap" id="tank-filter-wrap">
               <input type="text" class="filter-input" id="tank-filter" data-i18n-ph="tankSearchPh" placeholder="Szukaj czołgu, np. Maus…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="tank-results" aria-autocomplete="list" />
               <button type="button" class="filter-clear hidden" id="tank-filter-clear" data-i18n-aria="tankSearchClear" aria-label="Wyczyść wyszukiwanie">&times;</button>
             </div>
             <div id="tank-results"></div>
           </div>
+          <p class="top-note" id="tank-hint" data-i18n="tankHint">Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.</p>
           <div id="tank-detail"></div>
         </section>
       </div>
@@ -2741,6 +2744,7 @@
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
                   <li data-i18n="ch69Text">Strona ładuje się szybciej, zwłaszcza przy ponownym wejściu</li>
+                  <li data-i18n="ch72Text">Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu i ma sortowanie po biegłości</li>
                 </ul>
               </div>
             </section>
@@ -3463,12 +3467,17 @@
           ch69Text: "Strona ładuje się szybciej, zwłaszcza przy ponownym wejściu",
           ch70Text: "Panel gracza po zalogowaniu — Twoje staty, turniej, miejsca w rankingach i cel WN8 w jednym miejscu",
           ch71Text: "Zapisy na turniej tylko po zalogowaniu, jeden wpis na osobę; usuwać zapisanych może tylko admin",
+          ch72Text: "Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu i ma sortowanie po biegłości",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
+          tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
+          tankDictLoading: "Ładuję listę czołgów…",
           tankProgress: "Pobrano czołgi: {done}/{total}",
           tankNoData: "Nie udało się pobrać statystyk czołgów z unicum.gg. Spróbuj ponownie za chwilę.",
           tankNoMatch: "Nie znaleziono czołgu o takiej nazwie",
+          tankNoPlayers: "Nikt z klanu nie grał jeszcze tym czołgiem.",
           tankSortActivity: "Aktywność",
+          tankSortMastery: "Biegłość",
           tankPeriod7: "7 dni", tankPeriod30: "30 dni",
           tankMin20: "min. 20 bitew",
           tankColPlayer: "Gracz",
@@ -3952,12 +3961,17 @@
           ch69Text: "The page loads faster, especially on repeat visits",
           ch70Text: "Player panel after sign-in — your stats, tournament, ranking places and WN8 goal in one place",
           ch71Text: "Tournament sign-ups only after sign-in, one entry per player; only the admin can remove sign-ups",
+          ch72Text: "The Tanks tab now loads statistics only after you pick a tank, and has sorting by mastery",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
+          tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
+          tankDictLoading: "Loading the tank list…",
           tankProgress: "Tanks fetched: {done}/{total}",
           tankNoData: "Could not fetch tank statistics from unicum.gg. Try again in a moment.",
           tankNoMatch: "No tank with this name",
+          tankNoPlayers: "No clan member has played this tank yet.",
           tankSortActivity: "Activity",
+          tankSortMastery: "Mastery",
           tankPeriod7: "7 days", tankPeriod30: "30 days",
           tankMin20: "min. 20 battles",
           tankColPlayer: "Player",
@@ -6175,29 +6189,36 @@
       // (moe stars) and mastery class (mom) — plus recent activity:
       // battles on that tank in the last 7 / 30 days. Data comes from
       // the free unicum.gg API (columnar answers: parallel arrays
-      // under "tanks"). Loading is lazy like Forma miesiąca: on first
-      // opening the tab every member's lifetime tanks and last-7-days
-      // tanks are fetched (paced, 4 workers, retries), the 30-day
-      // activity only when first switched to; all cached for the
-      // session. Members unicum.gg has no data for are skipped.
+      // under "tanks"). Opening the tab fetches NO member data — it
+      // only shows the search box, whose suggestions come from the
+      // WG encyclopedia (loadVehicles, one request, prefetched when
+      // idle). Only after a tank is picked are every member's
+      // lifetime tanks and last-7-days tanks fetched (paced, 4
+      // workers, retries), the 30-day activity only when first
+      // switched to; all cached for the session and in localStorage,
+      // so switching tanks afterwards is instant. Members
+      // unicum.gg has no data for are skipped.
 
       var tankStatus = $("tank-status");
       var tankStatusText = $("tank-status-text");
       var tankError = $("tank-error");
       var tankSearchWrap = $("tank-search");
-      var tankFilterWrap = $("tank-filter-wrap");
       var tankFilter = $("tank-filter");
       var tankFilterClear = $("tank-filter-clear");
       var tankResults = $("tank-results");
+      var tankHint = $("tank-hint");
       var tankDetail = $("tank-detail");
+      var tankDict = null; // encyclopedia list for suggestions
+      var tankDictById = {};
+      var tankDictLoading = false;
       var tankCache = null; // { list: [agg...], byId: { id: agg } }
       var tankLoading = false;
       var tankRevalidated = false; // fresh copy fetched this session
-      var tankWanted = false; // tab opened before the clan list arrived
+      var tankWanted = false; // tank picked before the clan list arrived
       var tankFailed = false; // last load got nothing — error note shown
       var tankSelectedId = null;
       var tankSuggestOpen = false; // suggestions dropdown: typing only
-      var tankSort = "wn8"; // wn8 | battles | dpg | activity
+      var tankSort = "wn8"; // wn8 | battles | dpg | activity | mom
       var tankPeriod = 7; // activity window: 7 | 30 days
       var tankMin20 = true; // hide members under 20 battles on the tank
       var tank30Loaded = false;
@@ -6321,18 +6342,86 @@
         tankFilter.setAttribute("aria-expanded", "false");
       }
 
+      // Suggestion list source: the WG encyclopedia (name, tier,
+      // nation, type — no member data needed), enriched with player
+      // and battle counts once the members' data has been loaded.
+      // Tanks members own that the encyclopedia does not list still
+      // appear then, from the loaded data itself.
+      function loadTankDict() {
+        if (tankDict || tankDictLoading) return;
+        tankDictLoading = true;
+        loadVehicles(BASES.eu).then(function (map) {
+          tankDict = [];
+          tankDictById = {};
+          map.forEach(function (v) {
+            var entry = {
+              id: v.tank_id, name: v.name || "", shortName: "",
+              tier: v.tier, nation: v.nation || "", type: v.type || ""
+            };
+            tankDict.push(entry);
+            tankDictById[entry.id] = entry;
+          });
+          tankDictLoading = false;
+          renderTankResults();
+        });
+      }
+
+      function tankSuggestSource() {
+        var byId = {}, list = [];
+        (tankDict || []).forEach(function (entry) {
+          var item = {
+            id: entry.id, name: entry.name, shortName: "",
+            tier: entry.tier, nation: entry.nation, type: entry.type,
+            players: null, totalBattles: 0
+          };
+          byId[item.id] = item;
+          list.push(item);
+        });
+        if (tankCache) {
+          tankCache.list.forEach(function (agg) {
+            var item = byId[agg.id];
+            if (!item) {
+              item = {
+                id: agg.id, name: agg.name, shortName: agg.shortName,
+                tier: agg.tier, nation: agg.nation, type: agg.type,
+                players: null, totalBattles: 0
+              };
+              byId[item.id] = item;
+              list.push(item);
+            }
+            if (agg.name) item.name = agg.name;
+            item.shortName = agg.shortName || "";
+            item.players = Object.keys(agg.players).length;
+            item.totalBattles = agg.totalBattles;
+          });
+        }
+        return list;
+      }
+
       // Suggestions appear only while typing: an empty search box
       // (the default view, and right after picking a tank) shows no
       // list at all — just the search box above the chosen tank.
       function renderTankResults() {
-        if (!tankCache) return;
         var q = tankNorm(tankFilter.value.trim());
         if (tankFilter.value.trim()) show(tankFilterClear); else hide(tankFilterClear);
         if (!q || !tankSuggestOpen) { closeTankSuggestions(); return; }
-        var matches = tankCache.list.filter(function (agg) {
-          return tankNorm(agg.name + " " + agg.shortName).indexOf(q) >= 0;
-        }).slice(0, 10);
         tankFilter.setAttribute("aria-expanded", "true");
+        if (!tankDict && !tankCache) {
+          tankResults.innerHTML = '<div class="tank-results">' +
+            '<p class="top-note tank-no-match">' +
+            esc(t("tankDictLoading")) + "</p></div>";
+          return;
+        }
+        var matches = tankSuggestSource().filter(function (item) {
+          return tankNorm(item.name + " " + item.shortName).indexOf(q) >= 0;
+        }).sort(function (a, b) {
+          if (tankCache) return b.totalBattles - a.totalBattles;
+          var aStart = tankNorm(a.name).indexOf(q) === 0 ? 0 : 1;
+          var bStart = tankNorm(b.name).indexOf(q) === 0 ? 0 : 1;
+          return (aStart - bStart) ||
+            ((b.tier || 0) - (a.tier || 0)) ||
+            a.name.localeCompare(b.name);
+        }).slice(0, 10);
         if (matches.length === 0) {
           tankResults.innerHTML = '<div class="tank-results">' +
             '<p class="top-note tank-no-match">' +
@@ -6340,15 +6429,18 @@
           return;
         }
         var html = '<div class="tank-results">';
-        matches.forEach(function (agg) {
-          var n = Object.keys(agg.players).length;
+        matches.forEach(function (item) {
+          var meta = tankMeta(item);
+          if (item.players != null) {
+            meta += " · " + fmtInt(item.players) + " " +
+              tankPlayersWord(item.players) + " · " +
+              fmtInt(item.totalBattles) + " " + t("battlesWord");
+          }
           html += '<button type="button" class="tank-result' +
-            (agg.id === tankSelectedId ? " active" : "") +
-            '" data-tank-id="' + agg.id + '">' +
-            '<span class="tank-result-name font-display">' + esc(agg.name) + "</span>" +
-            '<span class="tank-result-meta">' + esc(tankMeta(agg)) + " · " +
-            fmtInt(n) + " " + tankPlayersWord(n) + " · " +
-            fmtInt(agg.totalBattles) + " " + t("battlesWord") + "</span></button>";
+            (item.id === tankSelectedId ? " active" : "") +
+            '" data-tank-id="' + item.id + '">' +
+            '<span class="tank-result-name font-display">' + esc(item.name) + "</span>" +
+            '<span class="tank-result-meta">' + esc(meta) + "</span></button>";
         });
         html += "</div>";
         tankResults.innerHTML = html;
@@ -6372,9 +6464,26 @@
       }
 
       function renderTankDetail() {
-        if (!tankCache || tankSelectedId == null) { tankDetail.innerHTML = ""; return; }
+        if (tankSelectedId == null) {
+          tankDetail.innerHTML = "";
+          show(tankHint);
+          return;
+        }
+        hide(tankHint);
+        // Tank picked, members' data still loading — the skeleton
+        // and progress line put there by the loader stay untouched.
+        if (!tankCache) return;
         var agg = tankCache.byId[tankSelectedId];
-        if (!agg) { tankDetail.innerHTML = ""; return; }
+        if (!agg) {
+          // Nobody in the clan has played this tank: the header
+          // comes from the encyclopedia entry that was picked.
+          var entry = tankDictById[tankSelectedId] || {};
+          agg = {
+            id: tankSelectedId, name: entry.name || "", tier: entry.tier,
+            nation: entry.nation || "", type: entry.type || "",
+            totalBattles: 0, players: {}, act7: {}, act30: {}
+          };
+        }
         var actKey = tankPeriod === 30 ? "act30" : "act7";
         var n = Object.keys(agg.players).length;
         var rows = Object.keys(agg.players).map(function (nick) {
@@ -6387,6 +6496,14 @@
         }).filter(function (r) {
           return !tankMin20 || r.battles >= 20;
         }).sort(function (a, b) {
+          if (tankSort === "mom") {
+            // Mastery class: Ace (4) > I (3) > II (2) > III (1) >
+            // none; ties go to the higher WN8 on the tank.
+            return ((b.mom || 0) - (a.mom || 0)) ||
+              ((b.wn8 == null ? -1 : b.wn8) - (a.wn8 == null ? -1 : a.wn8)) ||
+              (b.battles - a.battles) ||
+              a.nickname.localeCompare(b.nickname);
+          }
           var av = a[tankSort] == null ? -1 : a[tankSort];
           var bv = b[tankSort] == null ? -1 : b[tankSort];
           return (bv - av) || (b.battles - a.battles) ||
@@ -6408,13 +6525,23 @@
 
         var html = '<div class="tank-head">' +
           '<h3 class="tank-head-name font-display">' + esc(agg.name) + "</h3>" +
-          '<p class="tank-head-meta">' + esc(tankMeta(agg)) + " · " +
-          fmtInt(agg.totalBattles) + " " + t("battlesWord") + " · " +
-          fmtInt(n) + " " + tankPlayersWord(n) + "</p>" +
-          '<div class="tank-controls">' +
+          '<p class="tank-head-meta">' + esc(tankMeta(agg)) +
+          (n > 0
+            ? " · " + fmtInt(agg.totalBattles) + " " + t("battlesWord") +
+              " · " + fmtInt(n) + " " + tankPlayersWord(n)
+            : "") +
+          "</p>";
+        if (n === 0) {
+          html += '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("tankNoPlayers")) + "</p></div>";
+          tankDetail.innerHTML = html;
+          return;
+        }
+        html += '<div class="tank-controls">' +
           '<div class="sort-row"><span class="sort-label">' + esc(t("sortLabel")) + "</span>" +
           sortBtn("wn8", "WN8") + sortBtn("battles", t("statBattles")) +
           sortBtn("dpg", "DPG") + sortBtn("activity", t("tankSortActivity")) +
+          sortBtn("mom", t("tankSortMastery")) +
           "</div>" +
           '<div class="sort-row">' +
           periodBtn(7, t("tankPeriod7")) + periodBtn(30, t("tankPeriod30")) +
@@ -6526,15 +6653,24 @@
         closeTankSuggestions();
         tankFilter.focus();
       });
-      tankResults.addEventListener("click", function (e) {
-        var btn = e.target.closest ? e.target.closest("[data-tank-id]") : null;
-        if (!btn) return;
-        tankSelectedId = Number(btn.getAttribute("data-tank-id"));
+      // Picking a tank is what starts the members' data load (once
+      // per session; later picks render straight from memory/cache).
+      function selectTank(id) {
+        tankSelectedId = id;
         tankFilter.value = "";
         hide(tankFilterClear);
         closeTankSuggestions();
         tankFilter.blur();
-        renderTankDetail();
+        hide(tankHint);
+        // Already-loaded (or cache-restored) data renders at once;
+        // the fetch below is a no-op once it has run this session.
+        if (tankCache) renderTankDetail();
+        if (!tankRevalidated) loadTankPlayers();
+      }
+      tankResults.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-tank-id]") : null;
+        if (!btn) return;
+        selectTank(Number(btn.getAttribute("data-tank-id")));
       });
       document.addEventListener("click", function (e) {
         if (tankSuggestOpen && !tankSearchWrap.contains(e.target)) {
@@ -6579,7 +6715,27 @@
         return Promise.all(workers);
       }
 
+      // Opening the tab: search box and hint only — no member data
+      // is fetched and no default tank is shown. The encyclopedia
+      // list behind the suggestions loads (or is already prefetched).
+      // A tank picked earlier keeps its table; a failed load retries.
       function loadTanks() {
+        loadTankDict();
+        if (tankSelectedId == null) {
+          show(tankHint);
+          renderTankResults();
+          return;
+        }
+        hide(tankHint);
+        if (tankCache && tankRevalidated) { renderTanks(); return; }
+        if (tankFailed && !tankLoading) loadTankPlayers();
+      }
+
+      // Members' tank data, fetched only after a tank is picked:
+      // the localStorage copy renders at once when there is one and
+      // the fresh copy swaps in behind it (stale-while-revalidate,
+      // as before); with no copy the progress line and skeleton show.
+      function loadTankPlayers() {
         if (tankCache && tankRevalidated) { renderTanks(); return; }
         if (tankLoading) return;
         var background = false;
@@ -6589,9 +6745,7 @@
           if (restored) {
             tankCache = restored.cache;
             tank30Loaded = restored.has30;
-            if (tankSelectedId == null) tankSelectedId = tankCache.list[0].id;
             hide(tankStatus);
-            show(tankFilterWrap);
             renderTanks();
             background = true;
           }
@@ -6654,13 +6808,10 @@
           }
           tankCache = { list: list, byId: byId };
           tankRevalidated = true;
-          // The visitor's chosen tank, sort and period survive the
-          // background swap; only a vanished tank falls back.
-          if (tankSelectedId == null || !byId[tankSelectedId]) {
-            tankSelectedId = list[0].id;
-          }
+          // The picked tank, sort and period survive the background
+          // swap — even a tank nobody has played stays picked and
+          // shows its empty state instead of another tank's table.
           cacheWrite("tanks", packTanks());
-          show(tankFilterWrap);
           renderTanks();
         });
       }
@@ -6686,10 +6837,10 @@
       }
 
       // Called by loadClanTop (via maybeStartForm) when the clan data
-      // lands: if the Czołgi tab was opened while the member list was
-      // still loading, the tanks load starts now.
+      // lands: if a tank was picked while the member list was still
+      // loading, the members' tank load starts now.
       function maybeStartTanks() {
-        if (tankWanted) loadTanks();
+        if (tankWanted) loadTankPlayers();
       }
 
       // ------------------------------------------------------------------
@@ -10080,9 +10231,11 @@
           // reload so the message comes back translated.
           loadClanTop(true);
         }
-        if (tankCache) renderTanks();
-        else if (tankFailed) tankError.textContent = t("tankNoData");
-        else if (tankLoading || tankWanted) tankStatusText.textContent = t("clanStatusLoading");
+        renderTanks();
+        if (tankFailed) tankError.textContent = t("tankNoData");
+        else if ((tankLoading || tankWanted) && !tankCache) {
+          tankStatusText.textContent = t("clanStatusLoading");
+        }
         if (vetCache) renderVeterans();
         else if (vetFailed) vetNoData();
         else if (vetLoading || vetWanted) vetStatusText.textContent = t("vetLoading");
