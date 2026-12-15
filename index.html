@@ -1541,6 +1541,96 @@
       .tour-slot.lost { opacity: 0.45; }
       .tour-third { margin-top: 1.25rem; max-width: 22rem; }
       .tour-third-note { margin-top: 0.5rem; font-size: 0.88rem; font-weight: 700; color: var(--gold); }
+      /* Secured sign-ups: the box under the heading shows either the
+         WG sign-in button, the one-click sign-up button or the
+         "you are signed up" badge — no typing a nick by hand */
+      .tour-signup-box { margin-top: 1rem; }
+      .tour-signup-note { margin: 0 0 0.75rem; font-size: 0.9rem; line-height: 1.55; color: var(--dim); }
+      .tour-signup-btn { min-height: 2.9rem; }
+      .tour-signed-badge {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        padding: 0.55rem 0.95rem; border-radius: 999px;
+        border: 1px solid rgba(119, 232, 18, 0.5);
+        background: rgba(119, 232, 18, 0.10);
+        color: #a7f36d; font-weight: 800; font-size: 0.95rem;
+      }
+      .tour-ok { color: #a7f36d; font-size: 0.9rem; font-weight: 700; margin-top: 0.75rem; }
+      .tour-player-row.me { background: rgba(201, 164, 92, 0.08); border-radius: 8px; padding-left: 0.5rem; padding-right: 0.5rem; }
+      .tour-team.me { border-color: rgba(201, 164, 92, 0.65); box-shadow: 0 0 18px rgba(201, 164, 92, 0.16); }
+
+      /* Player panel (Panel gracza): personal cards for the signed-in
+         player — own stats, tournament status, clan places, most
+         played tanks, player vs clan average and a WN8 goal */
+      .panel-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 760px) {
+        .panel-grid { grid-template-columns: 1fr 1fr; }
+        .panel-card-wide { grid-column: 1 / -1; }
+      }
+      .panel-login { text-align: center; padding: 2.2rem 1.25rem; }
+      .panel-login h2 { font-size: 1.45rem; }
+      .panel-login p { margin: 0.75rem auto 1.25rem; max-width: 26rem; color: var(--dim); line-height: 1.6; font-size: 0.95rem; }
+      .panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+      .panel-nick { font-size: 1.6rem; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+      .panel-age { margin-top: 0.35rem; font-size: 0.85rem; color: var(--dim); }
+      .panel-wn8 { margin-left: auto; text-align: right; }
+      .panel-wn8-num { font-size: 2.3rem; font-weight: 800; line-height: 1; }
+      .panel-wn8-label { margin-top: 0.3rem; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--dim); }
+      .panel-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 1rem; }
+      @media (min-width: 560px) { .panel-stats { grid-template-columns: repeat(4, 1fr); } }
+      .panel-stat {
+        background: var(--surface-alt); border: 1px solid var(--border);
+        border-radius: 10px; padding: 0.75rem 0.5rem; text-align: center;
+      }
+      .panel-stat-value { font-size: 1.3rem; font-weight: 800; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+      .panel-stat-label { margin-top: 0.35rem; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; color: var(--dim); }
+      .panel-place-row {
+        display: flex; align-items: center; gap: 0.75rem;
+        padding: 0.6rem 0; border-top: 1px solid var(--border);
+      }
+      .panel-place-row:first-of-type { border-top: none; }
+      .panel-place-name { flex: 1; min-width: 0; font-weight: 600; }
+      .panel-place-sub { display: block; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 400; color: var(--dim); }
+      .panel-place-num { flex-shrink: 0; font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
+      .panel-place-num.dim { color: var(--dim); font-size: 0.95rem; font-weight: 700; }
+      .panel-link-btn {
+        flex-shrink: 0; min-height: 2.1rem; padding: 0.25rem 0.7rem; cursor: pointer;
+        border: 1px solid rgba(201, 164, 92, 0.55); border-radius: 8px;
+        background: rgba(201, 164, 92, 0.08); color: var(--gold-bright);
+        font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      }
+      .panel-link-btn:hover { border-color: var(--gold); }
+      .panel-vs-row { padding: 0.65rem 0; border-top: 1px solid var(--border); }
+      .panel-vs-row:first-of-type { border-top: none; }
+      .panel-vs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+      .panel-vs-name { font-weight: 700; font-size: 0.9rem; }
+      .panel-vs-diff { font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .panel-vs-diff.up { color: #a7f36d; }
+      .panel-vs-diff.down { color: #fca5a5; }
+      .panel-bar-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
+      .panel-bar-label { width: 5.2rem; flex-shrink: 0; font-size: 0.74rem; font-weight: 700; color: var(--dim); }
+      .panel-bar-track {
+        flex: 1; min-width: 0; height: 0.65rem; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07); overflow: hidden;
+      }
+      .panel-bar-fill { height: 100%; border-radius: 999px; min-width: 3px; }
+      .panel-bar-fill.clan { background: rgba(255, 255, 255, 0.35); }
+      .panel-bar-val { width: 4.6rem; flex-shrink: 0; text-align: right; font-size: 0.85rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .panel-goal-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
+      .panel-goal-form input[type="number"] {
+        width: 8.5rem; min-height: 2.7rem; padding: 0 0.8rem;
+        border: 1px solid var(--border); border-radius: 8px;
+        background: rgba(0, 0, 0, 0.28); color: var(--text);
+        font-family: inherit; font-size: 1rem; font-weight: 700;
+      }
+      .panel-goal-form input[type="number"]:focus { outline: none; border-color: rgba(196, 210, 235, 0.45); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07); }
+      .panel-goal-track {
+        margin-top: 1rem; height: 0.9rem; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07); overflow: hidden;
+      }
+      .panel-goal-fill { height: 100%; border-radius: 999px; min-width: 3px; transition: width 0.5s ease; }
+      .panel-goal-note { margin-top: 0.6rem; font-size: 0.88rem; color: var(--dim); line-height: 1.55; }
+      .panel-goal-note strong { color: var(--text); }
+      @media (prefers-reduced-motion: reduce) { .panel-goal-fill { transition: none; } }
 
       /* Clan events calendar (Kalendarz): month grid, Monday first.
          Days with events carry a gold dot and a gold tint; clicking one
@@ -2053,6 +2143,7 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold" data-i18n="tabStronghold">Statystyki klanu</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="panel" data-i18n="tabPanel">Panel</button>
       </nav>
 
       <!-- Tournament 3v3 tab: two sub-tabs inside — "Turniej" with the
@@ -2079,23 +2170,16 @@
 
         <section class="card panel" style="margin-top:1rem">
           <h2 class="font-display" data-i18n="tourSignupsTitle">Zapisy na turniej</h2>
-          <form class="duel-form" id="tour-form" novalidate>
-            <input
-              type="text"
-              id="tour-nick"
-              aria-label="Nick gracza zapisującego się na turniej"
-              data-i18n-aria="tourNickAria"
-              data-i18n-ph="tourNickPh"
-              placeholder="Nick gracza…"
-              autocomplete="off"
-              autocapitalize="none"
-              spellcheck="false"
-            />
-            <button type="submit" class="btn-accent" data-i18n="tourAddBtn">Dodaj gracza</button>
-          </form>
+          <!-- Secured sign-ups: rendered by renderTournament() — WG
+               sign-in button when signed out, one-click sign-up when
+               signed in, "you are signed up" badge after signing up.
+               The sign-up itself is verified server-side (Supabase
+               Edge Function), one entry per WG account. -->
+          <div class="tour-signup-box" id="tour-signup-box"></div>
           <p class="error hidden" id="tour-error" role="alert"></p>
+          <p class="tour-ok hidden" id="tour-ok" role="status"></p>
           <div id="tour-players"></div>
-          <div class="tour-actions">
+          <div class="tour-actions hidden" id="tour-admin-actions">
             <button type="button" class="btn-accent" id="tour-draw" data-i18n="tourDrawBtn">Losuj drużyny</button>
             <button type="button" class="btn-ghost" id="tour-clear" data-i18n="tourClearBtn">Wyczyść turniej</button>
           </div>
@@ -2111,7 +2195,7 @@
 
         <section class="card panel" style="margin-top:1rem">
           <h2 class="font-display" data-i18n="tourBracketTitle">Drabinka turniejowa</h2>
-          <p class="top-note" style="margin-top:0.5rem" data-i18n="tourBracketHint">Kliknij drużynę w meczu, żeby oznaczyć ją jako zwycięzcę — sama przejdzie do następnej rundy.</p>
+          <p class="top-note" style="margin-top:0.5rem" id="tour-bracket-hint">Drabinka jest tylko do odczytu — zwycięzców oznacza admin turnieju.</p>
           <div id="tour-champion-slot"></div>
           <div id="tour-bracket-slot"></div>
         </section>
@@ -2494,6 +2578,14 @@
         </section>
       </div>
 
+      <!-- Player panel (Panel gracza): personal cards for the player
+           signed in through Wargaming — own stats, tournament status,
+           clan places, most played tanks, player vs clan average and
+           a WN8 goal. Filled in by renderPanel(). -->
+      <div id="tab-panel" class="hidden" style="margin-top:1.5rem">
+        <div id="panel-slot"></div>
+      </div>
+
       <footer class="site">
       <!-- Discord: only once, inside the page footer below the tabs
            (former Discord tab) -->
@@ -2576,13 +2668,15 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch68Text">Nowa zakładka Czołgi — statystyki klanowiczów na wybranym czołgu i aktywność z 7/30 dni</li>
+                  <li data-i18n="ch68Text">Zakładka Czołgi rozbudowana — statystyki klanowiczów na wybranym czołgu i aktywność z 7/30 dni</li>
+                  <li data-i18n="ch70Text">Panel gracza po zalogowaniu — Twoje staty, turniej, miejsca w rankingach i cel WN8 w jednym miejscu</li>
+                  <li data-i18n="ch71Text">Zapisy na turniej tylko po zalogowaniu, jeden wpis na osobę; usuwać zapisanych może tylko admin</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch69Text">Strona ładuje się szybciej — cache danych i szybszy start</li>
+                  <li data-i18n="ch69Text">Strona ładuje się szybciej, zwłaszcza przy ponownym wejściu</li>
                 </ul>
               </div>
             </section>
@@ -2623,10 +2717,10 @@
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch50Text">Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.</li>
-                  <li data-i18n="ch51Text">Krzywa WN8 na wykresie „WN8 w czasie” jest teraz gładka i elegancka: płynne przejścia kolorów XVM wzdłuż linii, delikatna poświata i wypełnienie pod krzywą oraz oś dopasowana do zakresu danych, dzięki czemu widać nawet małe wahania WN8.</li>
-                  <li data-i18n="ch52Text">Tooltip wykresu „WN8 w czasie” pokazuje teraz wszystkie statystyki z danego dnia: bitwy, WN8, WNX i WN7 sesji, WR, DPG, fragi, spoty i obrażenia oraz oceny overall z tego dnia (dane: unicum.gg).</li>
-                  <li data-i18n="ch54Text">Nowy motyw strony — liquid glass z gradientem aurora, poświatą za kursorem i świątecznymi particlesami</li>
+                  <li data-i18n="ch50Text">Wykres WN8 w czasie ma nowy, szklisty wygląd i gładką linię.</li>
+                  <li data-i18n="ch51Text">Linia na wykresie „WN8 w czasie” jest gładka i kolorowa, a skala dopasowana do danych — widać nawet małe wahania WN8.</li>
+                  <li data-i18n="ch52Text">Po najechaniu na wykres „WN8 w czasie” widać statystyki z danego dnia: bitwy, WN8, WR, DPG i więcej (dane: unicum.gg).</li>
+                  <li data-i18n="ch54Text">Nowy wygląd strony — szklisty motyw, kolorowa poświata i świąteczne iskierki za kursorem</li>
                   <li data-i18n="ch56Text">Tier turnieju 3v3 zmieniony z VIII na X</li>
                   <li data-i18n="ch57Text">Pełna tabela statystyk gracza w stylu unicum.gg (wszystkie wiersze: bitwy, obrażenia, ratingi) w miejsce krótkiej tabeli</li>
                   <li data-i18n="ch59Text">Tabela statystyk gracza skrócona do 9 wierszy (bitwy, DPG, WN8, WNX, wygrane, przegrane, remisy, doświadczenie, klasyfikacja osobista)</li>
@@ -2638,7 +2732,7 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch46Text">Nowy los Klanowicza dnia: na złotej karcie pokazuje się teraz inna osoba, a obok jej WN8 overall stoi recent WN8 (30 dni). W wyszukiwarce gracza dodaliśmy WNX — obok WN8 overall oraz jako wiersz w tabeli ostatnich okresów (dane z unicum.gg).</li>
+                  <li data-i18n="ch46Text">Nowy los Klanowicza dnia — na złotej karcie inna osoba, a obok jej WN8 także recent WN8 z 30 dni. W karcie gracza doszedł wskaźnik WNX (dane: unicum.gg).</li>
                 </ul>
               </div>
             </section>
@@ -2732,7 +2826,7 @@
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch34Text">Usunięto zbędną informację o widżecie serwera Discord ze stopki.</li>
+                  <li data-i18n="ch34Text">Usunięto zbędną informację o serwerze Discord ze stopki.</li>
                 </ul>
               </div>
             </section>
@@ -2784,7 +2878,7 @@
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch30Text">Zakładki połączone z 11 do 6: Czołgi weszły do Statystyk, Aktywność i Dowództwo do Klanowiczów, Discord przeniesiony do stopki, Zmiany jako link w stopce otwierający changelog.</li>
+                  <li data-i18n="ch30Text">Mniej zakładek — z 11 do 6. Discord i Zmiany przeniesione do stopki strony.</li>
                 </ul>
               </div>
             </section>
@@ -2832,7 +2926,7 @@
                   <li data-i18n="ch8Text">Rozkład WN8 w klanie.</li>
                   <li data-i18n="ch9Text">Ostatnio sprawdzeni gracze.</li>
                   <li data-i18n="ch10Text">Przełącznik języka PL/EN.</li>
-                  <li data-i18n="ch11Text">Podgląd linku strony (Open Graph).</li>
+                  <li data-i18n="ch11Text">Ładny podgląd linku strony przy udostępnianiu.</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -3125,7 +3219,7 @@
           shareTitle: "Karta gracza",
           shareDownload: "Pobierz obrazek", shareNative: "Udostępnij", shareClose: "Zamknij",
           shareBtn: "Udostępnij moje staty",
-          tabSimulator: "Symulator",
+          tabSimulator: "Symulator", tabPanel: "Panel",
           simTitle: "Symulator WN8 „co jeśli”",
           simNote: "Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po tych bitwach (wartości oczekiwane przyszłych bitew liczone z obecnej średniej oczekiwanej gracza).",
           simNickAria: "Nick gracza do symulacji", simNickPh: "Nick gracza…",
@@ -3164,7 +3258,7 @@
           calUpcomingTitle: "Najbliższe wydarzenia",
           calNoUpcoming: "Brak nadchodzących wydarzeń — nowe terminy pojawią się tutaj, gdy tylko zostaną ustalone.",
           calTourTitle: "Turniej 3v3",
-          calTourDesc: "Wewnętrzny turniej klanu [SZEPT] z nagrodami w złocie. Zapisy są otwarte — dodaj swój nick w zakładce Turniej 3v3, a drużyny zostaną wylosowane przed startem.",
+          calTourDesc: "Wewnętrzny turniej klanu [SZEPT] z nagrodami w złocie. Zapisy są otwarte — zaloguj się przez WG i zapisz się w zakładce Turniej 3v3, a drużyny zostaną wylosowane przed startem.",
           calTourBtn: "Zapisz się na turniej",
           calMysteryTitle: "Coś się szykuje…",
           calMysteryDesc: "Szczegóły wkrótce.",
@@ -3204,7 +3298,7 @@
           ch10Date: "9 grudnia 2026, 01:47",
           ch10Text: "Przełącznik języka PL/EN.",
           ch11Date: "9 grudnia 2026, 01:47",
-          ch11Text: "Podgląd linku strony (Open Graph).",
+          ch11Text: "Ładny podgląd linku strony przy udostępnianiu.",
           ch12Date: "9 grudnia 2026, 01:47",
           ch12Text: "Polskie nazwy ról w Dowództwie.",
           ch13Date: "9 grudnia 2026, 01:09",
@@ -3240,7 +3334,7 @@
           ch28Text: "Naprawiono nagłówek — przycisk Discorda nie jest już ucięty przy prawej krawędzi, brak szpary.",
           ch29Text: "Usunięto wielki biały napis „Statystyki World of Tanks” znad treści strony.",
           ch30Date: "9 grudnia 2026, 05:30",
-          ch30Text: "Zakładki połączone z 11 do 6: Czołgi weszły do Statystyk, Aktywność i Dowództwo do Klanowiczów, Discord przeniesiony do stopki, Zmiany jako link w stopce otwierający changelog.",
+          ch30Text: "Mniej zakładek — z 11 do 6. Discord i Zmiany przeniesione do stopki strony.",
           ch31Date: "9 grudnia 2026, 05:50",
           ch31Text: "Mały licznik zapisanych pod nazwą zakładki Turniej 3v3 — pokazuje na żywo, ile osób zapisało się na turniej.",
           ch32Date: "9 grudnia 2026, 05:55",
@@ -3248,7 +3342,7 @@
           ch33Date: "9 grudnia 2026, 06:07",
           ch33Text: "Sekcja Discord usunięta z dołu każdej zakładki — Discord jest teraz tylko raz, w stopce strony.",
           ch34Date: "9 grudnia 2026, 06:16",
-          ch34Text: "Usunięto zbędną informację o widżecie serwera Discord ze stopki.",
+          ch34Text: "Usunięto zbędną informację o serwerze Discord ze stopki.",
           ch35Date: "9 grudnia 2026, 07:01",
           ch35Text: "Koło fortuny jako podzakładka w zakładce Turniej 3v3 — koło losujące losowego klanowicza.",
           ch36Date: "9 grudnia 2026, 07:16",
@@ -3263,7 +3357,7 @@
           ch44Date: "9 grudnia 2026, 08:22",
           ch44Text: "Napis [SZEPT] w nagłówku zastąpiony większym logo klanu po lewej stronie.",
           ch46Date: "9 grudnia 2026, 12:34",
-          ch46Text: "Nowy los Klanowicza dnia: na złotej karcie pokazuje się teraz inna osoba, a obok jej WN8 overall stoi recent WN8 (30 dni). W wyszukiwarce gracza dodaliśmy WNX — obok WN8 overall oraz jako wiersz w tabeli ostatnich okresów (dane z unicum.gg).",
+          ch46Text: "Nowy los Klanowicza dnia — na złotej karcie inna osoba, a obok jej WN8 także recent WN8 z 30 dni. W karcie gracza doszedł wskaźnik WNX (dane: unicum.gg).",
           ch45Date: "9 grudnia 2026, 11:30",
           ch45Text: "Tabela recent w karcie gracza: bitwy, WN8, WR i DPG ogólnie oraz z ostatnich 24 h, 7 dni i 30 dni, a obok WN8 overall także recent WN8 (30 dni) — dane z unicum.gg.",
           recentTitle: "Ostatnie okresy",
@@ -3301,8 +3395,10 @@
           ch66Text: "Rekord dnia usunięty ze strony",
           ch67Text: "Siła klanu w Statystykach klanu — osobno potyczki i osobno natarcia (WG); wzór: średni dmg × % wygranych / ilość bitew",
           ch68Date: "15 grudnia 2026",
-          ch68Text: "Nowa zakładka Czołgi — statystyki klanowiczów na wybranym czołgu i aktywność z 7/30 dni",
-          ch69Text: "Strona ładuje się szybciej — cache danych i szybszy start",
+          ch68Text: "Zakładka Czołgi rozbudowana — statystyki klanowiczów na wybranym czołgu i aktywność z 7/30 dni",
+          ch69Text: "Strona ładuje się szybciej, zwłaszcza przy ponownym wejściu",
+          ch70Text: "Panel gracza po zalogowaniu — Twoje staty, turniej, miejsca w rankingach i cel WN8 w jednym miejscu",
+          ch71Text: "Zapisy na turniej tylko po zalogowaniu, jeden wpis na osobę; usuwać zapisanych może tylko admin",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankProgress: "Pobrano czołgi: {done}/{total}",
@@ -3332,8 +3428,8 @@
           tipDamage: "Obrażenia",
           tipFrags: "Fragi / bitwę",
           tipSpots: "Spoty / bitwę",
-          ch52Text: "Tooltip wykresu „WN8 w czasie” pokazuje teraz wszystkie statystyki z danego dnia: bitwy, WN8, WNX i WN7 sesji, WR, DPG, fragi, spoty i obrażenia oraz oceny overall z tego dnia (dane: unicum.gg).",
-          ch54Text: "Nowy motyw strony — liquid glass z gradientem aurora, poświatą za kursorem i świątecznymi particlesami",
+          ch52Text: "Po najechaniu na wykres „WN8 w czasie” widać statystyki z danego dnia: bitwy, WN8, WR, DPG i więcej (dane: unicum.gg).",
+          ch54Text: "Nowy wygląd strony — szklisty motyw, kolorowa poświata i świąteczne iskierki za kursorem",
           ch48Text: "WN8 w czasie — wykres WN8 gracza w czasie (dane: unicum.gg)",
           formTitle: "Forma miesiąca",
           formProgress: "Policzono formę: {done}/{total}",
@@ -3354,8 +3450,8 @@
           vetPlayingSince: "W grze od {date} · {age}",
           ch53Text: "Rekord dnia — najlepszy pojedynczy dzień gracza w klanie (dane: unicum.gg)",
           ch49Text: "Wyszukiwanie gracza po nicku w rankingu Forma miesiąca",
-          ch50Text: "Wykres WN8 w czasie ma nowy wygląd liquid glass i gładką, zaokrągloną linię.",
-          ch51Text: "Krzywa WN8 na wykresie „WN8 w czasie” jest teraz gładka i elegancka: płynne przejścia kolorów XVM wzdłuż linii, delikatna poświata i wypełnienie pod krzywą oraz oś dopasowana do zakresu danych, dzięki czemu widać nawet małe wahania WN8.",
+          ch50Text: "Wykres WN8 w czasie ma nowy, szklisty wygląd i gładką linię.",
+          ch51Text: "Linia na wykresie „WN8 w czasie” jest gładka i kolorowa, a skala dopasowana do danych — widać nawet małe wahania WN8.",
           ch47Date: "10 grudnia 2026",
           ch47Text: "Forma miesiąca — ranking klanowiczów wg recent WN8 z 30 dni (dane: unicum.gg)",
           ch43Date: "9 grudnia 2026, 08:20",
@@ -3368,18 +3464,13 @@
           tourDays: "Dni", tourHours: "Godziny", tourMinutes: "Minuty", tourSeconds: "Sekundy",
           tourLive: "Turniej trwa — powodzenia!",
           tourSignupsTitle: "Zapisy na turniej",
-          tourNickAria: "Nick gracza zapisującego się na turniej",
-          tourNickPh: "Nick gracza…",
-          tourAddBtn: "Dodaj gracza",
           tourPlayersCount: "Zapisani gracze: {n}",
           tourTabSignedOne: "{n} zapisany",
           tourTabSignedFew: "{n} zapisani",
           tourTabSignedMany: "{n} zapisanych",
-          tourNoPlayers: "Nikt się jeszcze nie zapisał — dodaj pierwszy nick powyżej.",
+          tourNoPlayers: "Nikt się jeszcze nie zapisał — zaloguj się przez WG i zapisz się jako pierwszy.",
           tourRemove: "Usuń",
           tourRemoveAria: "Usuń gracza {nick} z zapisów",
-          tourErrEmpty: "Wpisz nick gracza.",
-          tourErrDup: "Gracz „{nick}” jest już zapisany.",
           tourErrFew: "Do losowania potrzeba co najmniej 6 zapisanych graczy (2 drużyny po 3).",
           tourDrawBtn: "Losuj drużyny",
           tourDrawAgainBtn: "Losuj ponownie",
@@ -3411,6 +3502,62 @@
           tourRemPoll: "Na Discordzie klanu jest ankieta, kto weźmie udział w turnieju — zagłosuj, żebyśmy wiedzieli, na kogo liczyć.",
           tourRemVote: "Zagłosuj na Discordzie",
           tourRemSignup: "Zapisz się",
+          tourLoginToSignup: "Zaloguj przez WG, aby się zapisać",
+          tourSignupNote: "Zapisy są powiązane z kontem Wargaming — jeden wpis na osobę.",
+          tourSignupBtn: "Zapisz się na turniej",
+          tourSigningUp: "Zapisuję…",
+          tourSignedBadge: "Jesteś zapisany",
+          tourSignedOk: "Zapisany! Do zobaczenia na turnieju.",
+          tourAlreadyOk: "Jesteś już zapisany na ten turniej.",
+          tourRemovedOk: "Usunięto gracza {nick} z zapisów.",
+          tourErrLogin: "Sesja wygasła — zaloguj się ponownie przez WG.",
+          tourErrAdminOnly: "Tę akcję może wykonać tylko admin turnieju.",
+          tourErrGeneric: "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
+          tourBracketHintView: "Drabinka jest tylko do odczytu — zwycięzców oznacza admin turnieju.",
+          panelTitle: "Panel gracza",
+          panelLoginText: "Zaloguj się przez konto Wargaming, a zobaczysz tu swoje staty, status zapisów na turniej, miejsca w rankingach klanu, najczęściej grane czołgi i cel WN8.",
+          panelLoginBtn: "Zaloguj przez WG",
+          panelMyStats: "Moje staty",
+          panelRecent30: "Recent WN8 · 30 dni",
+          panelAccountAge: "Staż konta",
+          panelLoading: "Pobieram Twoje statystyki…",
+          panelNoStats: "Nie udało się pobrać statystyk. Spróbuj odświeżyć stronę.",
+          panelMyTour: "Mój turniej",
+          panelTourSigned: "Jesteś zapisany na Turniej 3v3 (19 grudnia, 18:00).",
+          panelTourNotSigned: "Nie jesteś jeszcze zapisany na Turniej 3v3 (19 grudnia, 18:00).",
+          panelTourTeam: "Twoja drużyna: {team}",
+          panelTourReserve: "Jesteś na liście rezerwowych.",
+          panelTourNoTeam: "Drużyny nie zostały jeszcze wylosowane.",
+          panelGoTour: "Przejdź do turnieju",
+          panelPlaces: "Moje miejsca",
+          panelPlaceTop: "TOP 10 WN8 klanu",
+          panelPlaceTopSub: "ranking graczy z ponad 2000 bitew",
+          panelPlaceForm: "Forma miesiąca",
+          panelPlaceFormSub: "recent WN8 z 30 dni",
+          panelPlaceSkirmish: "Siła klanu — Potyczki",
+          panelPlaceDefense: "Siła klanu — Natarcia",
+          panelPlaceOf: "miejsce {n} z {total}",
+          panelPlaceOutsideTop: "poza TOP 10",
+          panelPlaceNotRanked: "brak w rankingu",
+          panelPlaceNeedBattles: "potrzeba ponad 2000 bitew",
+          panelPlaceOpenTab: "Policz",
+          panelPlaceOpenClan: "Otwórz zakładkę Klanowicze, aby policzyć",
+          panelPlaceOpenStronghold: "Otwórz zakładkę Statystyki klanu, aby policzyć",
+          panelTanks: "Moje czołgi",
+          panelTanksSub: "najczęściej grane · aktywność z 7 dni",
+          panelTanksLoading: "Pobieram Twoje czołgi…",
+          panelTanksNone: "Brak danych o czołgach (unicum.gg).",
+          panelTankAct7: "{n} bitew / 7 dni",
+          panelVs: "Ja vs średnia klanu",
+          panelVsYou: "Ty",
+          panelVsClan: "Średnia klanu",
+          panelVsNoData: "Średnia klanu policzy się po wczytaniu rankingu klanu.",
+          panelGoal: "Cel WN8",
+          panelGoalLabel: "Twój cel WN8",
+          panelGoalSave: "Ustaw cel",
+          panelGoalNone: "Ustaw cel WN8, a pokażemy, ile Ci do niego brakuje.",
+          panelGoalProgress: "Masz {cur} WN8, cel to {goal} — brakuje {left}.",
+          panelGoalReached: "Cel osiągnięty! Masz {cur} WN8 przy celu {goal}.",
           ch55Text: "Przypomnienie o zapisach na Turniej 3v3 przy wejściu na stronę",
           ch56Text: "Tier turnieju 3v3 zmieniony z VIII na X",
           // dynamic strings
@@ -3554,7 +3701,7 @@
           shareTitle: "Player card",
           shareDownload: "Download image", shareNative: "Share", shareClose: "Close",
           shareBtn: "Share my stats",
-          tabSimulator: "Simulator",
+          tabSimulator: "Simulator", tabPanel: "Panel",
           simTitle: "WN8 “what if” simulator",
           simNote: "Load a player, type how many battles they plan to play and the per-battle averages they expect — the page computes what their WN8 will be after those battles (the expected values of the future battles use the player's current average expected value).",
           simNickAria: "Nickname of the player to simulate", simNickPh: "Player nickname…",
@@ -3593,7 +3740,7 @@
           calUpcomingTitle: "Upcoming events",
           calNoUpcoming: "No upcoming events — new dates will appear here as soon as they are set.",
           calTourTitle: "3v3 Tournament",
-          calTourDesc: "Internal [SZEPT] clan tournament with gold prizes. Sign-ups are open — add your nickname in the 3v3 Tournament tab and the teams will be drawn before the start.",
+          calTourDesc: "Internal [SZEPT] clan tournament with gold prizes. Sign-ups are open — sign in with WG and sign up in the 3v3 Tournament tab; teams will be drawn before the start.",
           calTourBtn: "Sign up for the tournament",
           calMysteryTitle: "Something is coming…",
           calMysteryDesc: "Details soon.",
@@ -3633,7 +3780,7 @@
           ch10Date: "9 December 2026, 01:47",
           ch10Text: "PL/EN language switch.",
           ch11Date: "9 December 2026, 01:47",
-          ch11Text: "Page link preview (Open Graph).",
+          ch11Text: "A nice page link preview when sharing.",
           ch12Date: "9 December 2026, 01:47",
           ch12Text: "Polish role names in Command.",
           ch13Date: "9 December 2026, 01:09",
@@ -3669,7 +3816,7 @@
           ch28Text: "Fixed the header — the Discord button is no longer cut off at the right edge, no more gap.",
           ch29Text: "Removed the big white “World of Tanks Statistics” headline above the page content.",
           ch30Date: "9 December 2026, 05:30",
-          ch30Text: "Tabs merged from 11 down to 6: Tanks moved into Statistics, Activity and Command into Clan Members, Discord moved to the footer, Changes as a footer link opening the changelog.",
+          ch30Text: "Fewer tabs — from 11 down to 6. Discord and Changes moved to the page footer.",
           ch31Date: "9 December 2026, 05:50",
           ch31Text: "A small sign-up counter under the 3v3 Tournament tab name — shows live how many players have signed up for the tournament.",
           ch32Date: "9 December 2026, 05:55",
@@ -3677,7 +3824,7 @@
           ch33Date: "9 December 2026, 06:07",
           ch33Text: "Removed the Discord section from the bottom of every tab — Discord now appears only once, in the page footer.",
           ch34Date: "9 December 2026, 06:16",
-          ch34Text: "Removed the unnecessary note about the Discord server widget from the footer.",
+          ch34Text: "Removed the unnecessary note about the Discord server from the footer.",
           ch35Date: "9 December 2026, 07:01",
           ch35Text: "Wheel of Fortune as a sub-tab inside the 3v3 Tournament tab — a wheel that draws a random clan member.",
           ch36Date: "9 December 2026, 07:16",
@@ -3692,7 +3839,7 @@
           ch44Date: "9 December 2026, 08:22",
           ch44Text: "The [SZEPT] text in the header replaced with a larger clan logo on the left side.",
           ch46Date: "9 December 2026, 12:34",
-          ch46Text: "A fresh Clan member of the day draw: the gold card now highlights a different member, with their recent WN8 (30 days) next to the overall WN8. Player search now includes WNX — next to the overall WN8 and as a row in the recent-periods table (data from unicum.gg).",
+          ch46Text: "A fresh Clan member of the day draw — a different member on the gold card, with recent 30-day WN8 next to the overall WN8. The player card gained the WNX rating (data: unicum.gg).",
           ch45Date: "9 December 2026, 11:30",
           ch45Text: "Recent table in the player card: battles, WN8, WR and DPG overall and for the last 24 h, 7 days and 30 days, plus recent WN8 (30 days) next to the overall WN8 — data from unicum.gg.",
           recentTitle: "Recent periods",
@@ -3730,8 +3877,10 @@
           ch66Text: "Record of the day removed from the site",
           ch67Text: "Clan strength in Clan statistics — skirmishes and advances separately (WG); formula: average damage × win % / battles",
           ch68Date: "December 15, 2026",
-          ch68Text: "New Tanks tab — clan members' stats on a chosen tank and 7/30-day activity",
-          ch69Text: "The page loads faster — data cache and quicker start",
+          ch68Text: "Tanks tab expanded — clan members' stats on a chosen tank and 7/30-day activity",
+          ch69Text: "The page loads faster, especially on repeat visits",
+          ch70Text: "Player panel after sign-in — your stats, tournament, ranking places and WN8 goal in one place",
+          ch71Text: "Tournament sign-ups only after sign-in, one entry per player; only the admin can remove sign-ups",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankProgress: "Tanks fetched: {done}/{total}",
@@ -3761,8 +3910,8 @@
           tipDamage: "Damage",
           tipFrags: "Frags / battle",
           tipSpots: "Spots / battle",
-          ch52Text: "The “WN8 over time” chart tooltip now shows all the stats for that day: battles, session WN8, WNX and WN7, WR, DPG, frags, spots and damage, plus the day's overall ratings (data: unicum.gg).",
-          ch54Text: "New page theme — liquid glass with an aurora gradient, a glow behind the cursor and festive particles",
+          ch52Text: "Hovering the “WN8 over time” chart shows that day's stats: battles, WN8, WR, DPG and more (data: unicum.gg).",
+          ch54Text: "New page look — a glassy theme, a colourful glow and festive sparkles behind the cursor",
           ch48Text: "WN8 over time — a chart of the player's WN8 over time (data: unicum.gg)",
           formTitle: "Form of the month",
           formProgress: "Form counted: {done}/{total}",
@@ -3783,8 +3932,8 @@
           vetPlayingSince: "Playing since {date} · {age}",
           ch53Text: "Record of the day — the best single day of a clan player (data: unicum.gg)",
           ch49Text: "Search a player by nick in the Form of the month ranking",
-          ch50Text: "The WN8 over time chart has a new liquid-glass look and a smooth, rounded line.",
-          ch51Text: "The WN8 curve on the “WN8 over time” chart is now smooth and elegant: fluid XVM colour transitions along the line, a soft glow and a fill under the curve, and an axis fitted to the data range, so even small WN8 fluctuations are visible.",
+          ch50Text: "The WN8 over time chart has a new glassy look and a smooth line.",
+          ch51Text: "The line on the “WN8 over time” chart is smooth and colourful, with the scale fitted to the data — even small WN8 changes show.",
           ch47Date: "December 10, 2026",
           ch47Text: "Form of the month — a clan ranking by recent WN8 over the last 30 days (data: unicum.gg)",
           ch43Date: "9 December 2026, 08:20",
@@ -3797,16 +3946,11 @@
           tourDays: "Days", tourHours: "Hours", tourMinutes: "Minutes", tourSeconds: "Seconds",
           tourLive: "The tournament is on — good luck!",
           tourSignupsTitle: "Tournament sign-ups",
-          tourNickAria: "Nickname of the player signing up for the tournament",
-          tourNickPh: "Player nickname…",
-          tourAddBtn: "Add player",
           tourPlayersCount: "Signed-up players: {n}",
           tourTabSigned: "{n} signed up",
-          tourNoPlayers: "Nobody has signed up yet — add the first nickname above.",
+          tourNoPlayers: "Nobody has signed up yet — sign in with WG and be the first.",
           tourRemove: "Remove",
           tourRemoveAria: "Remove player {nick} from the sign-ups",
-          tourErrEmpty: "Type a player nickname.",
-          tourErrDup: "Player “{nick}” is already signed up.",
           tourErrFew: "At least 6 signed-up players are needed for the draw (2 teams of 3).",
           tourDrawBtn: "Draw teams",
           tourDrawAgainBtn: "Draw again",
@@ -3838,6 +3982,62 @@
           tourRemPoll: "There's a poll on the clan Discord asking who will take part in the tournament — cast your vote so we know who to count on.",
           tourRemVote: "Vote on Discord",
           tourRemSignup: "Sign me up",
+          tourLoginToSignup: "Sign in with WG to sign up",
+          tourSignupNote: "Sign-ups are tied to your Wargaming account — one entry per player.",
+          tourSignupBtn: "Sign up for the tournament",
+          tourSigningUp: "Signing up…",
+          tourSignedBadge: "You are signed up",
+          tourSignedOk: "Signed up! See you at the tournament.",
+          tourAlreadyOk: "You are already signed up for this tournament.",
+          tourRemovedOk: "Removed {nick} from the sign-ups.",
+          tourErrLogin: "Your session has expired — sign in with WG again.",
+          tourErrAdminOnly: "Only the tournament admin can do that.",
+          tourErrGeneric: "Something went wrong. Try again in a moment.",
+          tourBracketHintView: "The bracket is read-only — the tournament admin marks the winners.",
+          panelTitle: "Player panel",
+          panelLoginText: "Sign in with your Wargaming account to see your stats, tournament sign-up status, clan ranking places, most played tanks and your WN8 goal.",
+          panelLoginBtn: "Sign in with WG",
+          panelMyStats: "My stats",
+          panelRecent30: "Recent WN8 · 30 days",
+          panelAccountAge: "Account age",
+          panelLoading: "Fetching your statistics…",
+          panelNoStats: "Could not fetch your statistics. Try refreshing the page.",
+          panelMyTour: "My tournament",
+          panelTourSigned: "You are signed up for the 3v3 Tournament (19 December, 6:00 PM).",
+          panelTourNotSigned: "You are not signed up for the 3v3 Tournament yet (19 December, 6:00 PM).",
+          panelTourTeam: "Your team: {team}",
+          panelTourReserve: "You are on the substitutes list.",
+          panelTourNoTeam: "Teams have not been drawn yet.",
+          panelGoTour: "Go to the tournament",
+          panelPlaces: "My places",
+          panelPlaceTop: "Clan WN8 TOP 10",
+          panelPlaceTopSub: "players with over 2,000 battles",
+          panelPlaceForm: "Form of the month",
+          panelPlaceFormSub: "recent WN8, 30 days",
+          panelPlaceSkirmish: "Clan strength — Skirmishes",
+          panelPlaceDefense: "Clan strength — Advances",
+          panelPlaceOf: "place {n} of {total}",
+          panelPlaceOutsideTop: "outside the TOP 10",
+          panelPlaceNotRanked: "not ranked",
+          panelPlaceNeedBattles: "needs over 2,000 battles",
+          panelPlaceOpenTab: "Compute",
+          panelPlaceOpenClan: "Open the Clan members tab to compute",
+          panelPlaceOpenStronghold: "Open the Clan statistics tab to compute",
+          panelTanks: "My tanks",
+          panelTanksSub: "most played · activity, 7 days",
+          panelTanksLoading: "Fetching your tanks…",
+          panelTanksNone: "No tank data (unicum.gg).",
+          panelTankAct7: "{n} battles / 7 days",
+          panelVs: "Me vs clan average",
+          panelVsYou: "You",
+          panelVsClan: "Clan average",
+          panelVsNoData: "The clan average appears once the clan ranking loads.",
+          panelGoal: "WN8 goal",
+          panelGoalLabel: "Your WN8 goal",
+          panelGoalSave: "Set goal",
+          panelGoalNone: "Set a WN8 goal and we will show how far you have to go.",
+          panelGoalProgress: "You have {cur} WN8, your goal is {goal} — {left} to go.",
+          panelGoalReached: "Goal reached! You have {cur} WN8 with a goal of {goal}.",
           ch55Text: "A sign-up reminder for the 3v3 Tournament shown when the page opens",
           ch56Text: "The 3v3 Tournament tier changed from VIII to X",
           clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
@@ -5771,6 +5971,7 @@
         html += '<p class="top-note">' + esc(t("formNote")) + " " + esc(t("recentSource")) + ".</p>";
         formSlot.innerHTML = html;
         fitFormScroll();
+        if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
       }
 
       formFilter.addEventListener("input", function () {
@@ -6776,6 +6977,7 @@
         maybeRenderCommand(data);
         renderDistribution(data);
         renderMemberOfDay(data);
+        if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
       }
 
       // Clan ranking load, stale-while-revalidate: the localStorage
@@ -7148,14 +7350,15 @@
         command: $("tab-command"),
         stronghold: $("tab-stronghold"),
         duel: $("tab-duel"),
-        simulator: $("tab-simulator")
+        simulator: $("tab-simulator"),
+        panel: $("tab-panel")
       };
       var tabBtns = document.querySelectorAll(".tab-btn");
 
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator"];
+      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -7217,6 +7420,7 @@
           if (topCache) renderCommand(topCache.data);
         }
         if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
+        if (name === "panel" && typeof renderPanel === "function") renderPanel();
         if (name === currentTab) return;
 
         var dir = TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(currentTab) ? 1 : -1;
@@ -8168,6 +8372,7 @@
         strengthSlots.defense.innerHTML = strengthCache.defense.length
           ? strengthRowsHtml(strengthCache.defense)
           : strengthNoteHtml("strengthAdvanceEmpty");
+        if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
       }
 
       function strengthShowError() {
@@ -8756,20 +8961,23 @@
       // ------------------------------------------------------------------
       // Tournament 3v3: live countdown to 19 Dec 2026, 18:00 CET,
       // sign-ups, a random draw into teams of 3 (leftovers become
-      // substitutes) and a clickable single-elimination bracket.
+      // substitutes) and a single-elimination bracket.
       // The whole tournament state (signed-up players, drawn teams,
       // bracket results and the champion) is SHARED by the whole
       // clan: it lives in Supabase (public table wot_tournament, row
       // id=1, JSON column "state"), so every clan member sees the
       // same sign-ups, teams and bracket on any phone or computer.
-      // The anon key below is Supabase's public client key, designed
-      // to be embedded in page code. localStorage keeps a local copy
-      // as a fallback: if Supabase is briefly unreachable the
-      // tournament keeps working on the local copy, and the shared
-      // state takes over again as soon as the connection is back.
-      // While the Tournament tab is open, the shared state is
-      // re-fetched about every 30 seconds, so new sign-ups show up
-      // without refreshing the page.
+      // The browser only READS that table. Every change goes through
+      // the wot-tournament Edge Function, which verifies the WG
+      // access token server-side: signing up takes the nick from the
+      // verified account (one entry per account), while removing a
+      // player, drawing teams, marking winners and clearing the
+      // tournament are admin-only. The anon key below is Supabase's
+      // public client key, designed to be embedded in page code.
+      // localStorage keeps a read-only local copy as a fallback for
+      // when Supabase is briefly unreachable. While the Tournament
+      // tab is open, the shared state is re-fetched about every 30
+      // seconds, so new sign-ups show up without a page refresh.
 
       var TOUR_KEY = "szept_tournament_v1";
       var TOUR_START = new Date("2026-12-19T18:00:00+01:00").getTime();
@@ -8777,20 +8985,56 @@
       var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Ymt3cXVva3F2bnhhYmpsbHdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODEyMjEsImV4cCI6MjExMjI1NzIyMX0.KKDizrFDuH48LrngHZRyHsR-6kNIKYBY3J4yxnkUaUE";
       var TOUR_REMOTE_SELECT =
         SUPABASE_URL + "/rest/v1/wot_tournament?id=eq.1&select=state";
-      var TOUR_REMOTE_UPSERT = SUPABASE_URL + "/rest/v1/wot_tournament";
-      var tourState = { players: [], teams: null, reserves: [], bracket: null };
+      var TOUR_FN_URL = SUPABASE_URL + "/functions/v1/wot-tournament";
+      // Only this WG account administers the tournament (the Edge
+      // Function enforces it server-side; the UI just hides the
+      // admin controls from everyone else).
+      var TOUR_ADMIN_NICK = "sebastianowicz";
+      var tourState = { players: [], signups: [], teams: null, reserves: [], bracket: null };
       var tourRemoteOk = false;
       var tourLastLocalChange = 0;
-      var tourPushTimer = null;
+      var tourBusy = false;
 
+      function tourEntryNick(p) {
+        if (typeof p === "string") return p;
+        if (p && typeof p.nick === "string") return p.nick;
+        if (p && typeof p.nickname === "string") return p.nickname;
+        return "";
+      }
+      function tourNormalizeEntry(p) {
+        var nick = tourEntryNick(p);
+        if (!nick) return null;
+        var id = (p && typeof p === "object")
+          ? (p.accountId != null ? p.accountId : p.account_id) : null;
+        return { nick: nick, accountId: id != null ? String(id) : null };
+      }
       function tourNormalizeState(v) {
-        if (!v || !Array.isArray(v.players)) return null;
+        if (!v || typeof v !== "object") return null;
+        var raw = Array.isArray(v.players) ? v.players
+          : (Array.isArray(v.signups) ? v.signups : null);
+        if (!raw) return null;
+        var players = [];
+        raw.forEach(function (p) {
+          var e = tourNormalizeEntry(p);
+          if (e) players.push(e);
+        });
+        function nickList(list) {
+          if (!Array.isArray(list)) return [];
+          return list.map(tourEntryNick).filter(function (n) { return !!n; });
+        }
+        var teams = null;
+        if (Array.isArray(v.teams)) {
+          teams = v.teams.map(function (tm) {
+            return { members: nickList(tm && tm.members) };
+          });
+        }
         return {
-          players: v.players.filter(function (p) {
-            return typeof p === "string" && p.length > 0;
-          }),
-          teams: Array.isArray(v.teams) ? v.teams : null,
-          reserves: Array.isArray(v.reserves) ? v.reserves : [],
+          players: players,
+          // Mirrored under both names so the stored state reads the
+          // same whichever field the backend looks at.
+          signups: players,
+          teams: teams,
+          reserves: nickList(v.reserves),
           bracket:
             v.bracket && Array.isArray(v.bracket.rounds) ? v.bracket : null
         };
@@ -8819,30 +9063,110 @@
           Authorization: "Bearer " + SUPABASE_ANON_KEY
         };
       }
-      // Every change is mirrored to the shared Supabase state right
-      // away (a short debounce only merges a burst of clicks into
-      // one write); the local copy is always updated first, so the
-      // tournament keeps working even while Supabase is unreachable.
-      function tourSave() {
-        tourLastLocalChange = Date.now();
-        tourSaveLocal();
-        if (tourPushTimer) clearTimeout(tourPushTimer);
-        tourPushTimer = setTimeout(tourPushRemote, 350);
+      function tourSession() {
+        return typeof wgSession === "function" ? wgSession() : null;
       }
-      function tourPushRemote() {
-        tourPushTimer = null;
-        if (typeof fetch !== "function") return;
+      function tourIsAdmin() {
+        var s = tourSession();
+        return !!s && String(s.nickname || "").toLowerCase() ===
+          TOUR_ADMIN_NICK.toLowerCase();
+      }
+      // Is the signed-in account already on the sign-up list? Matched
+      // by account id when the entry carries one, else by nick.
+      function tourSignedUp() {
+        var s = tourSession();
+        if (!s) return false;
+        var nick = String(s.nickname || "").toLowerCase();
+        var id = s.accountId != null ? String(s.accountId) : "";
+        return tourState.players.some(function (p) {
+          if (id && p.accountId) return String(p.accountId) === id;
+          return p.nick.toLowerCase() === nick;
+        });
+      }
+      function tourSnapshot() {
+        return JSON.parse(JSON.stringify(tourState));
+      }
+      function tourShowError(msg) {
+        var err = $("tour-error"), ok = $("tour-ok");
+        if (ok) hide(ok);
+        if (err) { err.textContent = msg; show(err); }
+      }
+      function tourShowOk(msg) {
+        var err = $("tour-error"), ok = $("tour-ok");
+        if (err) hide(err);
+        if (ok) { ok.textContent = msg; show(ok); }
+      }
+      function tourHideMessages() {
+        var err = $("tour-error"), ok = $("tour-ok");
+        if (err) hide(err);
+        if (ok) hide(ok);
+      }
+      function tourErrorText(code) {
+        if (code === "login_required" || code === "invalid_token") {
+          return t("tourErrLogin");
+        }
+        if (code === "admin_only") return t("tourErrAdminOnly");
+        return t("tourErrGeneric");
+      }
+      // One call to the wot-tournament Edge Function. The WG access
+      // token from the sign-in session rides along; the function
+      // verifies it with Wargaming and answers with the fresh shared
+      // state plus a prolonged token, which replaces the stored one.
+      // Rejects with { code } — "login_required" / "invalid_token" /
+      // "admin_only" / "network".
+      function tourCall(payload) {
+        var s = tourSession();
+        if (!s || !s.token) {
+          return Promise.reject({ code: "login_required" });
+        }
+        payload.accessToken = s.token;
         var headers = tourHeaders();
         headers["Content-Type"] = "application/json";
-        headers.Prefer = "resolution=merge-duplicates,return=minimal";
-        fetch(TOUR_REMOTE_UPSERT, {
+        return fetch(TOUR_FN_URL, {
           method: "POST",
           headers: headers,
-          body: JSON.stringify({ id: 1, state: tourState })
+          body: JSON.stringify(payload)
         }).then(function (r) {
-          tourRemoteOk = !!r.ok;
-        }).catch(function () {
-          tourRemoteOk = false;
+          return r.json().catch(function () { return null; }).then(function (body) {
+            if (!r.ok || !body || body.ok === false) {
+              throw { code: (body && body.error) || "network" };
+            }
+            tourRemoteOk = true;
+            tourLastLocalChange = Date.now();
+            if (body.accessToken && typeof wgUpdateToken === "function") {
+              wgUpdateToken(body.accessToken, body.expiresAt);
+            }
+            if (body.state && tourApplyState(body.state)) {
+              tourSaveLocal();
+            }
+            renderTournament();
+            if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+            return body;
+          });
+        }, function () {
+          throw { code: "network" };
+        });
+      }
+      // Admin state changes (draw, bracket results, clear) are applied
+      // locally first for instant feedback, then saved through the
+      // function; a refusal rolls the view back to the previous state.
+      function tourPersist(prev) {
+        tourLastLocalChange = Date.now();
+        tourSaveLocal();
+        tourBusy = true;
+        renderTournament();
+        return tourCall({ action: "save", state: tourState }).then(function () {
+          tourBusy = false;
+          renderTournament();
+        }).catch(function (e) {
+          tourBusy = false;
+          if (prev) {
+            tourState = prev;
+            tourSaveLocal();
+          }
+          renderTournament();
+          tourShowError(tourErrorText(e && e.code));
+          tourFetchRemote();
         });
       }
       function tourFetchRemote() {
@@ -8857,19 +9181,19 @@
           tourRemoteOk = true;
           if (!Array.isArray(rows) || !rows.length ||
               !rows[0] || !rows[0].state || typeof rows[0].state !== "object") {
-            // No shared state yet — seed it with the local one.
-            tourPushRemote();
-            return;
+            return; // no shared state yet — keep the local copy
           }
-          // A change made on this device a moment ago wins: its push
+          // A change made on this device a moment ago wins: its save
           // is already on the way and the next poll picks the shared
           // state up again.
-          if (Date.now() - tourLastLocalChange < 5000) return;
-          if (JSON.stringify(rows[0].state) === JSON.stringify(tourState)) return;
-          if (tourApplyState(rows[0].state)) {
-            tourSaveLocal();
-            renderTournament();
-          }
+          if (tourBusy || Date.now() - tourLastLocalChange < 5000) return;
+          var incoming = tourNormalizeState(rows[0].state);
+          if (!incoming) return;
+          if (JSON.stringify(incoming) === JSON.stringify(tourState)) return;
+          tourState = incoming;
+          tourSaveLocal();
+          renderTournament();
+          if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
         }).catch(function () {
           // Supabase unreachable — keep running on the local copy.
           tourRemoteOk = false;
@@ -8913,51 +9237,71 @@
         tourState.bracket = null;
       }
 
-      function tourAddPlayer() {
-        var input = $("tour-nick");
-        var err = $("tour-error");
-        var nick = input.value.trim();
-        if (!nick) {
-          err.textContent = t("tourErrEmpty");
-          show(err);
-          input.focus();
+      // Sign-up: the nick comes from the WG account the Edge Function
+      // verifies — nothing is typed by hand, and one account gets
+      // exactly one entry (a repeat sign-up answers already:true).
+      function tourSignup() {
+        if (tourBusy) return;
+        if (!tourSession()) {
+          if (typeof startWgLogin === "function") startWgLogin();
           return;
         }
-        var dup = tourState.players.some(function (p) {
-          return p.toLowerCase() === nick.toLowerCase();
-        });
-        if (dup) {
-          err.textContent = tf("tourErrDup", { nick: nick });
-          show(err);
-          input.focus();
-          return;
-        }
-        hide(err);
-        tourState.players.push(nick);
-        tourInvalidateDraw();
-        tourSave();
-        input.value = "";
-        input.focus();
+        tourBusy = true;
+        tourHideMessages();
         renderTournament();
+        tourCall({ action: "signup" }).then(function (body) {
+          tourBusy = false;
+          renderTournament();
+          tourShowOk(body && body.already ? t("tourAlreadyOk") : t("tourSignedOk"));
+        }).catch(function (e) {
+          tourBusy = false;
+          renderTournament();
+          tourShowError(tourErrorText(e && e.code));
+        });
       }
 
+      // Removing a signed-up player is admin-only (enforced by the
+      // Edge Function; the buttons only render for the admin).
       function tourRemovePlayer(idx) {
-        if (idx < 0 || idx >= tourState.players.length) return;
-        tourState.players.splice(idx, 1);
-        tourInvalidateDraw();
-        tourSave();
+        if (tourBusy || !tourIsAdmin()) return;
+        var entry = tourState.players[idx];
+        if (!entry) return;
+        tourBusy = true;
+        tourHideMessages();
         renderTournament();
+        tourCall({ action: "remove", nick: entry.nick }).then(function () {
+          tourBusy = false;
+          // If the removed player was already drawn into a team (and
+          // the backend left the draw in place), the draw no longer
+          // matches the roster — invalidate and save it as admin.
+          var inDraw = (tourState.teams || []).some(function (team) {
+            return team.members.indexOf(entry.nick) >= 0;
+          }) || tourState.reserves.indexOf(entry.nick) >= 0;
+          if (inDraw) {
+            var prev = tourSnapshot();
+            tourInvalidateDraw();
+            tourPersist(prev);
+          } else {
+            renderTournament();
+          }
+          tourShowOk(tf("tourRemovedOk", { nick: entry.nick }));
+        }).catch(function (e) {
+          tourBusy = false;
+          renderTournament();
+          tourShowError(tourErrorText(e && e.code));
+          tourFetchRemote();
+        });
       }
 
       function tourDraw() {
-        var err = $("tour-error");
+        if (tourBusy || !tourIsAdmin()) return;
         if (tourState.players.length < 6) {
-          err.textContent = t("tourErrFew");
-          show(err);
+          tourShowError(t("tourErrFew"));
           return;
         }
-        hide(err);
-        var pool = tourState.players.slice();
+        tourHideMessages();
+        var prev = tourSnapshot();
+        var pool = tourState.players.map(function (p) { return p.nick; });
         for (var i = pool.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
           var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
@@ -8970,8 +9314,7 @@
         tourState.teams = teams;
         tourState.reserves = pool.slice(k);
         tourBuildBracket(teams.length);
-        tourSave();
-        renderTournament();
+        tourPersist(prev);
       }
 
       // Standard single-elimination seeding order (1v8, 4v5, 2v7, 3v6…)
@@ -9070,34 +9413,36 @@
       }
 
       function tourPickWinner(r, i, teamIdx) {
+        if (tourBusy || !tourIsAdmin()) return;
         var B = tourState.bracket;
         if (!B) return;
         var m = B.rounds[r] && B.rounds[r][i];
         if (!m || m.a == null || m.b == null || teamIdx == null) return;
         if (m.winner === teamIdx) return;
+        var prev = tourSnapshot();
         m.winner = teamIdx;
         tourPropagate(r, i);
         tourSyncDerived();
-        tourSave();
-        renderTournament();
+        tourPersist(prev);
       }
 
       function tourPickThird(teamIdx) {
+        if (tourBusy || !tourIsAdmin()) return;
         var B = tourState.bracket;
         if (!B || !B.thirdPlace) return;
         if (B.thirdPlace.a == null || B.thirdPlace.b == null) return;
+        var prev = tourSnapshot();
         B.thirdPlace.winner = teamIdx;
-        tourSave();
-        renderTournament();
+        tourPersist(prev);
       }
 
       function tourClearAll() {
-        tourState = { players: [], teams: null, reserves: [], bracket: null };
-        tourSave();
+        if (tourBusy || !tourIsAdmin()) return;
+        var prev = tourSnapshot();
+        tourState = { players: [], signups: [], teams: null, reserves: [], bracket: null };
         hide($("tour-confirm"));
-        hide($("tour-error"));
-        $("tour-nick").value = "";
-        renderTournament();
+        tourHideMessages();
+        tourPersist(prev);
       }
 
       function tourRoundName(r, total) {
@@ -9173,7 +9518,32 @@
         if (remCount) remCount.textContent = tf("tourRemCount", { n: tourState.players.length });
         var remBar = $("tour-reminder-bar");
         if (remBar) remBar.style.width = Math.min(100, tourState.players.length / 6 * 100) + "%";
-        // Sign-ups
+        var session = tourSession();
+        var admin = tourIsAdmin();
+        var myNick = session ? String(session.nickname || "").toLowerCase() : "";
+        // Sign-up box: sign-in button when signed out, one-click
+        // sign-up when signed in, the signed-up badge afterwards.
+        var box = $("tour-signup-box");
+        if (box) {
+          if (!session) {
+            box.innerHTML =
+              '<p class="tour-signup-note">' + esc(t("tourSignupNote")) + "</p>" +
+              '<button type="button" class="btn-accent tour-signup-btn" id="tour-login-btn">' +
+              esc(t("tourLoginToSignup")) + "</button>";
+          } else if (tourSignedUp()) {
+            box.innerHTML =
+              '<span class="tour-signed-badge">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+              esc(t("tourSignedBadge")) + "</span>";
+          } else {
+            box.innerHTML =
+              '<p class="tour-signup-note">' + esc(t("tourSignupNote")) + "</p>" +
+              '<button type="button" class="btn-accent tour-signup-btn" id="tour-signup-btn"' +
+              (tourBusy ? " disabled" : "") + ">" +
+              esc(tourBusy ? t("tourSigningUp") : t("tourSignupBtn")) + "</button>";
+          }
+        }
+        // Sign-ups list; remove buttons render for the admin only.
         var playersSlot = $("tour-players");
         if (tourState.players.length === 0) {
           playersSlot.innerHTML =
@@ -9183,18 +9553,32 @@
           var html = '<div class="tour-players-head">' +
             esc(tf("tourPlayersCount", { n: tourState.players.length })) + "</div>";
           tourState.players.forEach(function (p, i) {
-            html += '<div class="tour-player-row">' +
+            var me = myNick && p.nick.toLowerCase() === myNick;
+            html += '<div class="tour-player-row' + (me ? " me" : "") + '">' +
               '<span class="tour-player-num">' + (i + 1) + "</span>" +
-              '<span class="tour-player-nick">' + nickHtml(p) + "</span>" +
-              '<button type="button" class="tour-remove" data-tour-remove="' + i + '"' +
-              ' aria-label="' + esc(tf("tourRemoveAria", { nick: p })) + '">' +
-              esc(t("tourRemove")) + "</button>" +
+              '<span class="tour-player-nick">' + nickHtml(p.nick) + "</span>" +
+              (admin
+                ? '<button type="button" class="tour-remove" data-tour-remove="' + i + '"' +
+                  (tourBusy ? " disabled" : "") +
+                  ' aria-label="' + esc(tf("tourRemoveAria", { nick: p.nick })) + '">' +
+                  esc(t("tourRemove")) + "</button>"
+                : "") +
               "</div>";
           });
           playersSlot.innerHTML = html;
         }
+        // Draw / clear are admin-only controls.
+        var adminActions = $("tour-admin-actions");
+        if (adminActions) adminActions.classList.toggle("hidden", !admin);
+        if (!admin) hide($("tour-confirm"));
         $("tour-draw").textContent =
           tourState.teams ? t("tourDrawAgainBtn") : t("tourDrawBtn");
+        $("tour-draw").disabled = tourBusy;
+        $("tour-clear").disabled = tourBusy;
+        var hint = $("tour-bracket-hint");
+        if (hint) {
+          hint.textContent = admin ? t("tourBracketHint") : t("tourBracketHintView");
+        }
 
         // Drawn teams + substitutes
         var teamsSlot = $("tour-teams-slot");
@@ -9202,7 +9586,10 @@
           var th = '<h3 class="tour-sub-title">' + esc(t("tourTeamsTitle")) + "</h3>" +
             '<div class="tour-teams">';
           tourState.teams.forEach(function (team, i) {
-            th += '<div class="tour-team">' +
+            var mine = myNick && team.members.some(function (n) {
+              return n.toLowerCase() === myNick;
+            });
+            th += '<div class="tour-team' + (mine ? " me" : "") + '">' +
               '<div class="tour-team-name font-display">' + esc(tourTeamName(i)) + "</div>" +
               '<div class="tour-team-members">' +
               team.members.map(function (n) { return nickHtml(n); }).join("<br />") +
@@ -9245,7 +9632,8 @@
             esc(tourRoundName(r, B.rounds.length)) + "</div>" +
             '<div class="tour-matches">';
           round.forEach(function (m, i) {
-            bh += tourMatchHtml(m, 'data-tour-win="' + r + ":" + i + '" data-tour-team');
+            bh += tourMatchHtml(m, admin
+              ? 'data-tour-win="' + r + ":" + i + '" data-tour-team' : null);
           });
           bh += "</div></div>";
         });
@@ -9254,7 +9642,7 @@
           bh += '<div class="tour-third">' +
             '<div class="tour-round-title">' + esc(t("tourThirdTitle")) + "</div>" +
             '<div class="tour-matches">' +
-            tourMatchHtml(B.thirdPlace, 'data-tour-third') +
+            tourMatchHtml(B.thirdPlace, admin ? 'data-tour-third' : null) +
             "</div>";
           if (B.thirdPlace.winner != null) {
             bh += '<p class="tour-third-note">' + esc(t("tourThirdPlace")) +
@@ -9265,9 +9653,13 @@
         $("tour-bracket-slot").innerHTML = bh;
       }
 
-      $("tour-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        tourAddPlayer();
+      $("tour-signup-box").addEventListener("click", function (e) {
+        if (!e.target.closest) return;
+        if (e.target.closest("#tour-login-btn")) {
+          if (typeof startWgLogin === "function") startWgLogin();
+        } else if (e.target.closest("#tour-signup-btn")) {
+          tourSignup();
+        }
       });
       $("tour-draw").addEventListener("click", tourDraw);
       $("tour-clear").addEventListener("click", function () { show($("tour-confirm")); });
@@ -9465,6 +9857,7 @@
         if (simPlayer) { renderSimHead(); runSimulation(); }
         renderWheel();
         renderTournament();
+        if (typeof renderPanel === "function") renderPanel();
         renderCalendar();
         renderReserves();
         renderRecentChips();
@@ -9490,8 +9883,11 @@
       // parameters are wiped from the address (history.replaceState)
       // and the signed-in player's own statistics load in the
       // Statystyki tab, as if they had typed their nick. The token
-      // is stored only in this browser and never sent anywhere but
-      // the Wargaming API. An expired token means "signed out".
+      // is stored only in this browser; it is sent to the
+      // wot-tournament Edge Function for tournament actions, which
+      // verifies it with Wargaming server-side and returns a
+      // prolonged token that replaces the stored one. An expired
+      // token means "signed out".
       var WG_AUTH_KEY = "szept_wg_auth";
       var wgLoginErrorShown = false;
       var wgJustLoggedIn = false;
@@ -9510,6 +9906,30 @@
         } catch (e) { return null; }
       }
 
+      function startWgLogin() {
+        location.href = "https://api.worldoftanks.eu/wot/auth/login/?application_id=" + APP_ID +
+          "&redirect_uri=" + encodeURIComponent(location.origin + location.pathname);
+      }
+
+      // The tournament Edge Function prolongs the WG token on every
+      // call and returns the fresh one — keep it in the session so
+      // the sign-in stays alive. WG prolongation extends the token
+      // by about two weeks; when the function does not report the
+      // new expiry, assume 13 days from now.
+      function wgUpdateToken(token, expiresAt) {
+        try {
+          var raw = localStorage.getItem(WG_AUTH_KEY);
+          if (!raw) return;
+          var s = JSON.parse(raw);
+          if (!s) return;
+          s.token = token;
+          var exp = parseInt(expiresAt, 10);
+          s.expiresAt = exp > 0 ? exp
+            : Math.floor(Date.now() / 1000) + 13 * 24 * 3600;
+          localStorage.setItem(WG_AUTH_KEY, JSON.stringify(s));
+        } catch (e) { /* private mode */ }
+      }
+
       function renderWgAuth() {
         var loginBtn = $("wg-login"), userBox = $("wg-user"), logoutBtn = $("wg-logout");
         if (!loginBtn || !userBox || !logoutBtn) return;
@@ -9517,18 +9937,16 @@
         loginBtn.classList.toggle("hidden", !!s);
         userBox.classList.toggle("hidden", !s);
         logoutBtn.classList.toggle("hidden", !s);
-        if (s) {
-          $("wg-nick").textContent = s.nickname;
-          // A small convenience: the tournament sign-up form starts
-          // with the signed-in nick.
-          var tn = $("tour-nick");
-          if (tn && !tn.value) tn.value = s.nickname;
-        }
+        if (s) $("wg-nick").textContent = s.nickname;
         var err = $("wg-auth-error");
         if (err) {
           err.textContent = wgLoginErrorShown ? t("wgLoginError") : "";
           err.classList.toggle("hidden", !wgLoginErrorShown);
         }
+        // Sign-in state drives the tournament sign-up box, the admin
+        // controls and the whole player panel.
+        if (typeof renderTournament === "function") renderTournament();
+        if (typeof renderPanel === "function") renderPanel();
       }
 
       function loadOwnStats() {
@@ -9566,10 +9984,7 @@
         history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
       })();
 
-      $("wg-login").addEventListener("click", function () {
-        location.href = "https://api.worldoftanks.eu/wot/auth/login/?application_id=" + APP_ID +
-          "&redirect_uri=" + encodeURIComponent(location.origin + location.pathname);
-      });
+      $("wg-login").addEventListener("click", startWgLogin);
       $("wg-logout").addEventListener("click", function () {
         try { localStorage.removeItem(WG_AUTH_KEY); } catch (e) { /* private mode */ }
         wgLoginErrorShown = false;
@@ -9577,6 +9992,533 @@
       });
       renderWgAuth();
       if (wgJustLoggedIn || wgSession()) loadOwnStats();
+
+      // ------------------------------------------------------------------
+      // Player panel (Panel gracza): personal cards for the player
+      // signed in through Wargaming. Everything reuses data the page
+      // already has — the clan ranking cache, Forma miesiąca and
+      // Siła klanu caches, the Czołgi aggregate, the player search
+      // and unicum.gg recent — so opening the panel never triggers a
+      // heavy clan-wide download. The only fresh fetches are the
+      // signed-in player's own stats and own tanks (two light
+      // unicum.gg calls) when nothing cached covers them yet.
+
+      var panelReady = false;
+      var panelPlayer = null;      // { nick, data } from searchPlayer
+      var panelPlayerLoading = false;
+      var panelPlayerFailedAt = 0;
+      var panelRecent = null;      // { nick, data } from fetchUnicum
+      var panelTanks = null;       // { nick, rows } own top tanks
+      var panelTanksLoading = false;
+      var panelTanksFailedAt = 0;
+      var PANEL_GOAL_PREFIX = "szept_wn8_goal_";
+
+      function panelRefreshIfOpen() {
+        if (panelReady && currentTab === "panel") renderPanel();
+      }
+
+      function panelClanPlayers() {
+        if (topCache && topCache.data && Array.isArray(topCache.data.allPlayers)) {
+          return topCache.data.allPlayers;
+        }
+        var entry = cacheRead("clan");
+        if (entry && entry.data && Array.isArray(entry.data.allPlayers)) {
+          return entry.data.allPlayers;
+        }
+        return null;
+      }
+      function panelFindNick(rows, nick) {
+        if (!rows) return null;
+        var lower = String(nick || "").toLowerCase();
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i] && String(rows[i].nickname || "").toLowerCase() === lower) {
+            return { row: rows[i], idx: i };
+          }
+        }
+        return null;
+      }
+      function panelCachedRows(key) {
+        var entry = cacheRead(key);
+        return entry && Array.isArray(entry.data) ? entry.data : null;
+      }
+
+      // Kick off the light per-player fetches the panel needs. Runs
+      // only while the Panel tab is open; each result re-renders the
+      // panel in place. Failures back off for a minute.
+      function panelEnsureData(session) {
+        if (currentTab !== "panel" || !session) return;
+        var nick = session.nickname;
+        var lower = String(nick).toLowerCase();
+        var havePlayer = (lastPlayer &&
+            String(lastPlayer.nickname).toLowerCase() === lower) ||
+          (panelPlayer && panelPlayer.nick === lower);
+        if (!havePlayer && !panelPlayerLoading &&
+            Date.now() - panelPlayerFailedAt > 60000) {
+          panelPlayerLoading = true;
+          searchPlayer(nick).then(function (p) {
+            panelPlayer = { nick: lower, data: p };
+          }).catch(function () {
+            panelPlayerFailedAt = Date.now();
+          }).then(function () {
+            panelPlayerLoading = false;
+            panelRefreshIfOpen();
+          });
+        }
+        if ((!panelRecent || panelRecent.nick !== lower)) {
+          panelRecent = { nick: lower, data: null };
+          fetchUnicum(nick).then(function (data) {
+            if (panelRecent && panelRecent.nick === lower) {
+              panelRecent.data = data;
+              panelRefreshIfOpen();
+            }
+          });
+        }
+        if (!tankCache && (!panelTanks || panelTanks.nick !== lower) &&
+            !panelTanksLoading && Date.now() - panelTanksFailedAt > 60000) {
+          panelTanksLoading = true;
+          Promise.all([
+            fetchTankCols(nick, null, 1),
+            fetchTankCols(nick, 7, 1)
+          ]).then(function (res) {
+            var rows = panelTankRowsFromCols(res[0], res[1]);
+            if (rows) panelTanks = { nick: lower, rows: rows };
+            else panelTanksFailedAt = Date.now();
+          }).catch(function () {
+            panelTanksFailedAt = Date.now();
+          }).then(function () {
+            panelTanksLoading = false;
+            panelRefreshIfOpen();
+          });
+        }
+      }
+
+      function panelTankRowsFromCols(cols, actCols) {
+        if (!cols || !Array.isArray(cols.tankId)) return null;
+        var act = {};
+        if (actCols && Array.isArray(actCols.tankId)) {
+          for (var j = 0; j < actCols.tankId.length; j++) {
+            var ab = tankCol(actCols, "battles", j);
+            if (typeof ab === "number" && ab > 0) act[actCols.tankId[j]] = ab;
+          }
+        }
+        var rows = [];
+        for (var i = 0; i < cols.tankId.length; i++) {
+          var battles = tankCol(cols, "battles", i);
+          if (typeof battles !== "number" || battles <= 0) continue;
+          var wr = tankCol(cols, "winrate", i);
+          var wn8 = tankCol(cols, "wn8", i);
+          var dpg = tankCol(cols, "avgDamage", i);
+          rows.push({
+            name: tankCol(cols, "name", i) || t("unknownTank"),
+            tier: tankCol(cols, "tier", i),
+            nation: tankCol(cols, "nation", i) || "",
+            type: tankCol(cols, "type", i) || "",
+            battles: battles,
+            wr: typeof wr === "number" ? round2(wr * 100) : null,
+            dpg: typeof dpg === "number" ? Math.round(dpg) : null,
+            wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
+            act7: act[cols.tankId[i]] || 0
+          });
+        }
+        rows.sort(function (a, b) { return b.battles - a.battles; });
+        return rows.slice(0, 5);
+      }
+
+      // Own top tanks from the Czołgi aggregate when it is loaded —
+      // no extra fetching at all then.
+      function panelTankRowsFromCache(nick) {
+        if (!tankCache) return null;
+        var lower = String(nick).toLowerCase();
+        var rows = [];
+        tankCache.list.forEach(function (agg) {
+          var key = null;
+          Object.keys(agg.players).forEach(function (k) {
+            if (k.toLowerCase() === lower) key = k;
+          });
+          if (!key) return;
+          var p = agg.players[key];
+          rows.push({
+            name: agg.name, tier: agg.tier, nation: agg.nation,
+            type: agg.type, battles: p.battles, wr: p.wr, dpg: p.dpg,
+            wn8: p.wn8, act7: agg.act7[key] || 0
+          });
+        });
+        if (!rows.length) return null;
+        rows.sort(function (a, b) { return b.battles - a.battles; });
+        return rows.slice(0, 5);
+      }
+
+      function panelOwnStats(session) {
+        var lower = String(session.nickname).toLowerCase();
+        var p = null;
+        if (lastPlayer && String(lastPlayer.nickname).toLowerCase() === lower) {
+          p = lastPlayer;
+        } else if (panelPlayer && panelPlayer.nick === lower) {
+          p = panelPlayer.data;
+        }
+        var clan = panelFindNick(panelClanPlayers(), session.nickname);
+        var row = clan ? clan.row : null;
+        var recent = null;
+        if (panelRecent && panelRecent.nick === lower && panelRecent.data) {
+          recent = panelRecent.data;
+        } else if (p && p.recent && typeof p.recent === "object") {
+          recent = p.recent;
+        }
+        var createdAt = p && p.createdAt ? p.createdAt : null;
+        if (!createdAt && vetCache) {
+          var vet = panelFindNick(vetCache, session.nickname);
+          if (vet && vet.row.createdAt) createdAt = vet.row.createdAt;
+        }
+        return {
+          player: p,
+          clanRow: row,
+          wn8: p && p.wn8 != null ? p.wn8 : (row ? row.wn8 : null),
+          recent30: recent && recent.d30 ? recent.d30.wn8 : null,
+          wr: p ? p.winRate : (row ? row.winRate : null),
+          battles: p ? p.battles : (row ? row.battles : null),
+          dpg: p ? p.dpg : (row ? row.dpg : null),
+          createdAt: createdAt,
+          clanTag: p ? p.clanTag : null
+        };
+      }
+
+      function panelStatBox(value, label, color) {
+        return '<div class="panel-stat"><div class="panel-stat-value font-display"' +
+          (color ? ' style="color:' + color + '"' : "") + ">" + value + "</div>" +
+          '<div class="panel-stat-label">' + esc(label) + "</div></div>";
+      }
+
+      function panelPlaceRow(name, sub, valueHtml) {
+        return '<div class="panel-place-row"><div class="panel-place-name">' +
+          esc(name) +
+          (sub ? '<span class="panel-place-sub">' + esc(sub) + "</span>" : "") +
+          "</div>" + valueHtml + "</div>";
+      }
+      function panelPlaceNum(text) {
+        return '<span class="panel-place-num font-display">' + esc(text) + "</span>";
+      }
+      function panelPlaceDim(text) {
+        return '<span class="panel-place-num dim">' + esc(text) + "</span>";
+      }
+      function panelPlaceButton(tab, sub) {
+        return '<button type="button" class="panel-link-btn" data-panel-go="' + tab +
+          '" title="' + esc(sub) + '">' + esc(t("panelPlaceOpenTab")) + "</button>";
+      }
+
+      function renderPanel() {
+        if (!panelReady) return;
+        var slot = $("panel-slot");
+        if (!slot) return;
+        // Keep a half-typed WN8 goal across re-renders.
+        var prevInput = slot.querySelector("#panel-goal-input");
+        var prevGoal = prevInput && document.activeElement === prevInput
+          ? prevInput.value : null;
+
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (!session) {
+          slot.innerHTML =
+            '<section class="card panel panel-login">' +
+            '<h2 class="font-display">' + esc(t("panelTitle")) + " " +
+            SZEPT_TAG_HTML + "</h2>" +
+            "<p>" + esc(t("panelLoginText")) + "</p>" +
+            '<button type="button" class="btn-accent" data-panel-login="1">' +
+            esc(t("panelLoginBtn")) + "</button></section>";
+          return;
+        }
+        panelEnsureData(session);
+        var own = panelOwnStats(session);
+        var nick = session.nickname;
+        var html = '<div class="panel-grid">';
+
+        // 1. Moje staty
+        var tier = wn8Tier(own.wn8);
+        html += '<section class="card panel panel-card-wide">' +
+          '<div class="panel-head"><div>' +
+          '<h2 class="font-display" style="font-size:0.95rem;color:var(--dim)">' +
+          esc(t("panelMyStats")) + "</h2>" +
+          '<div class="panel-nick font-display">' + nickHtml(nick) +
+          (own.clanTag
+            ? ' <span class="clan-chip ' +
+              (String(own.clanTag).toUpperCase() === CLAN_TAG ? "szept" : "other") +
+              '">[' + esc(own.clanTag) + "]</span>"
+            : "") +
+          "</div>" +
+          '<p class="panel-age">' +
+          (own.createdAt
+            ? esc(tf("vetPlayingSince", {
+                date: fmtDateDMY(own.createdAt),
+                age: ageText(own.createdAt, new Date())
+              }))
+            : esc(t("panelAccountAge")) + ": —") +
+          "</p></div>" +
+          '<div class="panel-wn8"><div class="panel-wn8-num font-display" style="color:' +
+          tier.bg + '">' + (own.wn8 == null ? "—" : fmtInt(own.wn8)) + "</div>" +
+          '<div class="panel-wn8-label">WN8 · ' + esc(tier.label) + "</div></div></div>";
+        if (!own.player && !own.clanRow) {
+          html += '<p class="top-note">' +
+            esc(panelPlayerLoading ? t("panelLoading") : t("panelNoStats")) + "</p>";
+        }
+        html += '<div class="panel-stats">' +
+          panelStatBox(
+            own.recent30 == null ? "—" : fmtInt(own.recent30),
+            t("panelRecent30"),
+            own.recent30 == null ? null : wn8Tier(own.recent30).bg) +
+          panelStatBox(
+            own.wr == null ? "—" : fmtPct(own.wr), "Win rate",
+            own.wr == null ? null : wrColor(own.wr)) +
+          panelStatBox(
+            own.battles == null ? "—" : fmtInt(own.battles), t("statBattles")) +
+          panelStatBox(
+            own.dpg == null ? "—" : fmtInt(own.dpg), "DPG") +
+          "</div></section>";
+
+        // 2. Mój turniej
+        var signed = tourSignedUp();
+        var myTeam = null;
+        if (tourState.teams) {
+          tourState.teams.forEach(function (team, i) {
+            if (team.members.some(function (n) {
+              return n.toLowerCase() === String(nick).toLowerCase();
+            })) myTeam = { idx: i, members: team.members };
+          });
+        }
+        var isReserve = tourState.reserves.some(function (n) {
+          return n.toLowerCase() === String(nick).toLowerCase();
+        });
+        html += '<section class="card panel"><h2 class="font-display">' +
+          esc(t("panelMyTour")) + "</h2>" +
+          '<p class="tour-signup-note" style="margin-top:0.75rem">' +
+          esc(signed ? t("panelTourSigned") : t("panelTourNotSigned")) + "</p>";
+        if (myTeam) {
+          html += '<p class="tour-signup-note"><strong style="color:var(--gold-bright)">' +
+            esc(tf("panelTourTeam", { team: tourTeamName(myTeam.idx) })) +
+            "</strong><br>" +
+            myTeam.members.map(function (n) { return nickHtml(n); }).join(", ") +
+            "</p>";
+        } else if (isReserve) {
+          html += '<p class="tour-signup-note">' + esc(t("panelTourReserve")) + "</p>";
+        } else if (signed) {
+          html += '<p class="tour-signup-note">' + esc(t("panelTourNoTeam")) + "</p>";
+        }
+        html += '<button type="button" class="btn-ghost" data-panel-go="tournament">' +
+          esc(t("panelGoTour")) + "</button></section>";
+
+        // 3. Moje miejsca
+        html += '<section class="card panel"><h2 class="font-display">' +
+          esc(t("panelPlaces")) + '</h2><div style="margin-top:0.5rem">';
+        var clanPlayers = panelClanPlayers();
+        if (!clanPlayers) {
+          html += panelPlaceRow(t("panelPlaceTop"), t("panelPlaceTopSub"),
+            panelPlaceDim("…"));
+        } else {
+          var eligible = clanPlayers.filter(function (r) { return r.battles > 2000; });
+          var me = panelFindNick(clanPlayers, nick);
+          if (!me) {
+            html += panelPlaceRow(t("panelPlaceTop"), t("panelPlaceTopSub"),
+              panelPlaceDim(t("panelPlaceNotRanked")));
+          } else if (me.row.battles <= 2000) {
+            html += panelPlaceRow(t("panelPlaceTop"), t("panelPlaceTopSub"),
+              panelPlaceDim(t("panelPlaceNeedBattles")));
+          } else {
+            var pos = panelFindNick(eligible, nick);
+            html += panelPlaceRow(t("panelPlaceTop"),
+              tf("panelPlaceOf", { n: pos.idx + 1, total: eligible.length }),
+              panelPlaceNum("#" + (pos.idx + 1)));
+          }
+        }
+        var formRows = formCache || panelCachedRows("form");
+        if (!formRows) {
+          html += panelPlaceRow(t("panelPlaceForm"), t("panelPlaceOpenClan"),
+            panelPlaceButton("clan", t("panelPlaceOpenClan")));
+        } else {
+          var formPos = panelFindNick(formRows, nick);
+          html += formPos
+            ? panelPlaceRow(t("panelPlaceForm"),
+                tf("panelPlaceOf", { n: formPos.idx + 1, total: formRows.length }),
+                panelPlaceNum("#" + (formPos.idx + 1)))
+            : panelPlaceRow(t("panelPlaceForm"), t("panelPlaceFormSub"),
+                panelPlaceDim(t("panelPlaceNotRanked")));
+        }
+        var strength = strengthCache;
+        if (!strength) {
+          var sEntry = cacheRead("strength");
+          if (sEntry && sEntry.data && Array.isArray(sEntry.data.skirmish) &&
+              Array.isArray(sEntry.data.defense)) {
+            strength = sEntry.data;
+          }
+        }
+        [["skirmish", "panelPlaceSkirmish"], ["defense", "panelPlaceDefense"]]
+          .forEach(function (pair) {
+            if (!strength) {
+              html += panelPlaceRow(t(pair[1]), t("panelPlaceOpenStronghold"),
+                panelPlaceButton("stronghold", t("panelPlaceOpenStronghold")));
+            } else {
+              var sPos = panelFindNick(strength[pair[0]], nick);
+              html += sPos
+                ? panelPlaceRow(t(pair[1]),
+                    tf("panelPlaceOf", { n: sPos.idx + 1, total: strength[pair[0]].length }),
+                    panelPlaceNum("#" + (sPos.idx + 1)))
+                : panelPlaceRow(t(pair[1]), "",
+                    panelPlaceDim(t("panelPlaceOutsideTop")));
+            }
+          });
+        html += "</div></section>";
+
+        // 4. Moje czołgi
+        var tankRows = panelTankRowsFromCache(nick) ||
+          (panelTanks && panelTanks.nick === String(nick).toLowerCase()
+            ? panelTanks.rows : null);
+        html += '<section class="card panel"><h2 class="font-display">' +
+          esc(t("panelTanks")) + "</h2>" +
+          '<p class="top-note" style="margin-top:0.35rem">' +
+          esc(t("panelTanksSub")) + "</p>";
+        if (!tankRows) {
+          html += '<p class="top-note">' +
+            esc(panelTanksLoading ? t("panelTanksLoading") : t("panelTanksNone")) +
+            "</p>";
+        } else {
+          html += '<ol class="rows" style="list-style:none;padding:0">';
+          tankRows.forEach(function (r, i) {
+            var meta = [r.tier != null ? (ROMAN[r.tier] || r.tier) : null,
+              r.nation ? nationName(r.nation) : null,
+              r.type ? typeName(r.type) : null]
+              .filter(Boolean).join(" · ");
+            html += "<li>" +
+              '<span class="rank-num font-display" style="color:' +
+              (RANK_STYLES[i] || "var(--dim)") + '">' + (i + 1) + "</span>" +
+              '<div class="row-main"><div class="row-name font-display">' +
+              esc(r.name) + "</div>" +
+              '<div class="row-sub">' + esc(meta) + " · " + fmtInt(r.battles) +
+              " " + esc(t("battlesWord")) +
+              (r.wr == null ? "" : " · WR " + wrHtml(r.wr)) +
+              (r.dpg == null ? "" : " · " + fmtInt(r.dpg) + " DPG") +
+              (r.act7 > 0
+                ? ' · <span class="tank-act-on">' +
+                  esc(tf("panelTankAct7", { n: fmtInt(r.act7) })) + "</span>"
+                : "") +
+              "</div></div>" + wn8Chip(r.wn8) + "</li>";
+          });
+          html += "</ol>";
+        }
+        html += "</section>";
+
+        // 5. Ja vs średnia klanu
+        html += '<section class="card panel"><h2 class="font-display">' +
+          esc(t("panelVs")) + "</h2>";
+        var pool = (clanPlayers || []).filter(function (r) { return r.battles > 0; });
+        if (!pool.length || own.wn8 == null) {
+          html += '<p class="top-note">' + esc(t("panelVsNoData")) + "</p>";
+        } else {
+          function avg(key, needWn8) {
+            var sum = 0, n = 0;
+            pool.forEach(function (r) {
+              if (needWn8 && r.wn8 == null) return;
+              if (typeof r[key] !== "number") return;
+              sum += r[key]; n++;
+            });
+            return n ? sum / n : null;
+          }
+          var metrics = [
+            { name: "WN8", you: own.wn8, clan: avg("wn8", true),
+              fmt: function (v) { return fmtInt(Math.round(v)); },
+              color: wn8Tier(own.wn8).bg },
+            { name: "Win rate", you: own.wr, clan: avg("winRate", false),
+              fmt: function (v) { return fmtPct(v); },
+              color: wrColor(own.wr) },
+            { name: "DPG", you: own.dpg, clan: avg("dpg", false),
+              fmt: function (v) { return fmtInt(Math.round(v)); },
+              color: "var(--gold)" }
+          ];
+          metrics.forEach(function (m) {
+            if (m.you == null || m.clan == null) return;
+            var max = Math.max(m.you, m.clan) * 1.12 || 1;
+            var diff = m.you - m.clan;
+            var diffText = (diff >= 0 ? "+" : "−") + m.fmt(Math.abs(diff));
+            html += '<div class="panel-vs-row"><div class="panel-vs-head">' +
+              '<span class="panel-vs-name">' + esc(m.name) + "</span>" +
+              '<span class="panel-vs-diff ' + (diff >= 0 ? "up" : "down") + '">' +
+              esc(diffText) + "</span></div>" +
+              '<div class="panel-bar-row"><span class="panel-bar-label">' +
+              esc(t("panelVsYou")) + '</span><div class="panel-bar-track">' +
+              '<div class="panel-bar-fill" style="width:' +
+              Math.max(2, (m.you / max) * 100) + "%;background:" + m.color +
+              '"></div></div><span class="panel-bar-val">' + esc(m.fmt(m.you)) +
+              "</span></div>" +
+              '<div class="panel-bar-row"><span class="panel-bar-label">' +
+              esc(t("panelVsClan")) + '</span><div class="panel-bar-track">' +
+              '<div class="panel-bar-fill clan" style="width:' +
+              Math.max(2, (m.clan / max) * 100) +
+              '%"></div></div><span class="panel-bar-val">' + esc(m.fmt(m.clan)) +
+              "</span></div></div>";
+          });
+        }
+        html += "</section>";
+
+        // 6. Cel WN8
+        var goal = 0;
+        try {
+          goal = parseInt(localStorage.getItem(
+            PANEL_GOAL_PREFIX + String(nick).toLowerCase()), 10) || 0;
+        } catch (e) { goal = 0; }
+        html += '<section class="card panel panel-card-wide"><h2 class="font-display">' +
+          esc(t("panelGoal")) + "</h2>" +
+          '<form class="panel-goal-form" id="panel-goal-form" novalidate>' +
+          '<label for="panel-goal-input" style="font-weight:700;font-size:0.9rem">' +
+          esc(t("panelGoalLabel")) + "</label>" +
+          '<input type="number" id="panel-goal-input" min="1" max="10000" step="10" ' +
+          'inputmode="numeric" placeholder="2000" value="' +
+          (goal > 0 ? goal : "") + '" />' +
+          '<button type="submit" class="btn-accent" style="min-height:2.7rem">' +
+          esc(t("panelGoalSave")) + "</button></form>";
+        if (goal > 0 && own.wn8 != null) {
+          var pct = Math.min(100, Math.max(0, (own.wn8 / goal) * 100));
+          html += '<div class="panel-goal-track"><div class="panel-goal-fill" style="width:' +
+            pct + "%;background:" + wn8Tier(own.wn8).bg + '"></div></div>' +
+            '<p class="panel-goal-note">' +
+            esc(own.wn8 >= goal
+              ? tf("panelGoalReached", { cur: fmtInt(own.wn8), goal: fmtInt(goal) })
+              : tf("panelGoalProgress", {
+                  cur: fmtInt(own.wn8), goal: fmtInt(goal),
+                  left: fmtInt(goal - own.wn8)
+                })) + "</p>";
+        } else {
+          html += '<p class="panel-goal-note">' + esc(t("panelGoalNone")) + "</p>";
+        }
+        html += "</section></div>";
+
+        slot.innerHTML = html;
+        if (prevGoal != null) {
+          var input = slot.querySelector("#panel-goal-input");
+          if (input) { input.value = prevGoal; input.focus(); }
+        }
+      }
+
+      $("panel-slot").addEventListener("click", function (e) {
+        if (!e.target.closest) return;
+        if (e.target.closest("[data-panel-login]")) {
+          startWgLogin();
+          return;
+        }
+        var go = e.target.closest("[data-panel-go]");
+        if (go) selectTab(go.getAttribute("data-panel-go"));
+      });
+      $("panel-slot").addEventListener("submit", function (e) {
+        if (e.target.id !== "panel-goal-form") return;
+        e.preventDefault();
+        var session = wgSession();
+        if (!session) return;
+        var input = $("panel-goal-input");
+        var goal = parseInt(input && input.value, 10);
+        try {
+          var key = PANEL_GOAL_PREFIX + String(session.nickname).toLowerCase();
+          if (goal > 0) localStorage.setItem(key, String(goal));
+          else localStorage.removeItem(key);
+        } catch (err) { /* private mode */ }
+        renderPanel();
+      });
+      panelReady = true;
+      renderPanel();
+
 
       // Wire up the distribution panel handles and the initial language.
       distStatus = $("dist-status");
