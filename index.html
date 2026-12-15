@@ -1274,10 +1274,40 @@
         flex-basis: 100%; margin: 0.1rem 0 0; text-align: right;
         font-size: 0.74rem; font-weight: 600; color: #ff8a7a;
       }
+      /* Player panel shortcut in the header, between the WG sign-in
+         area and the language switch — a gold pill so it stands out
+         from the plain sign-in pills; gold-filled while the panel
+         view is open (no tab is active then) */
+      .header-panel-btn {
+        margin-left: 0.55rem; align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        border: 1px solid rgba(201, 164, 92, 0.65);
+        background: rgba(201, 164, 92, 0.10); cursor: pointer;
+        color: var(--gold-bright); font-family: inherit;
+        font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+        padding: 0.32rem 0.75rem; border-radius: 999px; min-height: 1.7rem;
+      }
+      .header-panel-btn:hover { border-color: var(--gold); background: rgba(201, 164, 92, 0.18); }
+      .header-panel-btn.active {
+        background: var(--gold); border-color: var(--gold); color: #14171a;
+      }
       @media (max-width: 560px) {
         .header-in { flex-wrap: wrap; }
         .wg-auth { margin-left: 0.4rem; }
-        .wg-user { max-width: 9.5rem; }
+        .wg-user { max-width: 7.5rem; }
+        /* auto margin keeps Panel gracza + PL/EN at the right edge
+           of whichever header row they land on */
+        .header-panel-btn { margin-left: auto; padding: 0.32rem 0.6rem; }
+      }
+      /* Very narrow phones: drop the "Zalogowany:" prefix (the nick
+         alone says it) and tighten the pills so nick, sign-out,
+         Panel gracza and PL/EN still share one header row */
+      @media (max-width: 480px) {
+        .wg-user > span:first-child { display: none; }
+        .wg-user { max-width: 5.6rem; }
+        .wg-auth { gap: 0.35rem; }
+        .wg-login-btn { padding: 0.32rem 0.55rem; font-size: 0.68rem; }
+        .header-panel-btn { padding: 0.32rem 0.55rem; font-size: 0.7rem; }
       }
       /* Narrow screens: tighten the header so the language switch, the
          clan emblem and the Discord button always fit inside the bar
@@ -1559,8 +1589,9 @@
       .tour-team.me { border-color: rgba(201, 164, 92, 0.65); box-shadow: 0 0 18px rgba(201, 164, 92, 0.16); }
 
       /* Player panel (Panel gracza): personal cards for the signed-in
-         player — own stats, tournament status, clan places, most
-         played tanks, player vs clan average and a WN8 goal */
+         player — own stats, tournament status, clan places, player
+         vs clan average and a WN8 goal. Opened from the header
+         button, not from the tab row. */
       .panel-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
       @media (min-width: 760px) {
         .panel-grid { grid-template-columns: 1fr 1fr; }
@@ -2122,6 +2153,7 @@
           <button type="button" class="wg-login-btn hidden" id="wg-logout" data-i18n="wgLogout">Wyloguj</button>
           <p class="wg-auth-error hidden" id="wg-auth-error" role="alert"></p>
         </div>
+        <button type="button" class="header-panel-btn" id="header-panel" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="tabPanel">Panel gracza</span></button>
         <div class="lang-switch" role="group" aria-label="Język / Language">
           <button type="button" class="lang-btn active" id="lang-pl" aria-pressed="true">PL</button>
           <span class="lang-sep" aria-hidden="true">|</span>
@@ -2143,7 +2175,6 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold" data-i18n="tabStronghold">Statystyki klanu</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
-        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="panel" data-i18n="tabPanel">Panel</button>
       </nav>
 
       <!-- Tournament 3v3 tab: two sub-tabs inside — "Turniej" with the
@@ -2580,8 +2611,10 @@
 
       <!-- Player panel (Panel gracza): personal cards for the player
            signed in through Wargaming — own stats, tournament status,
-           clan places, most played tanks, player vs clan average and
-           a WN8 goal. Filled in by renderPanel(). -->
+           clan places, player vs clan average and a WN8 goal. Not a
+           tab: opened from the "Panel gracza" button in the header,
+           shown in place of the tab content. Filled in by
+           renderPanel(). -->
       <div id="tab-panel" class="hidden" style="margin-top:1.5rem">
         <div id="panel-slot"></div>
       </div>
@@ -3219,7 +3252,7 @@
           shareTitle: "Karta gracza",
           shareDownload: "Pobierz obrazek", shareNative: "Udostępnij", shareClose: "Zamknij",
           shareBtn: "Udostępnij moje staty",
-          tabSimulator: "Symulator", tabPanel: "Panel",
+          tabSimulator: "Symulator", tabPanel: "Panel gracza",
           simTitle: "Symulator WN8 „co jeśli”",
           simNote: "Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po tych bitwach (wartości oczekiwane przyszłych bitew liczone z obecnej średniej oczekiwanej gracza).",
           simNickAria: "Nick gracza do symulacji", simNickPh: "Nick gracza…",
@@ -3515,7 +3548,7 @@
           tourErrGeneric: "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
           tourBracketHintView: "Drabinka jest tylko do odczytu — zwycięzców oznacza admin turnieju.",
           panelTitle: "Panel gracza",
-          panelLoginText: "Zaloguj się przez konto Wargaming, a zobaczysz tu swoje staty, status zapisów na turniej, miejsca w rankingach klanu, najczęściej grane czołgi i cel WN8.",
+          panelLoginText: "Zaloguj się przez konto Wargaming, a zobaczysz tu swoje staty, status zapisów na turniej, miejsca w rankingach klanu i cel WN8.",
           panelLoginBtn: "Zaloguj przez WG",
           panelMyStats: "Moje staty",
           panelRecent30: "Recent WN8 · 30 dni",
@@ -3543,11 +3576,6 @@
           panelPlaceOpenTab: "Policz",
           panelPlaceOpenClan: "Otwórz zakładkę Klanowicze, aby policzyć",
           panelPlaceOpenStronghold: "Otwórz zakładkę Statystyki klanu, aby policzyć",
-          panelTanks: "Moje czołgi",
-          panelTanksSub: "najczęściej grane · aktywność z 7 dni",
-          panelTanksLoading: "Pobieram Twoje czołgi…",
-          panelTanksNone: "Brak danych o czołgach (unicum.gg).",
-          panelTankAct7: "{n} bitew / 7 dni",
           panelVs: "Ja vs średnia klanu",
           panelVsYou: "Ty",
           panelVsClan: "Średnia klanu",
@@ -3701,7 +3729,7 @@
           shareTitle: "Player card",
           shareDownload: "Download image", shareNative: "Share", shareClose: "Close",
           shareBtn: "Share my stats",
-          tabSimulator: "Simulator", tabPanel: "Panel",
+          tabSimulator: "Simulator", tabPanel: "Player panel",
           simTitle: "WN8 “what if” simulator",
           simNote: "Load a player, type how many battles they plan to play and the per-battle averages they expect — the page computes what their WN8 will be after those battles (the expected values of the future battles use the player's current average expected value).",
           simNickAria: "Nickname of the player to simulate", simNickPh: "Player nickname…",
@@ -3995,7 +4023,7 @@
           tourErrGeneric: "Something went wrong. Try again in a moment.",
           tourBracketHintView: "The bracket is read-only — the tournament admin marks the winners.",
           panelTitle: "Player panel",
-          panelLoginText: "Sign in with your Wargaming account to see your stats, tournament sign-up status, clan ranking places, most played tanks and your WN8 goal.",
+          panelLoginText: "Sign in with your Wargaming account to see your stats, tournament sign-up status, clan ranking places and your WN8 goal.",
           panelLoginBtn: "Sign in with WG",
           panelMyStats: "My stats",
           panelRecent30: "Recent WN8 · 30 days",
@@ -4023,11 +4051,6 @@
           panelPlaceOpenTab: "Compute",
           panelPlaceOpenClan: "Open the Clan members tab to compute",
           panelPlaceOpenStronghold: "Open the Clan statistics tab to compute",
-          panelTanks: "My tanks",
-          panelTanksSub: "most played · activity, 7 days",
-          panelTanksLoading: "Fetching your tanks…",
-          panelTanksNone: "No tank data (unicum.gg).",
-          panelTankAct7: "{n} battles / 7 days",
           panelVs: "Me vs clan average",
           panelVsYou: "You",
           panelVsClan: "Clan average",
@@ -7371,7 +7394,10 @@
         tabBtns.forEach(function (b) {
           if (b.getAttribute("data-tab") === name) btn = b;
         });
-        if (!btn) return;
+        // The player panel has no tab button (it lives in the
+        // header), so the sliding pill hides while it is open.
+        if (!btn) { tabIndicator.style.opacity = "0"; return; }
+        tabIndicator.style.opacity = "1";
         if (instant) tabIndicator.classList.add("no-trans");
         tabIndicator.style.width = btn.offsetWidth + "px";
         tabIndicator.style.height = btn.offsetHeight + "px";
@@ -7398,6 +7424,12 @@
           b.setAttribute("aria-selected", on ? "true" : "false");
           if (on) activeBtn = b;
         });
+        var headerPanelBtn = $("header-panel");
+        if (headerPanelBtn) {
+          headerPanelBtn.classList.toggle("active", name === "panel");
+          headerPanelBtn.setAttribute("aria-pressed",
+            name === "panel" ? "true" : "false");
+        }
         moveTabIndicator(name, false);
         // On narrow screens the tab row scrolls sideways — bring the
         // newly active button into view inside the row.
@@ -7458,6 +7490,18 @@
       tabBtns.forEach(function (b) {
         b.addEventListener("click", function () { selectTab(b.getAttribute("data-tab")); });
       });
+      // Player panel shortcut in the header: opens the panel view
+      // in place of the tab content and scrolls back to the top,
+      // since the sticky header can be clicked from deep down a tab.
+      var headerPanelOpen = $("header-panel");
+      if (headerPanelOpen) {
+        headerPanelOpen.addEventListener("click", function () {
+          selectTab("panel");
+          try {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          } catch (e) { window.scrollTo(0, 0); }
+        });
+      }
       moveTabIndicator("player", true);
       window.addEventListener("resize", function () {
         moveTabIndicator(currentTab, true);
@@ -9995,22 +10039,19 @@
 
       // ------------------------------------------------------------------
       // Player panel (Panel gracza): personal cards for the player
-      // signed in through Wargaming. Everything reuses data the page
-      // already has — the clan ranking cache, Forma miesiąca and
-      // Siła klanu caches, the Czołgi aggregate, the player search
-      // and unicum.gg recent — so opening the panel never triggers a
-      // heavy clan-wide download. The only fresh fetches are the
-      // signed-in player's own stats and own tanks (two light
-      // unicum.gg calls) when nothing cached covers them yet.
+      // signed in through Wargaming, opened from the header button.
+      // Everything reuses data the page already has — the clan
+      // ranking cache, Forma miesiąca and Siła klanu caches, the
+      // player search and unicum.gg recent — so opening the panel
+      // never triggers a heavy clan-wide download. The only fresh
+      // fetch is the signed-in player's own stats when nothing
+      // cached covers them yet.
 
       var panelReady = false;
       var panelPlayer = null;      // { nick, data } from searchPlayer
       var panelPlayerLoading = false;
       var panelPlayerFailedAt = 0;
       var panelRecent = null;      // { nick, data } from fetchUnicum
-      var panelTanks = null;       // { nick, rows } own top tanks
-      var panelTanksLoading = false;
-      var panelTanksFailedAt = 0;
       var PANEL_GOAL_PREFIX = "szept_wn8_goal_";
 
       function panelRefreshIfOpen() {
@@ -10043,8 +10084,8 @@
       }
 
       // Kick off the light per-player fetches the panel needs. Runs
-      // only while the Panel tab is open; each result re-renders the
-      // panel in place. Failures back off for a minute.
+      // only while the panel view is open; each result re-renders
+      // the panel in place. Failures back off for a minute.
       function panelEnsureData(session) {
         if (currentTab !== "panel" || !session) return;
         var nick = session.nickname;
@@ -10073,79 +10114,6 @@
             }
           });
         }
-        if (!tankCache && (!panelTanks || panelTanks.nick !== lower) &&
-            !panelTanksLoading && Date.now() - panelTanksFailedAt > 60000) {
-          panelTanksLoading = true;
-          Promise.all([
-            fetchTankCols(nick, null, 1),
-            fetchTankCols(nick, 7, 1)
-          ]).then(function (res) {
-            var rows = panelTankRowsFromCols(res[0], res[1]);
-            if (rows) panelTanks = { nick: lower, rows: rows };
-            else panelTanksFailedAt = Date.now();
-          }).catch(function () {
-            panelTanksFailedAt = Date.now();
-          }).then(function () {
-            panelTanksLoading = false;
-            panelRefreshIfOpen();
-          });
-        }
-      }
-
-      function panelTankRowsFromCols(cols, actCols) {
-        if (!cols || !Array.isArray(cols.tankId)) return null;
-        var act = {};
-        if (actCols && Array.isArray(actCols.tankId)) {
-          for (var j = 0; j < actCols.tankId.length; j++) {
-            var ab = tankCol(actCols, "battles", j);
-            if (typeof ab === "number" && ab > 0) act[actCols.tankId[j]] = ab;
-          }
-        }
-        var rows = [];
-        for (var i = 0; i < cols.tankId.length; i++) {
-          var battles = tankCol(cols, "battles", i);
-          if (typeof battles !== "number" || battles <= 0) continue;
-          var wr = tankCol(cols, "winrate", i);
-          var wn8 = tankCol(cols, "wn8", i);
-          var dpg = tankCol(cols, "avgDamage", i);
-          rows.push({
-            name: tankCol(cols, "name", i) || t("unknownTank"),
-            tier: tankCol(cols, "tier", i),
-            nation: tankCol(cols, "nation", i) || "",
-            type: tankCol(cols, "type", i) || "",
-            battles: battles,
-            wr: typeof wr === "number" ? round2(wr * 100) : null,
-            dpg: typeof dpg === "number" ? Math.round(dpg) : null,
-            wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
-            act7: act[cols.tankId[i]] || 0
-          });
-        }
-        rows.sort(function (a, b) { return b.battles - a.battles; });
-        return rows.slice(0, 5);
-      }
-
-      // Own top tanks from the Czołgi aggregate when it is loaded —
-      // no extra fetching at all then.
-      function panelTankRowsFromCache(nick) {
-        if (!tankCache) return null;
-        var lower = String(nick).toLowerCase();
-        var rows = [];
-        tankCache.list.forEach(function (agg) {
-          var key = null;
-          Object.keys(agg.players).forEach(function (k) {
-            if (k.toLowerCase() === lower) key = k;
-          });
-          if (!key) return;
-          var p = agg.players[key];
-          rows.push({
-            name: agg.name, tier: agg.tier, nation: agg.nation,
-            type: agg.type, battles: p.battles, wr: p.wr, dpg: p.dpg,
-            wn8: p.wn8, act7: agg.act7[key] || 0
-          });
-        });
-        if (!rows.length) return null;
-        rows.sort(function (a, b) { return b.battles - a.battles; });
-        return rows.slice(0, 5);
       }
 
       function panelOwnStats(session) {
@@ -10364,45 +10332,7 @@
           });
         html += "</div></section>";
 
-        // 4. Moje czołgi
-        var tankRows = panelTankRowsFromCache(nick) ||
-          (panelTanks && panelTanks.nick === String(nick).toLowerCase()
-            ? panelTanks.rows : null);
-        html += '<section class="card panel"><h2 class="font-display">' +
-          esc(t("panelTanks")) + "</h2>" +
-          '<p class="top-note" style="margin-top:0.35rem">' +
-          esc(t("panelTanksSub")) + "</p>";
-        if (!tankRows) {
-          html += '<p class="top-note">' +
-            esc(panelTanksLoading ? t("panelTanksLoading") : t("panelTanksNone")) +
-            "</p>";
-        } else {
-          html += '<ol class="rows" style="list-style:none;padding:0">';
-          tankRows.forEach(function (r, i) {
-            var meta = [r.tier != null ? (ROMAN[r.tier] || r.tier) : null,
-              r.nation ? nationName(r.nation) : null,
-              r.type ? typeName(r.type) : null]
-              .filter(Boolean).join(" · ");
-            html += "<li>" +
-              '<span class="rank-num font-display" style="color:' +
-              (RANK_STYLES[i] || "var(--dim)") + '">' + (i + 1) + "</span>" +
-              '<div class="row-main"><div class="row-name font-display">' +
-              esc(r.name) + "</div>" +
-              '<div class="row-sub">' + esc(meta) + " · " + fmtInt(r.battles) +
-              " " + esc(t("battlesWord")) +
-              (r.wr == null ? "" : " · WR " + wrHtml(r.wr)) +
-              (r.dpg == null ? "" : " · " + fmtInt(r.dpg) + " DPG") +
-              (r.act7 > 0
-                ? ' · <span class="tank-act-on">' +
-                  esc(tf("panelTankAct7", { n: fmtInt(r.act7) })) + "</span>"
-                : "") +
-              "</div></div>" + wn8Chip(r.wn8) + "</li>";
-          });
-          html += "</ol>";
-        }
-        html += "</section>";
-
-        // 5. Ja vs średnia klanu
+        // 4. Ja vs średnia klanu
         html += '<section class="card panel"><h2 class="font-display">' +
           esc(t("panelVs")) + "</h2>";
         var pool = (clanPlayers || []).filter(function (r) { return r.battles > 0; });
@@ -10454,13 +10384,13 @@
         }
         html += "</section>";
 
-        // 6. Cel WN8
+        // 5. Cel WN8
         var goal = 0;
         try {
           goal = parseInt(localStorage.getItem(
             PANEL_GOAL_PREFIX + String(nick).toLowerCase()), 10) || 0;
         } catch (e) { goal = 0; }
-        html += '<section class="card panel panel-card-wide"><h2 class="font-display">' +
+        html += '<section class="card panel"><h2 class="font-display">' +
           esc(t("panelGoal")) + "</h2>" +
           '<form class="panel-goal-form" id="panel-goal-form" novalidate>' +
           '<label for="panel-goal-input" style="font-weight:700;font-size:0.9rem">' +
