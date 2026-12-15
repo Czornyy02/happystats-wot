@@ -1907,7 +1907,7 @@
       .tank-scroll::-webkit-scrollbar { height: 6px; }
       .tank-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
       .tank-scroll::-webkit-scrollbar-track { background: transparent; }
-      .tank-table { width: 100%; min-width: 38.5rem; border-collapse: collapse; margin-top: 0.6rem; }
+      .tank-table { width: 100%; min-width: 34rem; border-collapse: collapse; margin-top: 0.6rem; }
       .tank-table th, .tank-table td {
         padding: 0.45rem 0.4rem; text-align: right; font-size: 0.88rem;
         white-space: nowrap; font-variant-numeric: tabular-nums;
@@ -1922,35 +1922,16 @@
       .tank-table th.tank-col-player, .tank-table td.tank-col-player { text-align: left; }
       .tank-table th.tank-col-center, .tank-table td.tank-col-center { text-align: center; }
       .tank-table th:last-child, .tank-table td:last-child { padding-right: 0; }
-      .moe-stars { color: var(--gold); letter-spacing: 0.08em; }
-      .moe-stars .off { color: rgba(255, 255, 255, 0.22); }
-      /* Mastery badge in its own column: Ace gold, then silver,
-         bronze and grey down the classes, readable at a glance. */
-      .mom-badge {
-        display: inline-flex; align-items: center; justify-content: center;
-        min-width: 2.15rem; padding: 0.16rem 0.55rem;
-        border-radius: 999px; border: 1px solid var(--border-strong);
-        background: rgba(255, 255, 255, 0.04);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em;
-        color: var(--dim); vertical-align: middle;
+      /* Marks of excellence (barrel stars) in their own column:
+         big gold stars, empty slots as faint outlines, so the
+         count reads at a glance even on a phone. */
+      .moe-stars {
+        color: var(--gold-bright); font-size: 1.05rem; line-height: 1;
+        letter-spacing: 0.14em; white-space: nowrap;
+        text-shadow: 0 0 0.55rem rgba(201, 164, 92, 0.45);
       }
-      .mom-badge.grade-4 {
-        border-color: rgba(232, 197, 119, 0.8);
-        background: linear-gradient(135deg, rgba(232, 197, 119, 0.32), rgba(201, 164, 92, 0.12));
-        color: var(--gold-bright);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0.7rem rgba(201, 164, 92, 0.28);
-      }
-      .mom-badge.grade-3 {
-        border-color: rgba(215, 221, 230, 0.6);
-        background: rgba(215, 221, 230, 0.12); color: #e8edf4;
-      }
-      .mom-badge.grade-2 {
-        border-color: rgba(201, 138, 90, 0.65);
-        background: rgba(201, 138, 90, 0.14); color: #e8b083;
-      }
-      .mom-badge.grade-1 { color: var(--dim); }
-      .mom-none { color: var(--dim); font-weight: 700; }
+      .moe-stars .off { color: rgba(255, 255, 255, 0.28); text-shadow: none; }
+      .moe-none { color: var(--dim); font-weight: 700; }
       .tank-act-on { color: var(--gold-bright); }
 
       /* Sub-tabs inside the Tournament tab ("Turniej" / "Koło
@@ -2763,7 +2744,7 @@
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
                   <li data-i18n="ch69Text">Strona ładuje się szybciej, zwłaszcza przy ponownym wejściu</li>
-                  <li data-i18n="ch72Text">Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu, a biegłość (As, I, II, III) widać w osobnej kolumnie i można po niej sortować</li>
+                  <li data-i18n="ch72Text">Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu, a odznaki na lufie widać w osobnej kolumnie i można po nich sortować</li>
                 </ul>
               </div>
             </section>
@@ -3486,7 +3467,7 @@
           ch69Text: "Strona ładuje się szybciej, zwłaszcza przy ponownym wejściu",
           ch70Text: "Panel gracza po zalogowaniu — Twoje staty, turniej, miejsca w rankingach i cel WN8 w jednym miejscu",
           ch71Text: "Zapisy na turniej tylko po zalogowaniu, jeden wpis na osobę; usuwać zapisanych może tylko admin",
-          ch72Text: "Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu, a biegłość (As, I, II, III) widać w osobnej kolumnie i można po niej sortować",
+          ch72Text: "Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu, a odznaki na lufie widać w osobnej kolumnie i można po nich sortować",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -3496,15 +3477,13 @@
           tankNoMatch: "Nie znaleziono czołgu o takiej nazwie",
           tankNoPlayers: "Nikt z klanu nie grał jeszcze tym czołgiem.",
           tankSortActivity: "Aktywność",
-          tankSortMastery: "Biegłość",
           tankPeriod7: "7 dni", tankPeriod30: "30 dni",
           tankMin20: "min. 20 bitew",
           tankColPlayer: "Gracz",
           tankColMarks: "Odznaki",
           tankColActivity7: "Aktywność 7d", tankColActivity30: "Aktywność 30d",
-          tankAce: "As",
           tankEmptyRows: "Nikt nie ma tu jeszcze minimum 20 bitew — wyłącz filtr „min. 20 bitew”.",
-          tankNote: "Dane: unicum.gg. Biegłość: As to najwyższy znak, potem I, II i III. Aktywność to bitwy na tym czołgu z wybranego okresu.",
+          tankNote: "Dane: unicum.gg. Odznaki to gwiazdki na lufie — im więcej, tym lepiej; sortowanie po odznakach przy remisie rozstrzyga wyższe WN8. Aktywność to bitwy na tym czołgu z wybranego okresu.",
           histTitle: "WN8 w czasie",
           histRange30: "30 dni",
           histRange90: "90 dni",
@@ -3980,7 +3959,7 @@
           ch69Text: "The page loads faster, especially on repeat visits",
           ch70Text: "Player panel after sign-in — your stats, tournament, ranking places and WN8 goal in one place",
           ch71Text: "Tournament sign-ups only after sign-in, one entry per player; only the admin can remove sign-ups",
-          ch72Text: "The Tanks tab now loads statistics only after you pick a tank, and mastery (Ace, I, II, III) shows in its own column with sorting",
+          ch72Text: "The Tanks tab now loads statistics only after you pick a tank, and barrel marks show in their own column with sorting",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -3990,15 +3969,13 @@
           tankNoMatch: "No tank with this name",
           tankNoPlayers: "No clan member has played this tank yet.",
           tankSortActivity: "Activity",
-          tankSortMastery: "Mastery",
           tankPeriod7: "7 days", tankPeriod30: "30 days",
           tankMin20: "min. 20 battles",
           tankColPlayer: "Player",
           tankColMarks: "Marks",
           tankColActivity7: "Activity 7d", tankColActivity30: "Activity 30d",
-          tankAce: "Ace",
           tankEmptyRows: "Nobody has the minimum 20 battles here yet — turn off the “min. 20 battles” filter.",
-          tankNote: "Data: unicum.gg. Mastery: Ace is the top mark, then I, II and III. Activity is battles on this tank in the selected period.",
+          tankNote: "Data: unicum.gg. Marks are the stars on the barrel — the more, the better; sorting by marks breaks ties with higher WN8. Activity is battles on this tank in the selected period.",
           histTitle: "WN8 over time",
           histRange30: "30 days",
           histRange90: "90 days",
@@ -6204,8 +6181,8 @@
 
       // ------------------------------------------------------------------
       // Tanks (Czołgi): pick a tank, see every clan member's stats on
-      // it — battles, WR, DPG, WN8 on the tank, marks of excellence
-      // (moe stars) and mastery class (mom) — plus recent activity:
+      // it — battles, WR, DPG, WN8 on the tank and marks of
+      // excellence (moe, the barrel stars) — plus recent activity:
       // battles on that tank in the last 7 / 30 days. Data comes from
       // the free unicum.gg API (columnar answers: parallel arrays
       // under "tanks"). Opening the tab fetches NO member data — it
@@ -6237,7 +6214,7 @@
       var tankFailed = false; // last load got nothing — error note shown
       var tankSelectedId = null;
       var tankSuggestOpen = false; // suggestions dropdown: typing only
-      var tankSort = "wn8"; // wn8 | battles | dpg | activity | mom
+      var tankSort = "wn8"; // wn8 | battles | dpg | activity | moe
       var tankPeriod = 7; // activity window: 7 | 30 days
       var tankMin20 = true; // hide members under 20 battles on the tank
       var tank30Loaded = false;
@@ -6314,8 +6291,7 @@
             wr: typeof wr === "number" ? round2(wr * 100) : null,
             dpg: typeof dpg === "number" ? Math.round(dpg) : null,
             wn8: typeof wn8 === "number" && isFinite(wn8) ? Math.round(wn8) : null,
-            moe: tankCol(cols, "moe", i),
-            mom: tankCol(cols, "mom", i)
+            moe: tankCol(cols, "moe", i)
           };
           agg.totalBattles += battles;
         }
@@ -6465,28 +6441,20 @@
         tankResults.innerHTML = html;
       }
 
-      // Marks of excellence stars (own "Odznaki" column).
+      // Marks of excellence — barrel stars in their own "Odznaki"
+      // column: ★★★ / ★★☆ / ★☆☆, a dash when there is no mark yet.
       function tankMoeHtml(p) {
-        if (typeof p.moe !== "number") return '<span class="mom-none">—</span>';
-        var filled = Math.max(0, Math.min(3, p.moe));
-        return '<span class="moe-stars" aria-label="MoE ' + filled + '/3">' +
-          "★★★".slice(0, filled) +
-          (filled < 3 ? '<span class="off">' + "★★★".slice(0, 3 - filled) + "</span>" : "") +
-          "</span>";
-      }
-
-      // Mastery class badge (own "Biegłość" column): Ace / I / II /
-      // III, or a dash when the player has no mastery mark yet.
-      function tankMomHtml(p) {
-        if (typeof p.mom !== "number" || p.mom <= 0) {
-          return '<span class="mom-none" aria-label="' +
-            esc(t("tankSortMastery")) + ': —">—</span>';
+        var filled = typeof p.moe === "number"
+          ? Math.max(0, Math.min(3, Math.round(p.moe))) : 0;
+        if (filled === 0) {
+          return '<span class="moe-none" aria-label="' +
+            esc(t("tankColMarks")) + ': —">—</span>';
         }
-        var grade = Math.min(4, p.mom);
-        var label = grade >= 4 ? t("tankAce") : ["", "III", "II", "I"][grade];
-        return '<span class="mom-badge grade-' + grade + '" aria-label="' +
-          esc(t("tankSortMastery")) + ": " + esc(label) + '">' +
-          esc(label) + "</span>";
+        return '<span class="moe-stars" aria-label="' +
+          esc(t("tankColMarks")) + " " + filled + '/3">' +
+          "★★★".slice(0, filled) +
+          (filled < 3 ? '<span class="off">' + "☆☆☆".slice(0, 3 - filled) + "</span>" : "") +
+          "</span>";
       }
 
       function renderTankDetail() {
@@ -6516,16 +6484,16 @@
           var p = agg.players[nick];
           return {
             nickname: nick, battles: p.battles, wr: p.wr, dpg: p.dpg,
-            wn8: p.wn8, moe: p.moe, mom: p.mom,
+            wn8: p.wn8, moe: p.moe,
             activity: agg[actKey][nick] || 0
           };
         }).filter(function (r) {
           return !tankMin20 || r.battles >= 20;
         }).sort(function (a, b) {
-          if (tankSort === "mom") {
-            // Mastery class: Ace (4) > I (3) > II (2) > III (1) >
-            // none; ties go to the higher WN8 on the tank.
-            return ((b.mom || 0) - (a.mom || 0)) ||
+          if (tankSort === "moe") {
+            // Marks of excellence: ★★★ > ★★ > ★ > none; ties go
+            // to the higher WN8 on the tank.
+            return ((b.moe || 0) - (a.moe || 0)) ||
               ((b.wn8 == null ? -1 : b.wn8) - (a.wn8 == null ? -1 : a.wn8)) ||
               (b.battles - a.battles) ||
               a.nickname.localeCompare(b.nickname);
@@ -6567,7 +6535,7 @@
           '<div class="sort-row"><span class="sort-label">' + esc(t("sortLabel")) + "</span>" +
           sortBtn("wn8", "WN8") + sortBtn("battles", t("statBattles")) +
           sortBtn("dpg", "DPG") + sortBtn("activity", t("tankSortActivity")) +
-          sortBtn("mom", t("tankSortMastery")) +
+          sortBtn("moe", t("tankColMarks")) +
           "</div>" +
           '<div class="sort-row">' +
           periodBtn(7, t("tankPeriod7")) + periodBtn(30, t("tankPeriod30")) +
@@ -6584,7 +6552,6 @@
             "<th>#</th>" +
             '<th class="tank-col-player">' + esc(t("tankColPlayer")) + "</th>" +
             "<th>" + esc(t("statBattles")) + "</th><th>WR</th><th>DPG</th><th>WN8</th>" +
-            '<th class="tank-col-center">' + esc(t("tankSortMastery")) + "</th>" +
             '<th class="tank-col-center">' + esc(t("tankColMarks")) + "</th>" +
             "<th>" + esc(t(tankPeriod === 30 ? "tankColActivity30" : "tankColActivity7")) + "</th>" +
             "</tr></thead><tbody>";
@@ -6598,7 +6565,6 @@
               "<td>" + (r.wr == null ? "—" : wrHtml(r.wr)) + "</td>" +
               "<td>" + (r.dpg == null ? "—" : fmtInt(r.dpg)) + "</td>" +
               "<td>" + wn8Chip(r.wn8) + "</td>" +
-              '<td class="tank-col-center">' + tankMomHtml(r) + "</td>" +
               '<td class="tank-col-center">' + tankMoeHtml(r) + "</td>" +
               "<td>" + (r.activity > 0
                 ? '<span class="tank-act-on">' + fmtInt(r.activity) + "</span>"
@@ -6629,7 +6595,7 @@
             agg.isPremium ? 1 : 0, agg.totalBattles,
             Object.keys(agg.players).map(function (nick) {
               var p = agg.players[nick];
-              return [ni(nick), p.battles, p.wr, p.dpg, p.wn8, p.moe, p.mom];
+              return [ni(nick), p.battles, p.wr, p.dpg, p.wn8, p.moe];
             }),
             Object.keys(agg.act7).map(function (nick) { return [ni(nick), agg.act7[nick]]; }),
             Object.keys(agg.act30).map(function (nick) { return [ni(nick), agg.act30[nick]]; })
@@ -6649,7 +6615,7 @@
           };
           (row[8] || []).forEach(function (p) {
             agg.players[packed.nicks[p[0]]] = {
-              battles: p[1], wr: p[2], dpg: p[3], wn8: p[4], moe: p[5], mom: p[6]
+              battles: p[1], wr: p[2], dpg: p[3], wn8: p[4], moe: p[5]
             };
           });
           (row[9] || []).forEach(function (p) { agg.act7[packed.nicks[p[0]]] = p[1]; });
