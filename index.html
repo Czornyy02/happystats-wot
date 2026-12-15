@@ -1662,6 +1662,37 @@
       .panel-goal-note { margin-top: 0.6rem; font-size: 0.88rem; color: var(--dim); line-height: 1.55; }
       .panel-goal-note strong { color: var(--text); }
       @media (prefers-reduced-motion: reduce) { .panel-goal-fill { transition: none; } }
+      /* Admin card (only the admin account sees it): reveals or hides
+         the mystery 14.02 event, so it carries the event's pink tint */
+      .panel-admin-card {
+        border-color: rgba(244, 63, 94, 0.45);
+        background: rgba(244, 63, 94, 0.06);
+      }
+      .panel-admin-status {
+        display: flex; align-items: center; gap: 0.5rem;
+        margin-top: 0.75rem; font-weight: 700; font-size: 0.95rem; color: var(--text);
+      }
+      .panel-admin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+      .btn-heart {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        min-height: 2.7rem; padding: 0 1.1rem; flex-shrink: 0;
+        border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+        background: linear-gradient(160deg, #fb7185, #e11d48); color: #fff;
+        font-family: inherit; font-size: 0.95rem; font-weight: 700;
+        box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
+      }
+      .btn-heart:hover { background: linear-gradient(160deg, #fda4af, #f43f5e); }
+      .btn-heart:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+      .btn-heart .cal-heart-icon { filter: brightness(0) invert(1); }
+      .panel-admin-confirm {
+        margin-top: 0.9rem; padding: 0.9rem;
+        border: 1px solid rgba(244, 63, 94, 0.5); border-radius: 10px;
+        background: rgba(244, 63, 94, 0.08);
+      }
+      .panel-admin-confirm p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
+      .panel-admin-msg { margin-top: 0.75rem; font-size: 0.9rem; font-weight: 700; }
+      .panel-admin-msg.ok { color: #a7f36d; }
+      .panel-admin-msg.err { color: var(--danger); }
 
       /* Clan events calendar (Kalendarz): month grid, Monday first.
          Days with events carry a gold dot and a gold tint; clicking one
@@ -3586,6 +3617,18 @@
           panelGoalNone: "Ustaw cel WN8, a pokażemy, ile Ci do niego brakuje.",
           panelGoalProgress: "Masz {cur} WN8, cel to {goal} — brakuje {left}.",
           panelGoalReached: "Cel osiągnięty! Masz {cur} WN8 przy celu {goal}.",
+          panelAdmin: "Admin",
+          panelAdminEventHidden: "Wydarzenie 14.02: ukryte",
+          panelAdminEventRevealed: "Wydarzenie 14.02: ujawnione",
+          panelAdminEventChecking: "Wydarzenie 14.02: sprawdzam stan…",
+          panelAdminRevealBtn: "Ujawnij wydarzenie",
+          panelAdminHideBtn: "Ukryj wydarzenie",
+          panelAdminWorking: "Zapisuję…",
+          panelAdminConfirmText: "Na pewno ujawnić wydarzenie 14.02? Jego treść pojawi się w kalendarzu dla wszystkich.",
+          panelAdminConfirmYes: "Tak, ujawniaj",
+          panelAdminConfirmNo: "Anuluj",
+          panelAdminRevealedOk: "Wydarzenie ujawnione — widać je teraz w kalendarzu.",
+          panelAdminHiddenOk: "Wydarzenie ukryte — w kalendarzu znowu tylko serce.",
           ch55Text: "Przypomnienie o zapisach na Turniej 3v3 przy wejściu na stronę",
           ch56Text: "Tier turnieju 3v3 zmieniony z VIII na X",
           // dynamic strings
@@ -4061,6 +4104,18 @@
           panelGoalNone: "Set a WN8 goal and we will show how far you have to go.",
           panelGoalProgress: "You have {cur} WN8, your goal is {goal} — {left} to go.",
           panelGoalReached: "Goal reached! You have {cur} WN8 with a goal of {goal}.",
+          panelAdmin: "Admin",
+          panelAdminEventHidden: "14.02 event: hidden",
+          panelAdminEventRevealed: "14.02 event: revealed",
+          panelAdminEventChecking: "14.02 event: checking…",
+          panelAdminRevealBtn: "Reveal the event",
+          panelAdminHideBtn: "Hide the event",
+          panelAdminWorking: "Saving…",
+          panelAdminConfirmText: "Reveal the 14.02 event? Its details will show in the calendar for everyone.",
+          panelAdminConfirmYes: "Yes, reveal it",
+          panelAdminConfirmNo: "Cancel",
+          panelAdminRevealedOk: "Event revealed — it now shows in the calendar.",
+          panelAdminHiddenOk: "Event hidden — the calendar shows just the heart again.",
           ch55Text: "A sign-up reminder for the 3v3 Tournament shown when the page opens",
           ch56Text: "The 3v3 Tournament tier changed from VIII to X",
           clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
@@ -7547,6 +7602,120 @@
           '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
       }
 
+      // The mystery event's reveal state lives on the server (the
+      // wot-tournament Edge Function): until the admin reveals it,
+      // the function answers only { revealed: false } and the event's
+      // title and body never reach the browser — they are not in this
+      // page's code at all. After the reveal they arrive with the
+      // state and the calendar shows them. Any network trouble is
+      // treated as "still hidden".
+      var mysteryEvent = { revealed: false };
+      var mysteryEventLoaded = false;
+      var mysteryFetching = false;
+      var mysteryBusy = false;        // admin reveal/hide in flight
+      var mysteryConfirmOpen = false; // admin confirm box in the panel
+      var mysteryMsg = null;          // { ok, key } for the admin card
+
+      function mysteryApply(ev) {
+        var revealed = !!(ev && ev.revealed && (ev.title_pl || ev.title_en));
+        mysteryEvent = revealed
+          ? {
+              revealed: true,
+              title_pl: ev.title_pl || "", body_pl: ev.body_pl || "",
+              title_en: ev.title_en || "", body_en: ev.body_en || ""
+            }
+          : { revealed: false };
+        mysteryEventLoaded = true;
+        renderCalendar();
+        if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+      }
+      function mysteryTitle() {
+        return LANG === "en"
+          ? (mysteryEvent.title_en || mysteryEvent.title_pl || "")
+          : (mysteryEvent.title_pl || mysteryEvent.title_en || "");
+      }
+      function mysteryBody() {
+        return LANG === "en"
+          ? (mysteryEvent.body_en || mysteryEvent.body_pl || "")
+          : (mysteryEvent.body_pl || mysteryEvent.body_en || "");
+      }
+      // One call to the Edge Function for the event actions. The
+      // "event" read needs no sign-in; "reveal" carries the WG token
+      // and the function only accepts the admin account. Resolves
+      // with the response body, rejects with { code } like tourCall.
+      function mysteryCall(payload) {
+        var headers = tourHeaders();
+        headers["Content-Type"] = "application/json";
+        return fetch(TOUR_FN_URL, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          return r.json().catch(function () { return null; }).then(function (body) {
+            if (!r.ok || !body || body.ok === false) {
+              throw { code: (body && body.error) || "network" };
+            }
+            return body;
+          });
+        }, function () {
+          throw { code: "network" };
+        });
+      }
+      function mysteryFetch() {
+        if (mysteryFetching || typeof fetch !== "function") return;
+        mysteryFetching = true;
+        mysteryCall({ action: "event" }).then(function (body) {
+          mysteryFetching = false;
+          mysteryApply(body && body.event);
+        }).catch(function () {
+          // Unreachable — keep the current state (hidden at first).
+          mysteryFetching = false;
+        });
+      }
+      // Fetch once until the state is known (the admin card asks when
+      // the panel opens before the idle fetch has landed).
+      function mysteryEnsure() {
+        if (!mysteryEventLoaded) mysteryFetch();
+      }
+      // Admin-only reveal/hide from the player panel. The fresh WG
+      // token in the answer replaces the stored one, exactly like
+      // the tournament actions.
+      function mysteryToggle() {
+        if (mysteryBusy) return;
+        var s = typeof tourSession === "function" ? tourSession() : null;
+        if (!s || !s.token) {
+          mysteryMsg = { ok: false, key: "tourErrLogin" };
+          if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+          return;
+        }
+        var target = !mysteryEvent.revealed;
+        mysteryBusy = true;
+        mysteryConfirmOpen = false;
+        mysteryMsg = null;
+        if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+        mysteryCall({ action: "reveal", accessToken: s.token, revealed: target })
+          .then(function (body) {
+            mysteryBusy = false;
+            if (body.accessToken && typeof wgUpdateToken === "function") {
+              wgUpdateToken(body.accessToken, body.expiresAt);
+            }
+            mysteryMsg = {
+              ok: true,
+              key: target ? "panelAdminRevealedOk" : "panelAdminHiddenOk"
+            };
+            mysteryApply(body.event);
+          }).catch(function (e) {
+            mysteryBusy = false;
+            mysteryMsg = {
+              ok: false,
+              key: e && e.code === "admin_only" ? "tourErrAdminOnly"
+                : (e && (e.code === "login_required" || e.code === "invalid_token"))
+                  ? "tourErrLogin" : "tourErrGeneric"
+            };
+            if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+          });
+      }
+
       // WoT gold icon: a gold bar on two gold coins, drawn as a small
       // inline SVG in the style of the game's premium-currency icon.
       var CAL_GOLD_ICON =
@@ -7596,6 +7765,21 @@
         var ev = calSelected ? calEventOn(calSelected) : null;
         if (!ev) { slot.innerHTML = ""; return; }
         if (ev.mystery) {
+          if (mysteryEvent.revealed) {
+            // Revealed by the admin: the heart stays, and the title
+            // and body that arrived from the server take over.
+            var mBody = esc(mysteryBody())
+              .split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>')
+              .split("\n").join("<br>");
+            slot.innerHTML =
+              '<div class="cal-event-card mystery">' +
+              '<div class="cal-event-head">' + calHeartIcon(24) +
+              '<h3 class="font-display">' + esc(mysteryTitle()) + "</h3></div>" +
+              '<p class="cal-event-when">' + esc(calWhenText(ev)) + "</p>" +
+              (mBody ? '<p class="cal-event-desc">' + mBody + "</p>" : "") +
+              "</div>";
+            return;
+          }
           // Nothing is revealed yet: just the heart, the teaser
           // line and "details soon" — no date, time or button.
           slot.innerHTML =
@@ -7640,9 +7824,11 @@
           var d = calEventDate(ev);
           var mon = d.toLocaleDateString(localeTag(), { month: "short" }).replace(".", "");
           var upTitle = ev.mystery
-            ? "???" + calHeartIcon(18)
+            ? (mysteryEvent.revealed
+                ? esc(mysteryTitle()) + calHeartIcon(18)
+                : "???" + calHeartIcon(18))
             : esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "");
-          var upWhen = ev.mystery
+          var upWhen = ev.mystery && !mysteryEvent.revealed
             ? (ev.d < 10 ? "0" : "") + ev.d + "." +
               (ev.m + 1 < 10 ? "0" : "") + (ev.m + 1) + "." + ev.y
             : calWhenText(ev);
@@ -7741,7 +7927,12 @@
 
       // Calendar modal: opened from the header shortcut button, closed
       // like the changelog modal (button, backdrop click, Escape).
-      function openCalendar() { show($("calendar-overlay")); }
+      function openCalendar() {
+        show($("calendar-overlay"));
+        // Fresh reveal state on every open, so an admin reveal shows
+        // up without a page reload.
+        mysteryFetch();
+      }
       function closeCalendar() { hide($("calendar-overlay")); }
       $("calendar-open").addEventListener("click", openCalendar);
       $("calendar-close").addEventListener("click", closeCalendar);
@@ -7749,6 +7940,13 @@
         if (e.target === $("calendar-overlay")) closeCalendar();
       });
       renderCalendar();
+      // Learn the mystery event's reveal state as soon as the browser
+      // is idle, so it is known before the calendar is first opened.
+      if (window.requestIdleCallback) {
+        requestIdleCallback(mysteryFetch, { timeout: 2000 });
+      } else {
+        setTimeout(mysteryFetch, 0);
+      }
 
       // ------------------------------------------------------------------
       // Stronghold reserves (Rezerwy): the weekly credit-reserve
@@ -10088,6 +10286,8 @@
       // the panel in place. Failures back off for a minute.
       function panelEnsureData(session) {
         if (currentTab !== "panel" || !session) return;
+        // The admin card needs the mystery event's reveal state.
+        if (typeof tourIsAdmin === "function" && tourIsAdmin()) mysteryEnsure();
         var nick = session.nickname;
         var lower = String(nick).toLowerCase();
         var havePlayer = (lastPlayer &&
@@ -10414,7 +10614,53 @@
         } else {
           html += '<p class="panel-goal-note">' + esc(t("panelGoalNone")) + "</p>";
         }
-        html += "</section></div>";
+        html += "</section>";
+
+        // 6. Admin — only the admin account sees this card: reveal
+        // or hide the mystery 14.02 event (the server enforces the
+        // admin check again on the reveal call itself).
+        if (typeof tourIsAdmin === "function" && tourIsAdmin()) {
+          html += '<section class="card panel panel-admin-card">' +
+            '<h2 class="font-display">' + esc(t("panelAdmin")) + "</h2>" +
+            '<p class="panel-admin-status">' + calHeartIcon(18) +
+            "<span>" + esc(t(!mysteryEventLoaded
+              ? "panelAdminEventChecking"
+              : mysteryEvent.revealed
+                ? "panelAdminEventRevealed" : "panelAdminEventHidden")) +
+            "</span></p>";
+          if (mysteryConfirmOpen && !mysteryEvent.revealed) {
+            html += '<div class="panel-admin-confirm"><p>' +
+              esc(t("panelAdminConfirmText")) + "</p>" +
+              '<div class="tour-confirm-actions">' +
+              '<button type="button" class="btn-heart" data-panel-event-confirm="1"' +
+              (mysteryBusy ? " disabled" : "") + ">" + calHeartIcon(15) +
+              esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminConfirmYes")) +
+              "</button>" +
+              '<button type="button" class="btn-ghost" data-panel-event-cancel="1"' +
+              (mysteryBusy ? " disabled" : "") + ">" +
+              esc(t("panelAdminConfirmNo")) + "</button></div></div>";
+          } else {
+            html += '<div class="panel-admin-actions">' +
+              (mysteryEvent.revealed
+                ? '<button type="button" class="btn-ghost" data-panel-event-toggle="1"' +
+                  (mysteryBusy || !mysteryEventLoaded ? " disabled" : "") + ">" +
+                  esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminHideBtn")) +
+                  "</button>"
+                : '<button type="button" class="btn-heart" data-panel-event-toggle="1"' +
+                  (mysteryBusy || !mysteryEventLoaded ? " disabled" : "") + ">" +
+                  calHeartIcon(15) +
+                  esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminRevealBtn")) +
+                  "</button>") +
+              "</div>";
+          }
+          if (mysteryMsg) {
+            html += '<p class="panel-admin-msg ' +
+              (mysteryMsg.ok ? "ok" : "err") + '" role="status">' +
+              esc(t(mysteryMsg.key)) + "</p>";
+          }
+          html += "</section>";
+        }
+        html += "</div>";
 
         slot.innerHTML = html;
         if (prevGoal != null) {
@@ -10427,6 +10673,27 @@
         if (!e.target.closest) return;
         if (e.target.closest("[data-panel-login]")) {
           startWgLogin();
+          return;
+        }
+        // Admin card: revealing asks for confirmation first, hiding
+        // goes straight through.
+        if (e.target.closest("[data-panel-event-toggle]")) {
+          if (mysteryEvent.revealed) {
+            mysteryToggle();
+          } else {
+            mysteryConfirmOpen = true;
+            mysteryMsg = null;
+            renderPanel();
+          }
+          return;
+        }
+        if (e.target.closest("[data-panel-event-confirm]")) {
+          mysteryToggle();
+          return;
+        }
+        if (e.target.closest("[data-panel-event-cancel]")) {
+          mysteryConfirmOpen = false;
+          renderPanel();
           return;
         }
         var go = e.target.closest("[data-panel-go]");
