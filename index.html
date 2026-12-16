@@ -1250,7 +1250,7 @@
       }
       .visit-counter .vc-sep { opacity: 0.55; }
       .clan-emblem {
-        margin-right: auto; align-self: center; flex-shrink: 0;
+        margin-right: 0; align-self: center; flex-shrink: 0;
         width: 52px; height: 52px; object-fit: contain;
         cursor: pointer;
       }
@@ -1272,18 +1272,16 @@
 
       /* Language switch (PL | EN) in the header — last element on the
          right, after the Discord icon; kept small and compact, so the
-         header stays tidy with all its icons. The clan emblem sits at
-         the far left and carries the margin-right:auto that pushes the
-         whole icon row right; while the emblem is still hidden
-         (loading), the calendar button takes over that push so the row
-         stays right-aligned. */
+         header stays tidy with all its icons. The clan emblem and the
+         Treningi button sit at the far left; the Treningi button
+         carries the margin-right:auto that pushes the whole icon row
+         right, also while the emblem is still hidden (loading). */
       .lang-switch {
         margin-left: 0.55rem; align-self: center; flex-shrink: 0;
         display: inline-flex; align-items: center; gap: 0.08rem;
         border: 1px solid var(--border); border-radius: 999px; padding: 0.12rem;
         background: rgba(255, 255, 255, 0.04);
       }
-      .clan-emblem.hidden + .header-cal { margin-left: auto; }
       .lang-btn {
         border: none; background: transparent; cursor: pointer;
         color: var(--dim); font-family: inherit;
@@ -1334,6 +1332,76 @@
       .header-panel-btn:hover { border-color: var(--gold); background: rgba(201, 164, 92, 0.18); }
       .header-panel-btn.active {
         background: var(--gold); border-color: var(--gold); color: #14171a;
+      }
+      /* Treningi shortcut in the header, right beside the clan
+         emblem on the left: a frosted pill like the other header
+         buttons, crosshair icon plus label. Its margin-right:auto
+         pushes the calendar / reserves / Discord / sign-in row to
+         the right edge (the job the emblem's auto margin did
+         before). Gold-filled while the Treningi view is open. */
+      .header-training-btn {
+        margin-right: auto; align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04); cursor: pointer;
+        color: var(--text); font-family: inherit;
+        font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+        padding: 0.42rem 0.85rem; border-radius: 999px; min-height: 2.2rem;
+      }
+      .header-training-btn svg {
+        display: block; flex-shrink: 0; color: var(--gold-bright);
+      }
+      .header-training-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+      .header-training-btn:focus-visible {
+        outline: 2px solid rgba(207, 228, 255, 0.85); outline-offset: 2px;
+      }
+      .header-training-btn.active {
+        background: var(--gold); border-color: var(--gold); color: #14171a;
+      }
+      .header-training-btn.active svg { color: #14171a; }
+      @media (max-width: 480px) {
+        .header-training-btn {
+          padding: 0.38rem 0.65rem; font-size: 0.72rem; min-height: 2rem;
+        }
+      }
+      /* Treningi view (placeholder for now): one big centred card
+         with a gently pulsing crosshair medallion and the
+         "under construction" note; the page snow falls over it
+         like everywhere else. */
+      .training-card { text-align: center; padding: 3rem 1.25rem 3.2rem; }
+      .training-icon {
+        width: 5.25rem; height: 5.25rem; margin: 0 auto 1.4rem;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--gold-bright);
+        border: 1px solid rgba(201, 164, 92, 0.55);
+        background: radial-gradient(circle at 50% 38%,
+          rgba(227, 201, 140, 0.20), rgba(201, 164, 92, 0.06) 62%,
+          rgba(255, 255, 255, 0.02));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 0 26px rgba(201, 164, 92, 0.18);
+        animation: trainingPulse 3.2s ease-in-out infinite;
+      }
+      @keyframes trainingPulse {
+        0%, 100% {
+          transform: scale(1);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+            0 0 22px rgba(201, 164, 92, 0.16);
+        }
+        50% {
+          transform: scale(1.04);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 0 38px rgba(201, 164, 92, 0.34);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .training-icon { animation: none; }
+      }
+      .panel.training-card h2 { font-size: 1.7rem; }
+      .panel.training-card h2::before { content: none; }
+      .training-soon {
+        margin: 0.9rem auto 0; max-width: 30rem;
+        color: var(--dim); font-size: 1rem; line-height: 1.65;
       }
       /* Header refresh button, right beside Panel gracza: frosted
          glass pill with circular arrows. The icon spins while fresh
@@ -2441,13 +2509,13 @@
         pointer-events: none;
       }
       .header-cal, .header-res, .header-discord, .wg-login-btn, .lang-switch,
-      .header-refresh-btn {
+      .header-refresh-btn, .header-training-btn {
         border-color: rgba(190, 220, 255, 0.24);
         background: rgba(207, 228, 255, 0.06);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
       }
       .header-cal:hover, .header-res:hover, .wg-login-btn:hover,
-      .header-refresh-btn:hover {
+      .header-refresh-btn:hover, .header-training-btn:hover {
         border-color: rgba(207, 228, 255, 0.55); color: #ffffff;
         box-shadow: 0 0 14px rgba(143, 184, 232, 0.35),
           inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -2471,6 +2539,13 @@
         border-color: #ffffff; color: #0a2148;
         box-shadow: 0 0 20px rgba(207, 228, 255, 0.55);
       }
+      /* Treningi open: the same silver fill as Panel gracza */
+      .header-training-btn.active {
+        background: linear-gradient(180deg, #ffffff, #dbeafe);
+        border-color: #ffffff; color: #0a2148;
+        box-shadow: 0 0 20px rgba(207, 228, 255, 0.55);
+      }
+      .header-training-btn.active svg { color: inherit; }
 
       /* Frosted glass panels: icy edge light, frost blooming in the
          corners, deep navy shadow — the aurora still shows through */
@@ -3096,6 +3171,7 @@
       }
       body[data-theme="wigilia"] .btn-accent,
       body[data-theme="wigilia"] .header-panel-btn,
+      body[data-theme="wigilia"] .header-training-btn.active,
       body[data-theme="wigilia"] .day-badge {
         background: linear-gradient(180deg, #f3dd9e, #c9a45c); color: #241a02;
         border-color: rgba(255, 243, 207, 0.7);
@@ -3159,6 +3235,7 @@
       }
       body[data-theme="jarmark"] .btn-accent,
       body[data-theme="jarmark"] .header-panel-btn,
+      body[data-theme="jarmark"] .header-training-btn.active,
       body[data-theme="jarmark"] .day-badge {
         background: linear-gradient(180deg, #f3dd9e, #c9a45c); color: #2a1402;
         border-color: rgba(255, 243, 207, 0.7);
@@ -3252,7 +3329,8 @@
       body[data-theme="klasyczny"] .header-panel-btn:hover {
         border-color: var(--gold); background: rgba(201, 164, 92, 0.18);
       }
-      body[data-theme="klasyczny"] .header-panel-btn.active {
+      body[data-theme="klasyczny"] .header-panel-btn.active,
+      body[data-theme="klasyczny"] .header-training-btn.active {
         background: var(--gold); border-color: var(--gold); color: #14171a;
       }
       body[data-theme="klasyczny"] .day-card {
@@ -3285,6 +3363,7 @@
     <header class="site">
       <div class="header-in">
         <img class="clan-emblem hidden" id="clan-emblem" alt="Emblemat klanu [SZEPT]" width="52" height="52" />
+        <button type="button" class="header-training-btn" id="header-training" aria-pressed="false" data-i18n-aria="tabTraining" data-i18n-title="tabTraining" aria-label="Treningi" title="Treningi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="training-label" data-i18n="tabTraining">Treningi</span></button>
         <button type="button" class="header-cal" id="calendar-open" data-i18n-aria="calTitle" aria-label="Kalendarz wydarzeń klanu" title="Kalendarz">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         </button>
@@ -3879,6 +3958,20 @@
         <div id="panel-slot"></div>
       </div>
 
+      <!-- Treningi view: opened from the "Treningi" button in the
+           header, beside the clan emblem, shown in place of the tab
+           content like the player panel. For now it is only a
+           placeholder saying the section is under construction. -->
+      <div id="tab-training" class="hidden" style="margin-top:1.5rem">
+        <section class="card panel training-card">
+          <div class="training-icon" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </div>
+          <h2 class="font-display"><span data-i18n="tabTraining">Treningi</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="training-soon"><span data-i18n="trainingSoonA">Ta sekcja jest w trakcie prac. Wkrótce pojawią się tu treningi klanu </span><span class="szept-tag">[SZEPT]</span><span data-i18n="trainingSoonB">.</span></p>
+        </section>
+      </div>
+
       <footer class="site">
       <!-- Discord: only once, inside the page footer below the tabs
            (former Discord tab) -->
@@ -3961,6 +4054,7 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch83Text">Nowa zakładka Treningi w nagłówku, obok logo klanu — sekcja w trakcie prac</li>
                   <li data-i18n="ch82Text">Kadra klanu — wybrani klanowicze mogą dodawać ogłoszenie klanowe</li>
                   <li data-i18n="ch80Text">Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej</li>
                   <li data-i18n="ch81Text">Zapisy na wieczór — kto dziś gra natarcia i potyczki</li>
@@ -4637,6 +4731,9 @@
           shareDownload: "Pobierz obrazek", shareNative: "Udostępnij", shareClose: "Zamknij",
           shareBtn: "Udostępnij moje staty",
           tabSimulator: "Symulator", tabPanel: "Panel gracza",
+          tabTraining: "Treningi",
+          trainingSoonA: "Ta sekcja jest w trakcie prac. Wkrótce pojawią się tu treningi klanu ",
+          trainingSoonB: ".",
           simTitle: "Symulator WN8 „co jeśli”",
           simNote: "Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po tych bitwach (wartości oczekiwane przyszłych bitew liczone z obecnej średniej oczekiwanej gracza).",
           simNickAria: "Nick gracza do symulacji", simNickPh: "Nick gracza…",
@@ -4838,6 +4935,7 @@
           ch80Text: "Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej",
           ch81Text: "Zapisy na wieczór — kto dziś gra natarcia i potyczki",
           ch82Text: "Kadra klanu — wybrani klanowicze mogą dodawać ogłoszenie klanowe",
+          ch83Text: "Nowa zakładka Treningi w nagłówku, obok logo klanu — sekcja w trakcie prac",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -5287,6 +5385,9 @@
           shareDownload: "Download image", shareNative: "Share", shareClose: "Close",
           shareBtn: "Share my stats",
           tabSimulator: "Simulator", tabPanel: "Player panel",
+          tabTraining: "Trainings",
+          trainingSoonA: "This section is under construction. Clan trainings for ",
+          trainingSoonB: " will appear here soon.",
           simTitle: "WN8 “what if” simulator",
           simNote: "Load a player, type how many battles they plan to play and the per-battle averages they expect — the page computes what their WN8 will be after those battles (the expected values of the future battles use the player's current average expected value).",
           simNickAria: "Nickname of the player to simulate", simNickPh: "Player nickname…",
@@ -5488,6 +5589,7 @@
           ch80Text: "Administrator panel for the commander: announcements, calendar, page theme and more",
           ch81Text: "Evening sign-ups — who is playing advances and skirmishes tonight",
           ch82Text: "Clan staff — chosen clan members can post the clan announcement",
+          ch83Text: "New Trainings tab in the header, next to the clan logo — section under construction",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -10588,14 +10690,15 @@
         stronghold: $("tab-stronghold"),
         duel: $("tab-duel"),
         simulator: $("tab-simulator"),
-        panel: $("tab-panel")
+        panel: $("tab-panel"),
+        training: $("tab-training")
       };
       var tabBtns = document.querySelectorAll(".tab-btn");
 
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel"];
+      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel", "training"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -10608,8 +10711,9 @@
         tabBtns.forEach(function (b) {
           if (b.getAttribute("data-tab") === name) btn = b;
         });
-        // The player panel has no tab button (it lives in the
-        // header), so the sliding pill hides while it is open.
+        // The player panel and Treningi have no tab button (they
+        // live in the header), so the sliding pill hides while
+        // either of them is open.
         if (!btn) { tabIndicator.style.opacity = "0"; return; }
         tabIndicator.style.opacity = "1";
         if (instant) tabIndicator.classList.add("no-trans");
@@ -10643,6 +10747,12 @@
           headerPanelBtn.classList.toggle("active", name === "panel");
           headerPanelBtn.setAttribute("aria-pressed",
             name === "panel" ? "true" : "false");
+        }
+        var headerTrainingBtn = $("header-training");
+        if (headerTrainingBtn) {
+          headerTrainingBtn.classList.toggle("active", name === "training");
+          headerTrainingBtn.setAttribute("aria-pressed",
+            name === "training" ? "true" : "false");
         }
         moveTabIndicator(name, false);
         // On narrow screens the tab row scrolls sideways — bring the
@@ -10715,6 +10825,18 @@
       if (headerPanelOpen) {
         headerPanelOpen.addEventListener("click", function () {
           selectTab("panel");
+          try {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          } catch (e) { window.scrollTo(0, 0); }
+        });
+      }
+      // Treningi shortcut in the header, beside the clan emblem:
+      // opens the Treningi view in place of the tab content and
+      // scrolls back to the top, like the player panel shortcut.
+      var headerTrainingOpen = $("header-training");
+      if (headerTrainingOpen) {
+        headerTrainingOpen.addEventListener("click", function () {
+          selectTab("training");
           try {
             window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
           } catch (e) { window.scrollTo(0, 0); }
