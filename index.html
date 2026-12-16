@@ -925,6 +925,46 @@
       .duel-check { color: var(--gold); vertical-align: -0.12em; }
       .duel-verdict { margin: 1rem 0 0; text-align: center; font-size: 1.05rem; font-weight: 700; color: var(--text); }
 
+      /* Duel mode switch (Gracze / Klany): the same gold liquid-glass
+         segmented control as Siła klanu (.strength-seg) */
+      .duel-mode { margin-top: 0.9rem; }
+
+      /* Clan duel (Pojedynek klanów): clan search boxes with a
+         suggestions dropdown (same glass list as the tank search),
+         emblems in the head, and the EU rank under each rating. */
+      .duel-clan-search { position: relative; flex: 1 1 9rem; min-width: 0; }
+      .duel-clan-search input[type="text"] { width: 100%; }
+      .duel-clan-results {
+        position: absolute; top: calc(100% + 0.35rem); left: 0; right: 0; z-index: 40;
+      }
+      .duel-clan-result-main { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+      .duel-clan-result-emblem { width: 1.6rem; height: 1.6rem; object-fit: contain; flex-shrink: 0; }
+      .duel-clan-result-tag { font-weight: 800; white-space: nowrap; }
+      .duel-clan-result-name {
+        color: var(--dim); font-size: 0.85rem; min-width: 0;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .duel-clan-head { align-items: start; }
+      .duel-emblem { display: block; width: 3.5rem; height: 3.5rem; object-fit: contain; margin-bottom: 0.35rem; }
+      .duel-nick.a .duel-emblem { margin-left: auto; }
+      .duel-clan-name { display: block; margin-top: 0.2rem; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+      .duel-clan-sub { display: block; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 600; color: var(--dim); }
+      .duel-clan-motto {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        margin-top: 0.3rem; font-size: 0.75rem; font-style: italic; font-weight: 500; color: var(--dim);
+      }
+      .duel-rank {
+        display: block; margin-top: 0.15rem;
+        font-size: 0.72rem; font-weight: 700; color: var(--dim);
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .duel-delta-up { color: #a7f36d; }
+      .duel-delta-down { color: #fca5a5; }
+      @media (max-width: 479px) {
+        .duel-label { font-size: 0.62rem; letter-spacing: 0.06em; }
+        .duel-emblem { width: 2.6rem; height: 2.6rem; }
+      }
+
       /* Simulator (Symulator WN8): per-battle average inputs + result */
       .sim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 1rem; }
       @media (min-width: 640px) { .sim-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -2607,10 +2647,18 @@
           <p class="top-note" data-i18n="strengthModeNote">Wkład = udział w obrażeniach klanu w potyczkach i natarciach w wybranym okresie. Dane zbieramy codziennie od 13.12.2026.</p>
         </section>
       </div>
-      <!-- Duel tab -->
+      <!-- Duel tab: players or clans, switched by the segmented
+           control under the heading -->
       <div id="tab-duel" class="hidden" style="margin-top:1.5rem">
         <section class="card panel">
-          <h2 class="font-display" data-i18n="duelTitle">Pojedynek graczy</h2>
+          <h2 class="font-display" id="duel-title" data-i18n="duelTitle">Pojedynek graczy</h2>
+          <div class="duel-mode">
+            <div class="strength-seg" role="group" aria-label="Tryb pojedynku" data-i18n-aria="duelModeAria">
+              <button type="button" class="strength-seg-btn active" data-duel-mode="players" aria-pressed="true" data-i18n="duelModePlayers">Gracze</button>
+              <button type="button" class="strength-seg-btn" data-duel-mode="clans" aria-pressed="false" data-i18n="duelModeClans">Klany</button>
+            </div>
+          </div>
+          <div id="duel-players">
           <p class="top-note" style="margin-top:0.75rem" data-i18n="duelNote">
             Wpisz dwa nicki — strona postawi ich statystyki obok siebie
             i podświetli lepszego w każdej kategorii.
@@ -2647,6 +2695,51 @@
             <span data-i18n="duelLoading">Pobieram statystyki obu graczy z API Wargaming…</span>
           </p>
           <div id="duel-slot"></div>
+          </div>
+          <div id="duel-clans" class="hidden">
+            <p class="top-note" style="margin-top:0.75rem" data-i18n="duelClanNote">
+              Wybierz dwa klany — strona zestawi ich Elo, efektywność
+              i statystyki twierdzy i podświetli lepszego w każdej kategorii.
+            </p>
+            <form class="duel-form" id="duel-clan-form" novalidate>
+              <div class="duel-clan-search">
+                <input
+                  type="text"
+                  id="duel-clan-a"
+                  aria-label="Pierwszy klan"
+                  data-i18n-aria="duelClanAAria"
+                  data-i18n-ph="duelClanAPh"
+                  placeholder="Pierwszy klan, np. SZEPT…"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+                <div class="tank-results duel-clan-results hidden" id="duel-clan-results-a"></div>
+              </div>
+              <span class="duel-vs font-display" aria-hidden="true">VS</span>
+              <div class="duel-clan-search">
+                <input
+                  type="text"
+                  id="duel-clan-b"
+                  aria-label="Drugi klan"
+                  data-i18n-aria="duelClanBAria"
+                  data-i18n-ph="duelClanBPh"
+                  placeholder="Drugi klan — tag lub nazwa…"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+                <div class="tank-results duel-clan-results hidden" id="duel-clan-results-b"></div>
+              </div>
+              <button type="submit" class="btn-accent" id="duel-clan-btn" data-i18n="duelBtn">Porównaj</button>
+            </form>
+            <p class="error hidden" id="duel-clan-error" role="alert"></p>
+            <p class="loading-note hidden" id="duel-clan-loading">
+              <span class="spinner" aria-hidden="true"></span>
+              <span data-i18n="duelClanLoading">Pobieram statystyki obu klanów z API Wargaming…</span>
+            </p>
+            <div id="duel-clan-slot"></div>
+          </div>
         </section>
       </div>
 
@@ -2805,6 +2898,12 @@
           <div class="changelog">
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch73Date">16 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch74Text">Pojedynek klanów — zestaw [SZEPT] z innym klanem: Elo, efektywność i statystyki twierdzy</li>
+                </ul>
+              </div>
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
@@ -3360,6 +3459,13 @@
           duelBAria: "Nick drugiego gracza", duelBPh: "Drugi gracz…",
           duelBtn: "Porównaj",
           duelLoading: "Pobieram statystyki obu graczy z API Wargaming…",
+          duelModeAria: "Tryb pojedynku",
+          duelModePlayers: "Gracze", duelModeClans: "Klany",
+          duelClanTitle: "Pojedynek klanów",
+          duelClanNote: "Wybierz dwa klany — strona zestawi ich Elo, efektywność i statystyki twierdzy i podświetli lepszego w każdej kategorii.",
+          duelClanAAria: "Pierwszy klan", duelClanAPh: "Pierwszy klan, np. SZEPT…",
+          duelClanBAria: "Drugi klan", duelClanBPh: "Drugi klan — tag lub nazwa…",
+          duelClanLoading: "Pobieram statystyki obu klanów z API Wargaming…",
           playersOnline: "graczy online",
           discordJoin: "Dołącz do serwera Discord",
           discordOnlineNow: "Teraz online",
@@ -3552,6 +3658,7 @@
           ch72Text: "Zakładka Czołgi ładuje statystyki dopiero po wybraniu czołgu, a odznaki na lufie widać w osobnej kolumnie i można po nich sortować",
           ch73Date: "16 grudnia 2026",
           ch73Text: "Siła klanu liczona od nowa — pokazuje wkład każdego gracza w potyczki i natarcia z ostatnich dni, a nie statystyki z całego konta",
+          ch74Text: "Pojedynek klanów — zestaw [SZEPT] z innym klanem: Elo, efektywność i statystyki twierdzy",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -3773,6 +3880,24 @@
           duelNote2: "Statystyki z bitew losowych (PvP) · region {r} · pobrano z API Wargaming {d}.",
           duelErrShort: "Oba nicki muszą mieć co najmniej 3 znaki.",
           duelErrSame: "Wpisz dwa różne nicki — pojedynek z samym sobą nie ma sensu.",
+          duelClanNoMatch: "Nie znaleziono klanów pasujących do „{q}”.",
+          duelClanMembers: "{n} członków",
+          duelClanLeader: "Dowódca: {nick}",
+          duelClanFounded: "Założony {d}",
+          duelClanElo: "Elo twierdzy", duelClanEloX: "Elo X", duelClanElo8: "Elo VIII",
+          duelClanEfficiency: "Efektywność",
+          duelClanFortRating: "Rating twierdzy",
+          duelClanGlobalRating: "Średnia ocena osobista",
+          duelClanAvgWr: "Średnie WR klanu",
+          duelClanBattlesDaily: "Bitwy dziennie",
+          duelClanV10: "Średnia pojazdów X tieru",
+          duelClanMembersRow: "Członkowie",
+          duelClanFortLevel: "Poziom twierdzy",
+          duelClanSkirmishWr: "WR potyczek", duelClanAdvancesWr: "WR natarć",
+          duelClanRankTitle: "Miejsce w rankingu EU",
+          duelClanNote2: "Ratingi i statystyki klanów · region EU · pobrano z API Wargaming {d}.",
+          duelClanErrPick: "Wybierz oba klany z podpowiedzi — wpisz tag albo nazwę i kliknij klan na liście.",
+          duelClanErrSame: "Wybierz dwa różne klany — pojedynek klanu z samym sobą nie ma sensu.",
           errGeneric: "Coś poszło nie tak. Spróbuj ponownie.",
           errNickShort: "Nick gracza musi mieć co najmniej 3 znaki.",
           errNotFound: "Nie znaleziono gracza „{nick}” na regionie {region}. Sprawdź pisownię nicku albo zmień region.",
@@ -3864,6 +3989,13 @@
           duelBAria: "Second player's nickname", duelBPh: "Second player…",
           duelBtn: "Compare",
           duelLoading: "Fetching both players' stats from the Wargaming API…",
+          duelModeAria: "Duel mode",
+          duelModePlayers: "Players", duelModeClans: "Clans",
+          duelClanTitle: "Clan duel",
+          duelClanNote: "Pick two clans — the page compares their Elo, efficiency and Stronghold stats and highlights the better one in each category.",
+          duelClanAAria: "First clan", duelClanAPh: "First clan, e.g. SZEPT…",
+          duelClanBAria: "Second clan", duelClanBPh: "Second clan — tag or name…",
+          duelClanLoading: "Fetching both clans' stats from the Wargaming API…",
           playersOnline: "players online",
           discordJoin: "Join the Discord server",
           discordOnlineNow: "Online now",
@@ -4056,6 +4188,7 @@
           ch72Text: "The Tanks tab now loads statistics only after you pick a tank, and barrel marks show in their own column with sorting",
           ch73Date: "16 December 2026",
           ch73Text: "Clan strength rebuilt — it now shows each player's contribution to skirmishes and advances over recent days instead of whole-account statistics",
+          ch74Text: "Clan duel — put [SZEPT] against another clan: Elo, efficiency and Stronghold stats",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -4274,6 +4407,24 @@
           duelNote2: "Stats from random battles (PvP) · region {r} · fetched from the Wargaming API {d}.",
           duelErrShort: "Both nicknames must be at least 3 characters long.",
           duelErrSame: "Type two different nicknames — a duel with yourself makes no sense.",
+          duelClanNoMatch: "No clans matching “{q}”.",
+          duelClanMembers: "{n} members",
+          duelClanLeader: "Commander: {nick}",
+          duelClanFounded: "Founded {d}",
+          duelClanElo: "Stronghold Elo", duelClanEloX: "Elo X", duelClanElo8: "Elo VIII",
+          duelClanEfficiency: "Efficiency",
+          duelClanFortRating: "Stronghold rating",
+          duelClanGlobalRating: "Average personal rating",
+          duelClanAvgWr: "Average clan WR",
+          duelClanBattlesDaily: "Battles per day",
+          duelClanV10: "Average tier X vehicles",
+          duelClanMembersRow: "Members",
+          duelClanFortLevel: "Stronghold level",
+          duelClanSkirmishWr: "Skirmish WR", duelClanAdvancesWr: "Advances WR",
+          duelClanRankTitle: "Place in the EU ranking",
+          duelClanNote2: "Clan ratings and stats · EU region · fetched from the Wargaming API {d}.",
+          duelClanErrPick: "Pick both clans from the suggestions — type a tag or name and click a clan on the list.",
+          duelClanErrSame: "Pick two different clans — a clan duelling itself makes no sense.",
           errGeneric: "Something went wrong. Please try again.",
           errNickShort: "The player nickname must be at least 3 characters long.",
           errNotFound: "Player “{nick}” not found on the {region} region. Check the spelling or change the region.",
@@ -8515,6 +8666,422 @@
       });
 
       // ------------------------------------------------------------------
+      // Clan duel (Pojedynek klanów): the same side-by-side layout as
+      // the player duel, but for two clans — Elo, efficiency and the
+      // other clan ratings (clanratings/clans) with the EU place and
+      // its movement, clan info (clans/info) and Stronghold win rates
+      // (stronghold/claninfo). EU only, like the rest of the clan
+      // sections. Clans are picked from live suggestions
+      // (clans/list); the left side starts as [SZEPT].
+
+      var duelTitle = $("duel-title");
+      var duelPlayersBox = $("duel-players");
+      var duelClansBox = $("duel-clans");
+      var duelMode = "players";
+      var duelClanForm = $("duel-clan-form");
+      var duelClanBtn = $("duel-clan-btn");
+      var duelClanError = $("duel-clan-error");
+      var duelClanLoading = $("duel-clan-loading");
+      var duelClanSlot = $("duel-clan-slot");
+      var clanDuelSides = {
+        a: { input: $("duel-clan-a"), results: $("duel-clan-results-a"), sel: null, timer: null, seq: 0 },
+        b: { input: $("duel-clan-b"), results: $("duel-clan-results-b"), sel: null, timer: null, seq: 0 }
+      };
+      var clanDuelCache = {}; // "idA_idB" -> { a, b, fetchedAt }, session only
+      var lastClanDuel = null;
+      var clanDueling = false;
+      var clanDuelPrefilled = false;
+
+      function clanEmblemUrl(emblems, big) {
+        if (!emblems) return null;
+        var order = big ? ["x195", "x64", "x32"] : ["x64", "x32", "x195"];
+        for (var i = 0; i < order.length; i++) {
+          var e = emblems[order[i]];
+          if (e && e.portal) return e.portal;
+        }
+        return null;
+      }
+
+      function clanTagHtml(tag, color) {
+        if (String(tag || "").toUpperCase() === CLAN_TAG) return SZEPT_TAG_HTML;
+        var style = /^#[0-9a-fA-F]{6}$/.test(color || "") ? ' style="color:' + color + '"' : "";
+        return "<span" + style + ">[" + esc(tag) + "]</span>";
+      }
+
+      function clanPickLabel(c) { return "[" + c.tag + "] " + c.name; }
+
+      function searchClans(q) {
+        return wgGet(BASES.eu, "/wot/clans/list/", {
+          application_id: APP_ID, search: q, limit: "10"
+        }).then(function (clans) {
+          var list = (clans || []).slice();
+          // Exact tag first, then the biggest clans.
+          list.sort(function (x, y) {
+            var ex = String(x.tag).toLowerCase() === q.toLowerCase() ? 0 : 1;
+            var ey = String(y.tag).toLowerCase() === q.toLowerCase() ? 0 : 1;
+            if (ex !== ey) return ex - ey;
+            return (y.members_count || 0) - (x.members_count || 0);
+          });
+          return list;
+        });
+      }
+
+      function hideClanSuggestions(side) {
+        hide(clanDuelSides[side].results);
+      }
+
+      function renderClanSuggestions(side, q, clans) {
+        var box = clanDuelSides[side].results;
+        if (!clans.length) {
+          box.innerHTML = '<p class="top-note tank-no-match">' +
+            esc(tf("duelClanNoMatch", { q: q })) + "</p>";
+          show(box);
+          return;
+        }
+        box.innerHTML = clans.map(function (c, i) {
+          var emblem = clanEmblemUrl(c.emblems, false);
+          return '<button type="button" class="tank-result" data-clan-idx="' + i + '">' +
+            '<span class="duel-clan-result-main">' +
+            (emblem ? '<img class="duel-clan-result-emblem" src="' + esc(emblem) + '" alt="" loading="lazy" />' : "") +
+            '<span class="duel-clan-result-tag font-display">' + clanTagHtml(c.tag, c.color) + "</span>" +
+            '<span class="duel-clan-result-name">' + esc(c.name) + "</span></span>" +
+            '<span class="tank-result-meta">' +
+            esc(tf("duelClanMembers", { n: fmtInt(c.members_count || 0) })) + "</span></button>";
+        }).join("");
+        box.querySelectorAll("[data-clan-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectDuelClan(side, clans[+btn.getAttribute("data-clan-idx")]);
+          });
+        });
+        show(box);
+      }
+
+      function selectDuelClan(side, clan) {
+        var s = clanDuelSides[side];
+        s.sel = clan;
+        s.input.value = clanPickLabel(clan);
+        hideClanSuggestions(side);
+        hide(duelClanError);
+        if (clanDuelSides.a.sel && clanDuelSides.b.sel) runClanDuel();
+      }
+
+      ["a", "b"].forEach(function (side) {
+        var s = clanDuelSides[side];
+        s.input.addEventListener("input", function () {
+          if (s.sel && s.input.value !== clanPickLabel(s.sel)) s.sel = null;
+          var q = s.input.value.trim().replace(/^\[|\]$/g, "");
+          clearTimeout(s.timer);
+          if (q.length < 2) { hideClanSuggestions(side); return; }
+          var seq = ++s.seq;
+          s.timer = setTimeout(function () {
+            searchClans(q).then(function (clans) {
+              if (seq !== s.seq || document.activeElement !== s.input) return;
+              renderClanSuggestions(side, q, clans);
+            }).catch(function () {
+              if (seq === s.seq) hideClanSuggestions(side);
+            });
+          }, 300);
+        });
+        s.input.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") hideClanSuggestions(side);
+        });
+        s.input.addEventListener("blur", function () {
+          // Let a click on a suggestion land before closing the list.
+          setTimeout(function () { hideClanSuggestions(side); }, 150);
+        });
+      });
+
+      function prefillSzeptClan() {
+        if (clanDuelPrefilled) return;
+        clanDuelPrefilled = true;
+        searchClans(CLAN_TAG).then(function (clans) {
+          var clan = clans.find(function (c) {
+            return String(c.tag).toUpperCase() === CLAN_TAG;
+          });
+          if (clan && !clanDuelSides.a.sel && !clanDuelSides.a.input.value) {
+            clanDuelSides.a.sel = clan;
+            clanDuelSides.a.input.value = clanPickLabel(clan);
+          }
+        }).catch(function () { /* the field stays empty, typing still works */ });
+      }
+
+      function setDuelMode(mode) {
+        duelMode = mode;
+        document.querySelectorAll("[data-duel-mode]").forEach(function (btn) {
+          var on = btn.getAttribute("data-duel-mode") === mode;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        duelTitle.textContent = t(mode === "clans" ? "duelClanTitle" : "duelTitle");
+        if (mode === "clans") {
+          hide(duelPlayersBox);
+          show(duelClansBox);
+          prefillSzeptClan();
+        } else {
+          hide(duelClansBox);
+          show(duelPlayersBox);
+        }
+      }
+      document.querySelectorAll("[data-duel-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setDuelMode(btn.getAttribute("data-duel-mode"));
+        });
+      });
+
+      // A typed tag/name the visitor did not pick from the list still
+      // counts when it matches exactly one clan (or an exact tag).
+      function resolveDuelClan(side) {
+        var s = clanDuelSides[side];
+        if (s.sel) return Promise.resolve(s.sel);
+        var q = s.input.value.trim().replace(/^\[([^\]]+)\].*$/, "$1").trim();
+        if (q.length < 2) return Promise.resolve(null);
+        return searchClans(q).then(function (clans) {
+          var clan = clans.find(function (c) {
+            return String(c.tag).toLowerCase() === q.toLowerCase();
+          }) || clans.find(function (c) {
+            return String(c.name).toLowerCase() === q.toLowerCase();
+          }) || (clans.length === 1 ? clans[0] : null);
+          if (clan) {
+            s.sel = clan;
+            s.input.value = clanPickLabel(clan);
+          }
+          return clan;
+        });
+      }
+
+      function clanStrongholdWr(info) {
+        if (!info) return null;
+        function sum(stats, tiers) {
+          var total = 0, win = 0;
+          tiers.forEach(function (tierNum) {
+            total += stats["total_" + tierNum] || 0;
+            win += stats["win_" + tierNum] || 0;
+          });
+          return total > 0 ? round2((win / total) * 100) : null;
+        }
+        return {
+          level: info.stronghold_level != null ? info.stronghold_level : null,
+          skirmishWr: sum(info.skirmish_statistics || {}, [6, 8, 10, 11]),
+          advancesWr: sum(info.battles_for_strongholds_statistics || {}, [10, 11])
+        };
+      }
+
+      function fetchClanDuel(clanA, clanB) {
+        var key = clanA.clan_id + "_" + clanB.clan_id;
+        if (clanDuelCache[key]) return Promise.resolve(clanDuelCache[key]);
+        var ids = clanA.clan_id + "," + clanB.clan_id;
+        function stronghold(id) {
+          return wgGet(BASES.eu, "/wot/stronghold/claninfo/", {
+            application_id: APP_ID, clan_id: String(id)
+          }).then(function (data) {
+            var info = data && data.clan_id ? data : (data ? data[String(id)] : null);
+            return clanStrongholdWr(info);
+          }).catch(function () { return null; });
+        }
+        return Promise.all([
+          wgGet(BASES.eu, "/wot/clanratings/clans/", {
+            application_id: APP_ID, clan_id: ids
+          }),
+          wgGet(BASES.eu, "/wot/clans/info/", {
+            application_id: APP_ID, clan_id: ids,
+            fields: "tag,name,members_count,created_at,leader_name,motto,color,emblems"
+          }),
+          stronghold(clanA.clan_id),
+          stronghold(clanB.clan_id)
+        ]).then(function (res) {
+          function side(clan, sh) {
+            var info = (res[1] && res[1][String(clan.clan_id)]) || {};
+            return {
+              id: clan.clan_id,
+              tag: info.tag || clan.tag,
+              name: info.name || clan.name,
+              color: info.color || clan.color,
+              emblemUrl: clanEmblemUrl(info.emblems || clan.emblems, true),
+              membersCount: info.members_count != null ? info.members_count : clan.members_count,
+              createdAt: info.created_at || clan.created_at || null,
+              leader: info.leader_name || null,
+              motto: info.motto || null,
+              ratings: (res[0] && res[0][String(clan.clan_id)]) || null,
+              stronghold: sh
+            };
+          }
+          var duel = { a: side(clanA, res[2]), b: side(clanB, res[3]), fetchedAt: new Date() };
+          clanDuelCache[key] = duel;
+          return duel;
+        });
+      }
+
+      function fmtClanDec(v, dec) {
+        return v.toLocaleString(localeTag(), {
+          minimumFractionDigits: dec, maximumFractionDigits: dec
+        });
+      }
+
+      function renderClanDuel(duel) {
+        lastClanDuel = duel;
+        var a = duel.a, b = duel.b;
+        function rating(c, field) {
+          var r = c.ratings && c.ratings[field];
+          return r && r.value != null ? r : null;
+        }
+        function ratingRow(labelKey, field, fmt) {
+          var ra = rating(a, field), rb = rating(b, field);
+          return {
+            label: t(labelKey),
+            va: ra ? ra.value : null, vb: rb ? rb.value : null,
+            rankA: ra, rankB: rb, fmt: fmt
+          };
+        }
+        var fmtRatingInt = function (v) { return fmtInt(Math.round(v)); };
+        var cats = [
+          ratingRow("duelClanElo", "fb_elo_rating", fmtRatingInt),
+          ratingRow("duelClanEloX", "fb_elo_rating_10", fmtRatingInt),
+          ratingRow("duelClanElo8", "fb_elo_rating_8", fmtRatingInt),
+          ratingRow("duelClanEfficiency", "efficiency", fmtRatingInt),
+          ratingRow("duelClanFortRating", "rating_fort", fmtRatingInt),
+          ratingRow("duelClanGlobalRating", "global_rating_weighted_avg", fmtRatingInt),
+          ratingRow("duelClanAvgWr", "wins_ratio_avg", function (v) {
+            return fmtClanDec(v, 1) + "%";
+          }),
+          ratingRow("duelClanBattlesDaily", "battles_count_avg_daily", function (v) {
+            return fmtClanDec(v, 2);
+          }),
+          ratingRow("duelClanV10", "v10l_avg", function (v) {
+            return fmtClanDec(v, 2);
+          }),
+          {
+            label: t("duelClanMembersRow"), va: a.membersCount, vb: b.membersCount,
+            fmt: function (v) { return fmtInt(v); }
+          }
+        ];
+        if (a.stronghold || b.stronghold) {
+          cats.push({
+            label: t("duelClanFortLevel"),
+            va: a.stronghold ? a.stronghold.level : null,
+            vb: b.stronghold ? b.stronghold.level : null,
+            fmt: function (v) { return fmtInt(v); }
+          });
+          cats.push({
+            label: t("duelClanSkirmishWr"),
+            va: a.stronghold ? a.stronghold.skirmishWr : null,
+            vb: b.stronghold ? b.stronghold.skirmishWr : null,
+            fmt: function (v) { return fmtPct(v); }
+          });
+          cats.push({
+            label: t("duelClanAdvancesWr"),
+            va: a.stronghold ? a.stronghold.advancesWr : null,
+            vb: b.stronghold ? b.stronghold.advancesWr : null,
+            fmt: function (v) { return fmtPct(v); }
+          });
+        }
+        var winsA = 0, winsB = 0;
+        cats.forEach(function (c) {
+          if (c.va == null || c.vb == null || c.va === c.vb) return;
+          if (c.va > c.vb) winsA++; else winsB++;
+        });
+
+        function headClan(c, side) {
+          var html = '<div class="duel-nick font-display ' + side + '">';
+          if (c.emblemUrl) {
+            html += '<img class="duel-emblem" src="' + esc(c.emblemUrl) +
+              '" alt="" loading="lazy" />';
+          }
+          html += clanTagHtml(c.tag, c.color);
+          html += '<span class="duel-clan-name">' + esc(c.name) + "</span>";
+          if (c.leader) {
+            html += '<span class="duel-clan-sub">' +
+              esc(t("duelClanLeader").split("{nick}")[0]) + nickHtml(c.leader) +
+              esc(t("duelClanLeader").split("{nick}")[1] || "") + "</span>";
+          }
+          var sub = [];
+          if (c.membersCount != null) {
+            sub.push(tf("duelClanMembers", { n: fmtInt(c.membersCount) }));
+          }
+          if (c.createdAt) sub.push(tf("duelClanFounded", { d: fmtDateDMY(c.createdAt) }));
+          if (sub.length) {
+            html += '<span class="duel-clan-sub">' + esc(sub.join(" · ")) + "</span>";
+          }
+          if (c.motto) {
+            html += '<span class="duel-clan-motto">„' + esc(c.motto) + '”</span>';
+          }
+          return html + "</div>";
+        }
+
+        function rankHtml(r) {
+          if (!r) return "";
+          var html = '<span class="duel-rank" title="' + esc(t("duelClanRankTitle")) + '">';
+          html += r.rank != null ? "#" + fmtInt(r.rank) : "—";
+          if (r.rank_delta) {
+            var up = r.rank_delta > 0;
+            html += ' <span class="' + (up ? "duel-delta-up" : "duel-delta-down") + '">' +
+              (up ? "▲" : "▼") + fmtInt(Math.abs(r.rank_delta)) + "</span>";
+          }
+          return html + "</span>";
+        }
+
+        var html = '<div class="duel-head duel-clan-head">' + headClan(a, "a") +
+          '<span class="duel-vs font-display" aria-hidden="true">VS</span>' + headClan(b, "b") + "</div>";
+        cats.forEach(function (c) {
+          var winA = c.va != null && c.vb != null && c.va > c.vb;
+          var winB = c.va != null && c.vb != null && c.vb > c.va;
+          html += '<div class="duel-row">' +
+            '<div class="duel-val a font-display' + (winA ? " win" : "") + '">' +
+            (winA ? DUEL_CHECK + " " : "") + (c.va == null ? "—" : c.fmt(c.va)) +
+            rankHtml(c.rankA) + "</div>" +
+            '<div class="duel-label">' + esc(c.label) + "</div>" +
+            '<div class="duel-val b font-display' + (winB ? " win" : "") + '">' +
+            (c.vb == null ? "—" : c.fmt(c.vb)) + (winB ? " " + DUEL_CHECK : "") +
+            rankHtml(c.rankB) + "</div>" +
+            "</div>";
+        });
+        html += '<p class="duel-verdict font-display">';
+        if (winsA === winsB) {
+          html += esc(tf("duelDraw", { a: winsA, b: winsB }));
+        } else if (winsA > winsB) {
+          html += esc(t("duelWins")) + clanTagHtml(a.tag, a.color) + " — " + winsA + " : " + winsB;
+        } else {
+          html += esc(t("duelWins")) + clanTagHtml(b.tag, b.color) + " — " + winsA + " : " + winsB;
+        }
+        html += "</p>";
+        html += '<p class="top-note" style="text-align:center">' +
+          esc(tf("duelClanNote2", { d: fmtDateTime(duel.fetchedAt) })) + "</p>";
+        duelClanSlot.innerHTML = html;
+      }
+
+      function runClanDuel() {
+        if (clanDueling) return;
+        hide(duelClanError);
+        clanDueling = true;
+        duelClanBtn.disabled = true;
+        Promise.all([resolveDuelClan("a"), resolveDuelClan("b")]).then(function (clans) {
+          if (!clans[0] || !clans[1]) throw new Error(t("duelClanErrPick"));
+          if (String(clans[0].clan_id) === String(clans[1].clan_id)) {
+            throw new Error(t("duelClanErrSame"));
+          }
+          duelClanSlot.innerHTML = "";
+          show(duelClanLoading);
+          return fetchClanDuel(clans[0], clans[1]);
+        }).then(function (duel) {
+          hide(duelClanLoading);
+          renderClanDuel(duel);
+        }).catch(function (err) {
+          hide(duelClanLoading);
+          duelClanError.textContent = err && err.message ? err.message : t("errGeneric");
+          show(duelClanError);
+        }).then(function () {
+          clanDueling = false;
+          duelClanBtn.disabled = false;
+        });
+      }
+
+      duelClanForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hideClanSuggestions("a");
+        hideClanSuggestions("b");
+        runClanDuel();
+      });
+
+      // ------------------------------------------------------------------
       // WN8 simulator (Symulator): load a player, then project their
       // WN8 after N extra battles at assumed per-battle averages. The
       // projection adds the simulated battles to the player's actual
@@ -10479,6 +11046,8 @@
         }
         if (!discordLoading && !discordDeferred) loadDiscord();
         if (simPlayer) { renderSimHead(); runSimulation(); }
+        setDuelMode(duelMode);
+        if (lastClanDuel) renderClanDuel(lastClanDuel);
         renderWheel();
         renderTournament();
         if (typeof renderPanel === "function") renderPanel();
