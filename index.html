@@ -180,9 +180,20 @@
       #festive-particles {
         position: fixed; inset: 0; z-index: 60; pointer-events: none;
       }
+      /* Cursor trail particles, matched to the page theme (snow
+         sparkles, gold sparkles, candle embers, soft glow, desert
+         dust, faint motes, glass bubbles, welding sparks, neon
+         sparkles — see the script at the end of the page). Over
+         the content but under the dialogs, never catching clicks. */
+      #cursor-particles {
+        position: fixed; inset: 0; z-index: 45; pointer-events: none;
+      }
+      @media (pointer: coarse) {
+        #cursor-particles { display: none; }
+      }
       @media (prefers-reduced-motion: reduce) {
         .scene::before { animation: none; }
-        #cursor-glow, #festive-particles { display: none; }
+        #cursor-glow, #festive-particles, #cursor-particles { display: none; }
       }
 
       header.site {
@@ -3190,6 +3201,7 @@
       .admin-confirm p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
       .admin-theme-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.9rem; }
       @media (min-width: 560px) { .admin-theme-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 900px) { .admin-theme-grid { grid-template-columns: 1fr 1fr 1fr; } }
       .admin-theme-btn {
         text-align: left; cursor: pointer; font-family: inherit;
         padding: 0.8rem 0.9rem; border-radius: 12px;
@@ -3456,8 +3468,632 @@
       body[data-theme="klasyczny"] .cal-day.selected {
         background: var(--gold); color: #14171a; box-shadow: none;
       }
+
+      /* ============================================================
+         Poprzednie motywy strony, przywrócone do wyboru w panelu
+         administratora: Pustynne czołgi, Ciemny minimalistyczny,
+         Liquid glass (pierwsza wersja), Militarny i Neon
+         cyberpunk. Żaden nie ma śniegu ani świątecznych ozdób —
+         wspólny reset poniżej zdejmuje z nich elementy „Zimowej
+         nocy” (śnieg, kryształki przy nagłówkach, śnieżne czapy
+         na podium, srebrne przyciski), a każdy motyw dokłada
+         własne tło, panele, przyciski i aktywną zakładkę.
+         Bez zmian we wszystkich: [SZEPT] złoty, Czarnyy02
+         czerwony, zakładka Turniej złota, kolory XVM.
+         ============================================================ */
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) #festive-particles { display: none; }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) header.site { box-shadow: none; }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) header.site::after { content: none; }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) :is(.header-cal, .header-res, .header-discord,
+        .wg-login-btn, .lang-switch, .header-refresh-btn,
+        .header-training-btn) {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: none;
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) :is(.header-cal, .header-res, .wg-login-btn,
+        .header-refresh-btn, .header-training-btn):hover {
+        border-color: var(--ice); color: #ffffff;
+        box-shadow: 0 0 12px var(--ice-glow);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .header-training-btn { color: var(--ice); }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .header-training-btn svg { color: var(--ice); }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .lang-btn.active {
+        background: rgba(255, 255, 255, 0.16); color: #ffffff;
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .panel h2::before,
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .share-dialog h3::before { content: none; }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .panel h2,
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .share-dialog h3 { text-shadow: none; }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .tab-btn:hover {
+        color: #ffffff; text-shadow: none;
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .btn-ghost:hover,
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .recent-chip:hover {
+        border-color: var(--ice); color: #ffffff; box-shadow: none;
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .sort-btn.active {
+        background: rgba(255, 255, 255, 0.13); color: #ffffff;
+        border-color: var(--border-strong);
+        box-shadow: inset 0 -2px 0 var(--ice);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .btn-share {
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .btn-share:hover {
+        background: rgba(255, 255, 255, 0.09);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) form.search input[type="text"]:focus,
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .filter-input:focus,
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .sim-field input:focus {
+        border-color: var(--ice);
+        box-shadow: 0 0 0 3px var(--ice-glow);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .pod-step::before { content: none; }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .day-card {
+        border-color: var(--border-strong);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .share-overlay { background: rgba(0, 0, 0, 0.72); }
+      /* Odliczanie noworoczne dopasowuje się do motywu (fajerwerki
+         i złote cyfry zostają) */
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .ny-panel {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.30)),
+          var(--surface-solid);
+        border-color: var(--border-strong);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .ny-tile {
+        border-color: var(--border-strong);
+        background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.10), rgba(0, 0, 0, 0.32));
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) .ny-pill {
+        background: rgba(0, 0, 0, 0.38); color: var(--text);
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) ::selection {
+        background: var(--ice); color: #101114;
+      }
+      body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
+        [data-theme="liquid-glass"], [data-theme="militarny"],
+        [data-theme="neon"]) :focus-visible {
+        outline: 2px solid var(--ice); outline-offset: 2px;
+      }
+
+      /* ---- Motyw: Pustynne czołgi (zdjęcie Sebastiana w tle) ---- */
+      body[data-theme="pustynne-czolgi"] {
+        --bg: #14100a; --surface: #241c12; --surface-solid: #20180f;
+        --surface-alt: rgba(240, 214, 170, 0.055);
+        --text: #f5eedd; --dim: rgba(232, 216, 190, 0.80);
+        --border: rgba(227, 201, 140, 0.20);
+        --border-strong: rgba(227, 201, 140, 0.42);
+        --ice: #e3c98c; --ice-deep: #c9a45c;
+        --ice-glow: rgba(201, 164, 92, 0.28);
+        background: #14100a;
+      }
+      body[data-theme="pustynne-czolgi"] .scene {
+        background: linear-gradient(180deg, #2a2013 0%, #1c150c 55%, #100c07 100%);
+      }
+      /* Dwa zamaskowane czołgi na pustyni, przyciemnione, z powolnym
+         efektem Ken Burns (60 s, jak dawniej) */
+      body[data-theme="pustynne-czolgi"] .scene::before {
+        inset: -4%;
+        background: url("bg-tanks-desert.jpg") center / cover no-repeat;
+        filter: saturate(105%) brightness(0.58);
+        mix-blend-mode: normal; opacity: 1;
+        animation: desert-kenburns 60s ease-in-out infinite alternate;
+      }
+      @keyframes desert-kenburns {
+        from { transform: scale(1) translate(0, 0); }
+        to { transform: scale(1.12) translate(-1.5%, 1%); }
+      }
+      body[data-theme="pustynne-czolgi"] .scene::after { background:
+        linear-gradient(180deg, rgba(20, 14, 7, .30) 0%,
+          rgba(20, 14, 7, .12) 30%, rgba(16, 11, 6, .38) 68%,
+          rgba(10, 7, 4, .68) 100%),
+        radial-gradient(120% 92% at 50% 38%, rgba(0, 0, 0, 0) 42%,
+          rgba(10, 7, 4, .34) 100%); }
+      body[data-theme="pustynne-czolgi"] #cursor-glow { background:
+        radial-gradient(circle, rgba(227, 201, 140, .05) 0%,
+          rgba(227, 201, 140, .03) 40%, transparent 75%); }
+      body[data-theme="pustynne-czolgi"] header.site {
+        border-bottom-color: rgba(227, 201, 140, 0.26);
+        background: linear-gradient(180deg,
+          rgba(240, 214, 170, 0.08), rgba(28, 20, 11, 0.52));
+      }
+      body[data-theme="pustynne-czolgi"] .card {
+        background: linear-gradient(180deg,
+          rgba(46, 36, 22, 0.78) 0%, rgba(28, 20, 11, 0.82) 100%);
+        -webkit-backdrop-filter: blur(14px) saturate(130%);
+        backdrop-filter: blur(14px) saturate(130%);
+        border-color: rgba(227, 201, 140, 0.24); border-radius: 16px;
+        box-shadow: inset 0 1px 0 rgba(255, 243, 207, 0.10),
+          0 16px 40px rgba(0, 0, 0, 0.48);
+      }
+      body[data-theme="pustynne-czolgi"] .btn-accent,
+      body[data-theme="pustynne-czolgi"] .header-panel-btn,
+      body[data-theme="pustynne-czolgi"] .header-training-btn.active,
+      body[data-theme="pustynne-czolgi"] .day-badge {
+        background: linear-gradient(180deg, #f3dd9e, #c9a45c);
+        color: #241a02; border-color: rgba(255, 243, 207, 0.7);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      body[data-theme="pustynne-czolgi"] .btn-accent:hover,
+      body[data-theme="pustynne-czolgi"] .header-panel-btn:hover {
+        background: linear-gradient(180deg, #fbeabd, #dcb877);
+      }
+      body[data-theme="pustynne-czolgi"] .header-training-btn.active svg {
+        color: inherit;
+      }
+      body[data-theme="pustynne-czolgi"] .tab-indicator,
+      body[data-theme="pustynne-czolgi"] .subtab-btn.active {
+        background: linear-gradient(180deg,
+          rgba(243, 221, 158, 0.24), rgba(201, 164, 92, 0.15));
+        box-shadow: inset 0 -2px 0 rgba(227, 201, 140, 0.80),
+          0 0 16px rgba(201, 164, 92, 0.25);
+      }
+      body[data-theme="pustynne-czolgi"] .share-dialog {
+        background: linear-gradient(180deg,
+          rgba(44, 34, 20, 0.96), rgba(24, 17, 9, 0.97));
+        border-color: rgba(227, 201, 140, 0.32);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.60);
+      }
+      body[data-theme="pustynne-czolgi"] .strength-seg-btn.active,
+      body[data-theme="pustynne-czolgi"] .cal-day.selected {
+        background: linear-gradient(180deg, #f3dd9e, #c9a45c);
+        color: #241a02; box-shadow: 0 0 16px rgba(201, 164, 92, 0.35);
+      }
+
+      /* ---- Motyw: Ciemny minimalistyczny (grafit, bez efektów) ---- */
+      body[data-theme="ciemny"] {
+        --bg: #101114; --surface: #17181c; --surface-solid: #17181c;
+        --surface-alt: rgba(255, 255, 255, 0.04);
+        --text: #eceef2; --dim: rgba(236, 238, 242, 0.68);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.24);
+        --ice: #e3c98c; --ice-deep: #c9a45c;
+        --ice-glow: rgba(201, 164, 92, 0.25);
+        background: #101114;
+      }
+      body[data-theme="ciemny"] .scene {
+        background: linear-gradient(180deg, #141519 0%, #101114 45%, #0c0d10 100%);
+      }
+      body[data-theme="ciemny"] .scene::before {
+        background: none; filter: none; opacity: 0; animation: none;
+      }
+      body[data-theme="ciemny"] .scene::after { background: none; }
+      body[data-theme="ciemny"] #cursor-glow { display: none; }
+      body[data-theme="ciemny"] header.site {
+        border-bottom-color: var(--border);
+        background: rgba(20, 21, 25, 0.94);
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+      body[data-theme="ciemny"] .card {
+        background: #17181c;
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        border-color: var(--border); border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30);
+      }
+      body[data-theme="ciemny"] .card::after { box-shadow: none; }
+      body[data-theme="ciemny"] .btn-accent,
+      body[data-theme="ciemny"] .day-badge {
+        background: var(--gold); color: #14171a;
+        border-color: transparent; border-radius: 8px; box-shadow: none;
+      }
+      body[data-theme="ciemny"] .btn-accent:hover { background: var(--gold-bright); }
+      body[data-theme="ciemny"] .header-panel-btn {
+        border-color: rgba(201, 164, 92, 0.65);
+        background: rgba(201, 164, 92, 0.10); color: var(--gold-bright);
+        box-shadow: none;
+      }
+      body[data-theme="ciemny"] .header-panel-btn:hover {
+        border-color: var(--gold); background: rgba(201, 164, 92, 0.18);
+      }
+      body[data-theme="ciemny"] .header-panel-btn.active,
+      body[data-theme="ciemny"] .header-training-btn.active {
+        background: var(--gold); border-color: var(--gold);
+        color: #14171a; box-shadow: none;
+      }
+      body[data-theme="ciemny"] .header-training-btn.active svg { color: inherit; }
+      body[data-theme="ciemny"] .tab-indicator,
+      body[data-theme="ciemny"] .subtab-btn.active {
+        background: rgba(201, 164, 92, 0.16);
+        box-shadow: inset 0 -2px 0 var(--gold);
+      }
+      body[data-theme="ciemny"] .share-dialog {
+        background: #17181c; border-color: var(--border-strong);
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      body[data-theme="ciemny"] .strength-seg-btn.active,
+      body[data-theme="ciemny"] .cal-day.selected {
+        background: var(--gold); color: #14171a; box-shadow: none;
+      }
+
+      /* ---- Motyw: Liquid glass (pierwsza wersja: jaśniejsze
+         szkło, mocniejsze rozmycie i poświata niż „Klasyczny”) ---- */
+      body[data-theme="liquid-glass"] {
+        --bg: #0a0d16; --surface: #1a2030; --surface-solid: #1c2334;
+        --surface-alt: rgba(255, 255, 255, 0.065);
+        --text: #f2f5fb; --dim: rgba(226, 234, 248, 0.80);
+        --border: rgba(255, 255, 255, 0.17);
+        --border-strong: rgba(255, 255, 255, 0.36);
+        --ice: #9fd8ff; --ice-deep: #5fb8f5;
+        --ice-glow: rgba(95, 184, 245, 0.30);
+        background: #0a0d16;
+      }
+      body[data-theme="liquid-glass"] .scene { background:
+        linear-gradient(180deg, #1a2132 0%, #141a2a 30%,
+          #0e1220 60%, #080a12 100%); }
+      body[data-theme="liquid-glass"] .scene::before {
+        background:
+          radial-gradient(ellipse 64% 58% at 14% 28%,
+            rgba(34, 211, 238, .72) 0%, rgba(45, 212, 191, .48) 32%,
+            rgba(45, 212, 191, .20) 58%, rgba(45, 212, 191, 0) 100%),
+          radial-gradient(ellipse 60% 54% at 86% 16%,
+            rgba(251, 191, 36, .64) 0%, rgba(245, 158, 11, .40) 34%,
+            rgba(249, 115, 22, .16) 62%, rgba(249, 115, 22, 0) 100%),
+          radial-gradient(ellipse 70% 62% at 52% 96%,
+            rgba(167, 139, 250, .70) 0%, rgba(139, 92, 246, .44) 34%,
+            rgba(99, 102, 241, .20) 62%, rgba(99, 102, 241, 0) 100%),
+          radial-gradient(ellipse 52% 44% at 50% 42%,
+            rgba(56, 189, 248, .26) 0%, rgba(56, 189, 248, 0) 100%);
+        filter: blur(70px) saturate(155%); opacity: 1;
+      }
+      body[data-theme="liquid-glass"] .scene::after { background:
+        linear-gradient(180deg, rgba(8, 10, 18, .06) 0%,
+          rgba(8, 10, 18, 0) 34%, rgba(5, 6, 12, .30) 82%,
+          rgba(4, 5, 10, .48) 100%); }
+      body[data-theme="liquid-glass"] #cursor-glow { background:
+        radial-gradient(circle, rgba(196, 222, 255, .07) 0%,
+          rgba(196, 222, 255, .04) 40%, transparent 75%); }
+      body[data-theme="liquid-glass"] header.site {
+        border-bottom-color: rgba(255, 255, 255, 0.20);
+        background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        backdrop-filter: blur(28px) saturate(180%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 12px 34px rgba(0, 0, 0, 0.34);
+      }
+      body[data-theme="liquid-glass"] .card {
+        background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.145) 0%,
+          rgba(255, 255, 255, 0.085) 34%,
+          rgba(255, 255, 255, 0.05) 66%,
+          rgba(255, 255, 255, 0.03) 100%);
+        -webkit-backdrop-filter: blur(30px) saturate(185%);
+        backdrop-filter: blur(30px) saturate(185%);
+        border-color: rgba(255, 255, 255, 0.24); border-radius: 24px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+          0 20px 48px rgba(0, 0, 0, 0.42);
+      }
+      body[data-theme="liquid-glass"] .card::after { box-shadow:
+        inset 0 16px 26px -18px rgba(255, 255, 255, 0.22),
+        inset 0 -22px 30px -18px rgba(0, 0, 0, 0.42),
+        inset 18px 0 28px -20px rgba(255, 255, 255, 0.10),
+        inset -18px 0 28px -20px rgba(255, 255, 255, 0.10); }
+      body[data-theme="liquid-glass"] .btn-accent,
+      body[data-theme="liquid-glass"] .header-panel-btn,
+      body[data-theme="liquid-glass"] .header-training-btn.active,
+      body[data-theme="liquid-glass"] .day-badge {
+        background: linear-gradient(180deg, #ffffff, #d7e6fb);
+        color: #101828; border-color: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      body[data-theme="liquid-glass"] .btn-accent:hover,
+      body[data-theme="liquid-glass"] .header-panel-btn:hover {
+        background: linear-gradient(180deg, #ffffff, #eaf2ff);
+      }
+      body[data-theme="liquid-glass"] .header-training-btn.active svg {
+        color: inherit;
+      }
+      body[data-theme="liquid-glass"] .tab-indicator,
+      body[data-theme="liquid-glass"] .subtab-btn.active {
+        background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.14));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          inset 0 -2px 0 rgba(159, 216, 255, 0.85),
+          0 0 18px rgba(95, 184, 245, 0.30);
+      }
+      body[data-theme="liquid-glass"] .share-dialog {
+        background: linear-gradient(180deg,
+          rgba(42, 52, 76, 0.88), rgba(20, 26, 42, 0.92));
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        backdrop-filter: blur(28px) saturate(180%);
+        border-color: rgba(255, 255, 255, 0.28);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      body[data-theme="liquid-glass"] .strength-seg-btn.active,
+      body[data-theme="liquid-glass"] .cal-day.selected {
+        background: linear-gradient(180deg, #ffffff, #d7e6fb);
+        color: #101828; box-shadow: 0 0 18px rgba(159, 216, 255, 0.45);
+      }
+
+      /* ---- Motyw: Militarny (oliwka, stencil, surowe panele) ---- */
+      body[data-theme="militarny"] {
+        --bg: #12140e; --surface: #1c2015; --surface-solid: #1e2317;
+        --surface-alt: rgba(214, 226, 180, 0.055);
+        --text: #eef0e2; --dim: rgba(214, 220, 190, 0.80);
+        --border: rgba(168, 184, 120, 0.26);
+        --border-strong: rgba(168, 184, 120, 0.50);
+        --ice: #b7c97e; --ice-deep: #8aa653;
+        --ice-glow: rgba(138, 166, 83, 0.30);
+        background: #12140e;
+      }
+      body[data-theme="militarny"] .scene { background:
+        repeating-linear-gradient(45deg,
+          rgba(255, 255, 255, 0.016) 0 2px, transparent 2px 14px),
+        linear-gradient(180deg, #232a18 0%, #1a2012 34%,
+          #14180e 64%, #0d1009 100%); }
+      body[data-theme="militarny"] .scene::before {
+        background:
+          radial-gradient(ellipse 46% 38% at 16% 26%,
+            rgba(122, 140, 74, .40) 0%, rgba(122, 140, 74, 0) 100%),
+          radial-gradient(ellipse 40% 34% at 84% 18%,
+            rgba(168, 154, 92, .32) 0%, rgba(168, 154, 92, 0) 100%),
+          radial-gradient(ellipse 54% 44% at 58% 92%,
+            rgba(74, 92, 48, .42) 0%, rgba(74, 92, 48, 0) 100%),
+          radial-gradient(ellipse 30% 26% at 70% 58%,
+            rgba(52, 66, 34, .38) 0%, rgba(52, 66, 34, 0) 100%);
+        filter: blur(56px) saturate(110%); opacity: .9; animation: none;
+      }
+      body[data-theme="militarny"] .scene::after { background:
+        linear-gradient(180deg, rgba(18, 20, 14, .10) 0%,
+          rgba(18, 20, 14, 0) 34%, rgba(10, 12, 7, .40) 82%,
+          rgba(7, 9, 5, .58) 100%); }
+      body[data-theme="militarny"] #cursor-glow { background:
+        radial-gradient(circle, rgba(183, 201, 126, .045) 0%,
+          rgba(183, 201, 126, .025) 40%, transparent 75%); }
+      body[data-theme="militarny"] header.site {
+        border-bottom: 2px solid rgba(168, 184, 120, 0.42);
+        background: linear-gradient(180deg,
+          rgba(58, 68, 40, 0.55), rgba(24, 28, 17, 0.88));
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      }
+      body[data-theme="militarny"] .card {
+        background: linear-gradient(180deg,
+          rgba(56, 66, 40, 0.52) 0%, rgba(26, 31, 18, 0.88) 100%);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        border: 1px solid rgba(168, 184, 120, 0.34); border-radius: 8px;
+        box-shadow: inset 0 1px 0 rgba(238, 240, 226, 0.08),
+          0 12px 28px rgba(0, 0, 0, 0.48);
+      }
+      body[data-theme="militarny"] .card::after { box-shadow: none; }
+      body[data-theme="militarny"] .panel h2:not(.ny-title),
+      body[data-theme="militarny"] .share-dialog h3 {
+        text-transform: uppercase; letter-spacing: 0.07em;
+      }
+      body[data-theme="militarny"] .panel h2:not(.ny-title)::before,
+      body[data-theme="militarny"] .share-dialog h3::before {
+        content: "// "; color: var(--ice);
+        font-family: "IBM Plex Mono", monospace; font-weight: 600;
+      }
+      body[data-theme="militarny"] .btn-accent,
+      body[data-theme="militarny"] .header-panel-btn,
+      body[data-theme="militarny"] .header-training-btn.active,
+      body[data-theme="militarny"] .day-badge {
+        background: linear-gradient(180deg, #b7c97e, #7d8f4e);
+        color: #141806; border-color: rgba(220, 232, 180, 0.65);
+        border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      body[data-theme="militarny"] .btn-accent:hover,
+      body[data-theme="militarny"] .header-panel-btn:hover {
+        background: linear-gradient(180deg, #c9da96, #8fa45c);
+      }
+      body[data-theme="militarny"] .header-training-btn.active svg {
+        color: inherit;
+      }
+      body[data-theme="militarny"] :is(.header-cal, .header-res,
+        .header-discord, .header-refresh-btn, .header-training-btn,
+        .wg-login-btn, .lang-switch, .tab-indicator, .subtab-btn) {
+        border-radius: 6px;
+      }
+      body[data-theme="militarny"] .tab-indicator,
+      body[data-theme="militarny"] .subtab-btn.active {
+        background: linear-gradient(180deg,
+          rgba(183, 201, 126, 0.26), rgba(125, 143, 78, 0.16));
+        box-shadow: inset 0 -3px 0 #b7c97e, 0 0 14px rgba(138, 166, 83, 0.28);
+      }
+      body[data-theme="militarny"] .tab-btn {
+        text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      body[data-theme="militarny"] .share-dialog {
+        background: linear-gradient(180deg,
+          rgba(40, 48, 28, 0.97), rgba(22, 26, 15, 0.98));
+        border: 1px solid rgba(168, 184, 120, 0.42); border-radius: 10px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.60);
+      }
+      body[data-theme="militarny"] .strength-seg-btn.active,
+      body[data-theme="militarny"] .cal-day.selected {
+        background: linear-gradient(180deg, #b7c97e, #7d8f4e);
+        color: #141806; box-shadow: 0 0 14px rgba(138, 166, 83, 0.40);
+      }
+
+      /* ---- Motyw: Neon cyberpunk (róż + cyjan, świecące krawędzie) ---- */
+      body[data-theme="neon"] {
+        --bg: #070510; --surface: #120a24; --surface-solid: #140b28;
+        --surface-alt: rgba(0, 229, 255, 0.055);
+        --text: #f4f0ff; --dim: rgba(216, 204, 255, 0.82);
+        --border: rgba(0, 229, 255, 0.30);
+        --border-strong: rgba(255, 43, 214, 0.58);
+        --ice: #5ff7ff; --ice-deep: #ff2bd6;
+        --ice-glow: rgba(0, 229, 255, 0.32);
+        background: #070510;
+      }
+      body[data-theme="neon"] .scene { background:
+        repeating-linear-gradient(0deg,
+          rgba(0, 229, 255, 0.045) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(90deg,
+          rgba(255, 43, 214, 0.035) 0 1px, transparent 1px 44px),
+        linear-gradient(180deg, #150a30 0%, #0d0620 42%,
+          #08040f 74%, #05030a 100%); }
+      body[data-theme="neon"] .scene::before {
+        background:
+          radial-gradient(ellipse 56% 50% at 12% 26%,
+            rgba(255, 43, 214, .46) 0%, rgba(190, 24, 180, .24) 38%,
+            rgba(190, 24, 180, 0) 100%),
+          radial-gradient(ellipse 56% 50% at 88% 18%,
+            rgba(0, 229, 255, .48) 0%, rgba(0, 160, 255, .26) 38%,
+            rgba(0, 160, 255, 0) 100%),
+          radial-gradient(ellipse 66% 56% at 50% 98%,
+            rgba(124, 58, 237, .50) 0%, rgba(88, 28, 200, .24) 44%,
+            rgba(88, 28, 200, 0) 100%);
+        filter: blur(78px) saturate(150%); opacity: .95;
+      }
+      body[data-theme="neon"] .scene::after { background:
+        linear-gradient(180deg, rgba(7, 5, 16, .10) 0%,
+          rgba(7, 5, 16, 0) 34%, rgba(5, 3, 12, .42) 82%,
+          rgba(3, 2, 8, .62) 100%); }
+      body[data-theme="neon"] #cursor-glow { background:
+        radial-gradient(circle, rgba(0, 229, 255, .07) 0%,
+          rgba(255, 43, 214, .04) 45%, transparent 75%); }
+      body[data-theme="neon"] header.site {
+        border-bottom: 1px solid rgba(0, 229, 255, 0.55);
+        background: linear-gradient(180deg,
+          rgba(255, 43, 214, 0.10), rgba(10, 6, 24, 0.74));
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+        box-shadow: 0 1px 20px rgba(0, 229, 255, 0.30),
+          inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      }
+      body[data-theme="neon"] .card {
+        background:
+          radial-gradient(140px 84px at 0 0, rgba(255, 43, 214, 0.14), transparent 70%),
+          radial-gradient(140px 84px at 100% 0, rgba(0, 229, 255, 0.14), transparent 70%),
+          linear-gradient(180deg, rgba(30, 16, 58, 0.78) 0%,
+            rgba(14, 8, 32, 0.86) 100%);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
+        backdrop-filter: blur(16px) saturate(150%);
+        border: 1px solid rgba(0, 229, 255, 0.42); border-radius: 14px;
+        box-shadow: 0 0 18px rgba(0, 229, 255, 0.20),
+          0 0 36px rgba(255, 43, 214, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.10),
+          0 18px 44px rgba(0, 0, 0, 0.52);
+      }
+      body[data-theme="neon"] .card::after { box-shadow:
+        inset 0 0 0 1px rgba(255, 43, 214, 0.10),
+        inset 0 -20px 28px -18px rgba(0, 0, 0, 0.55); }
+      body[data-theme="neon"] .panel h2:not(.ny-title),
+      body[data-theme="neon"] .share-dialog h3 {
+        text-shadow: 0 0 14px rgba(0, 229, 255, 0.55),
+          0 0 30px rgba(255, 43, 214, 0.30);
+      }
+      body[data-theme="neon"] .panel h2:not(.ny-title)::before,
+      body[data-theme="neon"] .share-dialog h3::before {
+        content: "// "; color: #ff2bd6;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600;
+        text-shadow: 0 0 10px rgba(255, 43, 214, 0.80);
+      }
+      body[data-theme="neon"] .btn-accent,
+      body[data-theme="neon"] .header-panel-btn,
+      body[data-theme="neon"] .header-training-btn.active,
+      body[data-theme="neon"] .day-badge {
+        background: linear-gradient(92deg, #00e5ff 0%, #7c6cff 52%, #ff2bd6 100%);
+        color: #0b0618; border-color: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 0 18px rgba(0, 229, 255, 0.45),
+          0 0 30px rgba(255, 43, 214, 0.30),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      body[data-theme="neon"] .btn-accent:hover,
+      body[data-theme="neon"] .header-panel-btn:hover {
+        background: linear-gradient(92deg, #5ff7ff 0%, #9a8cff 52%, #ff5ce1 100%);
+      }
+      body[data-theme="neon"] .header-training-btn.active svg { color: inherit; }
+      body[data-theme="neon"] .tab-indicator,
+      body[data-theme="neon"] .subtab-btn.active {
+        background: linear-gradient(92deg,
+          rgba(0, 229, 255, 0.24), rgba(255, 43, 214, 0.24));
+        box-shadow: inset 0 -2px 0 #00e5ff,
+          inset 0 1px 0 rgba(255, 43, 214, 0.55),
+          0 0 18px rgba(0, 229, 255, 0.35);
+      }
+      body[data-theme="neon"] .share-dialog {
+        background: linear-gradient(180deg,
+          rgba(32, 18, 62, 0.96), rgba(13, 7, 30, 0.97));
+        border: 1px solid rgba(0, 229, 255, 0.50);
+        box-shadow: 0 0 24px rgba(0, 229, 255, 0.30),
+          0 0 44px rgba(255, 43, 214, 0.18),
+          0 24px 60px rgba(0, 0, 0, 0.62);
+      }
+      body[data-theme="neon"] .strength-seg-btn.active,
+      body[data-theme="neon"] .cal-day.selected {
+        background: linear-gradient(92deg, #00e5ff, #ff2bd6);
+        color: #0b0618; box-shadow: 0 0 18px rgba(0, 229, 255, 0.50);
+      }
+      body[data-theme="neon"] .sort-btn.active {
+        background: rgba(0, 229, 255, 0.16);
+        border-color: rgba(0, 229, 255, 0.55);
+        box-shadow: inset 0 -2px 0 #ff2bd6, 0 0 12px rgba(0, 229, 255, 0.30);
+      }
+
       @media (prefers-reduced-motion: reduce) {
         #theme-decor { animation: none; }
+        body[data-theme="pustynne-czolgi"] .scene::before { animation: none; }
       }
     </style>
   </head>
@@ -3466,6 +4102,7 @@
     <div id="theme-decor" aria-hidden="true"></div>
     <div id="cursor-glow" aria-hidden="true"></div>
     <canvas id="festive-particles" aria-hidden="true"></canvas>
+    <canvas id="cursor-particles" aria-hidden="true"></canvas>
     <header class="site">
       <div class="header-in">
         <img class="clan-emblem hidden" id="clan-emblem" alt="Emblemat klanu [SZEPT]" width="52" height="52" />
@@ -4156,6 +4793,8 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch85Text">Poprzednie motywy strony wróciły do wyboru w panelu administratora — Pustynne czołgi, Ciemny minimalistyczny, Liquid glass, Militarny i Neon cyberpunk</li>
+                  <li data-i18n="ch86Text">Cząsteczki za kursorem wróciły i dopasowują się do motywu strony — od śnieżnych iskierek po neonowe</li>
                   <li data-i18n="ch83Text">Kalendarz treningów z zapisami w zakładce Treningi — terminy dodaje administrator i Kadra</li>
                   <li data-i18n="ch82Text">Kadra klanu — wybrani klanowicze mogą dodawać ogłoszenie klanowe</li>
                   <li data-i18n="ch80Text">Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej</li>
@@ -5077,6 +5716,8 @@
           ch82Text: "Kadra klanu — wybrani klanowicze mogą dodawać ogłoszenie klanowe",
           ch83Text: "Kalendarz treningów z zapisami w zakładce Treningi — terminy dodaje administrator i Kadra",
           ch84Text: "Nagłówek strony rozciągnięty na całą szerokość ekranu",
+          ch85Text: "Poprzednie motywy strony wróciły do wyboru w panelu administratora — Pustynne czołgi, Ciemny minimalistyczny, Liquid glass, Militarny i Neon cyberpunk",
+          ch86Text: "Cząsteczki za kursorem wróciły i dopasowują się do motywu strony — od śnieżnych iskierek po neonowe",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -5296,6 +5937,16 @@
           themeJarmarkDesc: "Bordo, złoto, bombki i blask świec",
           themeKlasyczny: "Klasyczny",
           themeKlasycznyDesc: "Szklisty motyw sprzed świąt, bez śniegu",
+          themePustynne: "Pustynne czołgi",
+          themePustynneDesc: "Zdjęcie dwóch czołgów na pustyni w tle i ciemne panele",
+          themeCiemny: "Ciemny minimalistyczny",
+          themeCiemnyDesc: "Czysty grafit bez efektów, złote akcenty",
+          themeLiquid: "Liquid glass",
+          themeLiquidDesc: "Pierwsza wersja liquid glass — jaśniejsze szkło i mocniejsza poświata",
+          themeMilitarny: "Militarny",
+          themeMilitarnyDesc: "Oliwkowa zieleń, surowe panele i wojskowe akcenty",
+          themeNeon: "Neon cyberpunk",
+          themeNeonDesc: "Ciemne tło, neonowy róż i cyjan, świecące krawędzie",
           adminVisitsTitle: "Licznik odwiedzin",
           adminVisitsCurrent: "Obecna łączna liczba: {n}",
           adminVisitsLabel: "Nowa łączna liczba",
@@ -5769,6 +6420,8 @@
           ch82Text: "Clan staff — chosen clan members can post the clan announcement",
           ch83Text: "Training calendar with sign-ups in the Trainings tab — dates are added by the administrator and staff",
           ch84Text: "Page header stretched across the full width of the screen",
+          ch85Text: "The previous page themes are back in the administrator panel — Desert Tanks, Dark Minimal, Liquid Glass, Military and Neon Cyberpunk",
+          ch86Text: "Cursor trail particles are back and match the page theme — from snowy sparkles to neon ones",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -5986,6 +6639,16 @@
           themeJarmarkDesc: "Burgundy, gold, baubles and candlelight",
           themeKlasyczny: "Classic",
           themeKlasycznyDesc: "The glassy pre-holiday theme, no snow",
+          themePustynne: "Desert Tanks",
+          themePustynneDesc: "Two tanks in the desert as the backdrop, dark panels",
+          themeCiemny: "Dark Minimal",
+          themeCiemnyDesc: "Clean graphite with no effects, gold accents",
+          themeLiquid: "Liquid Glass",
+          themeLiquidDesc: "The first liquid glass — brighter glass and a stronger glow",
+          themeMilitarny: "Military",
+          themeMilitarnyDesc: "Olive green, raw panels and military accents",
+          themeNeon: "Neon Cyberpunk",
+          themeNeonDesc: "Dark backdrop, neon pink and cyan, glowing edges",
           adminVisitsTitle: "Visit counter",
           adminVisitsCurrent: "Current total: {n}",
           adminVisitsLabel: "New total",
@@ -6336,7 +6999,8 @@
       // (evening_list / evening_toggle), as do the visit-counter
       // tools (visits_stats / visits_set, admin only).
 
-      var SITE_THEMES = ["zimowa-noc", "wigilia", "jarmark", "klasyczny"];
+      var SITE_THEMES = ["zimowa-noc", "wigilia", "jarmark", "klasyczny",
+        "pustynne-czolgi", "ciemny", "liquid-glass", "militarny", "neon"];
       var ADMIN_ACCOUNT_ID = "508644277";
       var ADMIN_MODE_KEY = "szept_admin_mode";
       var VIEW_PREVIEW_KEY = "szept_view_preview";
@@ -7507,7 +8171,17 @@
         { id: "jarmark", nameKey: "themeJarmark", descKey: "themeJarmarkDesc",
           colors: ["#380d1c", "#c9a45c", "#f59e0b"] },
         { id: "klasyczny", nameKey: "themeKlasyczny", descKey: "themeKlasycznyDesc",
-          colors: ["#12151d", "#22d3ee", "#fbbf24"] }
+          colors: ["#12151d", "#22d3ee", "#fbbf24"] },
+        { id: "pustynne-czolgi", nameKey: "themePustynne", descKey: "themePustynneDesc",
+          colors: ["#2a2013", "#c9a45c", "#8a6f3f"] },
+        { id: "ciemny", nameKey: "themeCiemny", descKey: "themeCiemnyDesc",
+          colors: ["#101114", "#3a3b40", "#c9a45c"] },
+        { id: "liquid-glass", nameKey: "themeLiquid", descKey: "themeLiquidDesc",
+          colors: ["#1a2132", "#22d3ee", "#a78bfa"] },
+        { id: "militarny", nameKey: "themeMilitarny", descKey: "themeMilitarnyDesc",
+          colors: ["#232a18", "#7d8f4e", "#b7c97e"] },
+        { id: "neon", nameKey: "themeNeon", descKey: "themeNeonDesc",
+          colors: ["#150a30", "#00e5ff", "#ff2bd6"] }
       ];
 
       function adminField(id, label, inputHtml) {
@@ -7707,7 +8381,7 @@
               }).join("") + "</span>" +
               '<span class="admin-theme-name">' + esc(t(th.nameKey)) + "</span>" +
               '<span class="admin-theme-desc">' + esc(t(th.descKey)) + "</span></button>";
-          }).join("") + "</div>", false);
+          }).join("") + "</div>", true);
 
         // e) Licznik odwiedzin
         var visitsInner = '<p class="admin-block-note">' +
@@ -16116,6 +16790,194 @@
         document.addEventListener('pointermove', function (e) {
           tx = e.clientX; ty = e.clientY;
           if (!running) { running = true; requestAnimationFrame(loop); }
+        }, { passive: true });
+      });
+
+      // Cursor trail particles, matched to the page theme: each
+      // theme trails its own kind of particle behind the pointer —
+      // ice sparkles (Zimowa noc), gold sparkles (Klasyczna
+      // Wigilia), candle embers (Jarmark), a soft glow (Klasyczny),
+      // desert dust (Pustynne czołgi), the faintest motes (Ciemny
+      // minimalistyczny), glass bubbles (Liquid glass), toned-down
+      // welding sparks (Militarny) and neon sparkles (Neon).
+      // Desktop only (pointer: fine), off under
+      // prefers-reduced-motion, capped particle count, and the
+      // animation loop runs only while particles are alive.
+      idleStart(function () {
+        var canvas = document.getElementById('cursor-particles');
+        if (!canvas) return;
+        if (!window.matchMedia('(pointer: fine)').matches) {
+          canvas.style.display = 'none'; return;
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          canvas.style.display = 'none'; return;
+        }
+        var ctx = canvas.getContext('2d');
+        var W = 0, H = 0;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        function resize() {
+          W = window.innerWidth; H = window.innerHeight;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 160);
+        }, { passive: true });
+
+        // Per-theme trail: shape, colours, size, motion, lifetime
+        // and how far the pointer travels between spawns (bigger =
+        // rarer; Ciemny is deliberately the faintest of all).
+        var TRAILS = {
+          'zimowa-noc': { shape: 'sparkle', every: 16, count: 2,
+            colors: ['#eef5ff', '#cfe4ff', '#9fd8ff'],
+            rMin: 0.8, rMax: 2.1, life: 0.9, vy: 26, vx: 14,
+            gravity: 18, alpha: 0.9 },
+          'wigilia': { shape: 'sparkle', every: 18, count: 2,
+            colors: ['#f3dd9e', '#e3c98c', '#ffd76a'],
+            rMin: 0.9, rMax: 2.2, life: 1.0, vy: -16, vx: 16,
+            gravity: -8, alpha: 0.95 },
+          'jarmark': { shape: 'ember', every: 20, count: 2,
+            colors: ['#ffb35c', '#ff8a3d', '#ffd9a0'],
+            rMin: 0.9, rMax: 2.3, life: 1.1, vy: -34, vx: 18,
+            gravity: -22, alpha: 0.9 },
+          'klasyczny': { shape: 'glow', every: 30, count: 1,
+            colors: ['196,210,235'],
+            rMin: 16, rMax: 30, life: 0.8, vy: -6, vx: 6,
+            gravity: 0, alpha: 0.10 },
+          'pustynne-czolgi': { shape: 'dust', every: 22, count: 2,
+            colors: ['216,190,145'],
+            rMin: 5, rMax: 11, life: 1.3, vy: 10, vx: 26,
+            gravity: 6, alpha: 0.16 },
+          'ciemny': { shape: 'sparkle', every: 95, count: 1,
+            colors: ['#c9cdd6', '#e3c98c'],
+            rMin: 0.7, rMax: 1.4, life: 0.8, vy: 8, vx: 8,
+            gravity: 4, alpha: 0.45 },
+          'liquid-glass': { shape: 'bubble', every: 26, count: 1,
+            colors: ['#dff2ff', '#bfe6ff', '#ffffff'],
+            rMin: 2.4, rMax: 5.2, life: 1.2, vy: -30, vx: 12,
+            gravity: -14, alpha: 0.75 },
+          'militarny': { shape: 'spark', every: 30, count: 2,
+            colors: ['#ffd9a0', '#ffb35c', '#e8e4c8'],
+            rMin: 0.8, rMax: 1.5, life: 0.55, vy: 40, vx: 70,
+            gravity: 260, alpha: 0.85 },
+          'neon': { shape: 'neon', every: 16, count: 2,
+            colors: ['#ff2bd6', '#00e5ff', '#ff5ce1', '#5ff7ff'],
+            rMin: 1.0, rMax: 2.4, life: 0.85, vy: -12, vx: 24,
+            gravity: -6, alpha: 0.95 }
+        };
+        var MAX_PARTICLES = 90;
+        var particles = [];
+        var running = false;
+        var lastX = null, lastY = null, travelled = 0;
+
+        function trail() {
+          return TRAILS[document.body.getAttribute('data-theme')] ||
+            TRAILS['zimowa-noc'];
+        }
+        function spawn(x, y, cfg) {
+          for (var i = 0; i < cfg.count; i++) {
+            if (particles.length >= MAX_PARTICLES) return;
+            particles.push({
+              x: x + (Math.random() - 0.5) * 8,
+              y: y + (Math.random() - 0.5) * 8,
+              vx: (Math.random() - 0.5) * 2 * cfg.vx,
+              vy: cfg.vy * (0.5 + Math.random() * 0.8) +
+                (Math.random() - 0.5) * 14,
+              r: cfg.rMin + Math.random() * (cfg.rMax - cfg.rMin),
+              life: 0,
+              maxLife: cfg.life * (0.7 + Math.random() * 0.6),
+              color: cfg.colors[
+                Math.floor(Math.random() * cfg.colors.length)],
+              shape: cfg.shape, gravity: cfg.gravity,
+              alpha: cfg.alpha, phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+        function draw(p, fade) {
+          var a = p.alpha * fade;
+          if (p.shape === 'glow' || p.shape === 'dust') {
+            var rr = p.r * (p.shape === 'dust' ? 1 + p.life : 1);
+            var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
+            g.addColorStop(0, 'rgba(' + p.color + ',' + a + ')');
+            g.addColorStop(1, 'rgba(' + p.color + ',0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'bubble') {
+            ctx.globalAlpha = a;
+            ctx.strokeStyle = p.color; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(p.x - p.r * 0.35, p.y - p.r * 0.35,
+              Math.max(0.6, p.r * 0.22), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          } else if (p.shape === 'spark') {
+            ctx.globalAlpha = a;
+            ctx.strokeStyle = p.color; ctx.lineWidth = p.r;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          } else {
+            // sparkle / ember / neon dot, twinkling as it fades
+            var tw = 0.72 + 0.28 * Math.sin(p.phase + p.life * 14);
+            if (p.shape === 'neon') {
+              ctx.globalAlpha = a * 0.28 * tw;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.globalAlpha = a * tw;
+            ctx.fillStyle = p.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+        var last = 0;
+        function frame(now) {
+          var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+          last = now;
+          ctx.clearRect(0, 0, W, H);
+          for (var i = particles.length - 1; i >= 0; i--) {
+            var p = particles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
+            p.vy += p.gravity * dt;
+            p.x += p.vx * dt + Math.sin(p.phase + p.life * 3) * 7 * dt;
+            p.y += p.vy * dt;
+            var t = p.life / p.maxLife;
+            var fade = t < 0.18 ? t / 0.18 : 1 - (t - 0.18) / 0.82;
+            draw(p, Math.max(0, fade));
+          }
+          if (particles.length) { requestAnimationFrame(frame); }
+          else { running = false; ctx.clearRect(0, 0, W, H); }
+        }
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType && e.pointerType !== 'mouse' &&
+              e.pointerType !== 'pen') return;
+          var cfg = trail();
+          if (lastX !== null) {
+            travelled += Math.hypot(e.clientX - lastX, e.clientY - lastY);
+          }
+          lastX = e.clientX; lastY = e.clientY;
+          if (travelled < cfg.every) return;
+          travelled = 0;
+          spawn(e.clientX, e.clientY, cfg);
+          if (!running && particles.length) {
+            running = true; last = performance.now();
+            requestAnimationFrame(frame);
+          }
         }, { passive: true });
       });
 
