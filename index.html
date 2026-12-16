@@ -2799,10 +2799,449 @@
         .ny-num.tick { animation: none; }
         .ny-salvo-btn { transition: none; }
       }
+
+      /* ============================================================
+         Administrator mode + site settings (ogłoszenie, zapisy na
+         wieczór, motywy strony). Settings live on the server and
+         apply to the whole clan; the admin switch lives in the
+         player panel and only the admin account ever sees it.
+         ============================================================ */
+
+      /* Clan announcement bar under the header (admin-written) */
+      .announcement {
+        display: flex; align-items: center; gap: 0.65rem;
+        margin-top: 1.25rem; padding: 0.8rem 1rem;
+        border-radius: 14px; color: #241a02;
+        background: linear-gradient(92deg, #f3dd9e 0%, #e3c98c 45%, #c9a45c 100%);
+        border: 1px solid rgba(255, 243, 207, 0.75);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35),
+          0 0 24px rgba(201, 164, 92, 0.30),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        font-weight: 700; font-size: 0.98rem; line-height: 1.45;
+      }
+      .announcement svg { flex-shrink: 0; }
+      .announcement span { overflow-wrap: anywhere; }
+      .announcement:not(.hidden) + .tabs { margin-top: 0.85rem; }
+
+      /* Evening sign-ups (Kto dziś gra?) above Klanowicz dnia */
+      .evening-card { margin-bottom: 1rem; }
+      @media (min-width: 1024px) {
+        #tab-player > #evening-card {
+          grid-column: 1 / -1; justify-self: center;
+          width: min(48rem, 100%); margin-bottom: 0;
+        }
+      }
+      .evening-head {
+        display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      }
+      .evening-head h2 { flex: 1 1 auto; min-width: 0; }
+      .evening-count {
+        flex-shrink: 0; padding: 0.3rem 0.75rem; border-radius: 999px;
+        border: 1px solid rgba(201, 164, 92, 0.55);
+        background: rgba(201, 164, 92, 0.12); color: var(--gold-bright);
+        font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      }
+      .evening-note { margin: 0.55rem 0 0; color: var(--dim); font-size: 0.92rem; line-height: 1.55; }
+      .evening-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+      .evening-chip {
+        padding: 0.38rem 0.75rem; border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-alt); color: var(--text);
+        font-size: 0.9rem; font-weight: 700; overflow-wrap: anywhere;
+      }
+      .evening-chip.me {
+        border-color: rgba(119, 232, 18, 0.55);
+        background: rgba(119, 232, 18, 0.12); color: #c6f79b;
+      }
+      .evening-empty { margin: 0.85rem 0 0; color: var(--dim); font-size: 0.92rem; }
+      .evening-actions {
+        display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      .evening-actions .btn-accent { min-height: 2.7rem; }
+      .evening-login-note { color: var(--dim); font-size: 0.88rem; }
+      .evening-error { color: var(--danger); font-size: 0.9rem; font-weight: 700; margin: 0.75rem 0 0; }
+
+      /* Admin section in the player panel: gold frame, one block
+         per tool, two columns on wider screens */
+      .admin-card {
+        border: 1px solid rgba(201, 164, 92, 0.65);
+        background:
+          radial-gradient(320px 160px at 0 0, rgba(201, 164, 92, 0.14), transparent 70%),
+          linear-gradient(180deg, rgba(201, 164, 92, 0.07), rgba(0, 0, 0, 0.16));
+        box-shadow: 0 0 30px rgba(201, 164, 92, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      .admin-head {
+        display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+      }
+      .admin-head-text { flex: 1 1 14rem; min-width: 0; }
+      .admin-head h2 { color: var(--gold-bright); }
+      .admin-head-note { margin: 0.4rem 0 0; color: var(--dim); font-size: 0.9rem; line-height: 1.5; }
+      .admin-switch-wrap {
+        display: inline-flex; align-items: center; gap: 0.6rem; flex-shrink: 0;
+        font-weight: 800; font-size: 0.92rem; color: var(--text);
+      }
+      .admin-switch {
+        position: relative; width: 3.4rem; height: 1.9rem; flex-shrink: 0;
+        border-radius: 999px; cursor: pointer; padding: 0;
+        border: 1px solid var(--border-strong);
+        background: rgba(0, 0, 0, 0.35);
+        transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .admin-switch .admin-knob {
+        position: absolute; top: 50%; left: 0.22rem;
+        width: 1.4rem; height: 1.4rem; border-radius: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(180deg, #ffffff, #cbd5e1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        transition: left 0.2s ease, background 0.2s ease;
+      }
+      .admin-switch.on {
+        border-color: rgba(227, 201, 140, 0.85);
+        background: linear-gradient(180deg, #e3c98c, #c9a45c);
+        box-shadow: 0 0 18px rgba(201, 164, 92, 0.45);
+      }
+      .admin-switch.on .admin-knob { left: calc(100% - 1.62rem); background: #241a02; }
+      @media (prefers-reduced-motion: reduce) {
+        .admin-switch, .admin-switch .admin-knob { transition: none; }
+      }
+      .admin-msg { margin-top: 0.85rem; font-size: 0.92rem; font-weight: 700; }
+      .admin-msg.ok { color: #a7f36d; }
+      .admin-msg.err { color: var(--danger); }
+      .admin-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.1rem; }
+      @media (min-width: 760px) {
+        .admin-grid { grid-template-columns: 1fr 1fr; }
+        .admin-block.wide { grid-column: 1 / -1; }
+      }
+      .admin-block {
+        border: 1px solid var(--border); border-radius: 14px;
+        padding: 1rem; background: rgba(0, 0, 0, 0.20);
+        min-width: 0;
+      }
+      .admin-block h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text); }
+      .admin-block-note { margin: 0.5rem 0 0; color: var(--dim); font-size: 0.88rem; line-height: 1.55; }
+      .admin-field { margin-top: 0.85rem; }
+      .admin-field label {
+        display: block; margin-bottom: 0.4rem;
+        font-size: 0.82rem; font-weight: 700; color: var(--dim);
+      }
+      .admin-input {
+        width: 100%; min-height: 2.7rem; padding: 0.55rem 0.8rem;
+        border: 1px solid var(--border); border-radius: 10px;
+        background: rgba(0, 0, 0, 0.30); color: var(--text);
+        font-family: inherit; font-size: 0.98rem; font-weight: 600;
+        color-scheme: dark;
+      }
+      textarea.admin-input { min-height: 4.6rem; resize: vertical; line-height: 1.5; }
+      select.admin-input { appearance: auto; }
+      .admin-input:focus {
+        outline: none; border-color: rgba(227, 201, 140, 0.75);
+        box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.20);
+      }
+      .admin-form-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+      @media (min-width: 560px) {
+        .admin-form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+        .admin-form-row.cols-3 { grid-template-columns: 1.4fr 0.8fr 1fr; }
+        .admin-form-row.cols-cal { grid-template-columns: 1fr 1.6fr 0.7fr; }
+      }
+      .admin-check {
+        display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem;
+        font-weight: 700; font-size: 0.92rem; color: var(--text); cursor: pointer;
+      }
+      .admin-check input[type="checkbox"] {
+        width: 1.2rem; height: 1.2rem; flex-shrink: 0; accent-color: #c9a45c;
+      }
+      .admin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+      .admin-actions .btn-accent, .admin-actions .btn-ghost,
+      .admin-actions .btn-danger, .admin-actions .btn-heart { min-height: 2.7rem; }
+      .admin-list { margin-top: 0.6rem; }
+      .admin-list-row {
+        display: flex; align-items: center; gap: 0.65rem;
+        padding: 0.55rem 0; border-top: 1px solid var(--border);
+      }
+      .admin-list-row:first-child { border-top: none; }
+      .admin-list-main { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+      .admin-list-sub { display: block; margin-top: 0.12rem; font-size: 0.8rem; font-weight: 600; color: var(--dim); }
+      .admin-confirm {
+        margin-top: 0.9rem; padding: 0.9rem;
+        border: 1px solid rgba(248, 113, 113, 0.5); border-radius: 10px;
+        background: rgba(248, 113, 113, 0.07);
+      }
+      .admin-confirm p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--text); }
+      .admin-theme-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.9rem; }
+      @media (min-width: 560px) { .admin-theme-grid { grid-template-columns: 1fr 1fr; } }
+      .admin-theme-btn {
+        text-align: left; cursor: pointer; font-family: inherit;
+        padding: 0.8rem 0.9rem; border-radius: 12px;
+        border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+      }
+      .admin-theme-btn:hover { border-color: var(--border-strong); }
+      .admin-theme-btn.active {
+        border-color: rgba(227, 201, 140, 0.85);
+        background: rgba(201, 164, 92, 0.14);
+        box-shadow: 0 0 16px rgba(201, 164, 92, 0.22);
+      }
+      .admin-theme-name { display: block; font-weight: 800; font-size: 0.98rem; }
+      .admin-theme-desc { display: block; margin-top: 0.2rem; font-size: 0.83rem; color: var(--dim); line-height: 1.45; }
+      .admin-theme-swatches { display: flex; gap: 0.3rem; margin-bottom: 0.55rem; }
+      .admin-theme-swatches span {
+        width: 1.35rem; height: 1.35rem; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+      }
+      .admin-stats-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.9rem;
+      }
+      .admin-chart {
+        display: flex; align-items: stretch; gap: 0.3rem;
+        height: 8.5rem; margin-top: 1rem;
+      }
+      .admin-bar-wrap {
+        flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: flex-end; gap: 0.3rem;
+      }
+      .admin-bar-val { font-size: 0.66rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+      .admin-bar {
+        width: 100%; max-width: 1.7rem; min-height: 3px;
+        border-radius: 6px 6px 2px 2px;
+        background: linear-gradient(180deg, #f3dd9e, #c9a45c);
+        box-shadow: 0 0 10px rgba(201, 164, 92, 0.25);
+      }
+      .admin-bar-label { font-size: 0.62rem; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .cal-detail .cal-event-card + .cal-event-card { margin-top: 0.75rem; }
+
+      /* Theme decorations strip (garland / baubles) over the top
+         edge — pointer-transparent, only in the festive themes */
+      #theme-decor {
+        position: fixed; top: 0; left: 0; right: 0; height: 34px;
+        z-index: 40; pointer-events: none; display: none;
+      }
+
+      /* ---- Motyw: Klasyczna Wigilia (zieleń + złoto, girlanda) ---- */
+      body[data-theme="wigilia"] {
+        --bg: #04150c; --surface: #0a2a18; --surface-solid: #0b2f1b;
+        --surface-alt: rgba(220, 240, 210, 0.055);
+        --text: #f3f7ec; --dim: rgba(205, 230, 195, 0.84);
+        --border: rgba(227, 201, 140, 0.20);
+        --border-strong: rgba(227, 201, 140, 0.42);
+        --ice: #f0d9a0; --ice-deep: #c9a45c; --ice-glow: rgba(227, 201, 140, 0.45);
+        background: #04150c;
+      }
+      body[data-theme="wigilia"] .scene { background:
+        linear-gradient(180deg, #0a2e1a 0%, #072416 22%, #051b10 45%,
+          #04150c 68%, #030f08 86%, #020a05 100%); }
+      body[data-theme="wigilia"] .scene::before { background:
+        radial-gradient(ellipse 60% 54% at 14% 22%,
+          rgba(74, 222, 128, .34) 0%, rgba(34, 197, 94, .24) 30%,
+          rgba(22, 163, 74, .13) 55%, rgba(22, 163, 74, 0) 100%),
+        radial-gradient(ellipse 56% 50% at 86% 16%,
+          rgba(251, 191, 36, .42) 0%, rgba(245, 158, 11, .28) 32%,
+          rgba(217, 119, 6, .13) 58%, rgba(217, 119, 6, 0) 100%),
+        radial-gradient(ellipse 66% 56% at 50% 96%,
+          rgba(220, 38, 38, .20) 0%, rgba(185, 28, 28, .10) 45%,
+          rgba(185, 28, 28, 0) 100%); }
+      body[data-theme="wigilia"] .scene::after { background:
+        linear-gradient(180deg, rgba(4, 21, 12, .08) 0%, rgba(4, 21, 12, 0) 34%,
+          rgba(2, 10, 5, .30) 78%, rgba(1, 7, 3, .48) 100%); }
+      body[data-theme="wigilia"] header.site {
+        border-bottom-color: rgba(227, 201, 140, 0.30);
+        background: linear-gradient(180deg, rgba(240, 217, 160, 0.10), rgba(10, 42, 24, 0.45));
+      }
+      body[data-theme="wigilia"] .card {
+        background:
+          radial-gradient(120px 74px at 0 0, rgba(251, 191, 36, 0.12), transparent 70%),
+          radial-gradient(120px 74px at 100% 0, rgba(74, 222, 128, 0.10), transparent 70%),
+          linear-gradient(180deg, rgba(220, 240, 210, 0.075) 0%,
+            rgba(34, 90, 55, 0.10) 40%, rgba(6, 32, 18, 0.42) 100%);
+        border-color: rgba(227, 201, 140, 0.26);
+      }
+      body[data-theme="wigilia"] .btn-accent,
+      body[data-theme="wigilia"] .header-panel-btn,
+      body[data-theme="wigilia"] .day-badge {
+        background: linear-gradient(180deg, #f3dd9e, #c9a45c); color: #241a02;
+        border-color: rgba(255, 243, 207, 0.7);
+      }
+      body[data-theme="wigilia"] .tab-indicator,
+      body[data-theme="wigilia"] .subtab-btn.active {
+        background: linear-gradient(180deg, rgba(243, 221, 158, 0.22), rgba(201, 164, 92, 0.14));
+        box-shadow: inset 0 -2px 0 rgba(227, 201, 140, 0.75), 0 0 16px rgba(201, 164, 92, 0.25);
+      }
+      body[data-theme="wigilia"] #theme-decor {
+        display: block;
+        background:
+          radial-gradient(circle at 50% 72%, #ffd76a 0 4px, rgba(255, 215, 106, .45) 5px 9px, transparent 11px),
+          radial-gradient(circle at 50% 72%, #ff6b5e 0 4px, rgba(255, 107, 94, .42) 5px 9px, transparent 11px),
+          radial-gradient(circle at 50% 72%, #7be495 0 4px, rgba(123, 228, 149, .40) 5px 9px, transparent 11px),
+          linear-gradient(180deg, rgba(16, 74, 40, .95), rgba(16, 74, 40, 0) 78%);
+        background-size: 84px 34px, 84px 34px, 84px 34px, 100% 34px;
+        background-position: 0 0, 28px 0, 56px 0, 0 0;
+        background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+        animation: garland-twinkle 1.8s ease-in-out infinite alternate;
+      }
+      @keyframes garland-twinkle { from { opacity: .82; } to { opacity: 1; } }
+
+      /* ---- Motyw: Jarmark (bordo + złoto, bombki, blask świec) ---- */
+      body[data-theme="jarmark"] {
+        --bg: #170409; --surface: #2a0a14; --surface-solid: #300c17;
+        --surface-alt: rgba(255, 225, 210, 0.055);
+        --text: #fdf0ec; --dim: rgba(242, 208, 196, 0.84);
+        --border: rgba(227, 201, 140, 0.22);
+        --border-strong: rgba(227, 201, 140, 0.44);
+        --ice: #f3c6a5; --ice-deep: #e0a458; --ice-glow: rgba(251, 191, 36, 0.45);
+        background: #170409;
+      }
+      body[data-theme="jarmark"] .scene { background:
+        linear-gradient(180deg, #380d1c 0%, #2b0815 24%, #200510 48%,
+          #170409 70%, #10030a 88%, #0a0206 100%); }
+      body[data-theme="jarmark"] .scene::before { background:
+        radial-gradient(ellipse 58% 52% at 15% 24%,
+          rgba(251, 191, 36, .40) 0%, rgba(245, 158, 11, .26) 32%,
+          rgba(217, 119, 6, .12) 58%, rgba(217, 119, 6, 0) 100%),
+        radial-gradient(ellipse 56% 50% at 85% 18%,
+          rgba(244, 63, 94, .34) 0%, rgba(190, 18, 60, .22) 34%,
+          rgba(159, 18, 57, .10) 60%, rgba(159, 18, 57, 0) 100%),
+        radial-gradient(ellipse 68% 56% at 50% 96%,
+          rgba(251, 146, 60, .30) 0%, rgba(234, 88, 12, .16) 45%,
+          rgba(234, 88, 12, 0) 100%); }
+      body[data-theme="jarmark"] .scene::after { background:
+        linear-gradient(180deg, rgba(23, 4, 9, .08) 0%, rgba(23, 4, 9, 0) 34%,
+          rgba(12, 2, 6, .32) 78%, rgba(7, 1, 4, .50) 100%); }
+      body[data-theme="jarmark"] header.site {
+        border-bottom-color: rgba(227, 201, 140, 0.32);
+        background: linear-gradient(180deg, rgba(243, 198, 165, 0.10), rgba(48, 12, 23, 0.48));
+      }
+      body[data-theme="jarmark"] .card {
+        background:
+          radial-gradient(120px 74px at 0 0, rgba(251, 191, 36, 0.13), transparent 70%),
+          radial-gradient(120px 74px at 100% 0, rgba(244, 63, 94, 0.11), transparent 70%),
+          linear-gradient(180deg, rgba(255, 225, 210, 0.07) 0%,
+            rgba(120, 30, 50, 0.12) 40%, rgba(38, 8, 18, 0.44) 100%);
+        border-color: rgba(227, 201, 140, 0.28);
+      }
+      body[data-theme="jarmark"] .btn-accent,
+      body[data-theme="jarmark"] .header-panel-btn,
+      body[data-theme="jarmark"] .day-badge {
+        background: linear-gradient(180deg, #f3dd9e, #c9a45c); color: #2a1402;
+        border-color: rgba(255, 243, 207, 0.7);
+      }
+      body[data-theme="jarmark"] .tab-indicator,
+      body[data-theme="jarmark"] .subtab-btn.active {
+        background: linear-gradient(180deg, rgba(243, 221, 158, 0.22), rgba(201, 164, 92, 0.14));
+        box-shadow: inset 0 -2px 0 rgba(227, 201, 140, 0.75), 0 0 16px rgba(201, 164, 92, 0.25);
+      }
+      body[data-theme="jarmark"] #festive-particles { opacity: 0.55; }
+      body[data-theme="jarmark"] #theme-decor {
+        display: block; height: 46px;
+        background:
+          radial-gradient(circle at 50% 78%, #e11d48 0 9px, rgba(225, 29, 72, .35) 10px 15px, transparent 17px),
+          radial-gradient(circle at 50% 62%, #e3c98c 0 7px, rgba(227, 201, 140, .38) 8px 13px, transparent 15px),
+          radial-gradient(circle at 50% 86%, #f59e0b 0 6px, rgba(245, 158, 11, .35) 7px 11px, transparent 13px),
+          repeating-linear-gradient(90deg, transparent 0 59px, rgba(227, 201, 140, .45) 59px 60px, transparent 60px 180px);
+        background-size: 180px 46px, 180px 46px, 180px 46px, 180px 30px;
+        background-position: 0 0, 60px 0, 120px 0, 0 0;
+        background-repeat: repeat-x;
+      }
+
+      /* ---- Motyw: Klasyczny (liquid glass sprzed świąt, bez śniegu) ---- */
+      body[data-theme="klasyczny"] {
+        --bg: #07080d; --surface: #14161d; --surface-solid: #15171e;
+        --surface-alt: rgba(255, 255, 255, 0.032);
+        --text: #eceef2; --dim: rgba(236, 238, 242, 0.66);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --ice: #c9a45c; --ice-deep: #c9a45c; --ice-glow: rgba(201, 164, 92, 0.35);
+        background: #07080d;
+      }
+      body[data-theme="klasyczny"] .scene { background:
+        linear-gradient(180deg, #12151d 0%, #10131b 14%, #0e1018 26%,
+          #0c0e15 38%, #0a0b13 50%, #090a11 62%, #07080e 74%,
+          #06070b 84%, #050507 92%, #040405 100%); }
+      body[data-theme="klasyczny"] .scene::before { background:
+        radial-gradient(ellipse 62% 58% at 15% 30%,
+          rgba(34, 211, 238, .50) 0%, rgba(45, 212, 191, .34) 30%,
+          rgba(45, 212, 191, .16) 55%, rgba(45, 212, 191, 0) 100%),
+        radial-gradient(ellipse 58% 52% at 85% 17%,
+          rgba(251, 191, 36, .46) 0%, rgba(245, 158, 11, .30) 32%,
+          rgba(249, 115, 22, .13) 60%, rgba(249, 115, 22, 0) 100%),
+        radial-gradient(ellipse 68% 60% at 52% 94%,
+          rgba(167, 139, 250, .52) 0%, rgba(139, 92, 246, .34) 32%,
+          rgba(99, 102, 241, .16) 60%, rgba(99, 102, 241, 0) 100%); }
+      body[data-theme="klasyczny"] .scene::after { background:
+        linear-gradient(180deg, rgba(5, 6, 10, .12) 0%, rgba(5, 6, 10, .03) 22%,
+          rgba(5, 6, 10, 0) 32%, rgba(3, 3, 4, .26) 80%, rgba(2, 2, 3, .52) 100%),
+        radial-gradient(120% 92% at 50% 38%, rgba(0, 0, 0, 0) 38%,
+          rgba(0, 0, 0, .14) 74%, rgba(0, 0, 0, .30) 100%); }
+      body[data-theme="klasyczny"] #festive-particles { display: none; }
+      body[data-theme="klasyczny"] header.site {
+        border-bottom-color: rgba(255, 255, 255, 0.09);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.028));
+        box-shadow: none;
+      }
+      body[data-theme="klasyczny"] header.site::after { content: none; }
+      body[data-theme="klasyczny"] .card {
+        background: linear-gradient(180deg,
+          rgba(255, 255, 255, 0.060) 0%, rgba(255, 255, 255, 0.042) 30%,
+          rgba(255, 255, 255, 0.028) 62%, rgba(255, 255, 255, 0.016) 100%);
+        border-color: rgba(255, 255, 255, 0.09); border-radius: var(--radius);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 34px rgba(0, 0, 0, 0.30);
+      }
+      body[data-theme="klasyczny"] .card::after { box-shadow:
+        inset 0 12px 20px -14px rgba(0, 0, 0, 0.38),
+        inset 0 -18px 26px -14px rgba(0, 0, 0, 0.50),
+        inset 14px 0 24px -18px rgba(0, 0, 0, 0.30),
+        inset -14px 0 24px -18px rgba(0, 0, 0, 0.30); }
+      body[data-theme="klasyczny"] .panel h2::before,
+      body[data-theme="klasyczny"] .share-dialog h3::before { content: none; }
+      body[data-theme="klasyczny"] .panel h2,
+      body[data-theme="klasyczny"] .share-dialog h3 { text-shadow: none; }
+      body[data-theme="klasyczny"] .tab-indicator {
+        background: rgba(255, 255, 255, 0.11);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 14px rgba(0, 0, 0, 0.25);
+      }
+      body[data-theme="klasyczny"] .subtab-btn.active {
+        background: rgba(255, 255, 255, 0.11); box-shadow: none;
+      }
+      body[data-theme="klasyczny"] .btn-accent {
+        background: var(--text); color: #101114; border-radius: 8px; box-shadow: none;
+      }
+      body[data-theme="klasyczny"] .btn-accent:hover { background: #ffffff; }
+      body[data-theme="klasyczny"] .header-panel-btn {
+        border-color: rgba(201, 164, 92, 0.65);
+        background: rgba(201, 164, 92, 0.10); color: var(--gold-bright);
+        box-shadow: none;
+      }
+      body[data-theme="klasyczny"] .header-panel-btn:hover {
+        border-color: var(--gold); background: rgba(201, 164, 92, 0.18);
+      }
+      body[data-theme="klasyczny"] .header-panel-btn.active {
+        background: var(--gold); border-color: var(--gold); color: #14171a;
+      }
+      body[data-theme="klasyczny"] .day-card {
+        border-color: rgba(201, 164, 92, 0.55);
+        box-shadow: 0 0 26px rgba(201, 164, 92, 0.1);
+      }
+      body[data-theme="klasyczny"] .day-badge {
+        background: var(--gold); color: #14171a; box-shadow: none;
+      }
+      body[data-theme="klasyczny"] .pod-step::before { content: none; }
+      body[data-theme="klasyczny"] .share-dialog {
+        background: linear-gradient(180deg, rgba(28, 30, 38, 0.96), rgba(16, 17, 23, 0.97));
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      body[data-theme="klasyczny"] .strength-seg-btn.active,
+      body[data-theme="klasyczny"] .cal-day.selected {
+        background: var(--gold); color: #14171a; box-shadow: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #theme-decor { animation: none; }
+      }
     </style>
   </head>
-  <body>
+  <body data-theme="zimowa-noc">
     <div class="scene" aria-hidden="true"></div>
+    <div id="theme-decor" aria-hidden="true"></div>
     <div id="cursor-glow" aria-hidden="true"></div>
     <canvas id="festive-particles" aria-hidden="true"></canvas>
     <header class="site">
@@ -2837,6 +3276,12 @@
     <div class="refresh-toast" id="refresh-toast" role="status" aria-live="polite"></div>
 
     <main>
+      <!-- Clan announcement (admin-written, from site settings):
+           shown under the header for everyone while it is active -->
+      <div class="announcement hidden" id="announcement-bar" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        <span id="announcement-text"></span>
+      </div>
       <!-- Tabs -->
       <nav class="card tabs" role="tablist" aria-label="Zakładki strony">
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
@@ -2862,7 +3307,7 @@
         <div id="subtab-tour-main">
         <section class="card panel">
           <h2 class="font-display"><span data-i18n="tourTitle">Turniej 3v3</span> <span class="szept-tag">[SZEPT]</span></h2>
-          <p class="top-note" style="margin-top:0.5rem" data-i18n="tourDateNote">Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00</p>
+          <p class="top-note" style="margin-top:0.5rem" id="tour-date-note">Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00</p>
           <p class="tour-starts" data-i18n="tourStartsIn">Do startu turnieju pozostało:</p>
           <div class="tour-count" id="tour-count" role="timer" aria-label="Odliczanie do turnieju">
             <div class="tour-count-box"><div class="tour-count-num font-display" id="tour-cd-d">–</div><div class="tour-count-label" data-i18n="tourDays">Dni</div></div>
@@ -2961,6 +3406,17 @@
             <span id="ny-salvo-text">Odpal salwę fajerwerków</span>
           </button>
         </div>
+      </section>
+      <!-- Evening sign-ups (Kto dziś gra?): who is in for tonight's
+           Stronghold battles; filled in by renderEvening() from the
+           shared server list, one tap to join or leave -->
+      <section class="card panel evening-card" id="evening-card" aria-labelledby="evening-title">
+        <div class="evening-head">
+          <h2 class="font-display" id="evening-title" data-i18n="eveningTitle">Kto dziś gra?</h2>
+          <span class="evening-count" id="evening-count"></span>
+        </div>
+        <p class="evening-note" data-i18n="eveningNote">Natarcia i potyczki — zapisz się na dziś, żeby dowódca wiedział, na kogo liczyć.</p>
+        <div id="evening-slot"></div>
       </section>
       <!-- Clan member of the day: under the New Year countdown in
            the Statystyki tab — one clan member picked deterministically
@@ -3467,6 +3923,8 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch80Text">Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej</li>
+                  <li data-i18n="ch81Text">Zapisy na wieczór — kto dziś gra natarcia i potyczki</li>
                   <li data-i18n="ch79Text">Przycisk Odśwież w nagłówku — statystyki na bieżąco, bez czekania; strona sama też odświeża dane po dłuższej przerwie</li>
                   <li data-i18n="ch77Text">Odliczanie do Nowego Roku z fajerwerkami na górze zakładki Statystyki — kliknij panel, żeby odpalić salwę</li>
                   <li data-i18n="ch78Text">Świąteczne wydarzenia w kalendarzu: Boże Narodzenie, Sylwester, Nowy Rok i Święto Trzech Króli</li>
@@ -3897,12 +4355,12 @@
           <span data-i18n="tourRemBadge">Zapisy otwarte</span>
         </span>
         <h3 class="font-display" id="tour-reminder-title"><span data-i18n="tourTitle">Turniej 3v3</span> <span class="szept-tag">[SZEPT]</span></h3>
-        <p class="reminder-date" data-i18n="tourRemDate">Sobota, 19 grudnia 2026 · godz. 18:00</p>
+        <p class="reminder-date" id="tour-rem-date">Sobota, 19 grudnia 2026 · godz. 18:00</p>
         <p class="reminder-text" data-i18n="tourRemText">Zapraszamy na wewnętrzny turniej klanu — zapisz się, zanim ruszy losowanie drużyn.</p>
         <ul class="reminder-facts">
-          <li data-i18n="tourRemFactTier">Tier X</li>
+          <li id="tour-rem-tier">Tier X</li>
           <li data-i18n="tourRemFactTeams">Losowe drużyny po 3 graczy</li>
-          <li data-i18n="tourRemFactMin">Do losowania potrzeba minimum 6 zapisanych</li>
+          <li id="tour-rem-min">Do losowania potrzeba minimum 6 zapisanych</li>
         </ul>
         <div class="reminder-count">
           <p class="reminder-count-line font-display" id="tour-reminder-count">Zapisanych: 0/6</p>
@@ -4338,6 +4796,8 @@
           ch77Text: "Odliczanie do Nowego Roku z fajerwerkami na górze zakładki Statystyki — kliknij panel, żeby odpalić salwę",
           ch78Text: "Świąteczne wydarzenia w kalendarzu: Boże Narodzenie, Sylwester, Nowy Rok i Święto Trzech Króli",
           ch79Text: "Przycisk Odśwież w nagłówku — statystyki na bieżąco, bez czekania; strona sama też odświeża dane po dłuższej przerwie",
+          ch80Text: "Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej",
+          ch81Text: "Zapisy na wieczór — kto dziś gra natarcia i potyczki",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -4400,7 +4860,7 @@
           ch42Date: "9 grudnia 2026, 07:58",
           ch42Text: "Zapisy do turnieju są teraz wspólne dla całego klanu — zapisują się na stronie i każdy widzi te same zapisy, drużyny i drabinkę.",
           tourTitle: "Turniej 3v3",
-          tourDateNote: "Wewnętrzny turniej klanu · sobota, 19 grudnia 2026, godz. 18:00",
+          tourDateNote: "Wewnętrzny turniej klanu · {date}",
           tourStartsIn: "Do startu turnieju pozostało:",
           tourDays: "Dni", tourHours: "Godziny", tourMinutes: "Minuty", tourSeconds: "Sekundy",
           tourLive: "Turniej trwa — powodzenia!",
@@ -4412,7 +4872,7 @@
           tourNoPlayers: "Nikt się jeszcze nie zapisał — zaloguj się przez WG i zapisz się jako pierwszy.",
           tourRemove: "Usuń",
           tourRemoveAria: "Usuń gracza {nick} z zapisów",
-          tourErrFew: "Do losowania potrzeba co najmniej 6 zapisanych graczy (2 drużyny po 3).",
+          tourErrFew: "Do losowania potrzeba co najmniej {min} zapisanych graczy.",
           tourDrawBtn: "Losuj drużyny",
           tourDrawAgainBtn: "Losuj ponownie",
           tourClearBtn: "Wyczyść turniej",
@@ -4434,12 +4894,12 @@
           tourChampion: "Mistrz turnieju",
           tourBye: "wolny los",
           tourRemBadge: "Zapisy otwarte",
-          tourRemDate: "Sobota, 19 grudnia 2026 · godz. 18:00",
+          tourRemDate: "{date}",
           tourRemText: "Zapraszamy na wewnętrzny turniej klanu — zapisz się, zanim ruszy losowanie drużyn.",
-          tourRemFactTier: "Tier X",
+          tourRemFactTier: "Tier {tier}",
           tourRemFactTeams: "Losowe drużyny po 3 graczy",
-          tourRemFactMin: "Do losowania potrzeba minimum 6 zapisanych",
-          tourRemCount: "Zapisanych: {n}/6",
+          tourRemFactMin: "Do losowania potrzeba minimum {min} zapisanych",
+          tourRemCount: "Zapisanych: {n}/{min}",
           tourRemPoll: "Na Discordzie klanu jest ankieta, kto weźmie udział w turnieju — zagłosuj, żebyśmy wiedzieli, na kogo liczyć.",
           tourRemVote: "Zagłosuj na Discordzie",
           tourRemSignup: "Zapisz się",
@@ -4464,8 +4924,8 @@
           panelLoading: "Pobieram Twoje statystyki…",
           panelNoStats: "Nie udało się pobrać statystyk. Spróbuj odświeżyć stronę.",
           panelMyTour: "Mój turniej",
-          panelTourSigned: "Jesteś zapisany na Turniej 3v3 (19 grudnia, 18:00).",
-          panelTourNotSigned: "Nie jesteś jeszcze zapisany na Turniej 3v3 (19 grudnia, 18:00).",
+          panelTourSigned: "Jesteś zapisany na Turniej 3v3 ({date}).",
+          panelTourNotSigned: "Nie jesteś jeszcze zapisany na Turniej 3v3 ({date}).",
           panelTourTeam: "Twoja drużyna: {team}",
           panelTourReserve: "Jesteś na liście rezerwowych.",
           panelTourNoTeam: "Drużyny nie zostały jeszcze wylosowane.",
@@ -4506,6 +4966,81 @@
           panelAdminConfirmNo: "Anuluj",
           panelAdminRevealedOk: "Wydarzenie ujawnione — widać je teraz w kalendarzu.",
           panelAdminHiddenOk: "Wydarzenie ukryte — w kalendarzu znowu tylko serce.",
+          eveningTitle: "Kto dziś gra?",
+          eveningNote: "Natarcia i potyczki — zapisz się na dziś, żeby dowódca wiedział, na kogo liczyć.",
+          eveningCount: "{n} na liście",
+          eveningEmpty: "Nikt się jeszcze nie zapisał na dziś — bądź pierwszy.",
+          eveningJoin: "Będę dziś",
+          eveningLeave: "Nie mogę",
+          eveningLogin: "Zaloguj przez WG, aby się zapisać",
+          eveningLoginNote: "Zapis na wieczór jest powiązany z kontem Wargaming.",
+          eveningBusy: "Zapisuję…",
+          eveningError: "Nie udało się zapisać — spróbuj ponownie.",
+          eveningLoadError: "Nie udało się pobrać listy na dziś.",
+          eveningLoading: "Pobieram listę na dziś…",
+          adminMode: "Tryb administratora",
+          adminTitle: "Administrator",
+          adminModeOn: "Włączony — zarządzasz stroną dla całego klanu. Zmiany zapisują się od razu i widzą je wszyscy.",
+          adminModeOff: "Wyłączony — włącz, aby zarządzać ogłoszeniem, kalendarzem, turniejem i motywem strony.",
+          adminSaved: "Zapisano",
+          adminSaving: "Zapisuję…",
+          adminSave: "Zapisz",
+          adminErrLogin: "Sesja wygasła — zaloguj się ponownie przez WG i spróbuj jeszcze raz.",
+          adminErrAdmin: "Tę akcję może wykonać tylko administrator.",
+          adminErrGeneric: "Nie udało się zapisać. Spróbuj ponownie za chwilę.",
+          adminAnnTitle: "Ogłoszenie klanowe",
+          adminAnnLabel: "Treść ogłoszenia",
+          adminAnnPh: "np. Dziś natarcia od 20:00 — zbieramy się na Discordzie",
+          adminAnnActive: "Pokazuj ogłoszenie na górze strony",
+          adminCalTitle: "Kalendarz — własne wydarzenia",
+          adminCalEmpty: "Nie masz jeszcze własnych wydarzeń. Dodaj pierwsze poniżej.",
+          adminCalDate: "Data",
+          adminCalName: "Nazwa wydarzenia",
+          adminCalNamePh: "np. Spotkanie klanu",
+          adminCalIcon: "Ikonka",
+          adminCalAdd: "Dodaj wydarzenie",
+          adminCalErr: "Podaj datę i nazwę wydarzenia.",
+          adminTourTitle: "Turniej 3v3 — zapisy i ustawienia",
+          adminTourCount: "Zapisani: {n}/{min}",
+          adminTourWhen: "Data i godzina",
+          adminTourTier: "Tier",
+          adminTourMin: "Minimum zapisanych",
+          adminTourNeedMin: "Do losowania potrzeba minimum {min} zapisanych (jest {n}).",
+          adminTourErr: "Podaj poprawną datę i minimum co najmniej 6.",
+          adminThemeTitle: "Motyw strony",
+          adminThemeNote: "Motyw zmienia się od razu dla całego klanu.",
+          themeZimowa: "Zimowa noc",
+          themeZimowaDesc: "Granat, zorza polarna i padający śnieg",
+          themeWigilia: "Klasyczna Wigilia",
+          themeWigiliaDesc: "Zieleń, złoto i girlanda lampek",
+          themeJarmark: "Jarmark bożonarodzeniowy",
+          themeJarmarkDesc: "Bordo, złoto, bombki i blask świec",
+          themeKlasyczny: "Klasyczny",
+          themeKlasycznyDesc: "Szklisty motyw sprzed świąt, bez śniegu",
+          adminVisitsTitle: "Licznik odwiedzin",
+          adminVisitsCurrent: "Obecna łączna liczba: {n}",
+          adminVisitsLabel: "Nowa łączna liczba",
+          adminVisitsSet: "Ustaw",
+          adminVisitsConfirm: "Ustawić łączną liczbę odwiedzin na {n}?",
+          adminVisitsYes: "Tak, ustaw",
+          adminVisitsErr: "Podaj liczbę całkowitą, co najmniej 0.",
+          adminStatsTitle: "Statystyki strony",
+          adminStatsTotal: "Odwiedzin razem",
+          adminStatsToday: "Dziś",
+          adminStatsGuests: "Gości",
+          adminStatsChart: "Odwiedziny — ostatnie 14 dni",
+          adminStatsLoading: "Pobieram statystyki strony…",
+          adminStatsError: "Nie udało się pobrać statystyk strony.",
+          adminRetry: "Spróbuj ponownie",
+          adminDayTitle: "Klanowicz dnia",
+          adminDayCurrent: "Dziś Klanowiczem dnia jest {nick} (ustawiony ręcznie).",
+          adminDayAuto: "Dziś Klanowicz dnia losuje się automatycznie.",
+          adminDayLabel: "Nick klanowicza",
+          adminDayPh: "Nick z klanu…",
+          adminDaySet: "Ustaw na dziś",
+          adminDayReset: "Wróć do losowania",
+          adminDayErr: "Wpisz nick klanowicza.",
+          adminEventTitle: "Wydarzenie 14.02",
           ch55Text: "Przypomnienie o zapisach na Turniej 3v3 przy wejściu na stronę",
           ch56Text: "Tier turnieju 3v3 zmieniony z VIII na X",
           // dynamic strings
@@ -4887,6 +5422,8 @@
           ch77Text: "New Year countdown with fireworks at the top of the Statistics tab — click the panel to launch a salvo",
           ch78Text: "Holiday events in the calendar: Christmas Day, New Year's Eve, New Year's Day and Epiphany",
           ch79Text: "Refresh button in the header — up-to-date statistics without waiting; the page also refreshes itself after a longer break",
+          ch80Text: "Administrator panel for the commander: announcements, calendar, page theme and more",
+          ch81Text: "Evening sign-ups — who is playing advances and skirmishes tonight",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -4949,7 +5486,7 @@
           ch42Date: "9 December 2026, 07:58",
           ch42Text: "Tournament sign-ups are now shared by the whole clan — they are saved on the page and everyone sees the same sign-ups, teams and bracket.",
           tourTitle: "3v3 Tournament",
-          tourDateNote: "Internal clan tournament · Saturday, 19 December 2026, 6:00 PM",
+          tourDateNote: "Internal clan tournament · {date}",
           tourStartsIn: "Time until the tournament starts:",
           tourDays: "Days", tourHours: "Hours", tourMinutes: "Minutes", tourSeconds: "Seconds",
           tourLive: "The tournament is on — good luck!",
@@ -4959,7 +5496,7 @@
           tourNoPlayers: "Nobody has signed up yet — sign in with WG and be the first.",
           tourRemove: "Remove",
           tourRemoveAria: "Remove player {nick} from the sign-ups",
-          tourErrFew: "At least 6 signed-up players are needed for the draw (2 teams of 3).",
+          tourErrFew: "At least {min} signed-up players are needed for the draw.",
           tourDrawBtn: "Draw teams",
           tourDrawAgainBtn: "Draw again",
           tourClearBtn: "Clear tournament",
@@ -4981,12 +5518,12 @@
           tourChampion: "Tournament champion",
           tourBye: "bye",
           tourRemBadge: "Sign-ups open",
-          tourRemDate: "Saturday, 19 December 2026 · 6:00 PM",
+          tourRemDate: "{date}",
           tourRemText: "Join the clan's internal tournament — sign up before the team draw starts.",
-          tourRemFactTier: "Tier X",
+          tourRemFactTier: "Tier {tier}",
           tourRemFactTeams: "Random teams of 3 players",
-          tourRemFactMin: "At least 6 sign-ups are needed for the draw",
-          tourRemCount: "Signed up: {n}/6",
+          tourRemFactMin: "At least {min} sign-ups are needed for the draw",
+          tourRemCount: "Signed up: {n}/{min}",
           tourRemPoll: "There's a poll on the clan Discord asking who will take part in the tournament — cast your vote so we know who to count on.",
           tourRemVote: "Vote on Discord",
           tourRemSignup: "Sign me up",
@@ -5011,8 +5548,8 @@
           panelLoading: "Fetching your statistics…",
           panelNoStats: "Could not fetch your statistics. Try refreshing the page.",
           panelMyTour: "My tournament",
-          panelTourSigned: "You are signed up for the 3v3 Tournament (19 December, 6:00 PM).",
-          panelTourNotSigned: "You are not signed up for the 3v3 Tournament yet (19 December, 6:00 PM).",
+          panelTourSigned: "You are signed up for the 3v3 Tournament ({date}).",
+          panelTourNotSigned: "You are not signed up for the 3v3 Tournament yet ({date}).",
           panelTourTeam: "Your team: {team}",
           panelTourReserve: "You are on the substitutes list.",
           panelTourNoTeam: "Teams have not been drawn yet.",
@@ -5053,6 +5590,81 @@
           panelAdminConfirmNo: "Cancel",
           panelAdminRevealedOk: "Event revealed — it now shows in the calendar.",
           panelAdminHiddenOk: "Event hidden — the calendar shows just the heart again.",
+          eveningTitle: "Who is playing tonight?",
+          eveningNote: "Advances and skirmishes — sign up for tonight so the commander knows who to count on.",
+          eveningCount: "{n} on the list",
+          eveningEmpty: "Nobody has signed up for tonight yet — be the first.",
+          eveningJoin: "I will be there",
+          eveningLeave: "I can't make it",
+          eveningLogin: "Sign in with WG to sign up",
+          eveningLoginNote: "Evening sign-ups are tied to your Wargaming account.",
+          eveningBusy: "Saving…",
+          eveningError: "Could not save — try again.",
+          eveningLoadError: "Could not fetch tonight's list.",
+          eveningLoading: "Fetching tonight's list…",
+          adminMode: "Administrator mode",
+          adminTitle: "Administrator",
+          adminModeOn: "On — you manage the page for the whole clan. Changes save at once and everyone sees them.",
+          adminModeOff: "Off — turn it on to manage the announcement, calendar, tournament and page theme.",
+          adminSaved: "Saved",
+          adminSaving: "Saving…",
+          adminSave: "Save",
+          adminErrLogin: "Your session has expired — sign in with WG again and retry.",
+          adminErrAdmin: "Only the administrator can do that.",
+          adminErrGeneric: "Could not save. Try again in a moment.",
+          adminAnnTitle: "Clan announcement",
+          adminAnnLabel: "Announcement text",
+          adminAnnPh: "e.g. Advances tonight from 8 PM — see you on Discord",
+          adminAnnActive: "Show the announcement at the top of the page",
+          adminCalTitle: "Calendar — your events",
+          adminCalEmpty: "No events of your own yet. Add the first one below.",
+          adminCalDate: "Date",
+          adminCalName: "Event name",
+          adminCalNamePh: "e.g. Clan meeting",
+          adminCalIcon: "Icon",
+          adminCalAdd: "Add event",
+          adminCalErr: "Enter a date and an event name.",
+          adminTourTitle: "3v3 Tournament — sign-ups and settings",
+          adminTourCount: "Signed up: {n}/{min}",
+          adminTourWhen: "Date and time",
+          adminTourTier: "Tier",
+          adminTourMin: "Minimum sign-ups",
+          adminTourNeedMin: "At least {min} sign-ups are needed for the draw ({n} so far).",
+          adminTourErr: "Enter a valid date and a minimum of at least 6.",
+          adminThemeTitle: "Page theme",
+          adminThemeNote: "The theme changes at once for the whole clan.",
+          themeZimowa: "Winter Night",
+          themeZimowaDesc: "Navy, northern lights and falling snow",
+          themeWigilia: "Classic Christmas Eve",
+          themeWigiliaDesc: "Green, gold and a garland of lights",
+          themeJarmark: "Christmas Market",
+          themeJarmarkDesc: "Burgundy, gold, baubles and candlelight",
+          themeKlasyczny: "Classic",
+          themeKlasycznyDesc: "The glassy pre-holiday theme, no snow",
+          adminVisitsTitle: "Visit counter",
+          adminVisitsCurrent: "Current total: {n}",
+          adminVisitsLabel: "New total",
+          adminVisitsSet: "Set",
+          adminVisitsConfirm: "Set the total visit count to {n}?",
+          adminVisitsYes: "Yes, set it",
+          adminVisitsErr: "Enter a whole number, at least 0.",
+          adminStatsTitle: "Page statistics",
+          adminStatsTotal: "Total visits",
+          adminStatsToday: "Today",
+          adminStatsGuests: "Guests",
+          adminStatsChart: "Visits — last 14 days",
+          adminStatsLoading: "Fetching page statistics…",
+          adminStatsError: "Could not fetch page statistics.",
+          adminRetry: "Try again",
+          adminDayTitle: "Clan member of the day",
+          adminDayCurrent: "Today's clan member is {nick} (set by hand).",
+          adminDayAuto: "Today's clan member is drawn automatically.",
+          adminDayLabel: "Clan member nick",
+          adminDayPh: "A nick from the clan…",
+          adminDaySet: "Set for today",
+          adminDayReset: "Back to the draw",
+          adminDayErr: "Enter a clan member nick.",
+          adminEventTitle: "14.02 event",
           ch55Text: "A sign-up reminder for the 3v3 Tournament shown when the page opens",
           ch56Text: "The 3v3 Tournament tier changed from VIII to X",
           clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
@@ -5342,6 +5954,967 @@
         return s;
       }
       var SZEPT_TAG_HTML = '<span class="szept-tag">[' + CLAN_TAG + "]</span>";
+
+      // ------------------------------------------------------------------
+      // Site settings + administrator mode + evening sign-ups.
+      // One settings object lives on the server (wot-tournament Edge
+      // Function, actions settings / settings_save) and drives the
+      // announcement bar, custom calendar events, the page theme,
+      // the tournament date/tier/minimum and the Klanowicz dnia
+      // override — for the whole clan. Only the admin account
+      // (sebastianowicz) can save it; the server enforces that, the
+      // UI merely hides the switch from everyone else. Evening
+      // sign-ups (Kto dziś gra?) share the same function
+      // (evening_list / evening_toggle), as do the visit-counter
+      // tools (visits_stats / visits_set, admin only).
+
+      var SITE_THEMES = ["zimowa-noc", "wigilia", "jarmark", "klasyczny"];
+      var ADMIN_ACCOUNT_ID = "508644277";
+      var ADMIN_MODE_KEY = "szept_admin_mode";
+
+      function normalizeSettings(raw) {
+        var r = (raw && typeof raw === "object") ? raw : {};
+        var ann = (r.announcement && typeof r.announcement === "object")
+          ? r.announcement : {};
+        var tour = (r.tournament && typeof r.tournament === "object")
+          ? r.tournament : {};
+        var over = (r.klanowiczOverride &&
+          typeof r.klanowiczOverride === "object") ? r.klanowiczOverride : {};
+        var events = [];
+        if (Array.isArray(r.calendarEvents)) {
+          r.calendarEvents.forEach(function (ev, i) {
+            if (!ev || typeof ev !== "object") return;
+            var date = String(ev.date || "");
+            var title = String(ev.title || "").trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !title) return;
+            events.push({
+              id: String(ev.id || ("ev" + i)),
+              date: date,
+              title: title.slice(0, 80),
+              icon: String(ev.icon || "⭐").slice(0, 8)
+            });
+          });
+        }
+        var minPlayers = parseInt(tour.minPlayers, 10);
+        if (!isFinite(minPlayers)) minPlayers = 6;
+        minPlayers = Math.max(6, Math.min(99, minPlayers));
+        return {
+          announcement: {
+            text: String(ann.text || "").slice(0, 300),
+            active: !!ann.active
+          },
+          calendarEvents: events,
+          theme: SITE_THEMES.indexOf(r.theme) >= 0 ? r.theme : "zimowa-noc",
+          tournament: {
+            dateISO: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(tour.dateISO || ""))
+              ? String(tour.dateISO).slice(0, 16) : "2026-12-19T18:00",
+            tier: ["VIII", "X", "XI"].indexOf(tour.tier) >= 0 ? tour.tier : "X",
+            minPlayers: minPlayers
+          },
+          klanowiczOverride: {
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(over.date || ""))
+              ? String(over.date) : "",
+            nick: String(over.nick || "").trim().slice(0, 40)
+          }
+        };
+      }
+
+      var siteSettings = normalizeSettings(null);
+      var siteSettingsLoaded = false;
+      var settingsSavedAt = 0;
+      var adminModeState = false;
+      try { adminModeState = localStorage.getItem(ADMIN_MODE_KEY) === "1"; }
+      catch (e) { /* private mode — admin mode starts off */ }
+      var adminBusy = false;
+      var adminMsg = null;            // { ok, text } shown in the admin card
+      var adminVisits = null;         // visits_stats answer
+      var adminVisitsLoading = false;
+      var adminVisitsFailed = false;
+      var adminConfirmVisits = null;  // pending new visit total
+      var adminConfirmClear = false;  // tournament clear confirm in panel
+      var adminClearFields = [];      // input ids not to preserve on re-render
+      var eveningState = {
+        day: "", players: [], loaded: false,
+        loading: false, busy: false, error: false
+      };
+      var eveningLastFetch = 0;
+
+      function tourCfg() { return siteSettings.tournament; }
+
+      function isSiteAdmin(session) {
+        if (!session) return false;
+        if (String(session.nickname || "").toLowerCase() !== "sebastianowicz") {
+          return false;
+        }
+        return !session.accountId ||
+          String(session.accountId) === ADMIN_ACCOUNT_ID;
+      }
+      function adminModeOn() { return adminModeState; }
+
+      // Today in Europe/Warsaw as YYYY-MM-DD (the clan's timezone,
+      // whatever timezone the visitor's device is in).
+      function todayWarsawKey() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Europe/Warsaw",
+            year: "numeric", month: "2-digit", day: "2-digit"
+          }).format(new Date());
+        } catch (e) {
+          var d = new Date();
+          return d.getFullYear() + "-" +
+            String(d.getMonth() + 1).padStart(2, "0") + "-" +
+            String(d.getDate()).padStart(2, "0");
+        }
+      }
+
+      function tourDateParts() {
+        var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(tourCfg().dateISO);
+        if (!m) return { y: 2026, mo: 11, d: 19, h: 18, mi: 0 };
+        return {
+          y: +m[1], mo: +m[2] - 1, d: +m[3], h: +m[4], mi: +m[5]
+        };
+      }
+      // Offset of Europe/Warsaw from UTC at a given instant, in ms.
+      function warsawOffsetMs(ts) {
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Europe/Warsaw", hourCycle: "h23",
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          }).formatToParts(new Date(ts));
+          var v = {};
+          parts.forEach(function (p) { v[p.type] = +p.value; });
+          return Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute, v.second) - ts;
+        } catch (e) { return 3600000; }
+      }
+      var tourStartCache = { iso: "", ms: 0 };
+      // Tournament start as a timestamp: dateISO is Warsaw wall time.
+      function tourStartMs() {
+        var iso = tourCfg().dateISO;
+        if (tourStartCache.iso === iso) return tourStartCache.ms;
+        var p = tourDateParts();
+        var guess = Date.UTC(p.y, p.mo, p.d, p.h, p.mi);
+        var ms = guess - warsawOffsetMs(guess);
+        ms = guess - warsawOffsetMs(ms);
+        tourStartCache = { iso: iso, ms: ms };
+        return ms;
+      }
+      function tourTimeText() {
+        var p = tourDateParts();
+        return new Date(Date.UTC(p.y, p.mo, p.d, p.h, p.mi))
+          .toLocaleTimeString(localeTag(), {
+            hour: "numeric", minute: "2-digit", timeZone: "UTC"
+          });
+      }
+      // "sobota, 19 grudnia 2026, godz. 18:00" / "Saturday, 19 December 2026 · 6:00 PM"
+      function tourWhenText() {
+        var p = tourDateParts();
+        var day = new Date(Date.UTC(p.y, p.mo, p.d))
+          .toLocaleDateString(localeTag(), {
+            weekday: "long", day: "numeric", month: "long",
+            year: "numeric", timeZone: "UTC"
+          });
+        return day + (LANG === "en" ? " · " : ", godz. ") + tourTimeText();
+      }
+      // "19 grudnia, 18:00" for the player panel.
+      function tourShortWhenText() {
+        var p = tourDateParts();
+        var day = new Date(Date.UTC(p.y, p.mo, p.d))
+          .toLocaleDateString(localeTag(), {
+            day: "numeric", month: "long", timeZone: "UTC"
+          });
+        return day + ", " + tourTimeText();
+      }
+      // Date/tier/minimum texts that follow the settings: tournament
+      // tab note and the sign-up reminder modal.
+      function applyTournamentTexts() {
+        var cfg = tourCfg();
+        var when = tourWhenText();
+        var note = $("tour-date-note");
+        if (note) note.textContent = tf("tourDateNote", { date: when });
+        var remDate = $("tour-rem-date");
+        if (remDate) {
+          remDate.textContent = when.charAt(0).toUpperCase() + when.slice(1);
+        }
+        var remTier = $("tour-rem-tier");
+        if (remTier) remTier.textContent = tf("tourRemFactTier", { tier: cfg.tier });
+        var remMin = $("tour-rem-min");
+        if (remMin) remMin.textContent = tf("tourRemFactMin", { min: cfg.minPlayers });
+        if (typeof tourTick === "function") tourTick();
+      }
+
+      // One call to the Edge Function for the settings / evening /
+      // visits actions. Authenticated calls carry the WG token and
+      // store the prolonged token from the answer, exactly like the
+      // tournament actions. Rejects with { code }.
+      function siteCall(payload, auth) {
+        if (auth) {
+          var s = typeof wgSession === "function" ? wgSession() : null;
+          if (!s || !s.token) return Promise.reject({ code: "login_required" });
+          payload.accessToken = s.token;
+        }
+        var headers = tourHeaders();
+        headers["Content-Type"] = "application/json";
+        return fetch(TOUR_FN_URL, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          return r.json().catch(function () { return null; }).then(function (body) {
+            if (!r.ok || !body || body.ok === false) {
+              throw { code: (body && body.error) || "network" };
+            }
+            if (body.accessToken && typeof wgUpdateToken === "function") {
+              wgUpdateToken(body.accessToken, body.expiresAt);
+            }
+            return body;
+          });
+        }, function () {
+          throw { code: "network" };
+        });
+      }
+      function adminErrorText(code) {
+        if (code === "login_required" || code === "invalid_token") {
+          return t("adminErrLogin");
+        }
+        if (code === "admin_only") return t("adminErrAdmin");
+        return t("adminErrGeneric");
+      }
+
+      // Apply the current settings everywhere they show: theme,
+      // announcement, tournament texts/countdown, calendar,
+      // Klanowicz dnia and the player panel.
+      function applySettings() {
+        document.body.setAttribute("data-theme", siteSettings.theme);
+        var bar = $("announcement-bar");
+        var ann = siteSettings.announcement;
+        if (bar) {
+          var showAnn = !!(ann.active && ann.text.trim());
+          bar.classList.toggle("hidden", !showAnn);
+          if (showAnn) $("announcement-text").textContent = ann.text.trim();
+        }
+        applyTournamentTexts();
+        // Keep the calendar selection on a day that still has an
+        // event (the tournament may have moved).
+        if (typeof calSelected === "string" && calSelected &&
+            typeof calEventsOn === "function" &&
+            calEventsOn(calSelected).length === 0) {
+          var p = tourDateParts();
+          calSelected = calKey(p.y, p.mo, p.d);
+          var overlay = $("calendar-overlay");
+          if (overlay && overlay.classList.contains("hidden")) {
+            calViewY = p.y; calViewM = p.mo;
+          }
+        }
+        if (typeof renderCalendar === "function") renderCalendar();
+        if (typeof renderTournament === "function") renderTournament();
+        if (typeof topCache !== "undefined" && topCache && topCache.data &&
+            typeof renderMemberOfDay === "function") {
+          renderMemberOfDay(topCache.data);
+        }
+        if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+        if (typeof moveTabIndicator === "function" &&
+            typeof currentTab === "string") {
+          moveTabIndicator(currentTab, true);
+        }
+      }
+
+      function settingsFetch() {
+        var startedAt = Date.now();
+        return siteCall({ action: "settings" }).then(function (body) {
+          // A save that landed while this fetch was in flight wins.
+          if (settingsSavedAt > startedAt) return true;
+          siteSettings = normalizeSettings(body && body.settings);
+          siteSettingsLoaded = true;
+          applySettings();
+          return true;
+        }).catch(function () {
+          return false; // defaults stay; the page works as before
+        });
+      }
+
+      // Save a mutated copy of the whole settings object; on success
+      // it applies at once and a toast confirms. opts.clearIds lists
+      // form fields to reset instead of preserving across re-renders.
+      function saveSettings(mutator, opts) {
+        if (adminBusy) return;
+        var next = normalizeSettings(JSON.parse(JSON.stringify(siteSettings)));
+        mutator(next);
+        next = normalizeSettings(next);
+        adminBusy = true;
+        adminMsg = null;
+        if (opts && opts.clearIds) adminClearFields = opts.clearIds.slice();
+        if (typeof renderPanel === "function") renderPanel();
+        siteCall({ action: "settings_save", settings: next }, true)
+          .then(function (body) {
+            adminBusy = false;
+            settingsSavedAt = Date.now();
+            siteSettings = normalizeSettings(
+              (body && body.settings) || next);
+            siteSettingsLoaded = true;
+            adminMsg = { ok: true, text: t("adminSaved") };
+            applySettings();
+            showRefreshToast(t("adminSaved"), false);
+          }).catch(function (e) {
+            adminBusy = false;
+            adminMsg = { ok: false, text: adminErrorText(e && e.code) };
+            if (typeof renderPanel === "function") renderPanel();
+          });
+      }
+
+      // ---- Evening sign-ups (Kto dziś gra?) ----
+      function eveningMe() {
+        var s = typeof wgSession === "function" ? wgSession() : null;
+        if (!s) return false;
+        var nick = String(s.nickname || "").toLowerCase();
+        var id = s.accountId != null ? String(s.accountId) : "";
+        return eveningState.players.some(function (p) {
+          if (id && p.account_id != null) return String(p.account_id) === id;
+          return String(p.nickname || "").toLowerCase() === nick;
+        });
+      }
+      function renderEvening() {
+        var slot = $("evening-slot");
+        if (!slot) return;
+        var count = $("evening-count");
+        if (count) {
+          count.textContent = eveningState.loaded
+            ? tf("eveningCount", { n: eveningState.players.length }) : "…";
+        }
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        var html = "";
+        if (!eveningState.loaded && eveningState.loading) {
+          html += '<p class="evening-empty">' + esc(t("eveningLoading")) + "</p>";
+        } else if (eveningState.players.length) {
+          var myNick = session ? String(session.nickname || "").toLowerCase() : "";
+          html += '<div class="evening-list">' + eveningState.players.map(function (p) {
+            var me = myNick &&
+              String(p.nickname || "").toLowerCase() === myNick;
+            return '<span class="evening-chip' + (me ? " me" : "") + '">' +
+              nickHtml(p.nickname) + "</span>";
+          }).join("") + "</div>";
+        } else {
+          html += '<p class="evening-empty">' + esc(t("eveningEmpty")) + "</p>";
+        }
+        html += '<div class="evening-actions">';
+        if (!session) {
+          html += '<button type="button" class="btn-accent" data-evening-login="1">' +
+            esc(t("eveningLogin")) + "</button>" +
+            '<span class="evening-login-note">' + esc(t("eveningLoginNote")) + "</span>";
+        } else if (eveningMe()) {
+          html += '<button type="button" class="btn-ghost" data-evening-toggle="1"' +
+            (eveningState.busy ? " disabled" : "") + ">" +
+            esc(eveningState.busy ? t("eveningBusy") : t("eveningLeave")) + "</button>";
+        } else {
+          html += '<button type="button" class="btn-accent" data-evening-toggle="1"' +
+            (eveningState.busy ? " disabled" : "") + ">" +
+            esc(eveningState.busy ? t("eveningBusy") : t("eveningJoin")) + "</button>";
+        }
+        html += "</div>";
+        if (eveningState.error) {
+          html += '<p class="evening-error" role="alert">' +
+            esc(t(eveningState.error === "load"
+              ? "eveningLoadError" : "eveningError")) + "</p>";
+        }
+        slot.innerHTML = html;
+      }
+      function eveningFetch(force) {
+        if (eveningState.loading) return Promise.resolve(false);
+        if (!force && eveningState.loaded &&
+            Date.now() - eveningLastFetch < 15000) {
+          return Promise.resolve(true);
+        }
+        eveningState.loading = true;
+        renderEvening();
+        return siteCall({ action: "evening_list" }).then(function (body) {
+          eveningState.loading = false;
+          eveningState.loaded = true;
+          eveningState.error = false;
+          eveningState.day = body.day || "";
+          eveningState.players = Array.isArray(body.players) ? body.players : [];
+          eveningLastFetch = Date.now();
+          renderEvening();
+          return true;
+        }).catch(function () {
+          eveningState.loading = false;
+          if (!eveningState.loaded) eveningState.error = "load";
+          renderEvening();
+          return false;
+        });
+      }
+      function eveningToggle() {
+        if (eveningState.busy) return;
+        var s = typeof wgSession === "function" ? wgSession() : null;
+        if (!s) {
+          if (typeof startWgLogin === "function") startWgLogin();
+          return;
+        }
+        eveningState.busy = true;
+        eveningState.error = false;
+        renderEvening();
+        siteCall({ action: "evening_toggle" }, true).then(function (body) {
+          eveningState.busy = false;
+          eveningState.loaded = true;
+          eveningState.day = body.day || eveningState.day;
+          eveningState.players = Array.isArray(body.players)
+            ? body.players : eveningState.players;
+          eveningLastFetch = Date.now();
+          renderEvening();
+        }).catch(function () {
+          eveningState.busy = false;
+          eveningState.error = "toggle";
+          renderEvening();
+        });
+      }
+      var eveningCardEl = $("evening-card");
+      if (eveningCardEl) {
+        eveningCardEl.addEventListener("click", function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest("[data-evening-login]")) {
+            if (typeof startWgLogin === "function") startWgLogin();
+          } else if (e.target.closest("[data-evening-toggle]")) {
+            eveningToggle();
+          }
+        });
+      }
+
+      // ---- Visit statistics (admin) ----
+      function adminLoadVisits(force) {
+        if (adminVisitsLoading) return;
+        if (adminVisits && !force) return;
+        adminVisitsLoading = true;
+        adminVisitsFailed = false;
+        siteCall({ action: "visits_stats" }, true).then(function (body) {
+          adminVisitsLoading = false;
+          adminVisits = body;
+          if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+        }).catch(function () {
+          adminVisitsLoading = false;
+          adminVisitsFailed = true;
+          if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+        });
+      }
+      function adminSetVisits(total) {
+        if (adminBusy) return;
+        adminBusy = true;
+        adminMsg = null;
+        if (typeof renderPanel === "function") renderPanel();
+        siteCall({ action: "visits_set", total: total }, true)
+          .then(function () {
+            adminBusy = false;
+            adminConfirmVisits = null;
+            adminClearFields = ["admin-visits-total"];
+            if (adminVisits) adminVisits.total = total;
+            var totalEl = $("visit-total");
+            if (totalEl) totalEl.textContent = fmtInt(total);
+            adminMsg = { ok: true, text: t("adminSaved") };
+            showRefreshToast(t("adminSaved"), false);
+            if (typeof renderPanel === "function") renderPanel();
+          }).catch(function (e) {
+            adminBusy = false;
+            adminMsg = { ok: false, text: adminErrorText(e && e.code) };
+            if (typeof renderPanel === "function") renderPanel();
+          });
+      }
+
+      // ---- Admin section markup (player panel) ----
+      var ADMIN_CAL_ICONS = ["⭐", "🏆", "🎯", "🎮", "🔥", "⚔️", "🎁", "📅"];
+      var ADMIN_THEMES = [
+        { id: "zimowa-noc", nameKey: "themeZimowa", descKey: "themeZimowaDesc",
+          colors: ["#0b1f42", "#2dd4bf", "#a78bfa"] },
+        { id: "wigilia", nameKey: "themeWigilia", descKey: "themeWigiliaDesc",
+          colors: ["#0a2e1a", "#c9a45c", "#dc2626"] },
+        { id: "jarmark", nameKey: "themeJarmark", descKey: "themeJarmarkDesc",
+          colors: ["#380d1c", "#c9a45c", "#f59e0b"] },
+        { id: "klasyczny", nameKey: "themeKlasyczny", descKey: "themeKlasycznyDesc",
+          colors: ["#12151d", "#22d3ee", "#fbbf24"] }
+      ];
+
+      function adminField(id, label, inputHtml) {
+        return '<div class="admin-field"><label for="' + id + '">' +
+          esc(label) + "</label>" + inputHtml + "</div>";
+      }
+      function adminBlock(titleKey, inner, wide) {
+        return '<section class="admin-block' + (wide ? " wide" : "") + '">' +
+          "<h3>" + esc(t(titleKey)) + "</h3>" + inner + "</section>";
+      }
+      function adminSaveBtn(attr) {
+        return '<button type="button" class="btn-accent" ' + attr +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(adminBusy ? t("adminSaving") : t("adminSave")) + "</button>";
+      }
+
+      function adminHtml(session) {
+        var on = adminModeState;
+        var html = '<section class="card panel panel-card-wide admin-card">' +
+          '<div class="admin-head"><div class="admin-head-text">' +
+          '<h2 class="font-display">' + esc(t("adminTitle")) + "</h2>" +
+          '<p class="admin-head-note">' +
+          esc(t(on ? "adminModeOn" : "adminModeOff")) + "</p></div>" +
+          '<span class="admin-switch-wrap"><span>' + esc(t("adminMode")) + "</span>" +
+          '<button type="button" class="admin-switch' + (on ? " on" : "") +
+          '" data-admin-mode="1" role="switch" aria-checked="' +
+          (on ? "true" : "false") + '" aria-label="' + esc(t("adminMode")) +
+          '"><span class="admin-knob" aria-hidden="true"></span></button></span></div>';
+        if (adminMsg) {
+          html += '<p class="admin-msg ' + (adminMsg.ok ? "ok" : "err") +
+            '" role="status">' + esc(adminMsg.text) + "</p>";
+        }
+        if (!on) return html + "</section>";
+
+        var cfg = tourCfg();
+        html += '<div class="admin-grid">';
+
+        // a) Ogłoszenie klanowe
+        var ann = siteSettings.announcement;
+        html += adminBlock("adminAnnTitle",
+          adminField("admin-ann-text", t("adminAnnLabel"),
+            '<textarea class="admin-input" id="admin-ann-text" maxlength="300" ' +
+            'placeholder="' + esc(t("adminAnnPh")) + '">' +
+            esc(ann.text) + "</textarea>") +
+          '<label class="admin-check"><input type="checkbox" id="admin-ann-active"' +
+          (ann.active ? " checked" : "") + " /><span>" +
+          esc(t("adminAnnActive")) + "</span></label>" +
+          '<div class="admin-actions">' + adminSaveBtn('data-admin-ann-save="1"') +
+          "</div>", true);
+
+        // b) Kalendarz — własne wydarzenia
+        var calInner = "";
+        var ownEvents = siteSettings.calendarEvents.slice()
+          .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        if (!ownEvents.length) {
+          calInner += '<p class="admin-block-note">' + esc(t("adminCalEmpty")) + "</p>";
+        } else {
+          calInner += '<div class="admin-list">' + ownEvents.map(function (ev) {
+            var d = new Date(ev.date + "T12:00:00");
+            var when = isNaN(d.getTime()) ? ev.date
+              : d.toLocaleDateString(localeTag(), {
+                  weekday: "long", day: "numeric", month: "long", year: "numeric"
+                });
+            return '<div class="admin-list-row">' +
+              '<span aria-hidden="true">' + esc(ev.icon) + "</span>" +
+              '<span class="admin-list-main">' + esc(ev.title) +
+              '<span class="admin-list-sub">' + esc(when) + "</span></span>" +
+              '<button type="button" class="tour-remove" data-admin-cal-del="' +
+              esc(ev.id) + '"' + (adminBusy ? " disabled" : "") + ">" +
+              esc(t("tourRemove")) + "</button></div>";
+          }).join("") + "</div>";
+        }
+        calInner += '<div class="admin-form-row cols-cal">' +
+          adminField("admin-cal-date", t("adminCalDate"),
+            '<input class="admin-input" type="date" id="admin-cal-date" />') +
+          adminField("admin-cal-title", t("adminCalName"),
+            '<input class="admin-input" type="text" id="admin-cal-title" maxlength="80" ' +
+            'placeholder="' + esc(t("adminCalNamePh")) + '" />') +
+          adminField("admin-cal-icon", t("adminCalIcon"),
+            '<select class="admin-input" id="admin-cal-icon">' +
+            ADMIN_CAL_ICONS.map(function (icon) {
+              return '<option value="' + icon + '">' + icon + "</option>";
+            }).join("") + "</select>") +
+          "</div>" +
+          '<div class="admin-actions">' +
+          '<button type="button" class="btn-accent" data-admin-cal-add="1"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(adminBusy ? t("adminSaving") : t("adminCalAdd")) + "</button></div>";
+        html += adminBlock("adminCalTitle", calInner, true);
+
+        // c) Turniej: zapisy + ustawienia
+        var players = (typeof tourState !== "undefined" && tourState.players) || [];
+        var tourInner = '<p class="admin-block-note">' +
+          esc(tf("adminTourCount", { n: players.length, min: cfg.minPlayers })) +
+          "</p>";
+        if (!players.length) {
+          tourInner += '<p class="admin-block-note">' + esc(t("tourNoPlayers")) + "</p>";
+        } else {
+          tourInner += '<div class="admin-list">' + players.map(function (p, i) {
+            return '<div class="admin-list-row">' +
+              '<span class="tour-player-num">' + (i + 1) + "</span>" +
+              '<span class="admin-list-main">' + nickHtml(p.nick) + "</span>" +
+              '<button type="button" class="tour-remove" data-admin-tour-remove="' + i +
+              '"' + (tourBusy ? " disabled" : "") +
+              ' aria-label="' + esc(tf("tourRemoveAria", { nick: p.nick })) + '">' +
+              esc(t("tourRemove")) + "</button></div>";
+          }).join("") + "</div>";
+        }
+        var canDraw = players.length >= cfg.minPlayers;
+        tourInner += '<div class="admin-actions">' +
+          '<button type="button" class="btn-accent" data-admin-tour-draw="1"' +
+          (tourBusy || !canDraw ? " disabled" : "") + ">" +
+          esc(t(tourState.teams ? "tourDrawAgainBtn" : "tourDrawBtn")) + "</button>" +
+          '<button type="button" class="btn-ghost" data-admin-tour-clear="1"' +
+          (tourBusy ? " disabled" : "") + ">" + esc(t("tourClearBtn")) + "</button></div>";
+        if (!canDraw) {
+          tourInner += '<p class="admin-block-note">' +
+            esc(tf("adminTourNeedMin", { min: cfg.minPlayers, n: players.length })) +
+            "</p>";
+        }
+        if (adminConfirmClear) {
+          tourInner += '<div class="admin-confirm"><p>' +
+            esc(t("tourConfirmText")) + "</p>" +
+            '<div class="tour-confirm-actions">' +
+            '<button type="button" class="btn-danger" data-admin-tour-clear-yes="1">' +
+            esc(t("tourConfirmYes")) + "</button>" +
+            '<button type="button" class="btn-ghost" data-admin-tour-clear-no="1">' +
+            esc(t("tourConfirmNo")) + "</button></div></div>";
+        }
+        tourInner += '<div class="admin-form-row cols-3">' +
+          adminField("admin-tour-datetime", t("adminTourWhen"),
+            '<input class="admin-input" type="datetime-local" id="admin-tour-datetime" value="' +
+            esc(cfg.dateISO) + '" />') +
+          adminField("admin-tour-tier", t("adminTourTier"),
+            '<select class="admin-input" id="admin-tour-tier">' +
+            ["VIII", "X", "XI"].map(function (tier) {
+              return '<option value="' + tier + '"' +
+                (cfg.tier === tier ? " selected" : "") + ">" + tier + "</option>";
+            }).join("") + "</select>") +
+          adminField("admin-tour-min", t("adminTourMin"),
+            '<input class="admin-input" type="number" id="admin-tour-min" min="6" max="99" ' +
+            'step="1" inputmode="numeric" value="' + cfg.minPlayers + '" />') +
+          "</div>" +
+          '<div class="admin-actions">' + adminSaveBtn('data-admin-tour-save="1"') +
+          "</div>";
+        html += adminBlock("adminTourTitle", tourInner, true);
+
+        // d) Motyw strony
+        html += adminBlock("adminThemeTitle",
+          '<p class="admin-block-note">' + esc(t("adminThemeNote")) + "</p>" +
+          '<div class="admin-theme-grid">' + ADMIN_THEMES.map(function (th) {
+            return '<button type="button" class="admin-theme-btn' +
+              (siteSettings.theme === th.id ? " active" : "") +
+              '" data-admin-theme="' + th.id + '"' +
+              (adminBusy ? " disabled" : "") +
+              ' aria-pressed="' + (siteSettings.theme === th.id ? "true" : "false") + '">' +
+              '<span class="admin-theme-swatches" aria-hidden="true">' +
+              th.colors.map(function (c) {
+                return '<span style="background:' + c + '"></span>';
+              }).join("") + "</span>" +
+              '<span class="admin-theme-name">' + esc(t(th.nameKey)) + "</span>" +
+              '<span class="admin-theme-desc">' + esc(t(th.descKey)) + "</span></button>";
+          }).join("") + "</div>", false);
+
+        // e) Licznik odwiedzin
+        var visitsInner = '<p class="admin-block-note">' +
+          esc(tf("adminVisitsCurrent", {
+            n: adminVisits ? fmtInt(adminVisits.total) : "…"
+          })) + "</p>" +
+          adminField("admin-visits-total", t("adminVisitsLabel"),
+            '<input class="admin-input" type="number" id="admin-visits-total" min="0" ' +
+            'step="1" inputmode="numeric" placeholder="803" />') +
+          '<div class="admin-actions">' +
+          '<button type="button" class="btn-accent" data-admin-visits-set="1"' +
+          (adminBusy ? " disabled" : "") + ">" + esc(t("adminVisitsSet")) +
+          "</button></div>";
+        if (adminConfirmVisits != null) {
+          visitsInner += '<div class="admin-confirm"><p>' +
+            esc(tf("adminVisitsConfirm", { n: fmtInt(adminConfirmVisits) })) + "</p>" +
+            '<div class="tour-confirm-actions">' +
+            '<button type="button" class="btn-danger" data-admin-visits-yes="1"' +
+            (adminBusy ? " disabled" : "") + ">" + esc(t("adminVisitsYes")) + "</button>" +
+            '<button type="button" class="btn-ghost" data-admin-visits-no="1">' +
+            esc(t("tourConfirmNo")) + "</button></div></div>";
+        }
+        html += adminBlock("adminVisitsTitle", visitsInner, false);
+
+        // f) Statystyki strony + wykres 14 dni
+        var statsInner = "";
+        if (adminVisits) {
+          statsInner += '<div class="admin-stats-grid">' +
+            panelStatBox(fmtInt(adminVisits.total), t("adminStatsTotal")) +
+            panelStatBox(fmtInt(adminVisits.today), t("adminStatsToday")) +
+            panelStatBox(fmtInt(adminVisits.unique), t("adminStatsGuests")) +
+            "</div>";
+          var days = Array.isArray(adminVisits.days) ? adminVisits.days : [];
+          if (days.length) {
+            var max = Math.max.apply(null, days.map(function (d) {
+              return +d.visits || 0;
+            }).concat([1]));
+            statsInner += '<p class="admin-block-note" style="margin-top:1rem">' +
+              esc(t("adminStatsChart")) + "</p>" +
+              '<div class="admin-chart" role="img" aria-label="' +
+              esc(t("adminStatsChart")) + '">' + days.map(function (d) {
+                var v = +d.visits || 0;
+                var h = Math.max(3, Math.round(v / max * 72));
+                var label = String(d.day || "").slice(8, 10) + "." +
+                  String(d.day || "").slice(5, 7);
+                return '<div class="admin-bar-wrap" title="' +
+                  esc(String(d.day || "") + ": " + fmtInt(v)) + '">' +
+                  '<span class="admin-bar-val">' + fmtInt(v) + "</span>" +
+                  '<span class="admin-bar" style="height:' + h + 'px"></span>' +
+                  '<span class="admin-bar-label">' + esc(label) + "</span></div>";
+              }).join("") + "</div>";
+          }
+        } else if (adminVisitsFailed) {
+          statsInner += '<p class="admin-block-note">' +
+            esc(t("adminStatsError")) + "</p>" +
+            '<div class="admin-actions">' +
+            '<button type="button" class="btn-ghost" data-admin-stats-retry="1">' +
+            esc(t("adminRetry")) + "</button></div>";
+        } else {
+          statsInner += '<p class="admin-block-note">' +
+            esc(t("adminStatsLoading")) + "</p>";
+        }
+        html += adminBlock("adminStatsTitle", statsInner, true);
+
+        // g) Klanowicz dnia ręcznie
+        var over = siteSettings.klanowiczOverride;
+        var overToday = over.date === todayWarsawKey() && !!over.nick;
+        var clanRows = (typeof panelClanPlayers === "function")
+          ? panelClanPlayers() : null;
+        var nickOptions = clanRows ? clanRows.map(function (r) {
+          return '<option value="' + esc(r.nickname) + '"></option>';
+        }).join("") : "";
+        html += adminBlock("adminDayTitle",
+          '<p class="admin-block-note">' + esc(overToday
+            ? tf("adminDayCurrent", { nick: over.nick })
+            : t("adminDayAuto")) + "</p>" +
+          adminField("admin-day-nick", t("adminDayLabel"),
+            '<input class="admin-input" type="text" id="admin-day-nick" maxlength="40" ' +
+            'list="admin-clan-nicks" placeholder="' + esc(t("adminDayPh")) +
+            '" value="' + esc(overToday ? over.nick : "") + '" />' +
+            '<datalist id="admin-clan-nicks">' + nickOptions + "</datalist>") +
+          '<div class="admin-actions">' +
+          '<button type="button" class="btn-accent" data-admin-day-set="1"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(adminBusy ? t("adminSaving") : t("adminDaySet")) + "</button>" +
+          '<button type="button" class="btn-ghost" data-admin-day-reset="1"' +
+          (adminBusy || !overToday ? " disabled" : "") + ">" +
+          esc(t("adminDayReset")) + "</button></div>", false);
+
+        // h) Wydarzenie 14.02 (treść dalej tylko serwerowo)
+        var eventInner = '<p class="panel-admin-status">' + calHeartIcon(18) +
+          "<span>" + esc(t(!mysteryEventLoaded
+            ? "panelAdminEventChecking"
+            : mysteryEvent.revealed
+              ? "panelAdminEventRevealed" : "panelAdminEventHidden")) +
+          "</span></p>";
+        if (mysteryConfirmOpen && !mysteryEvent.revealed) {
+          eventInner += '<div class="panel-admin-confirm"><p>' +
+            esc(t("panelAdminConfirmText")) + "</p>" +
+            '<div class="tour-confirm-actions">' +
+            '<button type="button" class="btn-heart" data-panel-event-confirm="1"' +
+            (mysteryBusy ? " disabled" : "") + ">" + calHeartIcon(15) +
+            esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminConfirmYes")) +
+            "</button>" +
+            '<button type="button" class="btn-ghost" data-panel-event-cancel="1"' +
+            (mysteryBusy ? " disabled" : "") + ">" +
+            esc(t("panelAdminConfirmNo")) + "</button></div></div>";
+        } else {
+          eventInner += '<div class="panel-admin-actions">' +
+            (mysteryEvent.revealed
+              ? '<button type="button" class="btn-ghost" data-panel-event-toggle="1"' +
+                (mysteryBusy || !mysteryEventLoaded ? " disabled" : "") + ">" +
+                esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminHideBtn")) +
+                "</button>"
+              : '<button type="button" class="btn-heart" data-panel-event-toggle="1"' +
+                (mysteryBusy || !mysteryEventLoaded ? " disabled" : "") + ">" +
+                calHeartIcon(15) +
+                esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminRevealBtn")) +
+                "</button>") +
+            "</div>";
+        }
+        if (mysteryMsg) {
+          eventInner += '<p class="panel-admin-msg ' +
+            (mysteryMsg.ok ? "ok" : "err") + '" role="status">' +
+            esc(t(mysteryMsg.key)) + "</p>";
+        }
+        html += adminBlock("adminEventTitle", eventInner, false);
+
+        html += "</div></section>";
+        return html;
+      }
+
+      // Keep half-typed admin form values across panel re-renders
+      // (the panel re-renders whenever fresh data lands).
+      var ADMIN_INPUT_IDS = [
+        "admin-ann-text", "admin-ann-active", "admin-cal-date",
+        "admin-cal-title", "admin-cal-icon", "admin-tour-datetime",
+        "admin-tour-tier", "admin-tour-min", "admin-visits-total",
+        "admin-day-nick"
+      ];
+      function adminCaptureInputs(slot) {
+        var cap = { values: {}, focusId: null };
+        ADMIN_INPUT_IDS.forEach(function (id) {
+          var el = slot.querySelector("#" + id);
+          if (!el || adminClearFields.indexOf(id) >= 0) return;
+          cap.values[id] = { value: el.value, checked: !!el.checked };
+          if (document.activeElement === el) cap.focusId = id;
+        });
+        adminClearFields = [];
+        return cap;
+      }
+      function adminRestoreInputs(slot, cap) {
+        if (!cap) return;
+        Object.keys(cap.values).forEach(function (id) {
+          var el = slot.querySelector("#" + id);
+          if (!el) return;
+          el.value = cap.values[id].value;
+          if (el.type === "checkbox") el.checked = cap.values[id].checked;
+        });
+        if (cap.focusId) {
+          var focused = slot.querySelector("#" + cap.focusId);
+          if (focused) focused.focus();
+        }
+      }
+
+      function adminFail(text) {
+        adminMsg = { ok: false, text: text };
+        if (typeof renderPanel === "function") renderPanel();
+      }
+      function adminInputValue(id) {
+        var el = $(id);
+        return el ? String(el.value || "") : "";
+      }
+
+      // All admin clicks inside the player panel. Returns true when
+      // the click was an admin control.
+      function handleAdminClick(e) {
+        if (!e.target.closest) return false;
+        var btn;
+        if (e.target.closest("[data-admin-mode]")) {
+          adminModeState = !adminModeState;
+          try {
+            localStorage.setItem(ADMIN_MODE_KEY, adminModeState ? "1" : "0");
+          } catch (err) { /* private mode */ }
+          adminMsg = null;
+          if (adminModeState) {
+            if (!siteSettingsLoaded) settingsFetch();
+            if (typeof mysteryEnsure === "function") mysteryEnsure();
+            adminLoadVisits(false);
+          }
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-admin-ann-save]")) {
+          var text = adminInputValue("admin-ann-text").trim();
+          var activeEl = $("admin-ann-active");
+          var active = !!(activeEl && activeEl.checked);
+          saveSettings(function (next) {
+            next.announcement = { text: text, active: active };
+          });
+          return true;
+        }
+        if (e.target.closest("[data-admin-cal-add]")) {
+          var date = adminInputValue("admin-cal-date");
+          var title = adminInputValue("admin-cal-title").trim();
+          var icon = adminInputValue("admin-cal-icon") || "⭐";
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !title) {
+            adminFail(t("adminCalErr"));
+            return true;
+          }
+          saveSettings(function (next) {
+            next.calendarEvents.push({
+              id: "ev" + Date.now().toString(36) +
+                Math.floor(Math.random() * 1e6).toString(36),
+              date: date, title: title, icon: icon
+            });
+          }, { clearIds: ["admin-cal-date", "admin-cal-title"] });
+          return true;
+        }
+        btn = e.target.closest("[data-admin-cal-del]");
+        if (btn) {
+          var delId = btn.getAttribute("data-admin-cal-del");
+          saveSettings(function (next) {
+            next.calendarEvents = next.calendarEvents.filter(function (ev) {
+              return ev.id !== delId;
+            });
+          });
+          return true;
+        }
+        btn = e.target.closest("[data-admin-tour-remove]");
+        if (btn) {
+          if (typeof tourRemovePlayer === "function") {
+            tourRemovePlayer(parseInt(btn.getAttribute("data-admin-tour-remove"), 10));
+          }
+          return true;
+        }
+        if (e.target.closest("[data-admin-tour-draw]")) {
+          if (typeof tourDraw === "function") tourDraw();
+          return true;
+        }
+        if (e.target.closest("[data-admin-tour-clear]")) {
+          adminConfirmClear = true;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-admin-tour-clear-yes]")) {
+          adminConfirmClear = false;
+          if (typeof tourClearAll === "function") tourClearAll();
+          return true;
+        }
+        if (e.target.closest("[data-admin-tour-clear-no]")) {
+          adminConfirmClear = false;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-admin-tour-save]")) {
+          var dt = adminInputValue("admin-tour-datetime");
+          var tier = adminInputValue("admin-tour-tier");
+          var min = parseInt(adminInputValue("admin-tour-min"), 10);
+          if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt) ||
+              !isFinite(min) || min < 6) {
+            adminFail(t("adminTourErr"));
+            return true;
+          }
+          saveSettings(function (next) {
+            next.tournament = {
+              dateISO: dt.slice(0, 16), tier: tier, minPlayers: min
+            };
+          });
+          return true;
+        }
+        btn = e.target.closest("[data-admin-theme]");
+        if (btn) {
+          var theme = btn.getAttribute("data-admin-theme");
+          if (theme !== siteSettings.theme) {
+            saveSettings(function (next) { next.theme = theme; });
+          }
+          return true;
+        }
+        if (e.target.closest("[data-admin-visits-set]")) {
+          var total = parseInt(adminInputValue("admin-visits-total"), 10);
+          if (!isFinite(total) || total < 0) {
+            adminFail(t("adminVisitsErr"));
+            return true;
+          }
+          adminConfirmVisits = total;
+          adminMsg = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-admin-visits-yes]")) {
+          if (adminConfirmVisits != null) adminSetVisits(adminConfirmVisits);
+          return true;
+        }
+        if (e.target.closest("[data-admin-visits-no]")) {
+          adminConfirmVisits = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-admin-stats-retry]")) {
+          adminLoadVisits(true);
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-admin-day-set]")) {
+          var nick = adminInputValue("admin-day-nick").trim();
+          if (!nick) {
+            adminFail(t("adminDayErr"));
+            return true;
+          }
+          saveSettings(function (next) {
+            next.klanowiczOverride = { date: todayWarsawKey(), nick: nick };
+          });
+          return true;
+        }
+        if (e.target.closest("[data-admin-day-reset]")) {
+          saveSettings(function (next) {
+            next.klanowiczOverride = { date: "", nick: "" };
+          }, { clearIds: ["admin-day-nick"] });
+          return true;
+        }
+        return false;
+      }
+
 
       // ------------------------------------------------------------------
       // Wargaming API
@@ -8099,8 +9672,9 @@
         });
         if (pool.length === 0) { hide(card); return; }
         show(card);
-        var now = new Date();
-        var key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
+        // The draw follows the Warsaw calendar day, like the
+        // admin's manual override below.
+        var key = todayWarsawKey();
         var h = 2166136261;
         for (var i = 0; i < key.length; i++) {
           h ^= key.charCodeAt(i);
@@ -8121,6 +9695,17 @@
         var idx = (h2 >>> 0) % pool.length;
         if (pool.length > 1 && idx === prevIdx) idx = (idx + 1) % pool.length;
         var p = pool[idx];
+        // Admin override: when the commander set today's member by
+        // hand in the player panel, that player is highlighted
+        // instead of the draw (stats come from the same clan data).
+        var over = siteSettings.klanowiczOverride;
+        if (over.date === key && over.nick) {
+          var forced = (data.allPlayers || []).filter(function (r) {
+            return String(r.nickname || "").toLowerCase() ===
+              over.nick.toLowerCase();
+          })[0];
+          if (forced) p = forced;
+        }
         slot.innerHTML = '<div class="day-body">' +
           '<span class="day-nick font-display">' + nickHtml(p.nickname) + "</span>" +
           wn8Chip(p.wn8) +
@@ -8718,6 +10303,7 @@
           if (topCache) renderCommand(topCache.data);
         }
         if (name === "tournament" && typeof tourFetchRemote === "function") tourFetchRemote();
+        if (name === "player" && typeof eveningFetch === "function") eveningFetch(false);
         if (name === "panel" && typeof renderPanel === "function") renderPanel();
         if (name === currentTab) return;
 
@@ -8965,12 +10551,48 @@
       function calKey(y, m, d) {
         return y + "-" + (m + 1 < 10 ? "0" : "") + (m + 1) + "-" + (d < 10 ? "0" : "") + d;
       }
+      // Every calendar event: the built-ins (tournament date from
+      // the site settings, holidays, the mystery day) plus the
+      // admin's own events from the settings.
+      function calAllEvents() {
+        var tp = tourDateParts();
+        var events = [{
+          y: tp.y, m: tp.mo, d: tp.d,
+          time: String(tp.h).padStart(2, "0") + ":" +
+            String(tp.mi).padStart(2, "0"),
+          titleKey: "calTourTitle", descKey: "calTourDesc",
+          btnKey: "calTourBtn", tab: "tournament", gold: true
+        }];
+        CAL_EVENTS.slice(1).forEach(function (ev) { events.push(ev); });
+        siteSettings.calendarEvents.forEach(function (ev) {
+          var parts = ev.date.split("-");
+          events.push({
+            y: +parts[0], m: +parts[1] - 1, d: +parts[2],
+            title: ev.title, icon: ev.icon, custom: true, id: ev.id
+          });
+        });
+        return events;
+      }
+      function calEventsOn(key) {
+        return calAllEvents().filter(function (ev) {
+          return calKey(ev.y, ev.m, ev.d) === key;
+        });
+      }
+      // The event that marks the grid day: mystery first, then an
+      // event with its own icon, then the tournament's gold dot.
       function calEventOn(key) {
-        for (var i = 0; i < CAL_EVENTS.length; i++) {
-          var ev = CAL_EVENTS[i];
-          if (calKey(ev.y, ev.m, ev.d) === key) return ev;
+        var list = calEventsOn(key);
+        if (!list.length) return null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].mystery) return list[i];
         }
-        return null;
+        for (var j = 0; j < list.length; j++) {
+          if (list[j].icon) return list[j];
+        }
+        return list[0];
+      }
+      function calEventTitle(ev) {
+        return ev.titleKey ? t(ev.titleKey) : (ev.title || "");
       }
       function calEventDate(ev) { return new Date(ev.y, ev.m, ev.d); }
       function calWhenText(ev) {
@@ -8990,8 +10612,17 @@
 
       function renderCalDetail() {
         var slot = $("cal-detail");
-        var ev = calSelected ? calEventOn(calSelected) : null;
-        if (!ev) { slot.innerHTML = ""; return; }
+        var list = calSelected ? calEventsOn(calSelected) : [];
+        if (!list.length) { slot.innerHTML = ""; return; }
+        slot.innerHTML = list.map(calEventCardHtml).join("");
+        var go = $("cal-event-goto");
+        if (go) go.addEventListener("click", function () {
+          closeCalendar();
+          selectTab("tournament");
+        });
+      }
+
+      function calEventCardHtml(ev) {
         if (ev.mystery) {
           if (mysteryEvent.revealed) {
             // Revealed by the admin: the heart stays, and the title
@@ -8999,53 +10630,43 @@
             var mBody = esc(mysteryBody())
               .split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>')
               .split("\n").join("<br>");
-            slot.innerHTML =
-              '<div class="cal-event-card mystery">' +
+            return '<div class="cal-event-card mystery">' +
               '<div class="cal-event-head">' + calHeartIcon(24) +
               '<h3 class="font-display">' + esc(mysteryTitle()) + "</h3></div>" +
               '<p class="cal-event-when">' + esc(calWhenText(ev)) + "</p>" +
               (mBody ? '<p class="cal-event-desc">' + mBody + "</p>" : "") +
               "</div>";
-            return;
           }
           // Nothing is revealed yet: just the heart, the teaser
           // line and "details soon" — no date, time or button.
-          slot.innerHTML =
-            '<div class="cal-event-card mystery">' +
+          return '<div class="cal-event-card mystery">' +
             '<div class="cal-event-head">' + calHeartIcon(24) +
             '<h3 class="font-display">' + esc(t(ev.titleKey)) + "</h3></div>" +
             '<p class="cal-event-desc">' + esc(t(ev.descKey)) + "</p>" +
             "</div>";
-          return;
         }
         var desc = ev.descKey
           ? esc(t(ev.descKey)).split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>')
           : "";
-        slot.innerHTML =
-          '<div class="cal-event-card' + (ev.holiday ? " holiday" : "") + '">' +
+        return '<div class="cal-event-card' + (ev.holiday ? " holiday" : "") + '">' +
           '<div class="cal-event-head">' +
           (ev.icon
-            ? '<span class="cal-event-emoji" aria-hidden="true">' + ev.icon + "</span>"
+            ? '<span class="cal-event-emoji" aria-hidden="true">' + esc(ev.icon) + "</span>"
             : (ev.gold ? CAL_GOLD_ICON : "")) +
-          '<h3 class="font-display">' + esc(t(ev.titleKey)) + "</h3></div>" +
+          '<h3 class="font-display">' + esc(calEventTitle(ev)) + "</h3></div>" +
           '<p class="cal-event-when">' + esc(calWhenText(ev)) + "</p>" +
           (desc ? '<p class="cal-event-desc">' + desc + "</p>" : "") +
           (ev.tab && ev.btnKey
             ? '<button type="button" class="btn-accent" id="cal-event-goto">' + esc(t(ev.btnKey)) + "</button>"
             : "") +
           "</div>";
-        var go = $("cal-event-goto");
-        if (go) go.addEventListener("click", function () {
-          closeCalendar();
-          selectTab(ev.tab);
-        });
       }
 
       function renderCalUpcoming() {
         var slot = $("cal-upcoming");
         var today = new Date();
         today.setHours(0, 0, 0, 0);
-        var upcoming = CAL_EVENTS.filter(function (ev) {
+        var upcoming = calAllEvents().filter(function (ev) {
           return calEventDate(ev) >= today;
         }).sort(function (a, b) { return calEventDate(a) - calEventDate(b); });
         if (!upcoming.length) {
@@ -9061,9 +10682,9 @@
                 ? esc(mysteryTitle()) + calHeartIcon(18)
                 : "???" + calHeartIcon(18))
             : (ev.icon
-                ? '<span class="cal-up-emoji" aria-hidden="true">' + ev.icon + "</span>"
+                ? '<span class="cal-up-emoji" aria-hidden="true">' + esc(ev.icon) + "</span>"
                 : "") +
-              esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "");
+              esc(calEventTitle(ev)) + (ev.gold ? CAL_GOLD_ICON_SM : "");
           var upWhen = ev.mystery && !mysteryEvent.revealed
             ? (ev.d < 10 ? "0" : "") + ev.d + "." +
               (ev.m + 1 < 10 ? "0" : "") + (ev.m + 1) + "." + ev.y
@@ -9098,7 +10719,7 @@
       function updateCalGlow() {
         var btn = $("calendar-open");
         if (!btn) return;
-        var has = CAL_EVENTS.some(function (ev) {
+        var has = calAllEvents().some(function (ev) {
           return ev.y === calViewY && ev.m === calViewM;
         });
         btn.classList.toggle("has-event", has);
@@ -9134,11 +10755,11 @@
               (ev.mystery ? " has-mystery" : "") +
               (ev.holiday ? " has-holiday" : "") +
               (key === calSelected ? " selected" : "") + '" data-cal-day="' + key + '"' +
-              (ev.mystery ? "" : ' aria-label="' + esc(t(ev.titleKey)) + '"') + ">" +
+              (ev.mystery ? "" : ' aria-label="' + esc(calEventTitle(ev)) + '"') + ">" +
               d + (ev.mystery
                 ? '<span class="cal-heart" aria-hidden="true">' + calHeartIcon(13) + "</span>"
                 : ev.icon
-                  ? '<span class="cal-holiday-icon" aria-hidden="true">' + ev.icon + "</span>"
+                  ? '<span class="cal-holiday-icon" aria-hidden="true">' + esc(ev.icon) + "</span>"
                   : '<span class="cal-dot" aria-hidden="true"></span>') +
               "</button>";
           } else {
@@ -9173,6 +10794,8 @@
         // Fresh reveal state on every open, so an admin reveal shows
         // up without a page reload.
         mysteryFetch();
+        // Same for the site settings (custom events, tournament date).
+        settingsFetch();
       }
       function closeCalendar() { hide($("calendar-overlay")); }
       $("calendar-open").addEventListener("click", openCalendar);
@@ -11392,7 +13015,9 @@
       // seconds, so new sign-ups show up without a page refresh.
 
       var TOUR_KEY = "szept_tournament_v1";
-      var TOUR_START = new Date("2026-12-19T18:00:00+01:00").getTime();
+      // Start time, tier and sign-up minimum come from the site
+      // settings (tourCfg / tourStartMs); defaults: 19 Dec 2026,
+      // 18:00 Europe/Warsaw, tier X, minimum 6.
       var SUPABASE_URL = "https://xubkwquokqvnxabjllws.supabase.co";
       var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1Ymt3cXVva3F2bnhhYmpsbHdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODEyMjEsImV4cCI6MjExMjI1NzIyMX0.KKDizrFDuH48LrngHZRyHsR-6kNIKYBY3J4yxnkUaUE";
       var TOUR_REMOTE_SELECT =
@@ -11626,7 +13251,7 @@
       function tourTick() {
         var dEl = $("tour-cd-d");
         if (!dEl) return;
-        var diff = TOUR_START - Date.now();
+        var diff = tourStartMs() - Date.now();
         if (diff <= 0) {
           dEl.textContent = "0";
           $("tour-cd-h").textContent = "00";
@@ -11709,8 +13334,8 @@
 
       function tourDraw() {
         if (tourBusy || !tourIsAdmin()) return;
-        if (tourState.players.length < 6) {
-          tourShowError(t("tourErrFew"));
+        if (tourState.players.length < tourCfg().minPlayers) {
+          tourShowError(tf("tourErrFew", { min: tourCfg().minPlayers }));
           return;
         }
         tourHideMessages();
@@ -11924,14 +13549,18 @@
       }
 
       function renderTournament() {
+        applyTournamentTexts();
         // Live sign-up counter under the Tournament tab's name
         var tabCount = $("tour-tab-count");
         if (tabCount) tabCount.textContent = tourTabCountText();
         // The same live count inside the sign-up reminder modal
         var remCount = $("tour-reminder-count");
-        if (remCount) remCount.textContent = tf("tourRemCount", { n: tourState.players.length });
+        if (remCount) remCount.textContent = tf("tourRemCount", {
+          n: tourState.players.length, min: tourCfg().minPlayers
+        });
         var remBar = $("tour-reminder-bar");
-        if (remBar) remBar.style.width = Math.min(100, tourState.players.length / 6 * 100) + "%";
+        if (remBar) remBar.style.width = Math.min(100,
+          tourState.players.length / tourCfg().minPlayers * 100) + "%";
         var session = tourSession();
         var admin = tourIsAdmin();
         var myNick = session ? String(session.nickname || "").toLowerCase() : "";
@@ -12282,6 +13911,8 @@
         renderCalendar();
         renderNewYear();
         renderReserves();
+        applyTournamentTexts();
+        renderEvening();
         renderRecentChips();
         moveTabIndicator(currentTab, true);
       }
@@ -12366,9 +13997,10 @@
           err.classList.toggle("hidden", !wgLoginErrorShown);
         }
         // Sign-in state drives the tournament sign-up box, the admin
-        // controls and the whole player panel.
+        // controls, the evening sign-ups and the whole player panel.
         if (typeof renderTournament === "function") renderTournament();
         if (typeof renderPanel === "function") renderPanel();
+        if (typeof renderEvening === "function") renderEvening();
       }
 
       function loadOwnStats() {
@@ -12466,8 +14098,12 @@
       // the panel in place. Failures back off for a minute.
       function panelEnsureData(session) {
         if (currentTab !== "panel" || !session) return;
-        // The admin card needs the mystery event's reveal state.
-        if (typeof tourIsAdmin === "function" && tourIsAdmin()) mysteryEnsure();
+        // The admin section needs the mystery event's reveal state
+        // and, while admin mode is on, the visit statistics.
+        if (isSiteAdmin(session)) {
+          mysteryEnsure();
+          if (adminModeOn()) adminLoadVisits(false);
+        }
         var nick = session.nickname;
         var lower = String(nick).toLowerCase();
         var havePlayer = (lastPlayer &&
@@ -12561,6 +14197,8 @@
         var prevInput = slot.querySelector("#panel-goal-input");
         var prevGoal = prevInput && document.activeElement === prevInput
           ? prevInput.value : null;
+        // Same for the admin form fields.
+        var adminCap = adminCaptureInputs(slot);
 
         var session = typeof wgSession === "function" ? wgSession() : null;
         if (!session) {
@@ -12636,7 +14274,8 @@
         html += '<section class="card panel"><h2 class="font-display">' +
           esc(t("panelMyTour")) + "</h2>" +
           '<p class="tour-signup-note" style="margin-top:0.75rem">' +
-          esc(signed ? t("panelTourSigned") : t("panelTourNotSigned")) + "</p>";
+          esc(tf(signed ? "panelTourSigned" : "panelTourNotSigned",
+            { date: tourShortWhenText() })) + "</p>";
         if (myTeam) {
           html += '<p class="tour-signup-note"><strong style="color:var(--gold-bright)">' +
             esc(tf("panelTourTeam", { team: tourTeamName(myTeam.idx) })) +
@@ -12801,53 +14440,17 @@
         }
         html += "</section>";
 
-        // 6. Admin — only the admin account sees this card: reveal
-        // or hide the mystery 14.02 event (the server enforces the
-        // admin check again on the reveal call itself).
-        if (typeof tourIsAdmin === "function" && tourIsAdmin()) {
-          html += '<section class="card panel panel-admin-card">' +
-            '<h2 class="font-display">' + esc(t("panelAdmin")) + "</h2>" +
-            '<p class="panel-admin-status">' + calHeartIcon(18) +
-            "<span>" + esc(t(!mysteryEventLoaded
-              ? "panelAdminEventChecking"
-              : mysteryEvent.revealed
-                ? "panelAdminEventRevealed" : "panelAdminEventHidden")) +
-            "</span></p>";
-          if (mysteryConfirmOpen && !mysteryEvent.revealed) {
-            html += '<div class="panel-admin-confirm"><p>' +
-              esc(t("panelAdminConfirmText")) + "</p>" +
-              '<div class="tour-confirm-actions">' +
-              '<button type="button" class="btn-heart" data-panel-event-confirm="1"' +
-              (mysteryBusy ? " disabled" : "") + ">" + calHeartIcon(15) +
-              esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminConfirmYes")) +
-              "</button>" +
-              '<button type="button" class="btn-ghost" data-panel-event-cancel="1"' +
-              (mysteryBusy ? " disabled" : "") + ">" +
-              esc(t("panelAdminConfirmNo")) + "</button></div></div>";
-          } else {
-            html += '<div class="panel-admin-actions">' +
-              (mysteryEvent.revealed
-                ? '<button type="button" class="btn-ghost" data-panel-event-toggle="1"' +
-                  (mysteryBusy || !mysteryEventLoaded ? " disabled" : "") + ">" +
-                  esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminHideBtn")) +
-                  "</button>"
-                : '<button type="button" class="btn-heart" data-panel-event-toggle="1"' +
-                  (mysteryBusy || !mysteryEventLoaded ? " disabled" : "") + ">" +
-                  calHeartIcon(15) +
-                  esc(t(mysteryBusy ? "panelAdminWorking" : "panelAdminRevealBtn")) +
-                  "</button>") +
-              "</div>";
-          }
-          if (mysteryMsg) {
-            html += '<p class="panel-admin-msg ' +
-              (mysteryMsg.ok ? "ok" : "err") + '" role="status">' +
-              esc(t(mysteryMsg.key)) + "</p>";
-          }
-          html += "</section>";
+        // 6. Administrator — only the admin account sees the
+        // switch; turning it on opens the whole admin section
+        // (announcement, calendar, tournament, theme, visit
+        // counter, page stats, Klanowicz dnia, the 14.02 event).
+        if (isSiteAdmin(session)) {
+          html += adminHtml(session);
         }
         html += "</div>";
 
         slot.innerHTML = html;
+        adminRestoreInputs(slot, adminCap);
         if (prevGoal != null) {
           var input = slot.querySelector("#panel-goal-input");
           if (input) { input.value = prevGoal; input.focus(); }
@@ -12856,6 +14459,7 @@
 
       $("panel-slot").addEventListener("click", function (e) {
         if (!e.target.closest) return;
+        if (handleAdminClick(e)) return;
         if (e.target.closest("[data-panel-login]")) {
           startWgLogin();
           return;
@@ -13074,7 +14678,8 @@
 
         var clanJob = loadClanTop(true);
         var main = [clanJob];
-        var side = [tourFetchRemote(), loadDiscord()];
+        var side = [tourFetchRemote(), loadDiscord(),
+          settingsFetch(), eveningFetch(true)];
         // Member-list loaders run in parallel with the clan refresh
         // when a member list is already on screen; on a cold page
         // they wait for it instead of giving up as "wanted".
@@ -13183,6 +14788,11 @@
       if (distStatusText) distStatusText.textContent = t("clanStatusLoading");
       renderRecentChips();
       applyLanguage();
+      // Site settings (theme, announcement, calendar, tournament,
+      // Klanowicz dnia) and tonight's evening list — fetched without
+      // blocking the first render; defaults show until they land.
+      settingsFetch();
+      eveningFetch(true);
     </script>
     <script>
       // Decorative cursor effects start only once the browser is
