@@ -2907,6 +2907,42 @@
         .admin-switch, .admin-switch .admin-knob { transition: none; }
       }
       .admin-msg { margin-top: 0.85rem; font-size: 0.92rem; font-weight: 700; }
+      /* View preview switch (admin only): Administrator / Kadra /
+         Gracz, plus the staff announcement card */
+      .view-preview-bar {
+        display: flex; align-items: center; gap: 0.75rem 1rem; flex-wrap: wrap;
+        padding-top: 1rem; padding-bottom: 1rem;
+      }
+      .view-preview-bar.is-preview {
+        border: 1px dashed rgba(227, 201, 140, 0.75);
+        background: rgba(201, 164, 92, 0.10);
+      }
+      .view-preview-text { flex: 1 1 14rem; min-width: 0; }
+      .view-preview-label { font-weight: 800; color: var(--gold-bright); }
+      .view-preview-note { margin: 0.25rem 0 0; color: var(--dim); font-size: 0.88rem; line-height: 1.5; }
+      .view-seg {
+        display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: rgba(0, 0, 0, 0.30);
+      }
+      .view-seg-btn {
+        min-height: 2.7rem; padding: 0.45rem 1rem; cursor: pointer;
+        border: none; border-radius: 999px; background: transparent;
+        color: var(--dim); font-family: inherit; font-size: 0.92rem; font-weight: 800;
+      }
+      .view-seg-btn:hover { color: var(--text); }
+      .view-seg-btn.active {
+        background: linear-gradient(180deg, #f3dd9e, #c9a45c); color: #241a02;
+        box-shadow: 0 0 14px rgba(201, 164, 92, 0.35);
+      }
+      .view-preview-back { min-height: 2.7rem; }
+      .staff-card h2 { color: var(--gold-bright); }
+      .staff-add-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.85rem; }
+      .staff-add-row .admin-field { margin-top: 0; }
+      .staff-add-row .btn-accent { min-height: 2.7rem; }
+      @media (min-width: 560px) {
+        .staff-add-row { grid-template-columns: 1fr auto; align-items: end; }
+      }
       .admin-msg.ok { color: #a7f36d; }
       .admin-msg.err { color: var(--danger); }
       .admin-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.1rem; }
@@ -3923,6 +3959,7 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch82Text">Kadra klanu — wybrani klanowicze mogą dodawać ogłoszenie klanowe</li>
                   <li data-i18n="ch80Text">Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej</li>
                   <li data-i18n="ch81Text">Zapisy na wieczór — kto dziś gra natarcia i potyczki</li>
                   <li data-i18n="ch79Text">Przycisk Odśwież w nagłówku — statystyki na bieżąco, bez czekania; strona sama też odświeża dane po dłuższej przerwie</li>
@@ -4798,6 +4835,7 @@
           ch79Text: "Przycisk Odśwież w nagłówku — statystyki na bieżąco, bez czekania; strona sama też odświeża dane po dłuższej przerwie",
           ch80Text: "Panel administratora dla dowódcy: ogłoszenia, kalendarz, motyw strony i więcej",
           ch81Text: "Zapisy na wieczór — kto dziś gra natarcia i potyczki",
+          ch82Text: "Kadra klanu — wybrani klanowicze mogą dodawać ogłoszenie klanowe",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -5041,6 +5079,29 @@
           adminDayReset: "Wróć do losowania",
           adminDayErr: "Wpisz nick klanowicza.",
           adminEventTitle: "Wydarzenie 14.02",
+          staffTitle: "Kadra",
+          staffNote: "Osoby z kadry po zalogowaniu przez WG mogą dodawać i wyłączać ogłoszenie klanowe. Nie mają dostępu do reszty panelu administratora.",
+          staffEmpty: "Kadra jest pusta. Dodaj klanowicza poniżej — wystarczy jego nick.",
+          staffNickLabel: "Nick gracza",
+          staffNickPh: "Nick klanowicza…",
+          staffAdd: "Dodaj do kadry",
+          staffChecking: "Sprawdzam nick…",
+          staffErrNick: "Wpisz nick gracza (co najmniej 3 znaki).",
+          staffErrNotFound: "Nie znaleziono gracza „{nick}” na regionie EU. Sprawdź pisownię nicku.",
+          staffErrAlready: "{nick} jest już w kadrze.",
+          staffErrAdmin: "{nick} to administrator — ma już pełny dostęp.",
+          staffErrResolve: "Nie udało się sprawdzić nicku w API Wargaming. Spróbuj ponownie za chwilę.",
+          adminErrStaff: "Tę akcję może wykonać tylko administrator albo Kadra.",
+          staffCardNote: "Możesz dodawać i wyłączać ogłoszenie klanowe. Pokazuje się ono na górze strony dla wszystkich.",
+          viewPreviewLabel: "Podgląd widoku",
+          viewPreviewNote: "Wybierz, czyj widok Panelu gracza chcesz zobaczyć.",
+          viewAdmin: "Administrator",
+          viewStaff: "Kadra",
+          viewPlayer: "Gracz",
+          viewPreviewing: "Podgląd widoku: {view} — tak widzi Panel gracza {who}.",
+          viewWhoStaff: "członek kadry",
+          viewWhoPlayer: "zwykły gracz",
+          viewBack: "Wróć do widoku Administratora",
           ch55Text: "Przypomnienie o zapisach na Turniej 3v3 przy wejściu na stronę",
           ch56Text: "Tier turnieju 3v3 zmieniony z VIII na X",
           // dynamic strings
@@ -5424,6 +5485,7 @@
           ch79Text: "Refresh button in the header — up-to-date statistics without waiting; the page also refreshes itself after a longer break",
           ch80Text: "Administrator panel for the commander: announcements, calendar, page theme and more",
           ch81Text: "Evening sign-ups — who is playing advances and skirmishes tonight",
+          ch82Text: "Clan staff — chosen clan members can post the clan announcement",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -5665,6 +5727,29 @@
           adminDayReset: "Back to the draw",
           adminDayErr: "Enter a clan member nick.",
           adminEventTitle: "14.02 event",
+          staffTitle: "Staff",
+          staffNote: "Staff members signed in with WG can post and turn off the clan announcement. They have no access to the rest of the administrator panel.",
+          staffEmpty: "The staff list is empty. Add a clan member below — their nick is enough.",
+          staffNickLabel: "Player nick",
+          staffNickPh: "A clan member nick…",
+          staffAdd: "Add to staff",
+          staffChecking: "Checking the nick…",
+          staffErrNick: "Enter a player nick (at least 3 characters).",
+          staffErrNotFound: "Player “{nick}” was not found in the EU region. Check the spelling.",
+          staffErrAlready: "{nick} is already on the staff.",
+          staffErrAdmin: "{nick} is the administrator — they already have full access.",
+          staffErrResolve: "Could not check the nick in the Wargaming API. Try again in a moment.",
+          adminErrStaff: "Only the administrator or the staff can do that.",
+          staffCardNote: "You can post and turn off the clan announcement. It shows at the top of the page for everyone.",
+          viewPreviewLabel: "View preview",
+          viewPreviewNote: "Choose whose player panel view you want to see.",
+          viewAdmin: "Administrator",
+          viewStaff: "Staff",
+          viewPlayer: "Player",
+          viewPreviewing: "View preview: {view} — this is how {who} sees the player panel.",
+          viewWhoStaff: "a staff member",
+          viewWhoPlayer: "a regular player",
+          viewBack: "Back to the Administrator view",
           ch55Text: "A sign-up reminder for the 3v3 Tournament shown when the page opens",
           ch56Text: "The 3v3 Tournament tier changed from VIII to X",
           clanStatusLoading: "Fetching the clan ranking from the Wargaming API…",
@@ -5971,6 +6056,7 @@
       var SITE_THEMES = ["zimowa-noc", "wigilia", "jarmark", "klasyczny"];
       var ADMIN_ACCOUNT_ID = "508644277";
       var ADMIN_MODE_KEY = "szept_admin_mode";
+      var VIEW_PREVIEW_KEY = "szept_view_preview";
 
       function normalizeSettings(raw) {
         var r = (raw && typeof raw === "object") ? raw : {};
@@ -5995,6 +6081,21 @@
             });
           });
         }
+        var staff = [];
+        if (Array.isArray(r.staff)) {
+          r.staff.forEach(function (m) {
+            if (!m || typeof m !== "object") return;
+            var nick = String(m.nick || m.nickname || "").trim().slice(0, 40);
+            var accountId = String(
+              m.accountId != null ? m.accountId : (m.account_id || ""));
+            if (!nick || !/^\d+$/.test(accountId)) return;
+            if (staff.some(function (x) { return x.accountId === accountId; })) {
+              return;
+            }
+            staff.push({ nick: nick, accountId: accountId });
+          });
+          staff = staff.slice(0, 50);
+        }
         var minPlayers = parseInt(tour.minPlayers, 10);
         if (!isFinite(minPlayers)) minPlayers = 6;
         minPlayers = Math.max(6, Math.min(99, minPlayers));
@@ -6015,7 +6116,8 @@
             date: /^\d{4}-\d{2}-\d{2}$/.test(String(over.date || ""))
               ? String(over.date) : "",
             nick: String(over.nick || "").trim().slice(0, 40)
-          }
+          },
+          staff: staff
         };
       }
 
@@ -6026,6 +6128,14 @@
       try { adminModeState = localStorage.getItem(ADMIN_MODE_KEY) === "1"; }
       catch (e) { /* private mode — admin mode starts off */ }
       var adminBusy = false;
+      var staffResolving = false;   // checking a nick before adding to Kadra
+      var viewPreviewState = "admin";
+      try {
+        var savedView = localStorage.getItem(VIEW_PREVIEW_KEY);
+        if (savedView === "staff" || savedView === "player") {
+          viewPreviewState = savedView;
+        }
+      } catch (e) { /* private mode — preview starts as Administrator */ }
       var adminMsg = null;            // { ok, text } shown in the admin card
       var adminVisits = null;         // visits_stats answer
       var adminVisitsLoading = false;
@@ -6050,6 +6160,18 @@
           String(session.accountId) === ADMIN_ACCOUNT_ID;
       }
       function adminModeOn() { return adminModeState; }
+
+      // Kadra: a signed-in player whose account_id the admin put on
+      // the staff list may post the clan announcement — nothing
+      // else. The server enforces it (announcement_save); the UI
+      // only shows the Kadra card to them.
+      function isStaffMember(session) {
+        if (!session || session.accountId == null) return false;
+        var id = String(session.accountId);
+        return siteSettings.staff.some(function (m) {
+          return m.accountId === id;
+        });
+      }
 
       // Today in Europe/Warsaw as YYYY-MM-DD (the clan's timezone,
       // whatever timezone the visitor's device is in).
@@ -6178,6 +6300,7 @@
           return t("adminErrLogin");
         }
         if (code === "admin_only") return t("adminErrAdmin");
+        if (code === "staff_only") return t("adminErrStaff");
         return t("adminErrGeneric");
       }
 
@@ -6219,9 +6342,13 @@
         }
       }
 
+      var settingsFetching = false;
       function settingsFetch() {
+        if (settingsFetching) return Promise.resolve(false);
+        settingsFetching = true;
         var startedAt = Date.now();
         return siteCall({ action: "settings" }).then(function (body) {
+          settingsFetching = false;
           // A save that landed while this fetch was in flight wins.
           if (settingsSavedAt > startedAt) return true;
           siteSettings = normalizeSettings(body && body.settings);
@@ -6229,6 +6356,7 @@
           applySettings();
           return true;
         }).catch(function () {
+          settingsFetching = false;
           return false; // defaults stay; the page works as before
         });
       }
@@ -6260,6 +6388,99 @@
             adminMsg = { ok: false, text: adminErrorText(e && e.code) };
             if (typeof renderPanel === "function") renderPanel();
           });
+      }
+
+      // Save only the announcement through the staff action: the
+      // admin and Kadra members may use it, everyone else gets
+      // staff_only from the server. The answer carries the whole
+      // settings object and the prolonged WG token (siteCall stores
+      // the token), so the bar at the top updates at once.
+      function saveStaffAnnouncement() {
+        if (adminBusy) return;
+        var text = adminInputValue("staff-ann-text").trim();
+        var activeEl = $("staff-ann-active");
+        var active = !!(activeEl && activeEl.checked);
+        adminBusy = true;
+        adminMsg = null;
+        if (typeof renderPanel === "function") renderPanel();
+        siteCall({
+          action: "announcement_save",
+          announcement: { text: text, active: active }
+        }, true).then(function (body) {
+          adminBusy = false;
+          settingsSavedAt = Date.now();
+          if (body && body.settings) {
+            siteSettings = normalizeSettings(body.settings);
+            siteSettingsLoaded = true;
+          } else {
+            siteSettings.announcement = { text: text, active: active };
+          }
+          adminMsg = { ok: true, text: t("adminSaved") };
+          applySettings();
+          showRefreshToast(t("adminSaved"), false);
+        }).catch(function (e) {
+          adminBusy = false;
+          adminMsg = { ok: false, text: adminErrorText(e && e.code) };
+          if (typeof renderPanel === "function") renderPanel();
+        });
+      }
+
+      // Add a clan member to Kadra by nick: resolve the nick to an
+      // account_id through the WG API (exact match, EU), then save
+      // the whole settings object with the new staff entry.
+      function addStaffMember(rawNick) {
+        if (adminBusy || staffResolving) return;
+        var nick = String(rawNick || "").trim();
+        if (nick.length < 3) {
+          adminFail(t("staffErrNick"));
+          return;
+        }
+        var lower = nick.toLowerCase();
+        var existing = siteSettings.staff.filter(function (m) {
+          return m.nick.toLowerCase() === lower;
+        })[0];
+        if (existing) {
+          adminFail(tf("staffErrAlready", { nick: existing.nick }));
+          return;
+        }
+        staffResolving = true;
+        adminMsg = null;
+        if (typeof renderPanel === "function") renderPanel();
+        wgGet(BASES.eu, "/wot/account/list/", {
+          application_id: APP_ID, search: nick, type: "exact", limit: "1"
+        }).then(function (rows) {
+          staffResolving = false;
+          var found = (rows || []).filter(function (r) {
+            return r && String(r.nickname || "").toLowerCase() === lower;
+          })[0];
+          if (!found) {
+            adminFail(tf("staffErrNotFound", { nick: nick }));
+            return;
+          }
+          var accountId = String(found.account_id);
+          if (accountId === ADMIN_ACCOUNT_ID ||
+              lower === "sebastianowicz") {
+            adminFail(tf("staffErrAdmin", { nick: found.nickname }));
+            return;
+          }
+          var dup = siteSettings.staff.filter(function (m) {
+            return m.accountId === accountId;
+          })[0];
+          if (dup) {
+            adminFail(tf("staffErrAlready", { nick: dup.nick }));
+            return;
+          }
+          saveSettings(function (next) {
+            if (!next.staff.some(function (m) {
+              return m.accountId === accountId;
+            })) {
+              next.staff.push({ nick: found.nickname, accountId: accountId });
+            }
+          }, { clearIds: ["admin-staff-nick"] });
+        }, function () {
+          staffResolving = false;
+          adminFail(t("staffErrResolve"));
+        });
       }
 
       // ---- Evening sign-ups (Kto dziś gra?) ----
@@ -6477,6 +6698,43 @@
           esc(t("adminAnnActive")) + "</span></label>" +
           '<div class="admin-actions">' + adminSaveBtn('data-admin-ann-save="1"') +
           "</div>", true);
+
+        // a2) Kadra — klanowicze, którzy mogą dodawać ogłoszenie
+        var staffInner = '<p class="admin-block-note">' +
+          esc(t("staffNote")) + "</p>";
+        if (!siteSettings.staff.length) {
+          staffInner += '<p class="admin-block-note">' +
+            esc(t("staffEmpty")) + "</p>";
+        } else {
+          staffInner += '<div class="admin-list">' +
+            siteSettings.staff.map(function (m) {
+              return '<div class="admin-list-row">' +
+                '<span class="admin-list-main">' + nickHtml(m.nick) +
+                '<span class="admin-list-sub">' + esc(t("staffTitle")) +
+                "</span></span>" +
+                '<button type="button" class="tour-remove" data-admin-staff-del="' +
+                esc(m.accountId) + '"' + (adminBusy ? " disabled" : "") +
+                ' aria-label="' + esc(tf("tourRemoveAria", { nick: m.nick })) +
+                '">' + esc(t("tourRemove")) + "</button></div>";
+            }).join("") + "</div>";
+        }
+        var staffClanRows = (typeof panelClanPlayers === "function")
+          ? panelClanPlayers() : null;
+        var staffNickOptions = staffClanRows ? staffClanRows.map(function (r) {
+          return '<option value="' + esc(r.nickname) + '"></option>';
+        }).join("") : "";
+        staffInner += '<div class="staff-add-row">' +
+          adminField("admin-staff-nick", t("staffNickLabel"),
+            '<input class="admin-input" type="text" id="admin-staff-nick" maxlength="40" ' +
+            'list="admin-staff-clan-nicks" placeholder="' +
+            esc(t("staffNickPh")) + '" />' +
+            '<datalist id="admin-staff-clan-nicks">' + staffNickOptions +
+            "</datalist>") +
+          '<button type="button" class="btn-accent" data-admin-staff-add="1"' +
+          (adminBusy || staffResolving ? " disabled" : "") + ">" +
+          esc(staffResolving ? t("staffChecking") : t("staffAdd")) +
+          "</button></div>";
+        html += adminBlock("staffTitle", staffInner, true);
 
         // b) Kalendarz — własne wydarzenia
         var calInner = "";
@@ -6723,13 +6981,80 @@
         return html;
       }
 
+      // Kadra card: the only section a staff member sees — the
+      // clan announcement and nothing else. The admin sees the
+      // same card in the Kadra view preview.
+      function staffHtml(session) {
+        var ann = siteSettings.announcement;
+        var html = '<section class="card panel panel-card-wide admin-card staff-card">' +
+          '<div class="admin-head"><div class="admin-head-text">' +
+          '<h2 class="font-display">' + esc(t("staffTitle")) + "</h2>" +
+          '<p class="admin-head-note">' + esc(t("staffCardNote")) +
+          "</p></div></div>";
+        if (adminMsg) {
+          html += '<p class="admin-msg ' + (adminMsg.ok ? "ok" : "err") +
+            '" role="status">' + esc(adminMsg.text) + "</p>";
+        }
+        html += adminField("staff-ann-text", t("adminAnnLabel"),
+            '<textarea class="admin-input" id="staff-ann-text" maxlength="300" ' +
+            'placeholder="' + esc(t("adminAnnPh")) + '">' +
+            esc(ann.text) + "</textarea>") +
+          '<label class="admin-check"><input type="checkbox" id="staff-ann-active"' +
+          (ann.active ? " checked" : "") + " /><span>" +
+          esc(t("adminAnnActive")) + "</span></label>" +
+          '<div class="admin-actions">' +
+          adminSaveBtn('data-staff-ann-save="1"') + "</div></section>";
+        return html;
+      }
+
+      // View preview switch, admin only: Administrator (full admin
+      // panel) / Kadra (exactly the staff card) / Gracz (plain
+      // player panel). A non-admin preview is clearly marked and
+      // offers a way back. Visual only — saving the announcement
+      // in the Kadra preview works, the admin may do that anyway.
+      function viewPreviewHtml() {
+        var view = viewPreviewState;
+        var previewing = view !== "admin";
+        var views = [
+          { id: "admin", label: t("viewAdmin") },
+          { id: "staff", label: t("viewStaff") },
+          { id: "player", label: t("viewPlayer") }
+        ];
+        var html = '<section class="card panel panel-card-wide view-preview-bar' +
+          (previewing ? " is-preview" : "") + '">' +
+          '<div class="view-preview-text">' +
+          '<span class="view-preview-label">' +
+          esc(t("viewPreviewLabel")) + "</span>" +
+          '<p class="view-preview-note">' + esc(previewing
+            ? tf("viewPreviewing", {
+                view: view === "staff" ? t("viewStaff") : t("viewPlayer"),
+                who: view === "staff" ? t("viewWhoStaff") : t("viewWhoPlayer")
+              })
+            : t("viewPreviewNote")) + "</p></div>" +
+          '<div class="view-seg" role="group" aria-label="' +
+          esc(t("viewPreviewLabel")) + '">' +
+          views.map(function (v) {
+            return '<button type="button" class="view-seg-btn' +
+              (view === v.id ? " active" : "") +
+              '" data-view-preview="' + v.id + '" aria-pressed="' +
+              (view === v.id ? "true" : "false") + '">' +
+              esc(v.label) + "</button>";
+          }).join("") + "</div>";
+        if (previewing) {
+          html += '<button type="button" class="btn-ghost view-preview-back" ' +
+            'data-view-preview-back="1">' + esc(t("viewBack")) + "</button>";
+        }
+        return html + "</section>";
+      }
+
       // Keep half-typed admin form values across panel re-renders
       // (the panel re-renders whenever fresh data lands).
       var ADMIN_INPUT_IDS = [
         "admin-ann-text", "admin-ann-active", "admin-cal-date",
         "admin-cal-title", "admin-cal-icon", "admin-tour-datetime",
         "admin-tour-tier", "admin-tour-min", "admin-visits-total",
-        "admin-day-nick"
+        "admin-day-nick", "admin-staff-nick",
+        "staff-ann-text", "staff-ann-active"
       ];
       function adminCaptureInputs(slot) {
         var cap = { values: {}, focusId: null };
@@ -6770,6 +7095,45 @@
       function handleAdminClick(e) {
         if (!e.target.closest) return false;
         var btn;
+        btn = e.target.closest("[data-view-preview]");
+        if (btn || e.target.closest("[data-view-preview-back]")) {
+          var session = typeof wgSession === "function" ? wgSession() : null;
+          if (!isSiteAdmin(session)) return true;
+          viewPreviewState = btn
+            ? btn.getAttribute("data-view-preview") : "admin";
+          if (["admin", "staff", "player"].indexOf(viewPreviewState) < 0) {
+            viewPreviewState = "admin";
+          }
+          try {
+            localStorage.setItem(VIEW_PREVIEW_KEY, viewPreviewState);
+          } catch (err) { /* private mode */ }
+          adminMsg = null;
+          if (viewPreviewState === "admin" && adminModeState) {
+            if (!siteSettingsLoaded) settingsFetch();
+            if (typeof mysteryEnsure === "function") mysteryEnsure();
+            adminLoadVisits(false);
+          }
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-staff-ann-save]")) {
+          saveStaffAnnouncement();
+          return true;
+        }
+        if (e.target.closest("[data-admin-staff-add]")) {
+          addStaffMember(adminInputValue("admin-staff-nick"));
+          return true;
+        }
+        btn = e.target.closest("[data-admin-staff-del]");
+        if (btn) {
+          var staffDelId = btn.getAttribute("data-admin-staff-del");
+          saveSettings(function (next) {
+            next.staff = next.staff.filter(function (m) {
+              return m.accountId !== staffDelId;
+            });
+          });
+          return true;
+        }
         if (e.target.closest("[data-admin-mode]")) {
           adminModeState = !adminModeState;
           try {
@@ -14104,6 +14468,10 @@
           mysteryEnsure();
           if (adminModeOn()) adminLoadVisits(false);
         }
+        if (!siteSettingsLoaded &&
+            (isSiteAdmin(session) || isStaffMember(session))) {
+          settingsFetch();
+        }
         var nick = session.nickname;
         var lower = String(nick).toLowerCase();
         var havePlayer = (lastPlayer &&
@@ -14215,6 +14583,12 @@
         var own = panelOwnStats(session);
         var nick = session.nickname;
         var html = '<div class="panel-grid">';
+        // The admin can preview the panel as Kadra or as a plain
+        // player; the switch (and, in a preview, the marked bar
+        // with the way back) sits at the top of the panel.
+        if (isSiteAdmin(session)) {
+          html += viewPreviewHtml();
+        }
 
         // 1. Moje staty
         var tier = wn8Tier(own.wn8);
@@ -14440,12 +14814,21 @@
         }
         html += "</section>";
 
-        // 6. Administrator — only the admin account sees the
-        // switch; turning it on opens the whole admin section
-        // (announcement, calendar, tournament, theme, visit
-        // counter, page stats, Klanowicz dnia, the 14.02 event).
+        // 6. Administrator / Kadra — only the admin account sees
+        // the admin switch; turning it on opens the whole admin
+        // section (announcement, Kadra, calendar, tournament,
+        // theme, visit counter, page stats, Klanowicz dnia, the
+        // 14.02 event). A Kadra member sees only the announcement
+        // card. In the admin's view preview, Kadra shows that same
+        // card and Gracz shows neither.
         if (isSiteAdmin(session)) {
-          html += adminHtml(session);
+          if (viewPreviewState === "staff") {
+            html += staffHtml(session);
+          } else if (viewPreviewState === "admin") {
+            html += adminHtml(session);
+          }
+        } else if (isStaffMember(session)) {
+          html += staffHtml(session);
         }
         html += "</div>";
 
