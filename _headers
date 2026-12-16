@@ -2,7 +2,9 @@
   Content-Type: text/html; charset=utf-8
 
 /*.jpg
+  ! Content-Type
   Content-Type: image/jpeg
 
 /*.png
+  ! Content-Type
   Content-Type: image/png
