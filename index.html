@@ -2265,6 +2265,284 @@
           width: min(48rem, 100%);
         }
       }
+
+      /* ============================================================
+         Świąteczny motyw „Zimowa noc” (wariant B, zatwierdzony
+         16.12.2026): granat i srebro, zorza polarna teal→fiolet,
+         oszronione szkło, kryształki lodu przy nagłówkach i gęsty
+         drobny śnieg (canvas niżej). Cały motyw siedzi w tej jednej
+         sekcji — po świętach wystarczy ją usunąć razem ze śniegiem.
+         Bez zmian: tag [SZEPT] złoty, Czarnyy02 czerwony, zakładka
+         Turniej złota, korony i stopnie podium, kolory XVM.
+         ============================================================ */
+      :root {
+        --bg: #040b1e;
+        --surface: #0d1d3d;
+        --surface-solid: #0e2044;
+        --surface-alt: rgba(190, 220, 255, 0.055);
+        --text: #eef4ff;
+        --dim: rgba(185, 203, 230, 0.82);
+        --border: rgba(190, 220, 255, 0.16);
+        --border-strong: rgba(190, 220, 255, 0.36);
+        --ice: #cfe4ff;
+        --ice-deep: #8fb8e8;
+        --ice-glow: rgba(143, 184, 232, 0.45);
+      }
+      body { background: #040b1e; }
+      ::selection { background: rgba(143, 184, 232, 0.55); color: #06142e; }
+      :focus-visible { outline: 2px solid rgba(143, 184, 232, 0.85); outline-offset: 2px; }
+
+      /* Night sky: deep navy with quiet stars */
+      .scene { background:
+        radial-gradient(circle at 8% 12%, rgba(223, 238, 255, 0.85) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 18% 30%, rgba(223, 238, 255, 0.5) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 27% 8%, rgba(223, 238, 255, 0.7) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 38% 22%, rgba(223, 238, 255, 0.45) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 47% 6%, rgba(223, 238, 255, 0.8) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 56% 18%, rgba(223, 238, 255, 0.5) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 65% 9%, rgba(223, 238, 255, 0.75) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 74% 26%, rgba(223, 238, 255, 0.45) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 83% 13%, rgba(223, 238, 255, 0.85) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 92% 32%, rgba(223, 238, 255, 0.5) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 13% 48%, rgba(223, 238, 255, 0.35) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 88% 52%, rgba(223, 238, 255, 0.35) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 33% 58%, rgba(223, 238, 255, 0.28) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 68% 62%, rgba(223, 238, 255, 0.28) 0 1px, transparent 1.7px),
+        linear-gradient(180deg,
+          #0b1f42 0%, #0a1c3c 16%, #081735 32%, #06122b 48%,
+          #050f24 64%, #040c1e 80%, #030918 92%, #020612 100%);
+      }
+      /* Aurora: teal-green melting into violet over the navy sky —
+         no warm amber field any more */
+      .scene::before { background:
+        radial-gradient(ellipse 62% 56% at 14% 24%,
+          rgba(64, 255, 190, .50) 0%, rgba(45, 230, 200, .42) 16%,
+          rgba(45, 212, 191, .32) 32%, rgba(56, 200, 220, .22) 48%,
+          rgba(80, 180, 255, .13) 64%, rgba(80, 180, 255, .05) 80%,
+          rgba(80, 180, 255, 0) 100%),
+        radial-gradient(ellipse 58% 52% at 86% 14%,
+          rgba(167, 139, 250, .52) 0%, rgba(150, 120, 248, .43) 16%,
+          rgba(139, 92, 246, .33) 32%, rgba(120, 100, 240, .23) 48%,
+          rgba(99, 102, 241, .13) 64%, rgba(99, 102, 241, .05) 80%,
+          rgba(99, 102, 241, 0) 100%),
+        radial-gradient(ellipse 70% 58% at 50% 96%,
+          rgba(56, 140, 248, .42) 0%, rgba(80, 120, 246, .33) 18%,
+          rgba(99, 102, 241, .23) 36%, rgba(120, 90, 230, .14) 54%,
+          rgba(139, 92, 246, .06) 72%, rgba(139, 92, 246, 0) 100%),
+        radial-gradient(ellipse 54% 42% at 50% 38%,
+          rgba(127, 231, 210, .16) 0%, rgba(110, 200, 255, .10) 34%,
+          rgba(110, 190, 255, .04) 60%, rgba(110, 190, 255, 0) 100%);
+      }
+      .scene::after { background:
+        linear-gradient(180deg,
+          rgba(4, 11, 30, .10) 0%, rgba(4, 11, 30, .04) 18%,
+          rgba(4, 11, 30, 0) 34%, rgba(3, 8, 24, .05) 52%,
+          rgba(3, 8, 24, .14) 70%, rgba(2, 6, 18, .28) 86%,
+          rgba(2, 5, 15, .44) 100%),
+        radial-gradient(120% 92% at 50% 36%,
+          rgba(0, 0, 0, 0) 40%, rgba(2, 6, 18, .10) 62%,
+          rgba(2, 6, 18, .20) 80%, rgba(1, 4, 12, .30) 100%);
+      }
+      /* Cursor glow turns icy */
+      #cursor-glow { background: radial-gradient(circle,
+        rgba(160, 205, 255, .055) 0%, rgba(160, 205, 255, .036) 30%,
+        rgba(140, 190, 255, .018) 55%, rgba(140, 190, 255, .006) 78%,
+        transparent 92%);
+      }
+      /* Snow falls over the page but under the dialogs */
+      #festive-particles { z-index: 45; }
+
+      /* Frosted header with a silver hairline of frost underneath */
+      header.site {
+        border-bottom: 1px solid rgba(190, 220, 255, 0.20);
+        background: linear-gradient(180deg,
+          rgba(207, 228, 255, 0.11), rgba(18, 38, 72, 0.38));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 12px 32px rgba(0, 4, 20, 0.38);
+      }
+      header.site::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+        background: linear-gradient(90deg, transparent,
+          rgba(207, 228, 255, 0.55) 30%, rgba(127, 231, 210, 0.45) 55%,
+          rgba(207, 228, 255, 0.55) 75%, transparent);
+        pointer-events: none;
+      }
+      .header-cal, .header-res, .header-discord, .wg-login-btn, .lang-switch {
+        border-color: rgba(190, 220, 255, 0.24);
+        background: rgba(207, 228, 255, 0.06);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      }
+      .header-cal:hover, .header-res:hover, .wg-login-btn:hover {
+        border-color: rgba(207, 228, 255, 0.55); color: #ffffff;
+        box-shadow: 0 0 14px rgba(143, 184, 232, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+      .lang-btn.active { background: rgba(207, 228, 255, 0.24); color: #ffffff; }
+      /* Panel gracza: silver, like in the approved preview */
+      .header-panel-btn {
+        border-color: rgba(207, 228, 255, 0.55);
+        background: linear-gradient(180deg, #eef5ff, #b9d4f5);
+        color: #0a2148;
+        box-shadow: 0 6px 18px rgba(0, 4, 20, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+      .header-panel-btn:hover {
+        border-color: #ffffff; background: linear-gradient(180deg, #ffffff, #cfe4ff);
+        box-shadow: 0 8px 22px rgba(143, 184, 232, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      .header-panel-btn.active {
+        background: linear-gradient(180deg, #ffffff, #dbeafe);
+        border-color: #ffffff; color: #0a2148;
+        box-shadow: 0 0 20px rgba(207, 228, 255, 0.55);
+      }
+
+      /* Frosted glass panels: icy edge light, frost blooming in the
+         corners, deep navy shadow — the aurora still shows through */
+      .card {
+        background:
+          radial-gradient(120px 74px at 0 0, rgba(230, 244, 255, 0.16), transparent 70%),
+          radial-gradient(120px 74px at 100% 0, rgba(230, 244, 255, 0.14), transparent 70%),
+          radial-gradient(96px 62px at 0 100%, rgba(207, 228, 255, 0.08), transparent 70%),
+          radial-gradient(96px 62px at 100% 100%, rgba(207, 228, 255, 0.08), transparent 70%),
+          linear-gradient(180deg,
+            rgba(207, 228, 255, 0.095) 0%,
+            rgba(80, 130, 200, 0.055) 34%,
+            rgba(18, 38, 72, 0.30) 68%,
+            rgba(10, 24, 52, 0.42) 100%);
+        border: 1px solid rgba(190, 220, 255, 0.22);
+        border-radius: 22px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+          inset 0 -18px 30px -22px rgba(143, 184, 232, 0.28),
+          0 18px 44px rgba(0, 4, 20, 0.48);
+      }
+      .card::after { box-shadow:
+        inset 0 14px 22px -16px rgba(230, 244, 255, 0.20),
+        inset 0 -20px 28px -16px rgba(2, 8, 26, 0.55),
+        inset 16px 0 26px -20px rgba(207, 228, 255, 0.14),
+        inset -16px 0 26px -20px rgba(207, 228, 255, 0.14);
+      }
+
+      /* Ice crystal before section headings */
+      .panel h2::before, .share-dialog h3::before {
+        content: ""; display: inline-block;
+        width: 0.82em; height: 0.82em; margin-right: 0.42em;
+        vertical-align: -0.08em;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cfe4ff' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 5.5L9.8 3.4M12 5.5l2.2-2.1M12 18.5l-2.2 2.1M12 18.5l2.2 2.1'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23eef5ff' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+        filter: drop-shadow(0 0 5px rgba(160, 205, 255, 0.65));
+        opacity: 0.92;
+      }
+      .panel h2, .share-dialog h3 {
+        text-shadow: 0 0 18px rgba(143, 184, 232, 0.28);
+      }
+
+      /* Tabs: the active one glows silver-blue (Turniej stays gold) */
+      .tab-indicator {
+        background: linear-gradient(180deg, rgba(238, 245, 255, 0.20), rgba(143, 184, 232, 0.14));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          inset 0 -2px 0 rgba(207, 228, 255, 0.65),
+          0 4px 16px rgba(0, 4, 20, 0.35), 0 0 16px rgba(143, 184, 232, 0.22);
+      }
+      .tab-btn:hover { color: #ffffff; text-shadow: 0 0 12px rgba(160, 205, 255, 0.55); }
+      .tab-btn.active { color: #ffffff; }
+      .subtab-btn.active {
+        background: linear-gradient(180deg, rgba(238, 245, 255, 0.20), rgba(143, 184, 232, 0.14));
+        box-shadow: inset 0 -2px 0 rgba(207, 228, 255, 0.65),
+          0 0 14px rgba(143, 184, 232, 0.20);
+      }
+
+      /* Buttons and switches in silver */
+      .btn-accent {
+        background: linear-gradient(180deg, #eef5ff, #b9d4f5);
+        color: #0a2148; border-radius: 12px;
+        box-shadow: 0 8px 22px rgba(0, 4, 20, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .btn-accent:hover { background: linear-gradient(180deg, #ffffff, #cfe4ff); }
+      .btn-ghost:hover, .recent-chip:hover {
+        border-color: rgba(207, 228, 255, 0.55); color: #ffffff;
+        box-shadow: 0 0 14px rgba(143, 184, 232, 0.28);
+      }
+      .sort-btn.active {
+        background: rgba(207, 228, 255, 0.18); color: #ffffff;
+        border-color: rgba(207, 228, 255, 0.42);
+        box-shadow: inset 0 -2px 0 rgba(207, 228, 255, 0.6);
+      }
+      .strength-seg-btn.active, .cal-day.selected {
+        background: linear-gradient(180deg, #eef5ff, #b9d4f5);
+        color: #0a2148;
+        box-shadow: 0 0 18px rgba(143, 184, 232, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .strength-seg-btn.active:hover { color: #0a2148; }
+      .strength-period-label { color: var(--ice); }
+      .btn-share {
+        border-color: rgba(207, 228, 255, 0.5); color: var(--ice);
+        background: rgba(207, 228, 255, 0.08);
+      }
+      .btn-share:hover { background: rgba(207, 228, 255, 0.16); }
+      .panel-place-num { color: var(--ice); }
+      .duel-check { color: var(--ice); }
+      .tank-act-on { color: var(--ice); }
+      form.search input[type="text"]:focus, .filter-input:focus, .sim-field input:focus {
+        border-color: rgba(207, 228, 255, 0.6);
+        box-shadow: 0 0 0 3px rgba(143, 184, 232, 0.22),
+          0 0 18px rgba(143, 184, 232, 0.20);
+      }
+
+      /* Klanowicz dnia: frosted silver frame, silver badge */
+      .day-card {
+        border: 1px solid rgba(207, 228, 255, 0.48);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.20),
+          0 0 34px rgba(143, 184, 232, 0.22),
+          0 18px 44px rgba(0, 4, 20, 0.48);
+      }
+      .day-badge {
+        background: linear-gradient(180deg, #eef5ff, #b9d4f5);
+        color: #0a2148;
+        box-shadow: 0 6px 18px rgba(0, 4, 20, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+
+      /* Podium: snow caps on the steps, icy halo behind the winner
+         (crowns and step colours untouched) */
+      .podium-glow { background:
+        radial-gradient(ellipse 46% 48% at 50% 44%,
+          rgba(201, 164, 92, 0.30) 0%, rgba(201, 164, 92, 0.10) 52%,
+          rgba(201, 164, 92, 0) 76%),
+        radial-gradient(ellipse 66% 60% at 50% 42%,
+          rgba(160, 205, 255, 0.26) 0%, rgba(127, 231, 210, 0.10) 48%,
+          rgba(127, 231, 210, 0) 74%);
+      }
+      .pod-step { position: relative; }
+      .pod-step::before {
+        content: ""; position: absolute; top: -6px; left: -1px; right: -1px; height: 12px;
+        border-radius: 10px 10px 4px 4px; pointer-events: none;
+        background:
+          radial-gradient(30px 12px at 18% 100%, #ffffff 62%, transparent 63%),
+          radial-gradient(40px 14px at 52% 100%, #ffffff 62%, transparent 63%),
+          radial-gradient(28px 11px at 84% 100%, #ffffff 62%, transparent 63%);
+        opacity: 0.95;
+        filter: drop-shadow(0 2px 3px rgba(10, 33, 72, 0.35));
+      }
+
+      /* Dialogs: frosted navy glass */
+      .share-overlay { background: rgba(2, 7, 20, 0.78); }
+      .share-dialog {
+        background:
+          radial-gradient(130px 80px at 0 0, rgba(230, 244, 255, 0.14), transparent 70%),
+          radial-gradient(130px 80px at 100% 0, rgba(230, 244, 255, 0.12), transparent 70%),
+          linear-gradient(180deg, rgba(20, 42, 82, 0.94), rgba(8, 20, 46, 0.96));
+        border: 1px solid rgba(190, 220, 255, 0.30);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 24px 60px rgba(0, 2, 12, 0.60), 0 0 34px rgba(143, 184, 232, 0.16);
+      }
+      .changelog .ch-date { color: var(--ice); text-shadow: 0 0 18px rgba(143, 184, 232, 0.35); }
+      .footer-link { color: var(--ice); }
+      .footer-link:hover { color: #ffffff; }
     </style>
   </head>
   <body>
@@ -2910,6 +3188,7 @@
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch76Text">Świąteczny motyw „Zimowa noc” — zorza polarna, oszronione szkło i padający śnieg</li>
                   <li data-i18n="ch73Text">Siła klanu liczona od nowa — pokazuje wkład każdego gracza w potyczki i natarcia z ostatnich dni, a nie statystyki z całego konta</li>
                 </ul>
               </div>
@@ -3663,6 +3942,7 @@
           ch73Text: "Siła klanu liczona od nowa — pokazuje wkład każdego gracza w potyczki i natarcia z ostatnich dni, a nie statystyki z całego konta",
           ch74Text: "Pojedynek klanów — zestaw [SZEPT] z innym klanem: Elo, efektywność i statystyki twierdzy",
           ch75Text: "Emblemat klanu [SZEPT] jako ikonka karty przeglądarki",
+          ch76Text: "Świąteczny motyw „Zimowa noc” — zorza polarna, oszronione szkło i padający śnieg",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -4194,6 +4474,7 @@
           ch73Text: "Clan strength rebuilt — it now shows each player's contribution to skirmishes and advances over recent days instead of whole-account statistics",
           ch74Text: "Clan duel — put [SZEPT] against another clan: Elo, efficiency and Stronghold stats",
           ch75Text: "The [SZEPT] clan emblem as the browser tab icon",
+          ch76Text: "“Winter Night” holiday theme — northern lights, frosted glass and falling snow",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -11716,111 +11997,67 @@
         }, { passive: true });
       });
 
-      // (started via idleStart below)
-      // Festive particles: tiny snowflakes, gold sparkles and small stars
-      // drift out behind the cursor and melt away. Sparse and slow on
-      // purpose — a whisper of Christmas, not a blizzard. Pointer-fine
-      // devices only; respects prefers-reduced-motion.
+      // Zimowa noc snowfall: fine, dense snow drifting over the
+      // whole page (denser than the old cursor sparkles), lighter
+      // on phones, off under prefers-reduced-motion. One canvas,
+      // delta-timed, pauses with the tab (rAF) — cheap to run.
       idleStart(function () {
         var canvas = document.getElementById('festive-particles');
-        if (!window.matchMedia('(pointer: fine)').matches) { canvas.style.display = 'none'; return; }
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.style.display = 'none'; return; }
         var ctx = canvas.getContext('2d');
-        var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var W = 0, H = 0, flakes = [];
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        function flakeCount() {
+          var byArea = Math.round((W * H) / 9500);
+          var cap = W < 640 ? 80 : 190;
+          return Math.max(40, Math.min(cap, byArea));
+        }
+        function makeFlake(anywhere) {
+          var depth = Math.random();
+          return {
+            x: Math.random() * W,
+            y: anywhere ? Math.random() * H : -6,
+            r: 0.6 + depth * 1.5,
+            speed: 22 + depth * 46,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.25 + Math.random() * 0.55,
+            swayAmp: 6 + Math.random() * 14,
+            alpha: 0.30 + depth * 0.60
+          };
+        }
         function resize() {
           W = window.innerWidth; H = window.innerHeight;
           canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
           canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var target = flakeCount();
+          while (flakes.length < target) flakes.push(makeFlake(true));
+          if (flakes.length > target) flakes.length = target;
         }
         resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        var MAX = 42;
-        var parts = [];
-        var lastX = null, lastY = null, lastSpawn = 0;
-
-        function spawn(x, y) {
-          var r = Math.random();
-          var kind = r < 0.42 ? 'snow' : (r < 0.78 ? 'spark' : 'star');
-          var life = 900 + Math.random() * 1100;
-          parts.push({
-            kind: kind,
-            x: x + (Math.random() - 0.5) * 14,
-            y: y + (Math.random() - 0.5) * 14,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: 0.12 + Math.random() * 0.30,
-            size: kind === 'snow' ? 1.2 + Math.random() * 1.6
-                 : kind === 'star' ? 3.4 + Math.random() * 2.6
-                 : 1.0 + Math.random() * 1.5,
-            rot: Math.random() * Math.PI * 2,
-            vr: (Math.random() - 0.5) * 0.02,
-            sway: Math.random() * Math.PI * 2,
-            born: performance.now(),
-            life: life
-          });
-          if (parts.length > MAX) parts.splice(0, parts.length - MAX);
-        }
-
-        document.addEventListener('pointermove', function (e) {
-          var now = performance.now();
-          if (lastX !== null) {
-            var dx = e.clientX - lastX, dy = e.clientY - lastY;
-            if (Math.sqrt(dx * dx + dy * dy) < 5) return;
-          }
-          lastX = e.clientX; lastY = e.clientY;
-          if (now - lastSpawn < 55) return;
-          lastSpawn = now;
-          spawn(e.clientX, e.clientY);
-          if (Math.random() < 0.35) spawn(e.clientX, e.clientY);
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 160);
         }, { passive: true });
 
-        function drawStar(p, a) {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.globalAlpha = a * 0.9;
-          ctx.fillStyle = '#e9c877';
-          ctx.beginPath();
-          var s = p.size;
-          for (var i = 0; i < 8; i++) {
-            var ang = (Math.PI / 4) * i;
-            var rad = i % 2 === 0 ? s : s * 0.42;
-            var px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
-            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-
+        var last = performance.now();
         function frame(now) {
+          var dt = Math.min(0.05, (now - last) / 1000);
+          last = now;
           ctx.clearRect(0, 0, W, H);
-          for (var i = parts.length - 1; i >= 0; i--) {
-            var p = parts[i];
-            var t = (now - p.born) / p.life;
-            if (t >= 1) { parts.splice(i, 1); continue; }
-            var fade = t < 0.18 ? t / 0.18 : 1 - (t - 0.18) / 0.82;
-            p.sway += 0.02;
-            p.x += p.vx + Math.sin(p.sway) * 0.18;
-            p.y += p.vy;
-            p.rot += p.vr;
-            if (p.kind === 'snow') {
-              ctx.globalAlpha = fade * 0.85;
-              ctx.fillStyle = '#eef3fb';
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-              ctx.fill();
-            } else if (p.kind === 'spark') {
-              var tw = 0.55 + 0.45 * Math.sin(now / 130 + p.sway * 3);
-              ctx.globalAlpha = fade * tw * 0.9;
-              ctx.fillStyle = '#f3d489';
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              drawStar(p, fade);
-            }
+          ctx.fillStyle = '#f4f9ff';
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.speed * dt;
+            f.sway += f.swaySpeed * dt;
+            if (f.y > H + 6) { flakes[i] = makeFlake(false); continue; }
+            var x = f.x + Math.sin(f.sway) * f.swayAmp * 0.35;
+            ctx.globalAlpha = f.alpha;
+            ctx.beginPath();
+            ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
           }
           ctx.globalAlpha = 1;
           requestAnimationFrame(frame);
