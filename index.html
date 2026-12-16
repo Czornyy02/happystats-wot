@@ -1349,14 +1349,14 @@
       .header-panel-btn.active {
         background: var(--gold); border-color: var(--gold); color: #14171a;
       }
-      /* Treningi shortcut in the header, right beside the clan
-         emblem on the left: a frosted pill like the other header
-         buttons, crosshair icon plus label. Its margin-right:auto
-         pushes the calendar / reserves / Discord / sign-in row to
-         the right edge (the job the emblem's auto margin did
-         before). Gold-filled while the Treningi view is open. */
+      /* Treningi + Propozycje shortcuts in the header, right beside
+         the clan emblem on the left: frosted pills like the other
+         header buttons, icon plus label. The Propozycje button's
+         margin-right:auto pushes the calendar / reserves / Discord /
+         sign-in row to the right edge. Gold-filled while its view
+         is open. */
       .header-training-btn {
-        margin-right: auto; align-self: center; flex-shrink: 0;
+        align-self: center; flex-shrink: 0;
         display: inline-flex; align-items: center; gap: 0.4rem;
         border: 1px solid var(--border);
         background: rgba(255, 255, 255, 0.04); cursor: pointer;
@@ -1375,10 +1375,18 @@
         background: var(--gold); border-color: var(--gold); color: #14171a;
       }
       .header-training-btn.active svg { color: #14171a; }
+      .header-suggestions-btn { margin-right: auto; }
       @media (max-width: 480px) {
         .header-training-btn {
           padding: 0.38rem 0.65rem; font-size: 0.72rem; min-height: 2rem;
         }
+      }
+      /* Very narrow phones: both header shortcuts go icon-only so
+         the emblem row still fits (aria-labels keep the names). */
+      @media (max-width: 380px) {
+        .header-training-btn .training-label,
+        .header-suggestions-btn .suggestions-label { display: none; }
+        .header-training-btn { padding: 0.38rem 0.55rem; }
       }
       /* Treningi view: training calendar with sign-ups. Header
          card, an editor card only the administrator and Kadra
@@ -1519,6 +1527,86 @@
         .training-date { width: 3.5rem; }
         .training-date-day { font-size: 1.4rem; }
         .training-title { font-size: 1.15rem; }
+      }
+      /* Propozycje view: idea form for signed-in players plus the
+         public list with status badges. Reuses the Treningi head /
+         message / confirm styles; only the form and list are new. */
+      .suggestions-form-card { margin-top: 1rem; }
+      .suggestions-form-card h3 { margin: 0; font-size: 1.1rem; }
+      .suggestions-textarea {
+        width: 100%; margin-top: 0.85rem; min-height: 6.5rem;
+        resize: vertical; line-height: 1.55;
+      }
+      .suggestions-form-foot {
+        display: flex; align-items: center; gap: 0.75rem;
+        flex-wrap: wrap; margin-top: 0.75rem;
+      }
+      .suggestions-counter {
+        margin-left: auto; color: var(--dim); font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .suggestions-form-card .btn-accent {
+        white-space: normal; max-width: 100%; text-align: center;
+        line-height: 1.35;
+      }
+      .suggestions-login-note {
+        margin: 0.85rem 0 0; color: var(--dim);
+        font-size: 0.95rem; line-height: 1.55;
+      }
+      .suggestions-list {
+        display: grid; grid-template-columns: 1fr; gap: 1rem;
+        margin-top: 1rem;
+      }
+      .suggestion-meta {
+        display: flex; align-items: center; gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .suggestion-author { font-weight: 800; color: var(--text); }
+      .suggestion-date {
+        color: var(--dim); font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .suggestion-status {
+        margin-left: auto; padding: 0.22rem 0.7rem;
+        border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+        border: 1px solid; white-space: nowrap;
+      }
+      .suggestion-status.is-new {
+        color: var(--gold-bright);
+        border-color: rgba(201, 164, 92, 0.6);
+        background: rgba(201, 164, 92, 0.13);
+      }
+      .suggestion-status.is-in-progress {
+        color: #9fd0ff;
+        border-color: rgba(125, 190, 255, 0.55);
+        background: rgba(80, 150, 240, 0.14);
+      }
+      .suggestion-status.is-done {
+        color: #a7f36d;
+        border-color: rgba(140, 230, 110, 0.5);
+        background: rgba(110, 210, 90, 0.12);
+      }
+      .suggestion-text {
+        margin: 0.65rem 0 0; color: var(--text);
+        font-size: 0.98rem; line-height: 1.6;
+        overflow-wrap: anywhere; white-space: pre-line;
+      }
+      .suggestion-controls {
+        display: flex; align-items: center; gap: 0.6rem;
+        flex-wrap: wrap; margin-top: 0.95rem; padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+      }
+      .suggestion-status-label {
+        color: var(--dim); font-size: 0.88rem; font-weight: 700;
+      }
+      .suggestion-status-select {
+        min-height: 2.4rem; padding: 0.35rem 0.6rem;
+        border-radius: 10px; font-family: inherit;
+        font-size: 0.9rem; font-weight: 700;
+      }
+      .suggestion-controls .btn-ghost { min-height: 2.4rem; }
+      @media (max-width: 480px) {
+        .suggestion-status { margin-left: 0; }
       }
       /* Header refresh button, right beside Panel gracza: frosted
          glass pill with circular arrows. The icon spins while fresh
@@ -4107,6 +4195,7 @@
       <div class="header-in">
         <img class="clan-emblem hidden" id="clan-emblem" alt="Emblemat klanu [SZEPT]" width="52" height="52" />
         <button type="button" class="header-training-btn" id="header-training" aria-pressed="false" data-i18n-aria="tabTraining" data-i18n-title="tabTraining" aria-label="Treningi" title="Treningi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="training-label" data-i18n="tabTraining">Treningi</span></button>
+        <button type="button" class="header-training-btn header-suggestions-btn" id="header-suggestions" aria-pressed="false" data-i18n-aria="tabSuggestions" data-i18n-title="tabSuggestions" aria-label="Propozycje" title="Propozycje"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg><span class="suggestions-label" data-i18n="tabSuggestions">Propozycje</span></button>
         <button type="button" class="header-cal" id="calendar-open" data-i18n-aria="calTitle" aria-label="Kalendarz wydarzeń klanu" title="Kalendarz">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         </button>
@@ -4711,6 +4800,15 @@
         <div id="training-slot"></div>
       </div>
 
+      <!-- Propozycje view: opened from the "Propozycje" button in
+           the header, beside Treningi, shown in place of the tab
+           content like Treningi. Signed-in players send ideas for
+           the page; the list with statuses is filled in by
+           renderSuggestions(). -->
+      <div id="tab-suggestions" class="hidden" style="margin-top:1.5rem">
+        <div id="suggestions-slot"></div>
+      </div>
+
       <footer class="site">
       <!-- Discord: only once, inside the page footer below the tabs
            (former Discord tab) -->
@@ -4788,6 +4886,15 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch87Date">17 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch87Text">Zakładka Propozycje — zgłaszaj pomysły na stronę</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch73Date">16 grudnia 2026</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -5513,6 +5620,30 @@
           trainingFormErr: "Uzupełnij datę, godzinę i temat treningu.",
           trainingPastErr: "Ten termin już minął — wybierz przyszłą datę i godzinę.",
           calTrainingBtn: "Zobacz treningi",
+          tabSuggestions: "Propozycje",
+          suggestionsNote: "Masz pomysł, co zmienić albo dodać na stronie? Napisz go tutaj.",
+          suggestionsFormTitle: "Twoja propozycja",
+          suggestionsPh: "Np. dodajcie ranking aktywności z ostatniego tygodnia…",
+          suggestionsSend: "Wyślij propozycję",
+          suggestionsSending: "Wysyłam…",
+          suggestionsLogin: "Zaloguj przez WG, aby dodać propozycję",
+          suggestionsLoginNote: "Propozycje są podpisane nickiem z konta Wargaming.",
+          suggestionsEmpty: "Brak propozycji — bądź pierwszy.",
+          suggestionsLoading: "Pobieram propozycje…",
+          suggestionsLoadError: "Nie udało się pobrać propozycji. Spróbuj ponownie za chwilę.",
+          suggestionsThanks: "Dziękujemy za propozycję",
+          suggestionsError: "Nie udało się wysłać propozycji — spróbuj ponownie.",
+          suggestionsEmptyErr: "Wpisz treść propozycji, zanim ją wyślesz.",
+          suggestionsStatusNew: "nowa",
+          suggestionsStatusInProgress: "w trakcie",
+          suggestionsStatusDone: "zrobione",
+          suggestionsStatusLabel: "Status:",
+          suggestionsDelete: "Usuń",
+          suggestionsDeleteConfirm: "Usunąć tę propozycję? Zniknie z listy dla wszystkich.",
+          suggestionsDeleteYes: "Tak, usuń",
+          suggestionsCancel: "Anuluj",
+          suggestionsDeleteError: "Nie udało się usunąć propozycji — spróbuj ponownie.",
+          suggestionsStatusError: "Nie udało się zmienić statusu — spróbuj ponownie.",
           simTitle: "Symulator WN8 „co jeśli”",
           simNote: "Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po tych bitwach (wartości oczekiwane przyszłych bitew liczone z obecnej średniej oczekiwanej gracza).",
           simNickAria: "Nick gracza do symulacji", simNickPh: "Nick gracza…",
@@ -5718,6 +5849,8 @@
           ch84Text: "Nagłówek strony rozciągnięty na całą szerokość ekranu",
           ch85Text: "Poprzednie motywy strony wróciły do wyboru w panelu administratora — Pustynne czołgi, Ciemny minimalistyczny, Liquid glass, Militarny i Neon cyberpunk",
           ch86Text: "Cząsteczki za kursorem wróciły i dopasowują się do motywu strony — od śnieżnych iskierek po neonowe",
+          ch87Date: "17 grudnia 2026",
+          ch87Text: "Zakładka Propozycje — zgłaszaj pomysły na stronę",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -6217,6 +6350,30 @@
           trainingFormErr: "Fill in the date, time and topic of the training.",
           trainingPastErr: "That time has already passed — pick a future date and time.",
           calTrainingBtn: "See trainings",
+          tabSuggestions: "Suggestions",
+          suggestionsNote: "Got an idea for what to change or add to the page? Write it here.",
+          suggestionsFormTitle: "Your suggestion",
+          suggestionsPh: "E.g. add an activity ranking for the last week…",
+          suggestionsSend: "Send suggestion",
+          suggestionsSending: "Sending…",
+          suggestionsLogin: "Sign in with WG to add a suggestion",
+          suggestionsLoginNote: "Suggestions are signed with your Wargaming account nick.",
+          suggestionsEmpty: "No suggestions yet — be the first.",
+          suggestionsLoading: "Fetching suggestions…",
+          suggestionsLoadError: "Could not fetch the suggestions. Try again in a moment.",
+          suggestionsThanks: "Thanks for your suggestion",
+          suggestionsError: "Could not send the suggestion — try again.",
+          suggestionsEmptyErr: "Write your suggestion before sending it.",
+          suggestionsStatusNew: "new",
+          suggestionsStatusInProgress: "in progress",
+          suggestionsStatusDone: "done",
+          suggestionsStatusLabel: "Status:",
+          suggestionsDelete: "Delete",
+          suggestionsDeleteConfirm: "Delete this suggestion? It will leave the list for everyone.",
+          suggestionsDeleteYes: "Yes, delete",
+          suggestionsCancel: "Cancel",
+          suggestionsDeleteError: "Could not delete the suggestion — try again.",
+          suggestionsStatusError: "Could not change the status — try again.",
           simTitle: "WN8 “what if” simulator",
           simNote: "Load a player, type how many battles they plan to play and the per-battle averages they expect — the page computes what their WN8 will be after those battles (the expected values of the future battles use the player's current average expected value).",
           simNickAria: "Nickname of the player to simulate", simNickPh: "Player nickname…",
@@ -6422,6 +6579,8 @@
           ch84Text: "Page header stretched across the full width of the screen",
           ch85Text: "The previous page themes are back in the administrator panel — Desert Tanks, Dark Minimal, Liquid Glass, Military and Neon Cyberpunk",
           ch86Text: "Cursor trail particles are back and match the page theme — from snowy sparkles to neon ones",
+          ch87Date: "17 December 2026",
+          ch87Text: "Suggestions tab — send in your ideas for the page",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -7305,6 +7464,7 @@
         if (typeof renderCalendar === "function") renderCalendar();
         if (typeof renderTournament === "function") renderTournament();
         if (typeof renderTraining === "function") renderTraining();
+        if (typeof renderSuggestions === "function") renderSuggestions();
         if (typeof topCache !== "undefined" && topCache && topCache.data &&
             typeof renderMemberOfDay === "function") {
           renderMemberOfDay(topCache.data);
@@ -8122,6 +8282,400 @@
         }
       }, 30000);
 
+      // ---- Suggestions (Propozycje) ----
+      // Ideas for the page from signed-in players. The list is
+      // read anonymously from wot_suggestions (newest first);
+      // adding, deleting and status changes go through the Edge
+      // Function (suggestion_add / suggestion_delete /
+      // suggestion_status, WG login required). The author may
+      // delete their own suggestion; the administrator and Kadra
+      // may delete any and change statuses — enforced by the
+      // server, mirrored here so the controls only show to them
+      // (also in the Kadra view preview, hidden as Gracz).
+      var suggestionState = {
+        items: [], loaded: false, loading: false, loadError: false,
+        busy: false,        // sending a new suggestion
+        busyId: null,       // suggestion being deleted / re-statused
+        confirmDelId: null, // suggestion awaiting delete confirm
+        clearDraft: false,  // drop the half-typed draft once
+        msg: null           // { ok, text } above the list
+      };
+      var suggestionLastFetch = 0;
+      var SUGGESTION_ICON =
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
+        'stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/>' +
+        '<path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 ' +
+        '1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>';
+      var SUGGESTION_STATUSES = ["new", "in_progress", "done"];
+
+      function suggestionStatus(raw) {
+        var v = String(raw || "").toLowerCase().replace(/[\s-]+/g, "_");
+        if (v === "in_progress" || v === "w_trakcie" || v === "progress" ||
+            v === "doing") return "in_progress";
+        if (v === "done" || v === "zrobione" || v === "zrobiona" ||
+            v === "completed") return "done";
+        return "new";
+      }
+      function suggestionStatusLabel(status) {
+        if (status === "in_progress") return t("suggestionsStatusInProgress");
+        if (status === "done") return t("suggestionsStatusDone");
+        return t("suggestionsStatusNew");
+      }
+      function suggestionNormalize(row) {
+        if (!row || row.id == null || !String(row.text || "").trim()) {
+          return null;
+        }
+        return {
+          id: String(row.id),
+          account_id: row.account_id != null ? String(row.account_id) : "",
+          nickname: String(row.nickname || "").trim().slice(0, 40),
+          text: String(row.text).trim().slice(0, 600),
+          status: suggestionStatus(row.status),
+          created_at: String(row.created_at || "")
+        };
+      }
+      function suggestionIsAuthor(session, item) {
+        if (!session) return false;
+        if (session.accountId != null && item.account_id) {
+          return String(session.accountId) === item.account_id;
+        }
+        return !!item.nickname &&
+          String(session.nickname || "").toLowerCase() ===
+            item.nickname.toLowerCase();
+      }
+      // "17 grudnia 2026, 14:32" in the clan's timezone.
+      function suggestionDateText(item) {
+        var d = new Date(item.created_at);
+        if (!item.created_at || isNaN(d.getTime())) return "";
+        var day = d.toLocaleDateString(localeTag(), {
+          day: "numeric", month: "long", year: "numeric",
+          timeZone: "Europe/Warsaw"
+        });
+        var time = d.toLocaleTimeString(localeTag(), {
+          hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw"
+        });
+        return day + (LANG === "en" ? " · " : ", ") + time;
+      }
+
+      function suggestionCardHtml(item, session, canModerate) {
+        var canDelete = canModerate || suggestionIsAuthor(session, item);
+        var busy = suggestionState.busyId === item.id;
+        var html = '<section class="card panel suggestion-item">' +
+          '<div class="suggestion-meta">' +
+          '<span class="suggestion-author">' + nickHtml(item.nickname) +
+          "</span>";
+        var when = suggestionDateText(item);
+        if (when) {
+          html += '<span class="suggestion-date">' + esc(when) + "</span>";
+        }
+        html += '<span class="suggestion-status is-' +
+          item.status.replace("_", "-") + '">' +
+          esc(suggestionStatusLabel(item.status)) + "</span></div>" +
+          '<p class="suggestion-text">' + esc(item.text) + "</p>";
+        if (canModerate || canDelete) {
+          html += '<div class="suggestion-controls">';
+          if (canModerate) {
+            html += '<label class="suggestion-status-label" for="sug-status-' +
+              esc(item.id) + '">' + esc(t("suggestionsStatusLabel")) +
+              '</label><select class="admin-input suggestion-status-select" ' +
+              'id="sug-status-' + esc(item.id) + '" data-sug-status="' +
+              esc(item.id) + '"' + (busy ? " disabled" : "") + ">" +
+              SUGGESTION_STATUSES.map(function (st) {
+                return '<option value="' + st + '"' +
+                  (st === item.status ? " selected" : "") + ">" +
+                  esc(suggestionStatusLabel(st)) + "</option>";
+              }).join("") + "</select>";
+          }
+          if (canDelete && suggestionState.confirmDelId !== item.id) {
+            html += '<button type="button" class="btn-ghost" data-sug-del="' +
+              esc(item.id) + '"' + (busy ? " disabled" : "") + ">" +
+              esc(t("suggestionsDelete")) + "</button>";
+          }
+          html += "</div>";
+          if (canDelete && suggestionState.confirmDelId === item.id) {
+            html += '<div class="training-confirm"><p>' +
+              esc(t("suggestionsDeleteConfirm")) + "</p>" +
+              '<div class="training-actions">' +
+              '<button type="button" class="btn-danger" data-sug-del-yes="' +
+              esc(item.id) + '"' + (busy ? " disabled" : "") + ">" +
+              esc(t("suggestionsDeleteYes")) + "</button>" +
+              '<button type="button" class="btn-ghost" data-sug-del-no="1">' +
+              esc(t("suggestionsCancel")) + "</button></div></div>";
+          }
+        }
+        return html + "</section>";
+      }
+
+      function renderSuggestions() {
+        var slot = $("suggestions-slot");
+        if (!slot) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        var canModerate = trainingCanEdit(session);
+        // A half-typed draft (and its focus) survives re-renders,
+        // unless it was just sent.
+        var draft = "";
+        var hadFocus = false;
+        var oldField = slot.querySelector("#sug-text");
+        if (oldField && !suggestionState.clearDraft) {
+          draft = oldField.value;
+          hadFocus = document.activeElement === oldField;
+        }
+        suggestionState.clearDraft = false;
+        var html = '<section class="card panel"><div class="training-head">' +
+          '<div class="training-icon" aria-hidden="true">' +
+          SUGGESTION_ICON + "</div>" +
+          '<div class="training-head-text">' +
+          '<h2 class="font-display">' + esc(t("tabSuggestions")) +
+          ' <span class="szept-tag">[SZEPT]</span></h2>' +
+          '<p class="training-note">' + esc(t("suggestionsNote")) +
+          "</p></div></div></section>";
+        html += '<section class="card panel suggestions-form-card">' +
+          '<h3 class="font-display">' + esc(t("suggestionsFormTitle")) +
+          "</h3>";
+        if (!session) {
+          html += '<p class="suggestions-login-note">' +
+            esc(t("suggestionsLoginNote")) + "</p>" +
+            '<div class="training-actions">' +
+            '<button type="button" class="btn-accent" data-sug-login="1">' +
+            esc(t("suggestionsLogin")) + "</button></div>";
+        } else {
+          html += '<form id="sug-form" novalidate>' +
+            '<textarea class="admin-input suggestions-textarea" ' +
+            'id="sug-text" maxlength="600" placeholder="' +
+            esc(t("suggestionsPh")) + '" aria-label="' +
+            esc(t("suggestionsFormTitle")) + '"' +
+            (suggestionState.busy ? " disabled" : "") + ">" +
+            esc(draft) + "</textarea>" +
+            '<div class="suggestions-form-foot">' +
+            '<button type="submit" class="btn-accent"' +
+            (suggestionState.busy ? " disabled" : "") + ">" +
+            esc(suggestionState.busy
+              ? t("suggestionsSending") : t("suggestionsSend")) +
+            '</button><span class="suggestions-counter" id="sug-counter">' +
+            draft.length + "/600</span></div></form>";
+        }
+        html += "</section>";
+        if (suggestionState.msg) {
+          html += '<p class="training-msg ' +
+            (suggestionState.msg.ok ? "ok" : "err") + '" role="status">' +
+            esc(suggestionState.msg.text) + "</p>";
+        }
+        if (!suggestionState.loaded && suggestionState.loading) {
+          html += '<section class="card panel training-empty-card"><p>' +
+            esc(t("suggestionsLoading")) + "</p></section>";
+        } else if (!suggestionState.loaded && suggestionState.loadError) {
+          html += '<section class="card panel training-empty-card"><p>' +
+            esc(t("suggestionsLoadError")) + "</p></section>";
+        } else if (!suggestionState.items.length) {
+          html += '<section class="card panel training-empty-card"><p>' +
+            esc(t("suggestionsEmpty")) + "</p></section>";
+        } else {
+          html += '<div class="suggestions-list">' +
+            suggestionState.items.map(function (item) {
+              return suggestionCardHtml(item, session, canModerate);
+            }).join("") + "</div>";
+        }
+        slot.innerHTML = html;
+        if (hadFocus) {
+          var field = slot.querySelector("#sug-text");
+          if (field) {
+            field.focus();
+            try {
+              field.setSelectionRange(field.value.length,
+                field.value.length);
+            } catch (e) { /* older browsers */ }
+          }
+        }
+      }
+
+      function suggestionsFetch(force) {
+        if (suggestionState.loading) return Promise.resolve(false);
+        if (!force && suggestionState.loaded &&
+            Date.now() - suggestionLastFetch < 15000) {
+          return Promise.resolve(true);
+        }
+        suggestionState.loading = true;
+        renderSuggestions();
+        return fetch(SUPABASE_URL +
+          "/rest/v1/wot_suggestions?select=id,account_id,nickname," +
+          "text,status,created_at&order=created_at.desc",
+          { headers: tourHeaders(), cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }).then(function (rows) {
+            suggestionState.loading = false;
+            suggestionState.loaded = true;
+            suggestionState.loadError = false;
+            suggestionState.items = (Array.isArray(rows) ? rows : [])
+              .map(suggestionNormalize)
+              .filter(function (item) { return !!item; });
+            suggestionLastFetch = Date.now();
+            renderSuggestions();
+            return true;
+          }).catch(function () {
+            suggestionState.loading = false;
+            if (!suggestionState.loaded) suggestionState.loadError = true;
+            renderSuggestions();
+            return false;
+          });
+      }
+
+      function suggestionErrorText(code, fallbackKey) {
+        if (code === "login_required" || code === "invalid_token" ||
+            code === "staff_only" || code === "admin_only") {
+          return adminErrorText(code);
+        }
+        return t(fallbackKey);
+      }
+
+      function suggestionAdd() {
+        if (suggestionState.busy) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (!session) {
+          if (typeof startWgLogin === "function") startWgLogin();
+          return;
+        }
+        var field = $("sug-text");
+        var text = field ? field.value.trim().slice(0, 600) : "";
+        if (!text) {
+          suggestionState.msg = {
+            ok: false, text: t("suggestionsEmptyErr")
+          };
+          renderSuggestions();
+          return;
+        }
+        suggestionState.busy = true;
+        suggestionState.msg = null;
+        renderSuggestions();
+        siteCall({ action: "suggestion_add", text: text }, true)
+          .then(function (body) {
+            suggestionState.busy = false;
+            suggestionState.clearDraft = true;
+            var item = suggestionNormalize(body && body.suggestion);
+            if (item) {
+              suggestionState.items = [item].concat(
+                suggestionState.items.filter(function (x) {
+                  return x.id !== item.id;
+                }));
+              suggestionState.loaded = true;
+              suggestionState.loadError = false;
+              suggestionLastFetch = Date.now();
+              renderSuggestions();
+            } else {
+              suggestionsFetch(true);
+            }
+            showRefreshToast(t("suggestionsThanks"), false);
+          }).catch(function (e) {
+            suggestionState.busy = false;
+            suggestionState.msg = {
+              ok: false,
+              text: suggestionErrorText(e && e.code, "suggestionsError")
+            };
+            renderSuggestions();
+          });
+      }
+
+      function suggestionDelete(id) {
+        if (suggestionState.busyId) return;
+        suggestionState.busyId = id;
+        suggestionState.msg = null;
+        renderSuggestions();
+        siteCall({ action: "suggestion_delete", id: id }, true)
+          .then(function () {
+            suggestionState.busyId = null;
+            suggestionState.confirmDelId = null;
+            suggestionState.items = suggestionState.items.filter(
+              function (x) { return x.id !== id; });
+            renderSuggestions();
+          }).catch(function (e) {
+            suggestionState.busyId = null;
+            suggestionState.confirmDelId = null;
+            suggestionState.msg = {
+              ok: false,
+              text: suggestionErrorText(e && e.code,
+                "suggestionsDeleteError")
+            };
+            renderSuggestions();
+          });
+      }
+
+      function suggestionSetStatus(id, status) {
+        if (suggestionState.busyId) { renderSuggestions(); return; }
+        var next = suggestionStatus(status);
+        var item = suggestionState.items.filter(function (x) {
+          return x.id === id;
+        })[0];
+        if (!item || item.status === next) { renderSuggestions(); return; }
+        suggestionState.busyId = id;
+        suggestionState.msg = null;
+        renderSuggestions();
+        siteCall({ action: "suggestion_status", id: id, status: next }, true)
+          .then(function (body) {
+            suggestionState.busyId = null;
+            var updated = suggestionNormalize(body && body.suggestion);
+            item.status = updated ? updated.status : next;
+            renderSuggestions();
+          }).catch(function (e) {
+            suggestionState.busyId = null;
+            suggestionState.msg = {
+              ok: false,
+              text: suggestionErrorText(e && e.code,
+                "suggestionsStatusError")
+            };
+            renderSuggestions();
+          });
+      }
+
+      var suggestionsViewEl = $("tab-suggestions");
+      if (suggestionsViewEl) {
+        suggestionsViewEl.addEventListener("click", function (e) {
+          if (!e.target.closest) return;
+          var btn;
+          if (e.target.closest("[data-sug-login]")) {
+            if (typeof startWgLogin === "function") startWgLogin();
+            return;
+          }
+          btn = e.target.closest("[data-sug-del]");
+          if (btn) {
+            suggestionState.confirmDelId = btn.getAttribute("data-sug-del");
+            renderSuggestions();
+            return;
+          }
+          if (e.target.closest("[data-sug-del-no]")) {
+            suggestionState.confirmDelId = null;
+            renderSuggestions();
+            return;
+          }
+          btn = e.target.closest("[data-sug-del-yes]");
+          if (btn) {
+            suggestionDelete(btn.getAttribute("data-sug-del-yes"));
+          }
+        });
+        suggestionsViewEl.addEventListener("submit", function (e) {
+          if (e.target && e.target.id === "sug-form") {
+            e.preventDefault();
+            suggestionAdd();
+          }
+        });
+        suggestionsViewEl.addEventListener("input", function (e) {
+          if (e.target && e.target.id === "sug-text") {
+            var counter = $("sug-counter");
+            if (counter) {
+              counter.textContent = e.target.value.length + "/600";
+            }
+          }
+        });
+        suggestionsViewEl.addEventListener("change", function (e) {
+          if (e.target && e.target.getAttribute &&
+              e.target.getAttribute("data-sug-status")) {
+            suggestionSetStatus(
+              e.target.getAttribute("data-sug-status"), e.target.value);
+          }
+        });
+      }
+
       // ---- Visit statistics (admin) ----
       function adminLoadVisits(force) {
         if (adminVisitsLoading) return;
@@ -8648,8 +9202,10 @@
           }
           if (typeof renderPanel === "function") renderPanel();
           // The Treningi editor follows the preview too: visible
-          // as Kadra, hidden as Gracz.
+          // as Kadra, hidden as Gracz. So do the Propozycje
+          // moderation controls.
           if (typeof renderTraining === "function") renderTraining();
+          if (typeof renderSuggestions === "function") renderSuggestions();
           return true;
         }
         if (e.target.closest("[data-staff-ann-save]")) {
@@ -12123,14 +12679,15 @@
         duel: $("tab-duel"),
         simulator: $("tab-simulator"),
         panel: $("tab-panel"),
-        training: $("tab-training")
+        training: $("tab-training"),
+        suggestions: $("tab-suggestions")
       };
       var tabBtns = document.querySelectorAll(".tab-btn");
 
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel", "training"];
+      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel", "training", "suggestions"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -12143,9 +12700,9 @@
         tabBtns.forEach(function (b) {
           if (b.getAttribute("data-tab") === name) btn = b;
         });
-        // The player panel and Treningi have no tab button (they
-        // live in the header), so the sliding pill hides while
-        // either of them is open.
+        // The player panel, Treningi and Propozycje have no tab
+        // button (they live in the header), so the sliding pill
+        // hides while any of them is open.
         if (!btn) { tabIndicator.style.opacity = "0"; return; }
         tabIndicator.style.opacity = "1";
         if (instant) tabIndicator.classList.add("no-trans");
@@ -12186,6 +12743,13 @@
           headerTrainingBtn.setAttribute("aria-pressed",
             name === "training" ? "true" : "false");
         }
+        var headerSuggestionsBtn = $("header-suggestions");
+        if (headerSuggestionsBtn) {
+          headerSuggestionsBtn.classList.toggle("active",
+            name === "suggestions");
+          headerSuggestionsBtn.setAttribute("aria-pressed",
+            name === "suggestions" ? "true" : "false");
+        }
         moveTabIndicator(name, false);
         // On narrow screens the tab row scrolls sideways — bring the
         // newly active button into view inside the row.
@@ -12217,6 +12781,13 @@
           if (typeof settingsFetch === "function") settingsFetch();
           if (typeof trainingFetch === "function") trainingFetch(false);
           if (typeof renderTraining === "function") renderTraining();
+        }
+        if (name === "suggestions") {
+          if (typeof settingsFetch === "function") settingsFetch();
+          if (typeof suggestionsFetch === "function") {
+            suggestionsFetch(false);
+          }
+          if (typeof renderSuggestions === "function") renderSuggestions();
         }
         if (name === currentTab) return;
 
@@ -12274,6 +12845,17 @@
       if (headerTrainingOpen) {
         headerTrainingOpen.addEventListener("click", function () {
           selectTab("training");
+          try {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          } catch (e) { window.scrollTo(0, 0); }
+        });
+      }
+      // Propozycje shortcut in the header, right beside Treningi:
+      // opens the Propozycje view in place of the tab content.
+      var headerSuggestionsOpen = $("header-suggestions");
+      if (headerSuggestionsOpen) {
+        headerSuggestionsOpen.addEventListener("click", function () {
+          selectTab("suggestions");
           try {
             window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
           } catch (e) { window.scrollTo(0, 0); }
@@ -15861,6 +16443,7 @@
         applyTournamentTexts();
         renderEvening();
         if (typeof renderTraining === "function") renderTraining();
+        if (typeof renderSuggestions === "function") renderSuggestions();
         renderRecentChips();
         moveTabIndicator(currentTab, true);
       }
@@ -15950,6 +16533,7 @@
         if (typeof renderPanel === "function") renderPanel();
         if (typeof renderEvening === "function") renderEvening();
         if (typeof renderTraining === "function") renderTraining();
+        if (typeof renderSuggestions === "function") renderSuggestions();
       }
 
       function loadOwnStats() {
@@ -16647,7 +17231,8 @@
         var clanJob = loadClanTop(true);
         var main = [clanJob];
         var side = [tourFetchRemote(), loadDiscord(),
-          settingsFetch(), eveningFetch(true), trainingFetch(true)];
+          settingsFetch(), eveningFetch(true), trainingFetch(true),
+          suggestionsFetch(true)];
         // Member-list loaders run in parallel with the clan refresh
         // when a member list is already on screen; on a cold page
         // they wait for it instead of giving up as "wanted".
