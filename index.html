@@ -1333,13 +1333,78 @@
       .header-panel-btn.active {
         background: var(--gold); border-color: var(--gold); color: #14171a;
       }
+      /* Header refresh button, right beside Panel gracza: frosted
+         glass pill with circular arrows. The icon spins while fresh
+         statistics are being fetched (manual click or the automatic
+         background revalidation), then briefly turns into a check. */
+      /* Odśwież + Panel gracza travel as one unbreakable group, so
+         on phones the refresh icon is always right beside Panel
+         gracza instead of wrapping onto the row above */
+      .header-actions {
+        margin-left: 0.55rem; align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 0.4rem;
+      }
+      .header-actions .header-refresh-btn,
+      .header-actions .header-panel-btn { margin-left: 0; }
+      .header-refresh-btn {
+        align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04); cursor: pointer;
+        color: var(--text); font-family: inherit;
+        font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+        padding: 0.32rem 0.7rem; border-radius: 999px; min-height: 1.7rem;
+      }
+      .header-refresh-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+      .header-refresh-btn:focus-visible {
+        outline: 2px solid rgba(207, 228, 255, 0.85); outline-offset: 2px;
+      }
+      .header-refresh-btn:disabled { cursor: default; opacity: 0.75; }
+      .header-refresh-btn .refresh-icon { display: block; flex-shrink: 0; }
+      .header-refresh-btn .refresh-check { display: none; flex-shrink: 0; }
+      .header-refresh-btn.done .refresh-icon { display: none; }
+      .header-refresh-btn.done .refresh-check { display: block; }
+      .header-refresh-btn.spinning .refresh-icon {
+        animation: refreshSpin 0.9s linear infinite;
+      }
+      @keyframes refreshSpin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .header-refresh-btn.spinning .refresh-icon { animation: none; opacity: 0.55; }
+      }
+      /* Small confirmation toast after a manual refresh (bottom
+         centre, clear of the phone tab bar / safe area) */
+      .refresh-toast {
+        position: fixed; left: 50%; z-index: 85;
+        bottom: calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 0.6rem);
+        display: flex; align-items: center; gap: 0.45rem;
+        max-width: min(92vw, 26rem); padding: 0.55rem 0.95rem;
+        border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+        color: #eef5ff; text-align: center;
+        background: linear-gradient(180deg, rgba(38, 68, 118, 0.92), rgba(10, 24, 52, 0.94));
+        border: 1px solid rgba(190, 220, 255, 0.45);
+        box-shadow: 0 14px 36px rgba(0, 4, 20, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        -webkit-backdrop-filter: blur(14px) saturate(150%);
+        backdrop-filter: blur(14px) saturate(150%);
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .refresh-toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .refresh-toast.error {
+        border-color: rgba(255, 138, 122, 0.65); color: #ffe3de;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .refresh-toast { transition: none; }
+      }
       @media (max-width: 560px) {
         .header-in { flex-wrap: wrap; }
         .wg-auth { margin-left: 0.4rem; }
         .wg-user { max-width: 7.5rem; }
-        /* auto margin keeps Panel gracza + PL/EN at the right edge
-           of whichever header row they land on */
-        .header-panel-btn { margin-left: auto; padding: 0.32rem 0.6rem; }
+        /* auto margin keeps Odśwież + Panel gracza + PL/EN at the
+           right edge of whichever header row they land on */
+        .header-actions { margin-left: auto; }
+        .header-panel-btn { padding: 0.32rem 0.6rem; }
       }
       /* Very narrow phones: drop the "Zalogowany:" prefix (the nick
          alone says it) and tighten the pills so nick, sign-out,
@@ -1350,6 +1415,12 @@
         .wg-auth { gap: 0.35rem; }
         .wg-login-btn { padding: 0.32rem 0.55rem; font-size: 0.68rem; }
         .header-panel-btn { padding: 0.32rem 0.55rem; font-size: 0.7rem; }
+      }
+      /* Phones: the refresh button is icon-only so the header row
+         keeps fitting; the tooltip / aria-label still say Odśwież */
+      @media (max-width: 640px) {
+        .header-refresh-btn { padding: 0.32rem 0.5rem; }
+        .header-refresh-btn .refresh-label { display: none; }
       }
       /* Narrow screens: tighten the header so the language switch, the
          clan emblem and the Discord button always fit inside the bar
@@ -2367,12 +2438,14 @@
           rgba(207, 228, 255, 0.55) 75%, transparent);
         pointer-events: none;
       }
-      .header-cal, .header-res, .header-discord, .wg-login-btn, .lang-switch {
+      .header-cal, .header-res, .header-discord, .wg-login-btn, .lang-switch,
+      .header-refresh-btn {
         border-color: rgba(190, 220, 255, 0.24);
         background: rgba(207, 228, 255, 0.06);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
       }
-      .header-cal:hover, .header-res:hover, .wg-login-btn:hover {
+      .header-cal:hover, .header-res:hover, .wg-login-btn:hover,
+      .header-refresh-btn:hover {
         border-color: rgba(207, 228, 255, 0.55); color: #ffffff;
         box-shadow: 0 0 14px rgba(143, 184, 232, 0.35),
           inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -2750,7 +2823,10 @@
           <button type="button" class="wg-login-btn hidden" id="wg-logout" data-i18n="wgLogout">Wyloguj</button>
           <p class="wg-auth-error hidden" id="wg-auth-error" role="alert"></p>
         </div>
+        <span class="header-actions">
+        <button type="button" class="header-refresh-btn" id="header-refresh" data-i18n-aria="refreshTitle" data-i18n-title="refreshTitle" aria-label="Odśwież statystyki — pobierz najnowsze dane" title="Odśwież statystyki — pobierz najnowsze dane"><svg class="refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><svg class="refresh-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="refresh-label" data-i18n="refresh">Odśwież</span></button>
         <button type="button" class="header-panel-btn" id="header-panel" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="tabPanel">Panel gracza</span></button>
+        </span>
         <div class="lang-switch" role="group" aria-label="Język / Language">
           <button type="button" class="lang-btn active" id="lang-pl" aria-pressed="true">PL</button>
           <span class="lang-sep" aria-hidden="true">|</span>
@@ -2758,6 +2834,7 @@
         </div>
       </div>
     </header>
+    <div class="refresh-toast" id="refresh-toast" role="status" aria-live="polite"></div>
 
     <main>
       <!-- Tabs -->
@@ -3390,6 +3467,7 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch79Text">Przycisk Odśwież w nagłówku — statystyki na bieżąco, bez czekania; strona sama też odświeża dane po dłuższej przerwie</li>
                   <li data-i18n="ch77Text">Odliczanie do Nowego Roku z fajerwerkami na górze zakładki Statystyki — kliknij panel, żeby odpalić salwę</li>
                   <li data-i18n="ch78Text">Świąteczne wydarzenia w kalendarzu: Boże Narodzenie, Sylwester, Nowy Rok i Święto Trzech Króli</li>
                   <li data-i18n="ch74Text">Pojedynek klanów — zestaw [SZEPT] z innym klanem: Elo, efektywność i statystyki twierdzy</li>
@@ -3882,11 +3960,100 @@
           return o;
         } catch (e) { return null; }
       }
-      function cacheWrite(key, data) {
+      function cacheWrite(key, data, at) {
+        var payload;
         try {
-          localStorage.setItem(CACHE_PREFIX + key,
-            JSON.stringify({ at: Date.now(), data: data }));
-        } catch (e) { /* quota / private mode — cache is best-effort */ }
+          payload = JSON.stringify({ at: at || Date.now(), data: data });
+        } catch (e) { return false; }
+        try {
+          localStorage.setItem(CACHE_PREFIX + key, payload);
+          return true;
+        } catch (e) {
+          // Quota full (the tanks / strength snapshots are big): a
+          // silently failed write would leave the OLD entry in place
+          // forever, so the page kept showing days-old statistics on
+          // every visit. Evict the other cached datasets and retry —
+          // they simply re-download on their next tab open.
+          try {
+            var doomed = [];
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf(CACHE_PREFIX) === 0 &&
+                  k !== CACHE_PREFIX + key && k !== CACHE_PREFIX + "clan_id") {
+                doomed.push(k);
+              }
+            }
+            doomed.forEach(function (k) { localStorage.removeItem(k); });
+            localStorage.setItem(CACHE_PREFIX + key, payload);
+            return true;
+          } catch (e2) { return false; /* private mode — best-effort */ }
+        }
+      }
+      // Drop every cached dataset (clan ranking, Forma, Czołgi,
+      // Weterani, twierdza, Siła klanu). The clan id stays — it is an
+      // identity, not statistics — and nothing outside the cache
+      // prefix is touched: the WG session, language, wheel history,
+      // WN8 goal and the visit-counter guest id all survive.
+      function cacheClearData() {
+        try {
+          var doomed = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf(CACHE_PREFIX) === 0 &&
+                k !== CACHE_PREFIX + "clan_id") doomed.push(k);
+          }
+          doomed.forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) { /* private mode — nothing cached anyway */ }
+      }
+      function cacheIsStale(entry) {
+        return !entry || (Date.now() - entry.at) > CACHE_TTL_MS;
+      }
+
+      // Header refresh button feedback, shared by the manual click
+      // and the automatic background revalidation: the icon spins
+      // while any dataset is being re-fetched (busy counter), the
+      // button itself is disabled only during a manual refresh, and
+      // a short toast confirms the result. Defined here, before the
+      // loaders run, so even the first background refresh on page
+      // open can spin the icon.
+      var refreshBusyCount = 0;
+      var refreshManualBusy = false;
+      var refreshToastTimer = null;
+      var refreshDoneTimer = null;
+      function refreshBtnEl() { return document.getElementById("header-refresh"); }
+      function refreshBusyStart() {
+        refreshBusyCount++;
+        var btn = refreshBtnEl();
+        if (btn) btn.classList.add("spinning");
+      }
+      function refreshBusyEnd() {
+        refreshBusyCount = Math.max(0, refreshBusyCount - 1);
+        if (refreshBusyCount > 0) return;
+        var btn = refreshBtnEl();
+        if (btn) btn.classList.remove("spinning");
+      }
+      // Wrap a loader promise so the header icon spins for exactly
+      // as long as the fetch runs.
+      function refreshTrack(promise) {
+        refreshBusyStart();
+        return Promise.resolve(promise).then(function (v) {
+          refreshBusyEnd();
+          return v;
+        }, function (e) {
+          refreshBusyEnd();
+          throw e;
+        });
+      }
+      function showRefreshToast(msg, isError) {
+        var el = document.getElementById("refresh-toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.toggle("error", !!isError);
+        el.classList.add("show");
+        if (refreshToastTimer) clearTimeout(refreshToastTimer);
+        refreshToastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 3200);
       }
 
       // Run non-essential work (visit counter, Discord status, festive
@@ -3936,6 +4103,10 @@
           statBattles: "Bitwy",
           topTitleA: "TOP 10 graczy", topTitleB: "według WN8",
           refresh: "Odśwież",
+          refreshTitle: "Odśwież statystyki — pobierz najnowsze dane",
+          refreshing: "Odświeżam statystyki…",
+          refreshDone: "Statystyki odświeżone",
+          refreshError: "Nie udało się odświeżyć — pokazuję ostatnie dane",
           tanksTitle: "Czołgi gracza",
           tanksEmptyNote: "Najpierw wyszukaj gracza powyżej — tutaj pojawią się statystyki każdego jego czołgu: bitwy, win rate, średnie obrażenia i WN8 w kolorze skali.",
           sortAria: "Sortowanie czołgów", sortLabel: "Sortuj:",
@@ -4166,6 +4337,7 @@
           ch76Text: "Świąteczny motyw „Zimowa noc” — zorza polarna, oszronione szkło i padający śnieg",
           ch77Text: "Odliczanie do Nowego Roku z fajerwerkami na górze zakładki Statystyki — kliknij panel, żeby odpalić salwę",
           ch78Text: "Świąteczne wydarzenia w kalendarzu: Boże Narodzenie, Sylwester, Nowy Rok i Święto Trzech Króli",
+          ch79Text: "Przycisk Odśwież w nagłówku — statystyki na bieżąco, bez czekania; strona sama też odświeża dane po dłuższej przerwie",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -4480,6 +4652,10 @@
           statBattles: "Battles",
           topTitleA: "TOP 10 players of", topTitleB: "by WN8",
           refresh: "Refresh",
+          refreshTitle: "Refresh statistics — fetch the latest data",
+          refreshing: "Refreshing statistics…",
+          refreshDone: "Statistics refreshed",
+          refreshError: "Refresh failed — showing the last data",
           tanksTitle: "Player's tanks",
           tanksEmptyNote: "First search for a player above — here you will see the stats of each of their tanks: battles, win rate, average damage and WN8 in scale colours.",
           sortAria: "Tank sorting", sortLabel: "Sort:",
@@ -4710,6 +4886,7 @@
           ch76Text: "“Winter Night” holiday theme — northern lights, frosted glass and falling snow",
           ch77Text: "New Year countdown with fireworks at the top of the Statistics tab — click the panel to launch a salvo",
           ch78Text: "Holiday events in the calendar: Christmas Day, New Year's Eve, New Year's Day and Epiphany",
+          ch79Text: "Refresh button in the header — up-to-date statistics without waiting; the page also refreshes itself after a longer break",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -5181,7 +5358,7 @@
       function wgGet(base, path, params) {
         var url = new URL(base + path);
         Object.keys(params).forEach(function (k) { url.searchParams.set(k, params[k]); });
-        return fetch(url.toString()).then(function (res) {
+        return fetch(url.toString(), { cache: "no-store" }).then(function (res) {
           if (res.status === 429) {
             throw new Error(t("errRateLimit"));
           }
@@ -5206,13 +5383,28 @@
         });
       }
 
+      // wgGet with a few retries and backoff. The clan load used to
+      // die silently on a single transient failure (rate limit on
+      // one account/info chunk, a dropped request) and the stale
+      // cache then stayed on screen for days; the small critical
+      // requests now retry instead of giving up.
+      function wgGetRetry(base, path, params, attempt) {
+        attempt = attempt || 1;
+        return wgGet(base, path, params).catch(function (err) {
+          if (attempt >= 4) throw err;
+          var delay = 900 * Math.pow(2, attempt - 1); // 0.9s, 1.8s, 3.6s
+          return new Promise(function (res) { setTimeout(res, delay); })
+            .then(function () { return wgGetRetry(base, path, params, attempt + 1); });
+        });
+      }
+
       function fetchClanId(base) {
         var cached = cacheRead("clan_id");
         // The clan id is stable; re-check it by tag once a week.
         if (cached && cached.data && (Date.now() - cached.at) < CACHE_TTL_MS * 24 * 7) {
           return Promise.resolve(String(cached.data));
         }
-        return wgGet(base, "/wot/clans/list/", {
+        return wgGetRetry(base, "/wot/clans/list/", {
           application_id: APP_ID, search: CLAN_TAG, limit: "10", fields: "clan_id,tag"
         }).then(function (clans) {
           var clan = clans.find(function (c) { return c.tag.toUpperCase() === CLAN_TAG; });
@@ -5230,7 +5422,7 @@
 
       var expPromise = null;
       function fetchExpected(url) {
-        return fetch(url).then(function (res) {
+        return fetch(url, { cache: "no-store" }).then(function (res) {
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         }).then(function (parsed) {
@@ -5649,7 +5841,8 @@
         return promise;
       }
       function fetchUnicumFresh(nickname) {
-        return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname))
+        return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname),
+            { cache: "no-store" })
           .then(function (r) {
             if (!r.ok) throw new Error("unicum " + r.status);
             return r.json();
@@ -5741,7 +5934,8 @@
       function fetchUnicumSessions(nickname) {
         var key = String(nickname || "").toLowerCase();
         if (unicumSessionsCache[key]) return unicumSessionsCache[key];
-        var promise = fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname) + "/sessions")
+        var promise = fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname) + "/sessions",
+          { cache: "no-store" })
           .then(function (r) {
             if (!r.ok) throw new Error("unicum sessions " + r.status);
             return r.json();
@@ -6395,6 +6589,9 @@
 
       var topCache = null; // { data, at } — in-memory only, per page view
       var topLoading = false;
+      var topLoadPromise = null;
+      var clanRetryTimer = null;
+      var clanRetryDelay = 30000; // background retry backoff, capped
       var topStatus = $("top-status");
       var topStatusText = $("top-status-text");
       var topSlot = $("top-slot");
@@ -6750,6 +6947,7 @@
       var formFilterClear = $("form-filter-clear");
       var formCache = null; // ranked rows, kept for the whole session
       var formLoading = false;
+      var formLoadPromise = null;
       var formRevalidated = false; // fresh copy fetched this session
       var formWanted = false; // tab opened before the clan list arrived
       var FORM_MIN_BATTLES = 20;
@@ -6769,7 +6967,8 @@
       // for the nick (404, unknown nick, malformed answer).
       function fetchFormOne(nickname, attempt) {
         return formPace().then(function () {
-          return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname));
+          return fetch("https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname),
+            { cache: "no-store" });
         }).then(function (r) {
           if (r.status === 404) return null;
           if (!r.ok) throw new Error("unicum " + r.status);
@@ -6874,9 +7073,13 @@
         document.fonts.ready.then(function () { fitFormScroll(); });
       }
 
-      function loadForm() {
-        if (formCache && formRevalidated) { renderForm(); return; }
-        if (formLoading) return;
+      // Returns a promise of true when fresh rows landed, false
+      // when the old ranking had to stay (unicum.gg unreachable) —
+      // the header refresh button reports from that. force bypasses
+      // the once-per-session revalidation flag.
+      function loadForm(force) {
+        if (!force && formCache && formRevalidated) { renderForm(); return Promise.resolve(true); }
+        if (formLoading) return formLoadPromise || Promise.resolve(false);
         var background = false;
         if (!formCache) {
           var entry = cacheRead("form");
@@ -6898,7 +7101,7 @@
             formStatusText.textContent = t("clanStatusLoading");
             formSlot.innerHTML = skeletonHtml(5);
           }
-          return;
+          return Promise.resolve(false);
         }
         formWanted = false;
         formLoading = true;
@@ -6927,7 +7130,7 @@
         }
         var workers = [];
         for (var i = 0; i < Math.min(4, total); i++) workers.push(worker());
-        Promise.all(workers).then(function () {
+        formLoadPromise = refreshTrack(Promise.all(workers).then(function () {
           formLoading = false;
           var fresh = results.filter(function (r) {
             return r.battles >= FORM_MIN_BATTLES;
@@ -6935,16 +7138,24 @@
             var aw = a.wn8 == null ? -1 : a.wn8, bw = b.wn8 == null ? -1 : b.wn8;
             return (bw - aw) || (b.battles - a.battles);
           });
-          // A background refresh that got nothing back (unicum.gg
-          // down) keeps the cached ranking instead of blanking it.
-          if (fresh.length > 0 || !background) {
-            formCache = fresh;
-            cacheWrite("form", formCache);
-          }
-          formRevalidated = true;
           hide(formStatus);
+          // A background refresh that got nothing back (unicum.gg
+          // down) keeps the cached ranking instead of blanking it —
+          // and does NOT mark it revalidated, so the next tab open /
+          // refresh retries instead of showing the old ranking for
+          // the whole session.
+          if (fresh.length === 0 && background) {
+            formRevalidated = false;
+            renderForm();
+            return false;
+          }
+          formCache = fresh;
+          formRevalidated = true;
+          cacheWrite("form", formCache);
           renderForm();
-        });
+          return true;
+        }));
+        return formLoadPromise;
       }
 
       // Called by loadClanTop when the clan data lands: if the
@@ -6986,6 +7197,8 @@
       var tankDictLoading = false;
       var tankCache = null; // { list: [agg...], byId: { id: agg } }
       var tankLoading = false;
+      var tankLoadPromise = null;
+      var tank30LoadPromise = null;
       var tankRevalidated = false; // fresh copy fetched this session
       var tankWanted = false; // tank picked before the clan list arrived
       var tankFailed = false; // last load got nothing — error note shown
@@ -7014,7 +7227,7 @@
         var url = "https://unicum.gg/api/eu/players/" + encodeURIComponent(nickname) +
           "/tanks" + (days ? "?days=" + days : "");
         return tankPace().then(function () {
-          return fetch(url);
+          return fetch(url, { cache: "no-store" });
         }).then(function (r) {
           if (r.status === 404) return null;
           if (!r.ok) throw new Error("unicum " + r.status);
@@ -7499,16 +7712,18 @@
         }
         hide(tankHint);
         if (tankCache && tankRevalidated) { renderTanks(); return; }
-        if (tankFailed && !tankLoading) loadTankPlayers();
+        if (!tankLoading && (tankFailed || (tankCache && !tankRevalidated))) {
+          loadTankPlayers();
+        }
       }
 
       // Members' tank data, fetched only after a tank is picked:
       // the localStorage copy renders at once when there is one and
       // the fresh copy swaps in behind it (stale-while-revalidate,
       // as before); with no copy the progress line and skeleton show.
-      function loadTankPlayers() {
-        if (tankCache && tankRevalidated) { renderTanks(); return; }
-        if (tankLoading) return;
+      function loadTankPlayers(force) {
+        if (!force && tankCache && tankRevalidated) { renderTanks(); return Promise.resolve(true); }
+        if (tankLoading) return tankLoadPromise || Promise.resolve(false);
         var background = false;
         if (!tankCache) {
           var entry = cacheRead("tanks");
@@ -7532,7 +7747,7 @@
             tankStatusText.textContent = t("clanStatusLoading");
             tankDetail.innerHTML = skeletonHtml(4);
           }
-          return;
+          return Promise.resolve(false);
         }
         tankWanted = false;
         tankLoading = true;
@@ -7544,7 +7759,7 @@
         }
         var players = topCache.data.allPlayers || [];
         var byId = {};
-        tankPool(players, function (p) {
+        tankLoadPromise = refreshTrack(tankPool(players, function (p) {
           return fetchTankCols(p.nickname, null, 1).then(function (cols) {
             ingestTankLifetime(byId, p.nickname, cols);
             return fetchTankCols(p.nickname, 7, 1);
@@ -7559,14 +7774,16 @@
             .sort(function (a, b) { return b.totalBattles - a.totalBattles; });
           if (list.length === 0) {
             // A background refresh that got nothing back keeps the
-            // cached table instead of replacing it with an error.
-            if (background) { tankRevalidated = true; return; }
+            // cached table instead of replacing it with an error —
+            // without marking it revalidated, so a later refresh
+            // retries instead of serving the old table all session.
+            if (background) { tankRevalidated = false; return false; }
             tankFailed = true;
             closeTankSuggestions();
             tankDetail.innerHTML = "";
             tankError.textContent = t("tankNoData");
             show(tankError);
-            return;
+            return false;
           }
           // Keep the 30-day activity already on screen (fetched or
           // restored from cache) — the fresh load only carries the
@@ -7584,27 +7801,45 @@
           // shows its empty state instead of another tank's table.
           cacheWrite("tanks", packTanks());
           renderTanks();
-        });
+          return true;
+        }));
+        return tankLoadPromise;
       }
 
-      // The 30-day activity loads only when first switched to.
-      function loadTank30() {
-        if (tank30Loaded || tank30Loading || !tankCache) return;
-        if (!topCache || !topCache.data) return;
+      // The 30-day activity loads only when first switched to (and
+      // again on a forced refresh while the 30-day view is open).
+      // Fresh activity is collected on the side and swapped in only
+      // when something actually arrived, so a failed refresh keeps
+      // the old 30-day column and players who stopped playing the
+      // tank drop out instead of lingering from the old data.
+      function loadTank30(force) {
+        if (!tankCache) return Promise.resolve(false);
+        if (tank30Loaded && !force) return Promise.resolve(true);
+        if (tank30Loading) return tank30LoadPromise || Promise.resolve(false);
+        if (!topCache || !topCache.data) return Promise.resolve(false);
         tank30Loading = true;
         show(tankStatus);
         var players = topCache.data.allPlayers || [];
-        tankPool(players, function (p) {
+        var fresh30 = {};
+        var gotAny = false;
+        tank30LoadPromise = refreshTrack(tankPool(players, function (p) {
           return fetchTankCols(p.nickname, 30, 1).then(function (cols) {
-            ingestTankActivity(tankCache.byId, p.nickname, cols, 30);
+            if (cols) gotAny = true;
+            ingestTankActivity(fresh30, p.nickname, cols, 30);
           });
         }).then(function () {
           tank30Loading = false;
-          tank30Loaded = true;
           hide(tankStatus);
+          if (!gotAny) return false;
+          tankCache.list.forEach(function (agg) {
+            agg.act30 = (fresh30[agg.id] && fresh30[agg.id].act30) || {};
+          });
+          tank30Loaded = true;
           cacheWrite("tanks", packTanks());
           renderTankDetail();
-        });
+          return true;
+        }));
+        return tank30LoadPromise;
       }
 
       // Called by loadClanTop (via maybeStartForm) when the clan data
@@ -7631,6 +7866,7 @@
       var vetSlot = $("vet-slot");
       var vetCache = null; // [{ nickname, createdAt, battles }], kept for the session
       var vetLoading = false;
+      var vetLoadPromise = null;
       var vetRevalidated = false; // fresh copy fetched this session
       var vetWanted = false; // tab opened before the clan list arrived
       var vetFailed = false; // last fetch failed — the no-data note is shown
@@ -7741,9 +7977,9 @@
         vetSlot.innerHTML = html;
       }
 
-      function loadVeterans() {
-        if (vetCache && vetRevalidated) { renderVeterans(); return; }
-        if (vetLoading) return;
+      function loadVeterans(force) {
+        if (!force && vetCache && vetRevalidated) { renderVeterans(); return Promise.resolve(true); }
+        if (vetLoading) return vetLoadPromise || Promise.resolve(false);
         var background = false;
         if (!vetCache) {
           var entry = cacheRead("veterans");
@@ -7765,7 +8001,7 @@
             vetFailed = true;
             hide(vetStatus);
             vetNoData();
-            return;
+            return Promise.resolve(false);
           }
           // The clan member list has not arrived yet — loadClanTop
           // starts the veterans section when it lands
@@ -7776,7 +8012,7 @@
             vetStatusText.textContent = t("vetLoading");
             vetSlot.innerHTML = skeletonHtml(5);
           }
-          return;
+          return Promise.resolve(false);
         }
         vetWanted = false;
         vetLoading = true;
@@ -7795,7 +8031,7 @@
         var chain = Promise.resolve();
         chunks.forEach(function (chunk) {
           chain = chain.then(function () {
-            return wgGet(BASES.eu, "/wot/account/info/", {
+            return wgGetRetry(BASES.eu, "/wot/account/info/", {
               application_id: APP_ID, account_id: chunk.join(","),
               fields: "nickname,created_at,statistics.all.battles"
             }).then(function (infoData) {
@@ -7813,22 +8049,28 @@
             });
           });
         });
-        chain.then(function () {
+        vetLoadPromise = refreshTrack(chain.then(function () {
           vetLoading = false;
-          vetRevalidated = true;
-          if (rows.length > 0 || !background) {
-            vetCache = rows;
-            cacheWrite("veterans", vetCache);
-          }
           hide(vetStatus);
+          if (rows.length === 0 && background) {
+            vetRevalidated = false; // old list stays; retry next time
+            renderVeterans();
+            return false;
+          }
+          vetCache = rows;
+          vetRevalidated = true;
+          cacheWrite("veterans", vetCache);
           renderVeterans();
+          return true;
         }).catch(function () {
           vetLoading = false;
           hide(vetStatus);
-          if (background) { vetRevalidated = true; return; }
+          if (background) { vetRevalidated = false; return false; }
           vetFailed = true;
           vetNoData();
-        });
+          return false;
+        }));
+        return vetLoadPromise;
       }
 
       // Called by loadClanTop (via maybeStartForm) when the clan
@@ -7988,11 +8230,25 @@
       // account/info chunks, the per-member tanks/stats pool and the
       // XVM expected table all download in parallel; only the WN8
       // computation waits for all three.
+      // Resolves true when fresh clan data landed, false when the
+      // previous copy had to stay. Fresh data is fetched on page
+      // open, on a forced refresh, and whenever the copy on screen
+      // is older than the TTL — a long-open page no longer serves
+      // its first download forever. While a cached copy is shown
+      // its fetched-at date stays visible and the header icon
+      // spins, so stale numbers are never presented as current
+      // without a refresh already running behind them.
       function loadClanTop(force) {
-        if (topLoading) return;
-        if (!force && topCache) { renderClanData(topCache.data); maybeStartForm(); return; }
+        if (topLoading) return topLoadPromise || Promise.resolve(false);
+        if (!force && topCache && (Date.now() - topCache.at) <= CACHE_TTL_MS) {
+          renderClanData(topCache.data);
+          maybeStartForm();
+          return Promise.resolve(true);
+        }
         var background = false;
-        if (!force) {
+        if (topCache) {
+          background = true; // old ranking stays until the fresh one lands
+        } else {
           var entry = cacheRead("clan");
           if (entry && entry.data && Array.isArray(entry.data.allPlayers)) {
             var cached = entry.data;
@@ -8032,8 +8288,8 @@
         }
 
         var base = BASES.eu;
-        fetchClanId(base).then(function (clanId) {
-          return wgGet(base, "/wot/clans/info/", {
+        var clanPromise = fetchClanId(base).then(function (clanId) {
+          return wgGetRetry(base, "/wot/clans/info/", {
             application_id: APP_ID, clan_id: clanId, fields: "tag,name,members,emblems"
           }).then(function (clanData) {
             var clanInfo = clanData[String(clanId)];
@@ -8042,7 +8298,7 @@
               // it and look the clan up by tag again.
               forgetClanId();
               return fetchClanId(base).then(function (freshId) {
-                return wgGet(base, "/wot/clans/info/", {
+                return wgGetRetry(base, "/wot/clans/info/", {
                   application_id: APP_ID, clan_id: freshId, fields: "tag,name,members,emblems"
                 }).then(function (freshData) {
                   return { id: freshId, info: freshData[String(freshId)] };
@@ -8071,7 +8327,7 @@
             cacheWrite("clan", empty);
             renderClanData(empty);
             maybeStartForm();
-            return null;
+            return true;
           }
           if (!background) setClanProgress(tf("clanProgressMembers", { n: clan.members.length }));
           var infoById = new Map();
@@ -8081,7 +8337,7 @@
           chunks.forEach(function (chunk) {
             infoChain = infoChain.then(function () {
               var ids = chunk.map(function (m) { return String(m.account_id); }).join(",");
-              return wgGet(base, "/wot/account/info/", {
+              return wgGetRetry(base, "/wot/account/info/", {
                 application_id: APP_ID, account_id: ids, fields: ACCOUNT_CLAN_FIELDS
               }).then(function (infoData) {
                 chunk.forEach(function (m) {
@@ -8097,7 +8353,12 @@
             fetchTanksStats(base, memberIds, function (done, total) {
               if (!background) setClanProgress(tf("clanProgressWn8", { done: done, total: total }));
             }),
-            loadExpected()
+            // The XVM expected table failing once must not kill the
+            // whole clan refresh — retry it after a short pause.
+            loadExpected().catch(function () {
+              return new Promise(function (res) { setTimeout(res, 1500); })
+                .then(function () { return loadExpected(); });
+            })
           ]).then(function (res2) {
             var tanksById = res2[1], exp = res2[2];
             var rows = [];
@@ -8148,11 +8409,27 @@
             };
             topCache = { data: data, at: Date.now() };
             cacheWrite("clan", data);
+            clanRetryDelay = 30000;
+            if (clanRetryTimer) { clearTimeout(clanRetryTimer); clanRetryTimer = null; }
             renderClanData(data);
             maybeStartForm();
+            return true;
           });
         }).catch(function (err) {
-          if (background) return; // keep showing the cached copy
+          if (background) {
+            // Keep showing the cached copy, but do not give up on
+            // it: retry in the background with backoff until fresh
+            // data lands. This silent give-up is what left the page
+            // showing statistics from days earlier.
+            if (!clanRetryTimer) {
+              clanRetryTimer = setTimeout(function () {
+                clanRetryTimer = null;
+                if (!document.hidden) loadClanTop(false);
+              }, clanRetryDelay);
+              clanRetryDelay = Math.min(clanRetryDelay * 2, 240000);
+            }
+            return false;
+          }
           hide(topStatus);
           hide(clanStatus);
           hide(actStatus);
@@ -8184,11 +8461,15 @@
             hide(vetStatus);
             vetNoData();
           }
-        }).then(function () {
+          return false;
+        }).then(function (ok) {
           topLoading = false;
           topRefreshBtn.disabled = false;
           show(topRefreshBtn);
+          return !!ok;
         });
+        topLoadPromise = refreshTrack(clanPromise);
+        return topLoadPromise;
       }
 
       topRefreshBtn.addEventListener("click", function () { loadClanTop(true); });
@@ -8202,6 +8483,7 @@
 
       var shCache = null; // parsed stronghold data, in-memory per page view
       var shLoading = false;
+      var shLoadPromise = null;
       var shRevalidated = false; // fresh copy fetched this session
       var shStatus = $("sh-status");
       var shStatusText = $("sh-status-text");
@@ -8255,10 +8537,16 @@
       }
 
       function loadStronghold(force) {
-        if (shLoading) return;
-        if (!force && shCache && shRevalidated) { renderStronghold(shCache); hide(shStatus); return; }
+        if (shLoading) return shLoadPromise || Promise.resolve(false);
+        if (!force && shCache && shRevalidated) {
+          renderStronghold(shCache);
+          hide(shStatus);
+          return Promise.resolve(true);
+        }
         var background = false;
-        if (!force && !shCache) {
+        if (shCache) {
+          background = true; // forced refresh keeps the old numbers up
+        } else {
           var entry = cacheRead("stronghold");
           if (entry && entry.data && entry.data.skirmish && entry.data.advances) {
             shCache = entry.data;
@@ -8267,8 +8555,6 @@
             renderStronghold(shCache);
             background = true;
           }
-        } else if (!force && shCache) {
-          background = true;
         }
         shLoading = true;
         hide(shError);
@@ -8280,8 +8566,8 @@
         }
 
         var base = BASES.eu;
-        fetchClanId(base).then(function (clanId) {
-          return wgGet(base, "/wot/stronghold/claninfo/", {
+        var shPromise = fetchClanId(base).then(function (clanId) {
+          return wgGetRetry(base, "/wot/stronghold/claninfo/", {
             application_id: APP_ID, clan_id: clanId
           }).then(function (data) {
             // claninfo answers with a single object; accept a map keyed
@@ -8318,17 +8604,22 @@
           cacheWrite("stronghold", shCache);
           hide(shStatus);
           renderStronghold(shCache);
+          return true;
         }).catch(function (err) {
           hide(shStatus);
-          if (background) { shRevalidated = true; return; }
+          if (background) { shRevalidated = false; return false; }
           shSlot.innerHTML = "";
           shError.textContent = tf("errShLoad", { msg: err && err.message ? err.message : t("errGeneric") });
           show(shError);
-        }).then(function () {
+          return false;
+        }).then(function (ok) {
           shLoading = false;
           shRefreshBtn.disabled = false;
           show(shRefreshBtn);
+          return !!ok;
         });
+        shLoadPromise = refreshTrack(shPromise);
+        return shLoadPromise;
       }
 
       shRefreshBtn.addEventListener("click", function () { loadStronghold(true); });
@@ -8414,6 +8705,9 @@
           } catch (e) {
             nav.scrollLeft = target;
           }
+        }
+        if (name !== "stronghold" && name !== "duel" && name !== "simulator") {
+          loadClanTop(false);
         }
         if (name === "stronghold") { loadStronghold(false); loadStrength(); }
         if (name === "clan") { loadForm(); }
@@ -9374,6 +9668,7 @@
       // Discord tab (invite counts + server widget member list)
 
       var discordLoading = false;
+      var discordLoadPromise = null;
       var discordDeferred = true; // first load waits for idle time
       var discordRefreshBtn = $("discord-refresh");
       var discordSlot = $("discord-slot");
@@ -9418,11 +9713,13 @@
       }
 
       function loadDiscord() {
-        if (discordLoading) return;
+        if (discordLoading) return discordLoadPromise || Promise.resolve(false);
         discordLoading = true;
+        discordDeferred = false;
         discordRefreshBtn.disabled = true;
         hide(discordError);
-        fetch("https://discord.com/api/v10/invites/mkqaxkVkMn?with_counts=true")
+        discordLoadPromise = fetch("https://discord.com/api/v10/invites/mkqaxkVkMn?with_counts=true",
+            { cache: "no-store" })
           .then(function (r) {
             if (!r.ok) throw new Error("HTTP " + r.status);
             return r.json();
@@ -9437,23 +9734,27 @@
               else $("discord-name").innerHTML = 'Discord klanu <span class="szept-tag">[SZEPT]</span>';
             }
             var guildId = d.guild && d.guild.id;
-            if (!guildId) { renderDiscordNoWidget(); return null; }
-            return fetch("https://discord.com/api/guilds/" + guildId + "/widget.json")
+            if (!guildId) { renderDiscordNoWidget(); return true; }
+            return fetch("https://discord.com/api/guilds/" + guildId + "/widget.json",
+              { cache: "no-store" })
               .then(function (r) {
                 if (!r.ok) throw new Error("widget niedostępny");
                 return r.json();
               })
-              .then(function (w) { renderDiscordMembers(w); })
-              .catch(function () { renderDiscordNoWidget(); });
+              .then(function (w) { renderDiscordMembers(w); return true; })
+              .catch(function () { renderDiscordNoWidget(); return true; });
           })
           .catch(function () {
             discordError.textContent = t("discordErr");
             show(discordError);
+            return false;
           })
-          .then(function () {
+          .then(function (ok) {
             discordLoading = false;
             discordRefreshBtn.disabled = false;
+            return !!ok;
           });
+        return discordLoadPromise;
       }
 
       discordRefreshBtn.addEventListener("click", loadDiscord);
@@ -10287,6 +10588,7 @@
       var strengthSlot = $("strength-slot");
       var strengthSnaps = null; // raw snapshot rows from Supabase
       var strengthLoading = false;
+      var strengthLoadPromise = null;
       var strengthRevalidated = false; // fresh copy fetched this session
       var strengthFailed = false; // last fetch failed — the error note is shown
       var strengthPeriod = 7; // days: 7 / 14 / 28
@@ -10560,14 +10862,17 @@
         });
       });
 
-      function loadStrength() {
-        if (strengthSnaps && strengthRevalidated) { renderStrength(); return; }
+      function loadStrength(force) {
+        if (!force && strengthSnaps && strengthRevalidated) {
+          renderStrength();
+          return Promise.resolve(true);
+        }
         if (strengthLoading) {
           if (!strengthSnaps) {
             show(strengthStatus);
             strengthStatusText.textContent = t("strengthLoading");
           }
-          return;
+          return strengthLoadPromise || Promise.resolve(false);
         }
         var background = false;
         if (!strengthSnaps) {
@@ -10589,10 +10894,11 @@
           strengthSummary.innerHTML = "";
           strengthSlot.innerHTML = skeletonHtml(5);
         }
-        fetch(SUPABASE_URL +
+        strengthLoadPromise = refreshTrack(fetch(SUPABASE_URL +
           "/rest/v1/wot_snapshots?select=day,account_id,nickname," +
           "sk_battles,sk_wins,sk_damage,def_battles,def_wins,def_damage" +
           "&order=day.asc&limit=10000", {
+            cache: "no-store",
             headers: {
               apikey: SUPABASE_ANON_KEY,
               Authorization: "Bearer " + SUPABASE_ANON_KEY
@@ -10609,16 +10915,20 @@
             strengthRevalidated = true;
             cacheWrite("strength2", rows);
             renderStrength();
+            return true;
           }).catch(function () {
             strengthLoading = false;
-            // A cached copy stays on screen; without one the section
+            // A cached copy stays on screen (and stays un-revalidated,
+            // so the next refresh retries); without one the section
             // shows a short note and the rest of the tab keeps working.
-            if (background) { strengthRevalidated = true; return; }
+            if (background) { strengthRevalidated = false; return false; }
             strengthFailed = true;
             strengthSummary.innerHTML = "";
             strengthSlot.innerHTML = "";
             strengthShowError();
-          });
+            return false;
+          }));
+        return strengthLoadPromise;
       }
 
       // ------------------------------------------------------------------
@@ -11272,8 +11582,8 @@
         });
       }
       function tourFetchRemote() {
-        if (typeof fetch !== "function") return;
-        fetch(TOUR_REMOTE_SELECT, {
+        if (typeof fetch !== "function") return Promise.resolve(false);
+        return fetch(TOUR_REMOTE_SELECT, {
           headers: tourHeaders(),
           cache: "no-store"
         }).then(function (r) {
@@ -11283,22 +11593,24 @@
           tourRemoteOk = true;
           if (!Array.isArray(rows) || !rows.length ||
               !rows[0] || !rows[0].state || typeof rows[0].state !== "object") {
-            return; // no shared state yet — keep the local copy
+            return true; // no shared state yet — keep the local copy
           }
           // A change made on this device a moment ago wins: its save
           // is already on the way and the next poll picks the shared
           // state up again.
-          if (tourBusy || Date.now() - tourLastLocalChange < 5000) return;
+          if (tourBusy || Date.now() - tourLastLocalChange < 5000) return true;
           var incoming = tourNormalizeState(rows[0].state);
-          if (!incoming) return;
-          if (JSON.stringify(incoming) === JSON.stringify(tourState)) return;
+          if (!incoming) return true;
+          if (JSON.stringify(incoming) === JSON.stringify(tourState)) return true;
           tourState = incoming;
           tourSaveLocal();
           renderTournament();
           if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
+          return true;
         }).catch(function () {
           // Supabase unreachable — keep running on the local copy.
           tourRemoteOk = false;
+          return false;
         });
       }
       function tourLetter(i) {
@@ -11913,6 +12225,9 @@
         });
         document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
           el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
         });
       }
 
@@ -12586,6 +12901,280 @@
       panelReady = true;
       renderPanel();
 
+
+      // ------------------------------------------------------------------
+      // Header refresh (Odśwież): fetch the statistics fresh, right
+      // now, without reloading the page. A manual click first drops
+      // every cached dataset from localStorage (WG session, language,
+      // wheel history and the guest id are not cache and stay), then
+      // re-fetches the clan data plus whatever the open tab shows —
+      // Forma miesiąca, Czołgi (only with a tank picked), Weterani,
+      // twierdza + Siła klanu, the searched player's card, the
+      // signed-in player's Panel, a shown duel / simulator result —
+      // and the header data (tournament sign-up count, Discord).
+      // Old numbers stay on screen while the fresh ones download;
+      // a network failure keeps them and says so in a toast.
+      // The same refresh runs by itself, silently, when the page
+      // comes back after more than five minutes away and whenever
+      // the clan data on screen passes the one-hour TTL, so the
+      // statistics are never left sitting stale for days again.
+
+      var refreshInFlight = false;
+      var pageHiddenAt = 0;
+
+      function refreshPlayerCard() {
+        if (!lastPlayer || searching) return null;
+        return refreshTrack(searchPlayer(lastPlayer.nickname)
+          .then(function (player) {
+            renderPlayer(player);
+            return true;
+          })
+          .catch(function () { return false; }));
+      }
+
+      function refreshPanelOwn() {
+        var session = wgSession();
+        if (!session) return null;
+        var nick = session.nickname;
+        var lower = String(nick).toLowerCase();
+        var jobs = [
+          refreshTrack(searchPlayer(nick).then(function (player) {
+            panelPlayer = { nick: lower, data: player };
+            if (lastPlayer &&
+                String(lastPlayer.nickname).toLowerCase() === lower) {
+              lastPlayer = player;
+            }
+            return true;
+          }).catch(function () { return false; })),
+          refreshTrack(fetchUnicum(nick).then(function (data) {
+            if (!data) return false;
+            panelRecent = { nick: lower, data: data };
+            return true;
+          }).catch(function () { return false; }))
+        ];
+        return Promise.all(jobs).then(function (results) {
+          renderPanel();
+          return results.indexOf(true) >= 0;
+        });
+      }
+
+      function refreshDuel() {
+        if (duelMode === "clans") {
+          if (!lastClanDuel || clanDueling) return null;
+          clanDuelCache = {};
+          clanDueling = true;
+          duelClanBtn.disabled = true;
+          return refreshTrack(Promise.all([
+            resolveDuelClan("a"), resolveDuelClan("b")
+          ]).then(function (clans) {
+            if (!clans[0] || !clans[1]) return false;
+            return fetchClanDuel(clans[0], clans[1]).then(function (duel) {
+              renderClanDuel(duel);
+              return true;
+            });
+          }).catch(function () { return false; })
+          .then(function (ok) {
+            clanDueling = false;
+            duelClanBtn.disabled = false;
+            return ok;
+          }));
+        }
+        var nickA = duelInputA.value.trim();
+        var nickB = duelInputB.value.trim();
+        if (dueling || nickA.length < 3 || nickB.length < 3 ||
+            !duelSlot.innerHTML) return null;
+        dueling = true;
+        duelBtn.disabled = true;
+        return refreshTrack(Promise.all([
+          searchPlayer(nickA), searchPlayer(nickB)
+        ]).then(function (res) {
+          renderDuel(res[0], res[1]);
+          return true;
+        }).catch(function () { return false; })
+        .then(function (ok) {
+          dueling = false;
+          duelBtn.disabled = false;
+          return ok;
+        }));
+      }
+
+      function refreshSim() {
+        if (!simPlayer || simBusy) return null;
+        simBusy = true;
+        simBtn.disabled = true;
+        return refreshTrack(fetchSimPlayer(simPlayer.nickname)
+          .then(function (player) {
+            simPlayer = player;
+            renderSimHead();
+            runSimulation();
+            return true;
+          })
+          .catch(function () { return false; })
+          .then(function (ok) {
+            simBusy = false;
+            simBtn.disabled = false;
+            return ok;
+          }));
+      }
+
+      // A manual refresh cleared localStorage up front; when a
+      // dataset could not be re-fetched, put the copy still held in
+      // memory back (with its real, old timestamp) so the next
+      // visit shows those numbers while it retries, instead of an
+      // empty skeleton.
+      function restoreCacheFromMemory() {
+        var oldAt = Date.now() - CACHE_TTL_MS - 1000;
+        if (topCache && topCache.data && !cacheRead("clan")) {
+          cacheWrite("clan", topCache.data, topCache.at || oldAt);
+        }
+        if (formCache && !cacheRead("form")) {
+          cacheWrite("form", formCache, oldAt);
+        }
+        if (tankCache && !cacheRead("tanks")) {
+          cacheWrite("tanks", packTanks(), oldAt);
+        }
+        if (vetCache && !cacheRead("veterans")) {
+          cacheWrite("veterans", vetCache, oldAt);
+        }
+        if (shCache && !cacheRead("stronghold")) {
+          cacheWrite("stronghold", shCache,
+            shCache.fetchedAt instanceof Date
+              ? shCache.fetchedAt.getTime() : oldAt);
+        }
+        if (strengthSnaps && !cacheRead("strength2")) {
+          cacheWrite("strength2", strengthSnaps, oldAt);
+        }
+      }
+
+      function refreshAll(manual) {
+        if (refreshInFlight) return Promise.resolve(false);
+        refreshInFlight = true;
+        var btn = refreshBtnEl();
+        if (manual) {
+          cacheClearData();
+          refreshManualBusy = true;
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.remove("done");
+            btn.setAttribute("aria-label", t("refreshing"));
+            btn.title = t("refreshing");
+          }
+        }
+        // In-memory caches are data too: unicum recent/sessions and
+        // the once-per-session revalidation flags all reset, so
+        // every loader below really goes to the network.
+        unicumMemo = {};
+        unicumSessionsCache = {};
+        unicumSessionsDone = {};
+        formRevalidated = false;
+        tankRevalidated = false;
+        vetRevalidated = false;
+        shRevalidated = false;
+        strengthRevalidated = false;
+
+        var clanJob = loadClanTop(true);
+        var main = [clanJob];
+        var side = [tourFetchRemote(), loadDiscord()];
+        // Member-list loaders run in parallel with the clan refresh
+        // when a member list is already on screen; on a cold page
+        // they wait for it instead of giving up as "wanted".
+        function dependent(loader) {
+          return topCache ? loader()
+            : clanJob.then(function () { return loader(); });
+        }
+        if (currentTab === "clan") {
+          main.push(dependent(function () { return loadForm(true); }));
+        } else if (currentTab === "veterans") {
+          main.push(dependent(function () { return loadVeterans(true); }));
+        } else if (currentTab === "tanks" && tankSelectedId != null) {
+          main.push(dependent(function () {
+            return loadTankPlayers(true).then(function (ok) {
+              if (tankPeriod !== 30) return ok;
+              return loadTank30(true).then(function (ok30) {
+                return ok || ok30;
+              });
+            });
+          }));
+        } else if (currentTab === "stronghold") {
+          main.push(loadStronghold(true));
+          main.push(loadStrength(true));
+        } else if (currentTab === "player") {
+          var playerJob = refreshPlayerCard();
+          if (playerJob) main.push(playerJob);
+        } else if (currentTab === "panel") {
+          main.push(dependent(function () { return loadForm(true); }));
+          main.push(loadStrength(true));
+          var ownJob = refreshPanelOwn();
+          if (ownJob) main.push(ownJob);
+        } else if (currentTab === "duel") {
+          var duelJob = refreshDuel();
+          if (duelJob) main.push(duelJob);
+        } else if (currentTab === "simulator") {
+          var simJob = refreshSim();
+          if (simJob) main.push(simJob);
+        } else if (currentTab === "tournament") {
+          main.push(side[0]);
+          clanJob.then(function () { renderWheel(); });
+        }
+
+        return Promise.all(main.concat(side)).then(function (results) {
+          var mainResults = results.slice(0, main.length);
+          var ok = mainResults.some(function (r) { return r === true; });
+          refreshInFlight = false;
+          if (manual) {
+            refreshManualBusy = false;
+            if (!mainResults[0]) restoreCacheFromMemory();
+            if (btn) {
+              btn.disabled = false;
+              btn.setAttribute("aria-label", t("refreshTitle"));
+              btn.title = t("refreshTitle");
+            }
+            if (ok) {
+              if (btn) {
+                btn.classList.add("done");
+                if (refreshDoneTimer) clearTimeout(refreshDoneTimer);
+                refreshDoneTimer = setTimeout(function () {
+                  btn.classList.remove("done");
+                }, 1800);
+              }
+              showRefreshToast(t("refreshDone"), false);
+            } else {
+              showRefreshToast(t("refreshError"), true);
+            }
+          }
+          return ok;
+        });
+      }
+
+      var headerRefreshBtn = $("header-refresh");
+      if (headerRefreshBtn) {
+        headerRefreshBtn.addEventListener("click", function () {
+          refreshAll(true);
+        });
+      }
+      // Back after a longer break (phone tab restored, laptop lid
+      // opened): refresh in the background instead of trusting
+      // whatever was on screen when the page was left.
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          pageHiddenAt = Date.now();
+          return;
+        }
+        var away = pageHiddenAt ? Date.now() - pageHiddenAt : 0;
+        pageHiddenAt = 0;
+        if (away > 5 * 60 * 1000 &&
+            (!topCache || (Date.now() - topCache.at) > 5 * 60 * 1000)) {
+          refreshAll(false);
+        }
+      });
+      // A page left open and visible revalidates itself once the
+      // clan data passes the TTL.
+      setInterval(function () {
+        if (document.hidden || refreshInFlight) return;
+        if (topCache && (Date.now() - topCache.at) > CACHE_TTL_MS) {
+          refreshAll(false);
+        }
+      }, 60000);
 
       // Wire up the distribution panel handles and the initial language.
       distStatus = $("dist-status");
