@@ -2543,6 +2543,189 @@
       .changelog .ch-date { color: var(--ice); text-shadow: 0 0 18px rgba(143, 184, 232, 0.35); }
       .footer-link { color: var(--ice); }
       .footer-link:hover { color: #ffffff; }
+
+      /* Holiday events in the calendar (Boże Narodzenie, Sylwester,
+         Nowy Rok, Święto Trzech Króli): gold-tinted day with the
+         event's own icon instead of the plain gold dot */
+      .cal-day.has-holiday {
+        border-color: rgba(227, 201, 140, 0.65);
+        background: linear-gradient(165deg, rgba(201, 164, 92, 0.20), rgba(127, 231, 210, 0.08));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 12px rgba(201, 164, 92, 0.18);
+      }
+      .cal-day.has-holiday:hover {
+        border-color: var(--gold-bright);
+        background: linear-gradient(165deg, rgba(201, 164, 92, 0.30), rgba(127, 231, 210, 0.13));
+      }
+      .cal-holiday-icon {
+        position: absolute; bottom: 0.14rem; left: 50%; transform: translateX(-50%);
+        font-size: 0.68rem; line-height: 1;
+        filter: drop-shadow(0 0 4px rgba(227, 201, 140, 0.65));
+      }
+      .cal-event-card.holiday {
+        border-color: rgba(227, 201, 140, 0.55);
+        background:
+          radial-gradient(180px 90px at 0 0, rgba(227, 201, 140, 0.14), transparent 70%),
+          radial-gradient(180px 90px at 100% 100%, rgba(127, 231, 210, 0.10), transparent 70%),
+          rgba(201, 164, 92, 0.07);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 22px rgba(201, 164, 92, 0.14);
+      }
+      .cal-event-emoji {
+        flex-shrink: 0; font-size: 1.55rem; line-height: 1;
+        filter: drop-shadow(0 0 7px rgba(227, 201, 140, 0.55));
+      }
+      .cal-up-item.holiday .cal-up-date {
+        border-color: rgba(227, 201, 140, 0.65);
+        background: linear-gradient(165deg, rgba(201, 164, 92, 0.22), rgba(127, 231, 210, 0.08));
+      }
+      .cal-up-emoji { font-size: 1rem; line-height: 1; filter: drop-shadow(0 0 5px rgba(227, 201, 140, 0.55)); }
+      /* event cards carry their own icon — no snowflake before the title */
+      .cal-event-head h3::before { content: none; }
+
+      /* New Year countdown (Odliczanie do Nowego Roku): a frosted
+         navy panel over an aurora sky, gold numerals on glass tiles
+         and a canvas of exploding fireworks behind the text.
+         Clicking the panel launches a salvo. It sits at the top of
+         the Statystyki tab, above Klanowicz dnia, and removes
+         itself after 1 January 2027 (see the script). */
+      .ny-panel {
+        position: relative; overflow: hidden; isolation: isolate;
+        padding: 0; margin-bottom: 1rem; cursor: pointer;
+        -webkit-user-select: none; user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        border-color: rgba(227, 201, 140, 0.42);
+        background:
+          radial-gradient(420px 200px at 8% -10%, rgba(64, 255, 190, 0.20), transparent 70%),
+          radial-gradient(420px 210px at 94% -12%, rgba(167, 139, 250, 0.24), transparent 70%),
+          radial-gradient(520px 240px at 50% 118%, rgba(201, 164, 92, 0.22), transparent 72%),
+          linear-gradient(180deg, rgba(16, 36, 76, 0.72), rgba(5, 13, 34, 0.86));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+          0 0 38px rgba(143, 184, 232, 0.16),
+          0 22px 48px rgba(0, 4, 20, 0.52);
+      }
+      /* quiet stars over the panel sky */
+      .ny-panel::before {
+        content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(circle at 6% 18%, rgba(238, 245, 255, 0.85) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 16% 62%, rgba(238, 245, 255, 0.45) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 27% 12%, rgba(238, 245, 255, 0.65) 0 1.1px, transparent 1.9px),
+          radial-gradient(circle at 39% 78%, rgba(238, 245, 255, 0.38) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 58% 10%, rgba(238, 245, 255, 0.7) 0 1px, transparent 1.8px),
+          radial-gradient(circle at 71% 66%, rgba(238, 245, 255, 0.42) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 82% 16%, rgba(238, 245, 255, 0.8) 0 1.1px, transparent 1.9px),
+          radial-gradient(circle at 93% 52%, rgba(238, 245, 255, 0.5) 0 1px, transparent 1.7px),
+          radial-gradient(circle at 47% 30%, rgba(238, 245, 255, 0.4) 0 1px, transparent 1.7px);
+      }
+      /* frost vignette above the fireworks, under the text */
+      .ny-panel::after { z-index: 1; }
+      #ny-fireworks {
+        position: absolute; inset: 0; z-index: 0;
+        width: 100%; height: 100%; display: block; pointer-events: none;
+      }
+      .ny-content {
+        position: relative; z-index: 2; text-align: center;
+        padding: 1.55rem 1.1rem 1.45rem;
+      }
+      @media (min-width: 640px) { .ny-content { padding: 1.9rem 1.5rem 1.7rem; } }
+      .ny-pill {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.34rem 0.85rem; border-radius: 999px;
+        border: 1px solid rgba(227, 201, 140, 0.45);
+        background: rgba(4, 11, 30, 0.48);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        color: var(--ice); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 16px rgba(201, 164, 92, 0.16);
+      }
+      .ny-pill svg { color: var(--gold-bright); flex-shrink: 0; }
+      .ny-panel h2.ny-title::before { content: none; }
+      .ny-title {
+        margin: 0.85rem 0 0; font-size: clamp(1.6rem, 5.4vw, 2.35rem);
+        font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; color: #ffffff;
+        text-shadow: 0 0 26px rgba(143, 184, 232, 0.45), 0 2px 14px rgba(0, 4, 20, 0.55);
+      }
+      .ny-count {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.45rem; max-width: 34rem; margin: 1.3rem auto 0;
+      }
+      @media (min-width: 640px) { .ny-count { gap: 0.65rem; } }
+      .ny-tile {
+        position: relative; overflow: hidden;
+        padding: 1.05rem 0.2rem 0.85rem; border-radius: 16px;
+        border: 1px solid rgba(207, 228, 255, 0.30);
+        background: linear-gradient(180deg, rgba(238, 245, 255, 0.15), rgba(18, 38, 72, 0.46) 62%, rgba(8, 20, 46, 0.55));
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
+        backdrop-filter: blur(10px) saturate(150%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          inset 0 -14px 22px -16px rgba(143, 184, 232, 0.35),
+          0 14px 28px rgba(0, 4, 20, 0.42);
+      }
+      .ny-tile::before {
+        content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(227, 201, 140, 0.85), transparent);
+      }
+      .ny-tile::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(70px 44px at 0 0, rgba(230, 244, 255, 0.18), transparent 70%);
+      }
+      .ny-num {
+        position: relative; z-index: 1;
+        font-size: clamp(2rem, 9vw, 3.35rem); font-weight: 800; line-height: 1;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(180deg, #fff8e1 0%, #f3dd9e 42%, #e3c98c 68%, #c9a45c 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 13px rgba(201, 164, 92, 0.38));
+      }
+      .ny-num.tick { animation: ny-pop 0.45s ease; }
+      @keyframes ny-pop {
+        0% { transform: scale(1.14); }
+        100% { transform: scale(1); }
+      }
+      .ny-label {
+        position: relative; z-index: 1; margin-top: 0.55rem;
+        font-size: 0.64rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.16em; color: var(--dim);
+      }
+      @media (min-width: 640px) { .ny-label { font-size: 0.7rem; } }
+      .ny-salvo-btn {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        margin-top: 1.25rem; min-height: 2.6rem; padding: 0 1.15rem;
+        border-radius: 999px; cursor: pointer; font-family: inherit;
+        border: 1px solid rgba(227, 201, 140, 0.55);
+        background: linear-gradient(180deg, rgba(227, 201, 140, 0.20), rgba(201, 164, 92, 0.10));
+        color: #f6dd8f; font-size: 0.9rem; font-weight: 700;
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 18px rgba(201, 164, 92, 0.18);
+        transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      }
+      .ny-salvo-btn:hover {
+        background: linear-gradient(180deg, rgba(227, 201, 140, 0.32), rgba(201, 164, 92, 0.16));
+        color: #fff3cf; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 26px rgba(201, 164, 92, 0.32);
+      }
+      .ny-salvo-btn:active { transform: translateY(1px); }
+      /* After midnight: the tiles give way to the plain year */
+      .ny-panel.celebrating .ny-count { display: none; }
+      .ny-panel.celebrating .ny-title {
+        font-size: clamp(2.3rem, 8vw, 3.6rem);
+        background: linear-gradient(180deg, #ffffff 0%, #f3dd9e 55%, #c9a45c 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 22px rgba(201, 164, 92, 0.45));
+      }
+      .ny-panel.celebrating .ny-content { padding-top: 2.1rem; padding-bottom: 2rem; }
+      @media (min-width: 1024px) {
+        #tab-player > #ny-panel {
+          grid-column: 1 / -1; justify-self: center;
+          width: min(48rem, 100%); margin-bottom: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ny-panel { cursor: default; }
+        #ny-fireworks, .ny-salvo-btn { display: none; }
+        .ny-num.tick { animation: none; }
+        .ny-salvo-btn { transition: none; }
+      }
     </style>
   </head>
   <body>
@@ -2676,8 +2859,34 @@
       </div>
 
       <div id="tab-player" style="margin-top:1.5rem">
-      <!-- Clan member of the day: the first section of the
-           Statystyki tab — one clan member picked deterministically
+      <!-- New Year countdown: frosted panel with exploding
+           fireworks on a canvas, above Klanowicz dnia. Counts down
+           to 1 January 2027, 00:00 Europe/Warsaw; after midnight it
+           shows the plain "Nowy Rok 2027" with a heavier show, and
+           it removes itself once 1 January is over. The numbers,
+           title and pill are filled in by renderNewYear(). -->
+      <section class="card panel ny-panel" id="ny-panel" aria-labelledby="ny-title">
+        <canvas id="ny-fireworks" aria-hidden="true"></canvas>
+        <div class="ny-content">
+          <span class="ny-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+            <span id="ny-pill-text">Sylwester · 31.12.2026 → 1.01.2027</span>
+          </span>
+          <h2 class="font-display ny-title" id="ny-title">Do Nowego Roku zostało</h2>
+          <div class="ny-count" id="ny-count" role="timer" aria-label="Odliczanie do Nowego Roku">
+            <div class="ny-tile"><div class="ny-num font-display" id="ny-d">–</div><div class="ny-label" data-i18n="tourDays">Dni</div></div>
+            <div class="ny-tile"><div class="ny-num font-display" id="ny-h">–</div><div class="ny-label" data-i18n="tourHours">Godziny</div></div>
+            <div class="ny-tile"><div class="ny-num font-display" id="ny-m">–</div><div class="ny-label" data-i18n="tourMinutes">Minuty</div></div>
+            <div class="ny-tile"><div class="ny-num font-display" id="ny-s">–</div><div class="ny-label" data-i18n="tourSeconds">Sekundy</div></div>
+          </div>
+          <button type="button" class="ny-salvo-btn" id="ny-salvo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6-1.9-3.7 4.6 4.6 3.7-5.9-.6.6 5.9-3.1-5-3.1 5 .6-5.9-5.9.6 4.6-3.7L4.5 6.2l5.6 1.9z"/></svg>
+            <span id="ny-salvo-text">Odpal salwę fajerwerków</span>
+          </button>
+        </div>
+      </section>
+      <!-- Clan member of the day: under the New Year countdown in
+           the Statystyki tab — one clan member picked deterministically
            from the calendar date, filled in by renderMemberOfDay
            when the clan list lands on page load. -->
       <section class="card panel day-card" id="day-card">
@@ -3181,6 +3390,8 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch77Text">Odliczanie do Nowego Roku z fajerwerkami na górze zakładki Statystyki — kliknij panel, żeby odpalić salwę</li>
+                  <li data-i18n="ch78Text">Świąteczne wydarzenia w kalendarzu: Boże Narodzenie, Sylwester, Nowy Rok i Święto Trzech Króli</li>
                   <li data-i18n="ch74Text">Pojedynek klanów — zestaw [SZEPT] z innym klanem: Elo, efektywność i statystyki twierdzy</li>
                   <li data-i18n="ch75Text">Emblemat klanu [SZEPT] jako ikonka karty przeglądarki</li>
                 </ul>
@@ -3800,6 +4011,16 @@
           calTourBtn: "Zapisz się na turniej",
           calMysteryTitle: "Coś się szykuje…",
           calMysteryDesc: "Szczegóły wkrótce.",
+          calChristmasTitle: "Boże Narodzenie",
+          calNewYearsEveTitle: "Sylwester",
+          calNewYearTitle: "Nowy Rok",
+          calEpiphanyTitle: "Święto Trzech Króli",
+          nyTitle: "Do Nowego Roku zostało",
+          nyPill: "Sylwester · 31.12.2026 → 1.01.2027",
+          nySalvo: "Odpal salwę fajerwerków",
+          nyAria: "Odliczanie do Nowego Roku",
+          nyCelebrationTitle: "Nowy Rok 2027",
+          nyCelebrationPill: "1 stycznia 2027",
           resTitle: "Rezerwy twierdzy",
           resSub: "Kiedy włączamy rezerwy na kredyty w twierdzy (godziny CET).",
           resCredit: "Rezerwa na kredyty",
@@ -3943,6 +4164,8 @@
           ch74Text: "Pojedynek klanów — zestaw [SZEPT] z innym klanem: Elo, efektywność i statystyki twierdzy",
           ch75Text: "Emblemat klanu [SZEPT] jako ikonka karty przeglądarki",
           ch76Text: "Świąteczny motyw „Zimowa noc” — zorza polarna, oszronione szkło i padający śnieg",
+          ch77Text: "Odliczanie do Nowego Roku z fajerwerkami na górze zakładki Statystyki — kliknij panel, żeby odpalić salwę",
+          ch78Text: "Świąteczne wydarzenia w kalendarzu: Boże Narodzenie, Sylwester, Nowy Rok i Święto Trzech Króli",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -4332,6 +4555,16 @@
           calTourBtn: "Sign up for the tournament",
           calMysteryTitle: "Something is coming…",
           calMysteryDesc: "Details soon.",
+          calChristmasTitle: "Christmas Day",
+          calNewYearsEveTitle: "New Year's Eve",
+          calNewYearTitle: "New Year's Day",
+          calEpiphanyTitle: "Epiphany (Three Kings' Day)",
+          nyTitle: "Time until the New Year",
+          nyPill: "New Year's Eve · 31.12.2026 → 1.01.2027",
+          nySalvo: "Launch a firework salvo",
+          nyAria: "Countdown to the New Year",
+          nyCelebrationTitle: "New Year 2027",
+          nyCelebrationPill: "1 January 2027",
           resTitle: "Stronghold reserves",
           resSub: "When we activate credit reserves in the Stronghold (CET).",
           resCredit: "Credit reserve",
@@ -4475,6 +4708,8 @@
           ch74Text: "Clan duel — put [SZEPT] against another clan: Elo, efficiency and Stronghold stats",
           ch75Text: "The [SZEPT] clan emblem as the browser tab icon",
           ch76Text: "“Winter Night” holiday theme — northern lights, frosted glass and falling snow",
+          ch77Text: "New Year countdown with fireworks at the top of the Statistics tab — click the panel to launch a salvo",
+          ch78Text: "Holiday events in the calendar: Christmas Day, New Year's Eve, New Year's Day and Epiphany",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -8266,6 +8501,23 @@
           titleKey: "calTourTitle", descKey: "calTourDesc",
           btnKey: "calTourBtn", tab: "tournament", gold: true
         },
+        // Holiday events: name, date and icon only — no description.
+        {
+          y: 2026, m: 11, d: 25,
+          titleKey: "calChristmasTitle", holiday: true, icon: "🎄"
+        },
+        {
+          y: 2026, m: 11, d: 31,
+          titleKey: "calNewYearsEveTitle", holiday: true, icon: "🍾"
+        },
+        {
+          y: 2027, m: 0, d: 1,
+          titleKey: "calNewYearTitle", holiday: true, icon: "🎆"
+        },
+        {
+          y: 2027, m: 0, d: 6,
+          titleKey: "calEpiphanyTitle", holiday: true, icon: "👑"
+        },
         {
           // A mystery event: only the heart and "something is
           // coming" are shown — no title, time or details yet.
@@ -8472,13 +8724,18 @@
             "</div>";
           return;
         }
-        var desc = esc(t(ev.descKey)).split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>');
+        var desc = ev.descKey
+          ? esc(t(ev.descKey)).split("[SZEPT]").join('<span class="szept-tag">[SZEPT]</span>')
+          : "";
         slot.innerHTML =
-          '<div class="cal-event-card">' +
-          '<div class="cal-event-head">' + (ev.gold ? CAL_GOLD_ICON : "") +
+          '<div class="cal-event-card' + (ev.holiday ? " holiday" : "") + '">' +
+          '<div class="cal-event-head">' +
+          (ev.icon
+            ? '<span class="cal-event-emoji" aria-hidden="true">' + ev.icon + "</span>"
+            : (ev.gold ? CAL_GOLD_ICON : "")) +
           '<h3 class="font-display">' + esc(t(ev.titleKey)) + "</h3></div>" +
           '<p class="cal-event-when">' + esc(calWhenText(ev)) + "</p>" +
-          '<p class="cal-event-desc">' + desc + "</p>" +
+          (desc ? '<p class="cal-event-desc">' + desc + "</p>" : "") +
           (ev.tab && ev.btnKey
             ? '<button type="button" class="btn-accent" id="cal-event-goto">' + esc(t(ev.btnKey)) + "</button>"
             : "") +
@@ -8509,13 +8766,17 @@
             ? (mysteryEvent.revealed
                 ? esc(mysteryTitle()) + calHeartIcon(18)
                 : "???" + calHeartIcon(18))
-            : esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "");
+            : (ev.icon
+                ? '<span class="cal-up-emoji" aria-hidden="true">' + ev.icon + "</span>"
+                : "") +
+              esc(t(ev.titleKey)) + (ev.gold ? CAL_GOLD_ICON_SM : "");
           var upWhen = ev.mystery && !mysteryEvent.revealed
             ? (ev.d < 10 ? "0" : "") + ev.d + "." +
               (ev.m + 1 < 10 ? "0" : "") + (ev.m + 1) + "." + ev.y
             : calWhenText(ev);
           html +=
             '<li><button type="button" class="cal-up-item' + (ev.mystery ? " mystery" : "") +
+            (ev.holiday ? " holiday" : "") +
             '" data-cal-up="' + i + '">' +
             '<span class="cal-up-date"><span class="cal-up-day">' + ev.d + "</span>" +
             '<span class="cal-up-mon">' + esc(mon) + "</span></span>" +
@@ -8577,10 +8838,14 @@
             html +=
               '<button type="button" class="' + cls + " has-event" +
               (ev.mystery ? " has-mystery" : "") +
-              (key === calSelected ? " selected" : "") + '" data-cal-day="' + key + '">' +
+              (ev.holiday ? " has-holiday" : "") +
+              (key === calSelected ? " selected" : "") + '" data-cal-day="' + key + '"' +
+              (ev.mystery ? "" : ' aria-label="' + esc(t(ev.titleKey)) + '"') + ">" +
               d + (ev.mystery
                 ? '<span class="cal-heart" aria-hidden="true">' + calHeartIcon(13) + "</span>"
-                : '<span class="cal-dot" aria-hidden="true"></span>') +
+                : ev.icon
+                  ? '<span class="cal-holiday-icon" aria-hidden="true">' + ev.icon + "</span>"
+                  : '<span class="cal-dot" aria-hidden="true"></span>') +
               "</button>";
           } else {
             html += '<span class="' + cls + '">' + d + "</span>";
@@ -8628,6 +8893,368 @@
         requestIdleCallback(mysteryFetch, { timeout: 2000 });
       } else {
         setTimeout(mysteryFetch, 0);
+      }
+
+      // ------------------------------------------------------------------
+      // New Year countdown (Odliczanie do Nowego Roku): the frosted
+      // panel at the top of the Statystyki tab. It counts down to
+      // 1 January 2027, 00:00 Europe/Warsaw (23:00 UTC on 31 Dec),
+      // then shows the plain "Nowy Rok 2027" through 1 January and
+      // removes itself from 2 January (00:00 Warsaw) on. Fireworks
+      // explode on a canvas behind the text: rockets rise from the
+      // panel's bottom edge and burst into sphere, ring and willow
+      // shells whose sparks fall under gravity and fade. One shell
+      // every few seconds, a salvo on click, a heavier show after
+      // midnight; lighter on phones, paused off-screen, and fully
+      // off under prefers-reduced-motion (the countdown stays).
+      var NY_TARGET = Date.UTC(2026, 11, 31, 23, 0, 0);
+      var NY_END = Date.UTC(2027, 0, 1, 23, 0, 0);
+      var nyPanel = $("ny-panel");
+      var nyCanvas = $("ny-fireworks");
+      var nyCtx = nyCanvas && nyCanvas.getContext ? nyCanvas.getContext("2d") : null;
+      var nyReduced = !!(window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var nyState = ""; // "count" | "celebrating" | "gone"
+      var nyLastVals = {};
+      var nyTimer = 0;
+      var nyW = 0, nyH = 0;
+      var nyRockets = [], nyParticles = [], nyFlashes = [];
+      var nyRaf = 0, nyLastFrame = 0, nyLaunchTimer = 0, nyVisible = true;
+      // gold (twice — it leads), silver, turquoise, violet, red, ice blue
+      var NY_COLORS = [
+        { h: 45, s: 92, l: 64 }, { h: 42, s: 88, l: 58 },
+        { h: 215, s: 22, l: 88 }, { h: 174, s: 82, l: 62 },
+        { h: 262, s: 82, l: 72 }, { h: 352, s: 84, l: 66 },
+        { h: 205, s: 88, l: 70 }
+      ];
+      function nyPickColor() {
+        return NY_COLORS[Math.floor(Math.random() * NY_COLORS.length)];
+      }
+      function nyHsla(c, a) {
+        return "hsla(" + c.h + "," + c.s + "%," + c.l + "%," + a + ")";
+      }
+      function nyParticleCap() { return nyW < 640 ? 280 : 560; }
+
+      function nyResizeFireworks() {
+        if (!nyCanvas || !nyCtx || !nyPanel) return;
+        var rect = nyPanel.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, rect.width < 640 ? 1.25 : 1.5);
+        nyW = rect.width; nyH = rect.height;
+        nyCanvas.width = Math.round(nyW * dpr);
+        nyCanvas.height = Math.round(nyH * dpr);
+        nyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function nyStartLoop() {
+        if (!nyRaf && !nyReduced && nyCtx) {
+          nyLastFrame = performance.now();
+          nyRaf = requestAnimationFrame(nyFrame);
+        }
+      }
+      function nyStopFireworks() {
+        clearTimeout(nyLaunchTimer);
+        if (nyRaf) cancelAnimationFrame(nyRaf);
+        nyRaf = 0;
+        nyRockets = []; nyParticles = []; nyFlashes = [];
+        if (nyCtx && nyW) nyCtx.clearRect(0, 0, nyW, nyH);
+      }
+
+      function nyLaunch(xFrac) {
+        if (nyReduced || !nyCtx || nyState === "gone" || !nyVisible) return;
+        if (!nyW || !nyH) nyResizeFireworks();
+        if (!nyW || !nyH) return;
+        var x = (typeof xFrac === "number" ? xFrac : 0.12 + Math.random() * 0.76) * nyW;
+        x = Math.max(26, Math.min(nyW - 26, x));
+        nyRockets.push({
+          x: x, y: nyH + 6,
+          vx: (Math.random() - 0.5) * 34 + (nyW / 2 - x) * 0.05,
+          vy: -(nyH * 1.38 + Math.random() * 80),
+          targetY: nyH * (0.13 + Math.random() * 0.34),
+          color: nyPickColor()
+        });
+        nyStartLoop();
+      }
+
+      function nyExplode(r) {
+        var mobile = nyW < 640;
+        var kind = Math.random(); // ring, willow, or a classic sphere
+        var ring = kind < 0.18;
+        var willow = !ring && kind < 0.38;
+        var count = mobile ? 52 + Math.random() * 30 : 86 + Math.random() * 46;
+        if (ring) count *= 0.78;
+        var baseSpeed = (mobile ? 140 : 174) + Math.random() * 64;
+        var color = r.color;
+        if (willow) {
+          color = NY_COLORS[Math.random() < 0.72 ? 0 : 2];
+          baseSpeed *= 0.8;
+        }
+        nyFlashes.push({
+          x: r.x, y: r.y, life: 0.3, maxLife: 0.3,
+          radius: baseSpeed * 0.62, color: color
+        });
+        for (var i = 0; i < count; i++) {
+          if (nyParticles.length >= nyParticleCap()) break;
+          var angle = ring
+            ? (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.05
+            : Math.random() * Math.PI * 2;
+          var speed = ring
+            ? baseSpeed * (0.92 + Math.random() * 0.14)
+            : baseSpeed * (0.3 + 0.7 * Math.sqrt(Math.random()));
+          var life = willow ? 1.5 + Math.random() * 0.95
+            : ring ? 0.95 + Math.random() * 0.55
+            : 0.85 + Math.random() * 0.9;
+          nyParticles.push({
+            x: r.x, y: r.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: life, maxLife: life,
+            color: Math.random() < 0.13 ? NY_COLORS[2] : color,
+            size: 1.35 + Math.random() * 1.6,
+            willow: willow,
+            crackle: !willow && !ring && Math.random() < 0.1,
+            twinkle: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function nyFrame(now) {
+        nyRaf = 0;
+        if (!nyCtx || !nyW) return;
+        var dt = Math.min(0.05, (now - nyLastFrame) / 1000 || 0.016);
+        nyLastFrame = now;
+        var ctx = nyCtx;
+        ctx.clearRect(0, 0, nyW, nyH);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round";
+        var i, p;
+        // the soft flash at the heart of each burst
+        for (i = nyFlashes.length - 1; i >= 0; i--) {
+          var f = nyFlashes[i];
+          f.life -= dt;
+          if (f.life <= 0) { nyFlashes.splice(i, 1); continue; }
+          var fa = 0.27 * (f.life / f.maxLife);
+          var grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+          grad.addColorStop(0, nyHsla(f.color, fa));
+          grad.addColorStop(1, nyHsla(f.color, 0));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // rockets climbing, shedding a trail of sparks
+        for (i = nyRockets.length - 1; i >= 0; i--) {
+          var r = nyRockets[i];
+          r.vy += 265 * dt;
+          r.x += r.vx * dt;
+          r.y += r.vy * dt;
+          if (Math.random() < 0.8 && nyParticles.length < nyParticleCap()) {
+            var sparkLife = 0.26 + Math.random() * 0.26;
+            nyParticles.push({
+              x: r.x + (Math.random() - 0.5) * 3, y: r.y + 4,
+              vx: (Math.random() - 0.5) * 26, vy: 38 + Math.random() * 42,
+              life: sparkLife, maxLife: sparkLife,
+              color: NY_COLORS[0], size: 0.9,
+              willow: false, crackle: false, spark: true,
+              twinkle: Math.random() * Math.PI * 2
+            });
+          }
+          ctx.strokeStyle = nyHsla(r.color, 0.95);
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(r.x - r.vx * 0.018, r.y - r.vy * 0.018);
+          ctx.lineTo(r.x, r.y);
+          ctx.stroke();
+          ctx.fillStyle = nyHsla(r.color, 0.5);
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 5.2, 0, Math.PI * 2);
+          ctx.fill();
+          if (r.y <= r.targetY || r.vy > -32) {
+            nyRockets.splice(i, 1);
+            nyExplode(r);
+          }
+        }
+        // sparks: drag, gravity, twinkle, fade — some crackle at the end
+        var spawns = [];
+        for (i = nyParticles.length - 1; i >= 0; i--) {
+          p = nyParticles[i];
+          p.life -= dt;
+          if (p.life <= 0) {
+            if (p.crackle) {
+              for (var k = 0; k < 3; k++) {
+                var a = Math.random() * Math.PI * 2;
+                var sp = 18 + Math.random() * 30;
+                var cl = 0.16 + Math.random() * 0.16;
+                spawns.push({
+                  x: p.x, y: p.y,
+                  vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                  life: cl, maxLife: cl,
+                  color: NY_COLORS[2], size: 0.85,
+                  willow: false, crackle: false, spark: true,
+                  twinkle: Math.random() * Math.PI * 2
+                });
+              }
+            }
+            nyParticles.splice(i, 1);
+            continue;
+          }
+          var drag = Math.exp(-(p.willow ? 0.55 : 1.05) * dt);
+          p.vx *= drag;
+          p.vy *= drag;
+          p.vy += (p.willow ? 92 : 66) * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.twinkle += dt * 14;
+          var alpha = Math.min(1, (p.life / p.maxLife) * 1.65) *
+            (0.84 + 0.16 * Math.sin(p.twinkle));
+          if (p.spark) alpha *= 0.8;
+          ctx.strokeStyle = nyHsla(p.color, Math.max(0, alpha));
+          ctx.lineWidth = p.size;
+          ctx.beginPath();
+          ctx.moveTo(p.x - p.vx * 0.045, p.y - p.vy * 0.045);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          if (p.size > 1.65) {
+            ctx.fillStyle = nyHsla(p.color, Math.max(0, alpha) * 0.85);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        for (i = 0; i < spawns.length && nyParticles.length < nyParticleCap(); i++) {
+          nyParticles.push(spawns[i]);
+        }
+        ctx.globalCompositeOperation = "source-over";
+        if (nyRockets.length || nyParticles.length || nyFlashes.length) {
+          nyStartLoop();
+        } else {
+          ctx.clearRect(0, 0, nyW, nyH);
+        }
+      }
+
+      // A salvo spread around a centre point (the click, or the
+      // middle of the panel at midnight), shells staggered.
+      function nySalvo(count, centerFrac) {
+        if (nyReduced || nyState === "gone") return;
+        var n = count || 5;
+        var center = typeof centerFrac === "number" ? centerFrac : 0.5;
+        for (var i = 0; i < n; i++) {
+          (function (i) {
+            setTimeout(function () {
+              var spread = n === 1 ? 0 : (i / (n - 1) - 0.5) * 0.62;
+              nyLaunch(center + spread + (Math.random() - 0.5) * 0.07);
+            }, i * 135 + Math.random() * 95);
+          })(i);
+        }
+      }
+
+      // One shell every few seconds; after midnight the show runs
+      // roughly three times as often, sometimes in pairs.
+      function nyScheduleLaunch() {
+        clearTimeout(nyLaunchTimer);
+        if (nyReduced || nyState === "gone") return;
+        var delay = nyState === "celebrating"
+          ? 850 + Math.random() * 850
+          : 2600 + Math.random() * 1900;
+        nyLaunchTimer = setTimeout(function () {
+          if (nyVisible && !document.hidden && nyState !== "gone") {
+            nyLaunch();
+            if (nyState === "celebrating" && Math.random() < 0.45) {
+              setTimeout(nyLaunch, 190 + Math.random() * 270);
+            }
+          }
+          nyScheduleLaunch();
+        }, delay);
+      }
+
+      function nyPad(n) { return (n < 10 ? "0" : "") + n; }
+      function nySetNum(id, val) {
+        var el = $(id);
+        if (!el || nyLastVals[id] === val) return;
+        var first = !(id in nyLastVals);
+        nyLastVals[id] = val;
+        el.textContent = val;
+        if (!first) {
+          el.classList.remove("tick");
+          void el.offsetWidth;
+          el.classList.add("tick");
+        }
+      }
+
+      function renderNewYear() {
+        if (!nyPanel || !nyLastVals) return;
+        var now = Date.now();
+        if (now >= NY_END) {
+          if (nyState !== "gone") {
+            nyState = "gone";
+            nyPanel.classList.add("hidden");
+            nyStopFireworks();
+            clearInterval(nyTimer);
+          }
+          return;
+        }
+        var celebrating = now >= NY_TARGET;
+        var state = celebrating ? "celebrating" : "count";
+        var stateChanged = state !== nyState;
+        nyState = state;
+        nyPanel.classList.toggle("celebrating", celebrating);
+        $("ny-title").textContent = t(celebrating ? "nyCelebrationTitle" : "nyTitle");
+        $("ny-pill-text").textContent = t(celebrating ? "nyCelebrationPill" : "nyPill");
+        $("ny-salvo-text").textContent = t("nySalvo");
+        $("ny-count").setAttribute("aria-label", t("nyAria"));
+        if (!celebrating) {
+          var totalSec = Math.max(0, Math.floor((NY_TARGET - now) / 1000));
+          nySetNum("ny-d", String(Math.floor(totalSec / 86400)));
+          nySetNum("ny-h", nyPad(Math.floor((totalSec % 86400) / 3600)));
+          nySetNum("ny-m", nyPad(Math.floor((totalSec % 3600) / 60)));
+          nySetNum("ny-s", nyPad(totalSec % 60));
+        }
+        if (stateChanged) {
+          nyResizeFireworks();
+          // Midnight itself — or opening the page on 1 January.
+          if (celebrating) nySalvo(7, 0.5);
+        }
+      }
+
+      if (nyPanel) {
+        renderNewYear();
+        nyResizeFireworks();
+        nyTimer = setInterval(renderNewYear, 500);
+        nyPanel.addEventListener("click", function (e) {
+          if (nyReduced || nyState === "gone") return;
+          var rect = nyPanel.getBoundingClientRect();
+          var xFrac = e.clientX && rect.width
+            ? (e.clientX - rect.left) / rect.width
+            : 0.5;
+          nySalvo(5, Math.max(0.18, Math.min(0.82, xFrac)));
+        });
+        if (window.ResizeObserver) {
+          new ResizeObserver(nyResizeFireworks).observe(nyPanel);
+        } else {
+          var nyResizeTimer = null;
+          window.addEventListener("resize", function () {
+            clearTimeout(nyResizeTimer);
+            nyResizeTimer = setTimeout(nyResizeFireworks, 160);
+          }, { passive: true });
+        }
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function (entries) {
+            nyVisible = entries[0].isIntersecting;
+            if (nyVisible) {
+              nyResizeFireworks();
+            } else {
+              nyRockets = []; nyParticles = []; nyFlashes = [];
+              if (nyCtx && nyW) nyCtx.clearRect(0, 0, nyW, nyH);
+            }
+          }, { threshold: 0.08 }).observe(nyPanel);
+        }
+        if (!nyReduced && nyState !== "gone") {
+          setTimeout(function () {
+            nyLaunch(0.3);
+            setTimeout(function () { nyLaunch(0.7); }, 430);
+          }, 380);
+          nyScheduleLaunch();
+        }
       }
 
       // ------------------------------------------------------------------
@@ -11338,6 +11965,7 @@
         renderTournament();
         if (typeof renderPanel === "function") renderPanel();
         renderCalendar();
+        renderNewYear();
         renderReserves();
         renderRecentChips();
         moveTabIndicator(currentTab, true);
