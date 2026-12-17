@@ -2307,6 +2307,85 @@
       li.strength-gold .strength-val { color: var(--gold-bright); }
       @media (max-width: 479px) { .strength-val { font-size: 0.9rem; } }
 
+      /* Archetypes / accuracy / classes / growth (Statystyki klanu):
+         archetype cards with a coloured top edge per archetype, the
+         full member list scrolling like Siła klanu, accuracy values
+         in an own red→green gradient (never XVM), and three growth
+         mini-lists side by side on wide screens. */
+      .arch-grid {
+        display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      @media (min-width: 640px) { .arch-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .arch-grid { grid-template-columns: repeat(3, 1fr); } }
+      .arch-card {
+        border: 1px solid var(--border); border-top: 3px solid var(--arch-color, var(--gold));
+        border-radius: 12px; padding: 0.8rem 0.9rem; min-width: 0;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 55%);
+      }
+      .arch-card-name { font-size: 1.05rem; font-weight: 800; color: var(--arch-color, var(--text)); }
+      .arch-card-desc { font-size: 0.78rem; color: var(--dim); margin-top: 0.1rem; }
+      .arch-card .rows { margin-top: 0.35rem; }
+      .arch-card .rows > li { padding: 0.42rem 0; gap: 0.55rem; }
+      .arch-card .rank-num { width: 1.4rem; font-size: 1rem; }
+      .arch-score {
+        flex-shrink: 0; font-size: 0.8rem; font-weight: 800; color: var(--dim);
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .arch-list-title {
+        margin: 1.2rem 0 0; font-size: 0.95rem; font-weight: 800; color: var(--text);
+      }
+      .arch-scroll {
+        position: relative; overflow-y: auto; max-height: 30rem;
+        margin-top: 0.4rem;
+        scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+      }
+      .arch-scroll::-webkit-scrollbar { width: 6px; }
+      .arch-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+      .arch-scroll::-webkit-scrollbar-track { background: transparent; }
+      .arch-badge {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        border-radius: 999px; padding: 0.18rem 0.6rem;
+        font-size: 0.78rem; font-weight: 800; color: #14171a;
+        white-space: nowrap; vertical-align: middle;
+      }
+      .arch-badge svg { flex-shrink: 0; }
+      .arch-second { font-size: 0.78rem; color: var(--dim); white-space: nowrap; }
+      @media (max-width: 639px) { .arch-second { display: none; } }
+      .acc-val {
+        flex-shrink: 0; text-align: right; font-weight: 800; font-size: 1.05rem;
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .acc-avg {
+        display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: baseline;
+        margin-top: 0.9rem; padding: 0.65rem 0.8rem; border-radius: 10px;
+        border: 1px solid var(--border);
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 55%);
+        font-size: 0.9rem;
+      }
+      .acc-avg strong { font-variant-numeric: tabular-nums; }
+      .growth-grid {
+        display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+        margin-top: 0.9rem;
+      }
+      @media (min-width: 900px) { .growth-grid { grid-template-columns: repeat(3, 1fr); } }
+      .growth-card {
+        border: 1px solid var(--border); border-radius: 12px;
+        padding: 0.8rem 0.9rem; min-width: 0;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 55%);
+      }
+      .growth-card-title { font-size: 0.95rem; font-weight: 800; color: var(--gold-bright); }
+      .growth-card .rows { margin-top: 0.35rem; }
+      .growth-card .rows > li { padding: 0.45rem 0; gap: 0.55rem; }
+      .growth-card .rank-num { width: 1.4rem; font-size: 1rem; }
+      .growth-val {
+        flex-shrink: 0; text-align: right; font-weight: 800;
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      /* Five class buttons do not fit one phone-width row — wrap
+         them inside the pill instead of clipping the last ones. */
+      #cls-panel .strength-seg { flex-wrap: wrap; border-radius: 18px; }
+
       /* Tanks tab (Czołgi): tank search suggestions (a dropdown shown
          only while typing — no permanent list under the search box),
          the chosen tank's header and the clan table on that tank
@@ -4617,6 +4696,80 @@
           <div id="strength-slot"></div>
           <p class="top-note" data-i18n="strengthModeNote">Wkład = udział w obrażeniach klanu w potyczkach i natarciach w wybranym okresie. Dane zbieramy codziennie od 13.12.2026.</p>
         </section>
+        <!-- Player archetypes: each member's strongest trait against
+             the clan (percentiles of spotting, assists, captures,
+             accuracy, survival…), from account/info statistics.all.
+             Filled in by renderArchetypes(). -->
+        <section class="card panel" style="margin-top:1rem" id="arch-panel">
+          <h2 class="font-display"><span data-i18n="archTitle">Archetypy graczy</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="top-note" data-i18n="archNote">Każdy klanowicz dostaje archetyp, w którym wypada najlepiej na tle klanu — z wykryć, asyst, przejęć bazy, celności i przeżywalności. Liczymy graczy z co najmniej 1000 bitew.</p>
+          <div class="top-status" id="arch-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="arch-status-text">Pobieram szczegółowe statystyki klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="arch-error" role="alert"></p>
+          <div id="arch-slot"></div>
+        </section>
+        <!-- Accuracy and piercings: hits/shots and piercings/hits
+             rankings from the same account/info pull as archetypes.
+             Filled in by renderAccuracy(). -->
+        <section class="card panel" style="margin-top:1rem" id="acc-panel">
+          <h2 class="font-display"><span data-i18n="accTitle">Celność i przebicia</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="top-note" data-i18n="accNote">Celność = trafienia / strzały, przebicia = przebicia / trafienia. Ranking graczy z co najmniej 1000 bitew, TOP 15.</p>
+          <div class="strength-controls">
+            <div class="strength-seg" role="group" aria-label="Sortowanie rankingu celności" data-i18n-aria="accSortAria">
+              <button type="button" class="strength-seg-btn active" data-acc-sort="accuracy" aria-pressed="true" data-i18n="accAccuracy">Celność</button>
+              <button type="button" class="strength-seg-btn" data-acc-sort="piercing" aria-pressed="false" data-i18n="accPiercing">Przebicia</button>
+            </div>
+          </div>
+          <div class="top-status" id="acc-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="acc-status-text">Pobieram szczegółowe statystyki klanu z API Wargaming…</span>
+          </div>
+          <p class="error hidden" id="acc-error" role="alert"></p>
+          <div id="acc-slot"></div>
+        </section>
+        <!-- Performance by tank class: battle-weighted WN8/DPG/WR per
+             class from unicum.gg /tanks, like the Czołgi tab. Filled
+             in by renderClasses(). -->
+        <section class="card panel" style="margin-top:1rem" id="cls-panel">
+          <h2 class="font-display"><span data-i18n="clsTitle">Skuteczność na klasach</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="top-note" data-i18n="clsNote">WN8, DPG i WR liczone osobno dla każdej klasy czołgów, ważone liczbą bitew. Ranking TOP 15, minimum 100 bitew na klasie. Dane: unicum.gg.</p>
+          <div class="strength-controls">
+            <div class="strength-seg" role="group" aria-label="Klasa czołgów" data-i18n-aria="clsClassAria">
+              <button type="button" class="strength-seg-btn active" data-cls-class="LT" aria-pressed="true" data-i18n="clsLT">Lekkie</button>
+              <button type="button" class="strength-seg-btn" data-cls-class="MT" aria-pressed="false" data-i18n="clsMT">Średnie</button>
+              <button type="button" class="strength-seg-btn" data-cls-class="HT" aria-pressed="false" data-i18n="clsHT">Ciężkie</button>
+              <button type="button" class="strength-seg-btn" data-cls-class="TD" aria-pressed="false" data-i18n="clsTD">Niszczyciele</button>
+              <button type="button" class="strength-seg-btn" data-cls-class="SPG" aria-pressed="false" data-i18n="clsSPG">Artyleria</button>
+            </div>
+          </div>
+          <div class="top-status" id="cls-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="cls-status-text">Pobieram czołgi klanowiczów z unicum.gg…</span>
+          </div>
+          <p class="error hidden" id="cls-error" role="alert"></p>
+          <div id="cls-slot"></div>
+        </section>
+        <!-- Who grew the most: progress between daily Supabase
+             snapshots (all_battles / all_wins / all_damage). Filled
+             in by renderGrowth(). -->
+        <section class="card panel" style="margin-top:1rem" id="growth-panel">
+          <h2 class="font-display"><span data-i18n="growthTitle">Kto najbardziej urósł</span> <span class="szept-tag">[SZEPT]</span></h2>
+          <p class="top-note" data-i18n="growthNote">Progres z naszych codziennych zrzutów statystyk — tego nie pokaże żadna inna strona. Skok WR porównuje WR z okresu z WR z całego konta (minimum 20 bitew w okresie).</p>
+          <div class="strength-controls">
+            <div class="strength-seg" role="group" aria-label="Okres" data-i18n-aria="strengthPeriodAria">
+              <button type="button" class="strength-seg-btn active" data-growth-period="7" aria-pressed="true" data-i18n="strengthDays7">7 dni</button>
+              <button type="button" class="strength-seg-btn" data-growth-period="30" aria-pressed="false" data-i18n="growthDays30">30 dni</button>
+            </div>
+          </div>
+          <div class="top-status" id="growth-status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="growth-status-text">Ładowanie progresu klanu…</span>
+          </div>
+          <p class="error hidden" id="growth-error" role="alert"></p>
+          <div id="growth-slot"></div>
+        </section>
       </div>
       <!-- Duel tab: players or clans, switched by the segmented
            control under the heading -->
@@ -4886,6 +5039,18 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch88Date">18 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch88Text">Archetypy graczy w Statystykach klanu — sprawdź, czy jesteś Spotterem, Snajperem, Twardzielem czy kimś innym; archetyp widać też na karcie gracza</li>
+                  <li data-i18n="ch89Text">Celność i przebicia — ranking najcelniejszych klanowiczów i tych, którzy najlepiej przebijają pancerz</li>
+                  <li data-i18n="ch90Text">Skuteczność na klasach — kto jest najlepszy na lekkich, średnich, ciężkich, niszczycielach i artach</li>
+                  <li data-i18n="ch91Text">Kto najbardziej urósł — progres z ostatnich dni: najwięcej bitew, największy skok WR i najwięcej obrażeń</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch87Date">17 grudnia 2026</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -5851,6 +6016,11 @@
           ch86Text: "Cząsteczki za kursorem wróciły i dopasowują się do motywu strony — od śnieżnych iskierek po neonowe",
           ch87Date: "17 grudnia 2026",
           ch87Text: "Zakładka Propozycje — zgłaszaj pomysły na stronę",
+          ch88Date: "18 grudnia 2026",
+          ch88Text: "Archetypy graczy w Statystykach klanu — sprawdź, czy jesteś Spotterem, Snajperem, Twardzielem czy kimś innym; archetyp widać też na karcie gracza",
+          ch89Text: "Celność i przebicia — ranking najcelniejszych klanowiczów i tych, którzy najlepiej przebijają pancerz",
+          ch90Text: "Skuteczność na klasach — kto jest najlepszy na lekkich, średnich, ciężkich, niszczycielach i artach",
+          ch91Text: "Kto najbardziej urósł — progres z ostatnich dni: najwięcej bitew, największy skok WR i najwięcej obrażeń",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -6240,6 +6410,57 @@
           strengthVsPrev: "względem poprzedniego takiego samego okresu",
           strengthVsPrevNote: "Strzałki pokazują zmianę względem poprzedniego takiego samego okresu.",
           strengthActive: "Aktywnych klanowiczów w okresie: {n}",
+          clanDetailLoading: "Pobieram szczegółowe statystyki klanu z API Wargaming…",
+          archTitle: "Archetypy graczy",
+          archNote: "Każdy klanowicz dostaje archetyp, w którym wypada najlepiej na tle klanu — z wykryć, asyst, przejęć bazy, celności i przeżywalności. Liczymy graczy z co najmniej 1000 bitew.",
+          archNoData: "Chwilowo nie udało się pobrać danych do archetypów. Spróbuj ponownie za chwilę.",
+          archEmpty: "Za mało klanowiczów z 1000+ bitew, żeby policzyć archetypy.",
+          archFilterPh: "Szukaj klanowicza po nicku…",
+          archFilterClear: "Wyczyść wyszukiwanie",
+          archListTitle: "Wszyscy klanowicze i ich archetypy",
+          archSecond: "cecha dodatkowa: {name}",
+          archScore: "{n}. percentyl w klanie",
+          archBadgeTitle: "Archetyp gracza na tle klanu [SZEPT]",
+          arch_spotter: "Spotter",
+          arch_spotterDesc: "wykrycia i asysta radiowa",
+          arch_support: "Wsparcie",
+          arch_supportDesc: "asysta gąsienicowa i ogłuszenie",
+          arch_aggressor: "Agresor",
+          arch_aggressorDesc: "przejęcia bazy i fragi",
+          arch_defender: "Obrońca",
+          arch_defenderDesc: "obrona bazy",
+          arch_sniper: "Snajper",
+          arch_sniperDesc: "celność i przebicia",
+          arch_tough: "Twardziel",
+          arch_toughDesc: "przeżywalność i blokowanie obrażeń",
+          accTitle: "Celność i przebicia",
+          accNote: "Celność = trafienia / strzały, przebicia = przebicia / trafienia. Ranking graczy z co najmniej 1000 bitew, TOP 15.",
+          accNoData: "Chwilowo nie udało się pobrać danych o celności. Spróbuj ponownie za chwilę.",
+          accEmpty: "Brak klanowiczów z co najmniej 1000 bitew.",
+          accSortAria: "Sortowanie rankingu celności",
+          accAccuracy: "Celność",
+          accPiercing: "Przebicia",
+          accClanAvg: "Średnia klanu",
+          accShotsPerBattle: "{n} strzałów / bitwę",
+          clsTitle: "Skuteczność na klasach",
+          clsNote: "WN8, DPG i WR liczone osobno dla każdej klasy czołgów, ważone liczbą bitew. Ranking TOP 15, minimum 100 bitew na klasie. Dane: unicum.gg.",
+          clsLoading: "Pobieram czołgi klanowiczów z unicum.gg…",
+          clsProgress: "Pobieram czołgi klanowiczów… {done}/{total}",
+          clsNoData: "unicum.gg chwilowo nie odpowiada — skuteczność na klasach pojawi się, gdy dane wrócą.",
+          clsEmpty: "Nikt z klanu nie ma jeszcze 100 bitew na tej klasie.",
+          clsClassAria: "Klasa czołgów",
+          clsLT: "Lekkie", clsMT: "Średnie", clsHT: "Ciężkie",
+          clsTD: "Niszczyciele", clsSPG: "Artyleria",
+          growthTitle: "Kto najbardziej urósł",
+          growthNote: "Progres z naszych codziennych zrzutów statystyk — tego nie pokaże żadna inna strona. Skok WR porównuje WR z okresu z WR z całego konta (minimum 20 bitew w okresie).",
+          growthLoading: "Ładowanie progresu klanu…",
+          growthNoData: "Chwilowo nie udało się pobrać danych o progresie. Spróbuj ponownie za chwilę.",
+          growthEmpty: "Za mało danych — progres pojawi się, gdy uzbieramy więcej codziennych zrzutów.",
+          growthDays30: "30 dni",
+          growthCatBattles: "Najwięcej bitew",
+          growthCatWr: "Największy skok WR",
+          growthCatDamage: "Najwięcej obrażeń",
+          growthWrVs: "{wr} w okresie · {diff} p.p. vs konto",
           shareCardTitle: "Karta gracza — statystyki WoT",
           shareCopied: "Skopiowano statystyki do schowka — wklej je, gdzie chcesz.",
           shareTextIntro: "Moje statystyki World of Tanks",
@@ -6581,6 +6802,11 @@
           ch86Text: "Cursor trail particles are back and match the page theme — from snowy sparkles to neon ones",
           ch87Date: "17 December 2026",
           ch87Text: "Suggestions tab — send in your ideas for the page",
+          ch88Date: "18 December 2026",
+          ch88Text: "Player archetypes in Clan statistics — see whether you are a Spotter, Sniper, Tough guy or someone else; the archetype also shows on the player card",
+          ch89Text: "Accuracy and piercings — a ranking of the clan's most accurate players and those who pierce armour best",
+          ch90Text: "Performance by class — who is best in lights, mediums, heavies, tank destroyers and SPGs",
+          ch91Text: "Who grew the most — recent progress: most battles, biggest WR jump and most damage",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
@@ -6967,6 +7193,57 @@
           strengthVsPrev: "vs the previous period of the same length",
           strengthVsPrevNote: "Arrows show the change vs the previous period of the same length.",
           strengthActive: "Clan members active in the period: {n}",
+          clanDetailLoading: "Fetching detailed clan statistics from the Wargaming API…",
+          archTitle: "Player archetypes",
+          archNote: "Every clan member gets the archetype they score best in against the rest of the clan — from spotting, assists, base captures, accuracy and survival. Players with at least 1,000 battles count.",
+          archNoData: "Archetype data is temporarily unavailable. Please try again in a moment.",
+          archEmpty: "Too few clan members with 1,000+ battles to work out archetypes.",
+          archFilterPh: "Search a clan member by nickname…",
+          archFilterClear: "Clear search",
+          archListTitle: "All clan members and their archetypes",
+          archSecond: "secondary trait: {name}",
+          archScore: "{n}th percentile in the clan",
+          archBadgeTitle: "Player archetype against the [SZEPT] clan",
+          arch_spotter: "Spotter",
+          arch_spotterDesc: "spotting and radio assist",
+          arch_support: "Support",
+          arch_supportDesc: "track and stun assist",
+          arch_aggressor: "Aggressor",
+          arch_aggressorDesc: "base captures and frags",
+          arch_defender: "Defender",
+          arch_defenderDesc: "base defence",
+          arch_sniper: "Sniper",
+          arch_sniperDesc: "accuracy and piercings",
+          arch_tough: "Tough guy",
+          arch_toughDesc: "survival and damage blocked",
+          accTitle: "Accuracy and piercings",
+          accNote: "Accuracy = hits / shots, piercings = piercings / hits. Ranking of players with at least 1,000 battles, TOP 15.",
+          accNoData: "Accuracy data is temporarily unavailable. Please try again in a moment.",
+          accEmpty: "No clan members with at least 1,000 battles.",
+          accSortAria: "Accuracy ranking sort",
+          accAccuracy: "Accuracy",
+          accPiercing: "Piercings",
+          accClanAvg: "Clan average",
+          accShotsPerBattle: "{n} shots / battle",
+          clsTitle: "Performance by class",
+          clsNote: "WN8, DPG and WR worked out separately for every tank class, weighted by battles. TOP 15 ranking, at least 100 battles in the class. Data: unicum.gg.",
+          clsLoading: "Fetching clan members' tanks from unicum.gg…",
+          clsProgress: "Fetching clan members' tanks… {done}/{total}",
+          clsNoData: "unicum.gg is not responding right now — class performance will appear once the data is back.",
+          clsEmpty: "Nobody in the clan has 100 battles in this class yet.",
+          clsClassAria: "Tank class",
+          clsLT: "Light", clsMT: "Medium", clsHT: "Heavy",
+          clsTD: "Tank destroyers", clsSPG: "SPG",
+          growthTitle: "Who grew the most",
+          growthNote: "Progress from our own daily statistics snapshots — no other site can show this. The WR jump compares period WR with overall account WR (at least 20 battles in the period).",
+          growthLoading: "Loading clan progress…",
+          growthNoData: "Progress data is temporarily unavailable. Please try again in a moment.",
+          growthEmpty: "Not enough data yet — progress will appear once we collect more daily snapshots.",
+          growthDays30: "30 days",
+          growthCatBattles: "Most battles",
+          growthCatWr: "Biggest WR jump",
+          growthCatDamage: "Most damage",
+          growthWrVs: "{wr} in the period · {diff} pp vs account",
           shareCardTitle: "Player card — WoT statistics",
           shareCopied: "Stats copied to the clipboard — paste them wherever you like.",
           shareTextIntro: "My World of Tanks statistics",
@@ -9758,7 +10035,13 @@
             wgGet(base, "/wot/account/info/", {
               application_id: APP_ID, account_id: accountId,
               fields: "nickname,created_at,clan_id," +
-                "statistics.all.battles,statistics.all.wins,statistics.all.damage_dealt"
+                "statistics.all.battles,statistics.all.wins,statistics.all.damage_dealt," +
+                "statistics.all.frags,statistics.all.spotted,statistics.all.shots," +
+                "statistics.all.hits,statistics.all.piercings," +
+                "statistics.all.capture_points,statistics.all.dropped_capture_points," +
+                "statistics.all.survived_battles,statistics.all.radio_assisted_damage," +
+                "statistics.all.track_assisted_damage,statistics.all.stun_assisted_damage," +
+                "statistics.all.avg_damage_blocked,statistics.all.tanking_factor"
             }),
             wgGet(base, "/wot/tanks/stats/", {
               application_id: APP_ID, account_id: accountId, fields: TANK_STATS_FIELDS
@@ -9832,6 +10115,7 @@
 
               return {
                 nickname: info.nickname,
+                detail: detailRowFromAll(info.nickname, all),
                 createdAt: info.created_at || null,
                 clanTag: clan.tag,
                 clanName: clan.name,
@@ -10492,6 +10776,7 @@
         if (p.clanTag) {
           html += '<span class="clan-chip ' + (isSzept ? "szept" : "other") + '" title="' + esc(p.clanName || "") + '">[' + esc(p.clanTag) + "]</span>";
         }
+        html += '<span id="arch-badge-slot">' + archBadgeHtml(p) + "</span>";
         if (isSzept) html += '<span class="szept-note">' + esc(t("swojak")) + SZEPT_TAG_HTML + "!</span>";
         else if (p.clanName) html += '<span class="clan-name">' + esc(p.clanName) + "</span>";
         html += "</div>";
@@ -12766,7 +13051,13 @@
         if (name !== "stronghold" && name !== "duel" && name !== "simulator") {
           loadClanTop(false);
         }
-        if (name === "stronghold") { loadStronghold(false); loadStrength(); }
+        if (name === "stronghold") {
+          loadStronghold(false);
+          loadStrength();
+          loadClanDetail(false);
+          loadClasses(false);
+          loadGrowth(false);
+        }
         if (name === "clan") { loadForm(); }
         if (name === "tanks") { loadTanks(); }
         if (name === "veterans") { loadVeterans(); }
@@ -15084,6 +15375,925 @@
       }
 
       // ------------------------------------------------------------------
+      // Archetypes, accuracy/piercings, class performance and growth
+      // (Statystyki klanu tab, below Siła klanu) — statistics the big
+      // stats sites do not show. Archetypes and accuracy share one
+      // account/info pull for the whole clan (statistics.all, chunks
+      // of 50, sequential); class performance reuses the unicum.gg
+      // /tanks pull of the Czołgi tab; growth diffs the daily
+      // Supabase snapshots. All four load lazily when the tab opens,
+      // stale-while-revalidate from the localStorage cache like the
+      // other panels, and each fails on its own without breaking
+      // the rest of the tab.
+
+      var DETAIL_FIELDS = "nickname,statistics.all.battles,statistics.all.wins," +
+        "statistics.all.damage_dealt,statistics.all.frags,statistics.all.spotted," +
+        "statistics.all.shots,statistics.all.hits,statistics.all.piercings," +
+        "statistics.all.capture_points,statistics.all.dropped_capture_points," +
+        "statistics.all.survived_battles,statistics.all.radio_assisted_damage," +
+        "statistics.all.track_assisted_damage,statistics.all.stun_assisted_damage," +
+        "statistics.all.avg_damage_blocked,statistics.all.tanking_factor";
+
+      var detailRows = null; // normalized statistics.all per member
+      var detailLoading = false;
+      var detailLoadPromise = null;
+      var detailRevalidated = false;
+      var detailFailed = false;
+      var archComputed = null; // { pool, dist } from detailRows
+      var archFilterQuery = "";
+      var accSort = "accuracy"; // accuracy | piercing
+
+      var archStatus = $("arch-status");
+      var archStatusText = $("arch-status-text");
+      var archSlot = $("arch-slot");
+      var archError = $("arch-error");
+      var accStatus = $("acc-status");
+      var accStatusText = $("acc-status-text");
+      var accSlot = $("acc-slot");
+      var accError = $("acc-error");
+
+      function detailNum(v) {
+        return typeof v === "number" && isFinite(v) ? v : 0;
+      }
+      // One member's statistics.all, normalized to short field names
+      // (also used for the searched player's own row, so the player
+      // card badge scores exactly like a clan member).
+      function detailRowFromAll(nickname, all) {
+        all = all || {};
+        return {
+          nickname: nickname || "",
+          battles: detailNum(all.battles),
+          wins: detailNum(all.wins),
+          damage: detailNum(all.damage_dealt),
+          frags: detailNum(all.frags),
+          spotted: detailNum(all.spotted),
+          shots: detailNum(all.shots),
+          hits: detailNum(all.hits),
+          piercings: detailNum(all.piercings),
+          capture: detailNum(all.capture_points),
+          dropped: detailNum(all.dropped_capture_points),
+          survived: detailNum(all.survived_battles),
+          radio: detailNum(all.radio_assisted_damage),
+          track: detailNum(all.track_assisted_damage),
+          stun: detailNum(all.stun_assisted_damage),
+          blocked: detailNum(all.avg_damage_blocked),
+          tanking: detailNum(all.tanking_factor)
+        };
+      }
+
+      function archIcon(paths) {
+        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" ' +
+          'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" ' +
+          'stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+      }
+      var ARCH_DEFS = [
+        { key: "spotter", color: "#38bdf8", icon: archIcon(
+          '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>') },
+        { key: "support", color: "#4ade80", icon: archIcon(
+          '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>') },
+        { key: "aggressor", color: "#f87171", icon: archIcon(
+          '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>') },
+        { key: "defender", color: "#60a5fa", icon: archIcon(
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>') },
+        { key: "sniper", color: "#c084fc", icon: archIcon(
+          '<circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/>') },
+        { key: "tough", color: "#fbbf24", icon: archIcon(
+          '<circle cx="12" cy="5" r="3"/><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3"/>') }
+      ];
+      function archDef(key) {
+        for (var i = 0; i < ARCH_DEFS.length; i++) {
+          if (ARCH_DEFS[i].key === key) return ARCH_DEFS[i];
+        }
+        return ARCH_DEFS[0];
+      }
+      function archName(key) { return t("arch_" + key); }
+
+      // Per-battle (or ratio) indicators behind each archetype.
+      function archIndicators(r) {
+        var b = r.battles > 0 ? r.battles : 1;
+        return {
+          spotter: [r.spotted / b, r.radio / b],
+          support: [r.track / b, r.stun / b],
+          aggressor: [r.capture / b, r.frags / b],
+          defender: [r.dropped / b],
+          sniper: [r.shots > 0 ? r.hits / r.shots : 0,
+                   r.hits > 0 ? r.piercings / r.hits : 0],
+          tough: [r.survived / b, r.blocked, r.tanking]
+        };
+      }
+      // Percentile of v inside the clan values: share of members
+      // below v, ties counted half — 0..100.
+      function archPercentile(values, v) {
+        if (!values.length) return 0;
+        var below = 0, equal = 0;
+        values.forEach(function (x) {
+          if (x < v) below++;
+          else if (x === v) equal++;
+        });
+        return ((below + equal / 2) / values.length) * 100;
+      }
+      function archScoresFor(indicators, dist) {
+        var scores = {};
+        ARCH_DEFS.forEach(function (def) {
+          var comps = indicators[def.key] || [];
+          var sum = 0;
+          comps.forEach(function (v, i) {
+            sum += archPercentile(dist[def.key][i] || [], v);
+          });
+          scores[def.key] = comps.length ? sum / comps.length : 0;
+        });
+        return scores;
+      }
+      function archRankScores(scores) {
+        return ARCH_DEFS.map(function (def, i) {
+          return { key: def.key, score: scores[def.key] || 0, order: i };
+        }).sort(function (a, b) {
+          return (b.score - a.score) || (a.order - b.order);
+        });
+      }
+      // Archetypes for the whole clan: members with 1000+ battles,
+      // each indicator normalized to a clan percentile, archetype
+      // score = mean of its indicators' percentiles. The primary
+      // archetype is the highest score, the runner-up is the
+      // secondary trait. dist keeps the raw indicator values so a
+      // searched player (also from outside the clan) can be scored
+      // against the same distribution for the player-card badge.
+      function computeArchetypes(rows) {
+        var pool = (rows || []).filter(function (r) { return r.battles >= 1000; });
+        if (pool.length < 3) return null;
+        var dist = {};
+        ARCH_DEFS.forEach(function (def) { dist[def.key] = []; });
+        var indicators = pool.map(function (r) {
+          var ind = archIndicators(r);
+          ARCH_DEFS.forEach(function (def) {
+            ind[def.key].forEach(function (v, i) {
+              if (!dist[def.key][i]) dist[def.key][i] = [];
+              dist[def.key][i].push(v);
+            });
+          });
+          return ind;
+        });
+        var scored = pool.map(function (r, i) {
+          var scores = archScoresFor(indicators[i], dist);
+          var ranked = archRankScores(scores);
+          return {
+            nickname: r.nickname, battles: r.battles, scores: scores,
+            primary: ranked[0], secondary: ranked[1]
+          };
+        });
+        return { pool: scored, dist: dist };
+      }
+      function archEnsureComputed() {
+        if (!archComputed && detailRows) {
+          archComputed = computeArchetypes(detailRows);
+        }
+        return archComputed;
+      }
+      function archBadgeSpan(key, title) {
+        var def = archDef(key);
+        return '<span class="arch-badge" style="background-color:' + def.color +
+          '"' + (title ? ' title="' + esc(title) + '"' : "") + ">" +
+          def.icon + esc(archName(key)) + "</span>";
+      }
+      // Player-card badge: the searched player's archetype scored
+      // against the clan distribution (works for clan members and
+      // outsiders alike; under 1000 battles there is no badge).
+      // When the clan detail data is not in yet it loads in the
+      // background and the badge fills in when it lands.
+      function archBadgeHtml(p) {
+        if (!p || !p.detail || p.detail.battles < 1000) return "";
+        var computed = archEnsureComputed();
+        if (!computed) {
+          if (!detailRows && !detailLoading && !detailFailed) {
+            loadClanDetail(false);
+          }
+          return "";
+        }
+        var scores = archScoresFor(archIndicators(p.detail), computed.dist);
+        var ranked = archRankScores(scores);
+        var title = t("archBadgeTitle") + ": " + archName(ranked[0].key) +
+          " (" + tf("archScore", { n: Math.round(ranked[0].score) }) + ") · " +
+          tf("archSecond", { name: archName(ranked[1].key) });
+        return archBadgeSpan(ranked[0].key, title);
+      }
+      function fillArchBadge() {
+        var slot = $("arch-badge-slot");
+        if (slot && lastPlayer) slot.innerHTML = archBadgeHtml(lastPlayer);
+      }
+
+      function archListHtml(computed) {
+        var q = archFilterQuery.trim().toLowerCase();
+        var list = computed.pool.slice().sort(function (a, b) {
+          return (b.primary.score - a.primary.score) ||
+            (b.battles - a.battles);
+        }).filter(function (p) {
+          return !q || p.nickname.toLowerCase().indexOf(q) >= 0;
+        });
+        if (!list.length) {
+          return '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("archEmpty")) + "</p>";
+        }
+        var html = '<div class="arch-scroll"><ol class="rows" style="list-style:none;padding:0">';
+        list.forEach(function (p) {
+          html += '<li><div class="row-main"><div class="row-name font-display">' +
+            nickHtml(p.nickname) + "</div>" +
+            '<div class="row-sub">' + fmtInt(p.battles) + " " +
+            esc(t("battlesWord")) + " · " +
+            esc(tf("archScore", { n: Math.round(p.primary.score) })) +
+            "</div></div>" +
+            '<span class="arch-second">' +
+            esc(tf("archSecond", { name: archName(p.secondary.key) })) +
+            "</span>" + archBadgeSpan(p.primary.key, "") + "</li>";
+        });
+        html += "</ol></div>";
+        return html;
+      }
+
+      function renderArchetypes() {
+        if (!detailRows) return;
+        hide(archStatus);
+        hide(archError);
+        var computed = archEnsureComputed();
+        if (!computed) {
+          archSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("archEmpty")) + "</p>";
+          return;
+        }
+        var html = '<div class="arch-grid">';
+        ARCH_DEFS.forEach(function (def) {
+          var top = computed.pool.slice().sort(function (a, b) {
+            return (b.scores[def.key] - a.scores[def.key]) ||
+              (b.battles - a.battles);
+          }).slice(0, 3);
+          html += '<div class="arch-card" style="--arch-color:' + def.color + '">' +
+            '<div class="arch-card-name font-display">' + esc(archName(def.key)) + "</div>" +
+            '<div class="arch-card-desc">' + esc(t("arch_" + def.key + "Desc")) + "</div>" +
+            '<ol class="rows" style="list-style:none;padding:0">';
+          top.forEach(function (p, idx) {
+            html += '<li><span class="rank-num font-display" style="color:' +
+              (["var(--gold-bright)", "#c0c6cf", "#cd8f5a"][idx] || "var(--dim)") +
+              '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' +
+              (idx + 1) + "</span>" +
+              '<div class="row-main"><div class="row-name font-display">' +
+              nickHtml(p.nickname) + "</div></div>" +
+              '<span class="arch-score" title="' +
+              esc(tf("archScore", { n: Math.round(p.scores[def.key]) })) + '">' +
+              Math.round(p.scores[def.key]) + "</span></li>";
+          });
+          html += "</ol></div>";
+        });
+        html += "</div>";
+        html += '<h3 class="arch-list-title font-display">' +
+          esc(t("archListTitle")) + "</h3>" +
+          '<div class="filter-wrap" style="margin-top:0.6rem">' +
+          '<input type="text" class="filter-input" id="arch-filter" ' +
+          'placeholder="' + esc(t("archFilterPh")) + '" value="' +
+          esc(archFilterQuery) + '" autocomplete="off" spellcheck="false" />' +
+          '<button type="button" class="filter-clear' +
+          (archFilterQuery ? "" : " hidden") + '" id="arch-filter-clear" ' +
+          'aria-label="' + esc(t("archFilterClear")) + '">&times;</button></div>' +
+          '<div id="arch-list">' + archListHtml(computed) + "</div>";
+        archSlot.innerHTML = html;
+        var input = $("arch-filter");
+        var clear = $("arch-filter-clear");
+        if (input) {
+          input.addEventListener("input", function () {
+            archFilterQuery = input.value;
+            if (clear) clear.classList.toggle("hidden", !archFilterQuery);
+            var slot = $("arch-list");
+            if (slot) slot.innerHTML = archListHtml(computed);
+          });
+        }
+        if (clear) {
+          clear.addEventListener("click", function () {
+            archFilterQuery = "";
+            if (input) { input.value = ""; input.focus(); }
+            clear.classList.add("hidden");
+            var slot = $("arch-list");
+            if (slot) slot.innerHTML = archListHtml(computed);
+          });
+        }
+      }
+
+      // Own red→green gradient for accuracy/piercing values (the
+      // XVM colours stay reserved for WN8/WR).
+      function accGradColor(v, lo, hi) {
+        var f = (v - lo) / (hi - lo);
+        if (f < 0) f = 0;
+        if (f > 1) f = 1;
+        return "hsl(" + Math.round(f * 135) + ", 80%, 62%)";
+      }
+      function accSyncControls() {
+        document.querySelectorAll("[data-acc-sort]").forEach(function (b) {
+          var on = b.getAttribute("data-acc-sort") === accSort;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      function renderAccuracy() {
+        accSyncControls();
+        if (!detailRows) return;
+        hide(accStatus);
+        hide(accError);
+        var pool = detailRows.filter(function (r) {
+          return r.battles >= 1000 && r.shots > 0 && r.hits > 0;
+        }).map(function (r) {
+          return {
+            nickname: r.nickname, battles: r.battles,
+            accuracy: (r.hits / r.shots) * 100,
+            piercing: (r.piercings / r.hits) * 100,
+            shotsPerBattle: r.shots / r.battles
+          };
+        });
+        if (!pool.length) {
+          accSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("accEmpty")) + "</p>";
+          return;
+        }
+        var totals = { shots: 0, hits: 0, piercings: 0 };
+        detailRows.forEach(function (r) {
+          if (r.battles < 1000) return;
+          totals.shots += r.shots;
+          totals.hits += r.hits;
+          totals.piercings += r.piercings;
+        });
+        var avgAcc = totals.shots > 0 ? (totals.hits / totals.shots) * 100 : 0;
+        var avgPier = totals.hits > 0 ? (totals.piercings / totals.hits) * 100 : 0;
+        var html = '<div class="acc-avg"><span>' + esc(t("accClanAvg")) + ":</span>" +
+          "<span>" + esc(t("accAccuracy")) + ' <strong style="color:' +
+          accGradColor(avgAcc, 55, 78) + '">' + fmtPct(round2(avgAcc)) + "</strong></span>" +
+          "<span>" + esc(t("accPiercing")) + ' <strong style="color:' +
+          accGradColor(avgPier, 50, 78) + '">' + fmtPct(round2(avgPier)) + "</strong></span></div>";
+        var key = accSort === "piercing" ? "piercing" : "accuracy";
+        var otherKey = key === "accuracy" ? "piercing" : "accuracy";
+        var range = key === "accuracy" ? [55, 78] : [50, 78];
+        var top = pool.slice().sort(function (a, b) {
+          return (b[key] - a[key]) || (b.battles - a.battles);
+        }).slice(0, 15);
+        html += '<ol class="rows" style="list-style:none;padding:0">';
+        top.forEach(function (p, idx) {
+          var sub = esc(t(otherKey === "accuracy" ? "accAccuracy" : "accPiercing")) +
+            " " + fmtPct(round2(p[otherKey])) + " · " +
+            esc(tf("accShotsPerBattle", {
+              n: p.shotsPerBattle.toLocaleString(localeTag(), {
+                minimumFractionDigits: 1, maximumFractionDigits: 1
+              })
+            })) + " · " + fmtInt(p.battles) + " " + esc(t("battlesWord"));
+          html += '<li><span class="rank-num font-display" style="color:' +
+            (["var(--gold-bright)", "#c0c6cf", "#cd8f5a"][idx] || "var(--dim)") +
+            '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' +
+            (idx + 1) + "</span>" +
+            '<div class="row-main"><div class="row-name font-display">' +
+            nickHtml(p.nickname) + '</div><div class="row-sub">' + sub +
+            "</div></div>" +
+            '<span class="acc-val font-display" style="color:' +
+            accGradColor(p[key], range[0], range[1]) + '">' +
+            fmtPct(round2(p[key])) + "</span></li>";
+        });
+        html += "</ol>";
+        accSlot.innerHTML = html;
+      }
+      document.querySelectorAll("[data-acc-sort]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          accSort = b.getAttribute("data-acc-sort") || "accuracy";
+          renderAccuracy();
+        });
+      });
+
+      function detailShowError() {
+        hide(archStatus);
+        hide(accStatus);
+        archError.textContent = t("archNoData");
+        show(archError);
+        accError.textContent = t("accNoData");
+        show(accError);
+      }
+
+      // The shared clan detail pull behind archetypes + accuracy.
+      // Member ids come from the clan ranking data; on a cold page
+      // it waits for that load instead of giving up.
+      function loadClanDetail(force) {
+        if (!force && detailRows && detailRevalidated) {
+          renderArchetypes();
+          renderAccuracy();
+          return Promise.resolve(true);
+        }
+        if (detailLoading) return detailLoadPromise || Promise.resolve(false);
+        var background = false;
+        if (!detailRows) {
+          var entry = cacheRead("clandetail");
+          if (entry && Array.isArray(entry.data) && entry.data.length) {
+            detailRows = entry.data;
+            archComputed = null;
+            renderArchetypes();
+            renderAccuracy();
+            background = true;
+          }
+        } else {
+          background = true;
+        }
+        detailFailed = false;
+        detailLoading = true;
+        hide(archError);
+        hide(accError);
+        if (!background) {
+          show(archStatus);
+          archStatusText.textContent = t("clanDetailLoading");
+          archSlot.innerHTML = skeletonHtml(4);
+          show(accStatus);
+          accStatusText.textContent = t("clanDetailLoading");
+          accSlot.innerHTML = skeletonHtml(4);
+        }
+        function membersReady() {
+          var rows = (typeof panelClanPlayers === "function")
+            ? panelClanPlayers() : null;
+          var ids = (rows || []).map(function (r) {
+            return r && r.accountId ? String(r.accountId) : null;
+          }).filter(function (id) { return !!id; });
+          if (ids.length) return Promise.resolve(ids);
+          return loadClanTop(false).then(function () {
+            var fresh = (typeof panelClanPlayers === "function")
+              ? panelClanPlayers() : null;
+            return (fresh || []).map(function (r) {
+              return r && r.accountId ? String(r.accountId) : null;
+            }).filter(function (id) { return !!id; });
+          });
+        }
+        detailLoadPromise = refreshTrack(membersReady().then(function (ids) {
+          if (!ids.length) throw new Error("no clan members");
+          var chunks = [];
+          for (var i = 0; i < ids.length; i += 50) {
+            chunks.push(ids.slice(i, i + 50));
+          }
+          var rows = [];
+          var chain = Promise.resolve();
+          chunks.forEach(function (chunk) {
+            chain = chain.then(function () {
+              return wgGetRetry(BASES.eu, "/wot/account/info/", {
+                application_id: APP_ID,
+                account_id: chunk.join(","),
+                fields: DETAIL_FIELDS
+              }).then(function (data) {
+                chunk.forEach(function (id) {
+                  var info = data[String(id)];
+                  if (info && info.statistics && info.statistics.all) {
+                    rows.push(detailRowFromAll(
+                      info.nickname || "", info.statistics.all));
+                  }
+                });
+              });
+            });
+          });
+          return chain.then(function () { return rows; });
+        }).then(function (rows) {
+          detailLoading = false;
+          if (!rows.length) throw new Error("no detail rows");
+          detailRows = rows;
+          archComputed = null;
+          detailRevalidated = true;
+          cacheWrite("clandetail", rows);
+          renderArchetypes();
+          renderAccuracy();
+          fillArchBadge();
+          return true;
+        }).catch(function () {
+          detailLoading = false;
+          if (background) { detailRevalidated = false; return false; }
+          detailFailed = true;
+          archSlot.innerHTML = "";
+          accSlot.innerHTML = "";
+          detailShowError();
+          return false;
+        }));
+        return detailLoadPromise;
+      }
+
+      // Performance by tank class: every member's unicum.gg /tanks
+      // list aggregated per class (battle-weighted WN8 / DPG / WR),
+      // throttled exactly like the Czołgi tab (fetchTankCols paces
+      // the requests, four workers). Cached for an hour; when
+      // unicum.gg answers nobody the panel shows its own error and
+      // the rest of the tab keeps working.
+      var CLS_TYPES = {
+        LT: "lightTank", MT: "mediumTank", HT: "heavyTank",
+        TD: "AT-SPG", SPG: "SPG"
+      };
+      var clsRows = null; // [{ nickname, classes: { LT: {...}, ... } }]
+      var clsLoading = false;
+      var clsLoadPromise = null;
+      var clsRevalidated = false;
+      var clsFailed = false;
+      var clsClass = "LT";
+      var clsStatus = $("cls-status");
+      var clsStatusText = $("cls-status-text");
+      var clsSlot = $("cls-slot");
+      var clsError = $("cls-error");
+
+      function clsAggregate(nickname, cols) {
+        if (!cols) return null;
+        var sums = {};
+        Object.keys(CLS_TYPES).forEach(function (code) {
+          sums[code] = { battles: 0, wn8w: 0, wn8b: 0, dpgw: 0, wrw: 0 };
+        });
+        for (var i = 0; i < cols.tankId.length; i++) {
+          var battles = tankCol(cols, "battles", i);
+          if (typeof battles !== "number" || battles <= 0) continue;
+          var type = tankCol(cols, "type", i);
+          var code = null;
+          Object.keys(CLS_TYPES).forEach(function (c) {
+            if (CLS_TYPES[c] === type) code = c;
+          });
+          if (!code) continue;
+          var s = sums[code];
+          s.battles += battles;
+          var wn8 = tankCol(cols, "wn8", i);
+          if (typeof wn8 === "number" && isFinite(wn8)) {
+            s.wn8w += wn8 * battles;
+            s.wn8b += battles;
+          }
+          var dpg = tankCol(cols, "avgDamage", i);
+          if (typeof dpg === "number" && isFinite(dpg)) s.dpgw += dpg * battles;
+          var wr = tankCol(cols, "winrate", i);
+          if (typeof wr === "number" && isFinite(wr)) s.wrw += wr * battles;
+        }
+        var classes = {}, any = false;
+        Object.keys(sums).forEach(function (code) {
+          var s = sums[code];
+          if (s.battles <= 0) return;
+          any = true;
+          classes[code] = {
+            battles: s.battles,
+            wn8: s.wn8b > 0 ? Math.round(s.wn8w / s.wn8b) : null,
+            dpg: Math.round(s.dpgw / s.battles),
+            wr: round2((s.wrw / s.battles) * 100)
+          };
+        });
+        return any ? { nickname: nickname, classes: classes } : null;
+      }
+
+      function clsSyncControls() {
+        document.querySelectorAll("[data-cls-class]").forEach(function (b) {
+          var on = b.getAttribute("data-cls-class") === clsClass;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      function renderClasses() {
+        clsSyncControls();
+        if (!clsRows) return;
+        hide(clsStatus);
+        hide(clsError);
+        var list = clsRows.map(function (r) {
+          var c = r.classes[clsClass];
+          return c ? {
+            nickname: r.nickname, battles: c.battles,
+            wn8: c.wn8, dpg: c.dpg, wr: c.wr
+          } : null;
+        }).filter(function (r) {
+          return r && r.battles >= 100 && r.wn8 != null;
+        }).sort(function (a, b) {
+          return (b.wn8 - a.wn8) || (b.battles - a.battles);
+        }).slice(0, 15);
+        if (!list.length) {
+          clsSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("clsEmpty")) + "</p>";
+          return;
+        }
+        var html = '<ol class="rows" style="list-style:none;padding:0">';
+        list.forEach(function (p, idx) {
+          var sub = fmtInt(p.battles) + " " + esc(t("battlesWord")) + " · " +
+            fmtInt(p.dpg) + " DPG · " + wrHtml(p.wr) + " WR";
+          html += '<li><span class="rank-num font-display" style="color:' +
+            (["var(--gold-bright)", "#c0c6cf", "#cd8f5a"][idx] || "var(--dim)") +
+            '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' +
+            (idx + 1) + "</span>" +
+            '<div class="row-main"><div class="row-name font-display">' +
+            nickHtml(p.nickname) + '</div><div class="row-sub">' + sub +
+            "</div></div>" + wn8Chip(p.wn8) + "</li>";
+        });
+        html += "</ol>";
+        clsSlot.innerHTML = html;
+      }
+      document.querySelectorAll("[data-cls-class]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          clsClass = b.getAttribute("data-cls-class") || "LT";
+          renderClasses();
+        });
+      });
+
+      function loadClasses(force) {
+        if (!force && clsRows && clsRevalidated) {
+          renderClasses();
+          return Promise.resolve(true);
+        }
+        if (clsLoading) return clsLoadPromise || Promise.resolve(false);
+        var background = false;
+        if (!clsRows) {
+          var entry = cacheRead("classes");
+          if (entry && Array.isArray(entry.data) && entry.data.length) {
+            clsRows = entry.data;
+            renderClasses();
+            background = true;
+          }
+        } else {
+          background = true;
+        }
+        clsFailed = false;
+        clsLoading = true;
+        hide(clsError);
+        if (!background) {
+          show(clsStatus);
+          clsStatusText.textContent = t("clsLoading");
+          clsSlot.innerHTML = skeletonHtml(4);
+        }
+        function membersReady() {
+          var rows = (typeof panelClanPlayers === "function")
+            ? panelClanPlayers() : null;
+          var nicks = (rows || []).map(function (r) {
+            return r && r.nickname ? r.nickname : null;
+          }).filter(function (n) { return !!n; });
+          if (nicks.length) return Promise.resolve(nicks);
+          return loadClanTop(false).then(function () {
+            var fresh = (typeof panelClanPlayers === "function")
+              ? panelClanPlayers() : null;
+            return (fresh || []).map(function (r) {
+              return r && r.nickname ? r.nickname : null;
+            }).filter(function (n) { return !!n; });
+          });
+        }
+        clsLoadPromise = refreshTrack(membersReady().then(function (nicks) {
+          if (!nicks.length) throw new Error("no clan members");
+          var rows = [];
+          var next = 0, done = 0;
+          function worker() {
+            if (next >= nicks.length) return Promise.resolve();
+            var nick = nicks[next++];
+            return fetchTankCols(nick, null, 1).then(function (cols) {
+              var row = clsAggregate(nick, cols);
+              if (row) rows.push(row);
+              done++;
+              if (!background) {
+                clsStatusText.textContent = tf("clsProgress", {
+                  done: done, total: nicks.length
+                });
+              }
+              return worker();
+            });
+          }
+          var workers = [];
+          for (var i = 0; i < Math.min(4, nicks.length); i++) {
+            workers.push(worker());
+          }
+          return Promise.all(workers).then(function () { return rows; });
+        }).then(function (rows) {
+          clsLoading = false;
+          if (!rows.length) throw new Error("unicum empty");
+          clsRows = rows;
+          clsRevalidated = true;
+          cacheWrite("classes", rows);
+          renderClasses();
+          return true;
+        }).catch(function () {
+          clsLoading = false;
+          if (background) { clsRevalidated = false; return false; }
+          clsFailed = true;
+          hide(clsStatus);
+          clsSlot.innerHTML = "";
+          clsError.textContent = t("clsNoData");
+          show(clsError);
+          return false;
+        }));
+        return clsLoadPromise;
+      }
+
+      // Who grew the most: progress between the daily Supabase
+      // snapshots (all_battles / all_wins / all_damage), 7 or 30
+      // days back — or to the oldest snapshot while the data is
+      // younger than that, with the same honest label as Siła klanu.
+      var growthSnaps = null;
+      var growthLoading = false;
+      var growthLoadPromise = null;
+      var growthRevalidated = false;
+      var growthFailed = false;
+      var growthPeriod = 7; // days: 7 | 30
+      var growthStatus = $("growth-status");
+      var growthStatusText = $("growth-status-text");
+      var growthSlot = $("growth-slot");
+      var growthError = $("growth-error");
+
+      function growthPeriodData(snaps, periodDays) {
+        var g = strengthByDay(snaps);
+        if (g.days.length < 2) return null;
+        var endDay = g.days[g.days.length - 1];
+        var target = strengthDayStr(
+          strengthDayMs(endDay) - periodDays * 86400000);
+        var startDay = g.days[0];
+        g.days.forEach(function (d) { if (d <= target) startDay = d; });
+        if (startDay === endDay) return null;
+        var actualDays = Math.round(
+          (strengthDayMs(endDay) - strengthDayMs(startDay)) / 86400000);
+        var start = g.byDay[startDay] || {}, end = g.byDay[endDay] || {};
+        var rows = [];
+        Object.keys(end).forEach(function (id) {
+          var a = start[id];
+          if (!a) return; // new in the clan — no baseline yet
+          var b = end[id];
+          function diff(k) {
+            var v = detailNum(b[k]) - detailNum(a[k]);
+            return v > 0 ? v : 0;
+          }
+          var battles = diff("all_battles");
+          var wins = diff("all_wins");
+          var damage = diff("all_damage");
+          if (wins > battles) wins = battles;
+          rows.push({
+            nickname: b.nickname || a.nickname || "",
+            battles: battles, wins: wins, damage: damage,
+            periodWr: battles > 0 ? (wins / battles) * 100 : null,
+            periodDpg: battles > 0 ? Math.round(damage / battles) : null,
+            overallWr: detailNum(b.all_battles) > 0
+              ? (detailNum(b.all_wins) / detailNum(b.all_battles)) * 100
+              : null
+          });
+        });
+        rows.forEach(function (r) {
+          r.wrDiff = (r.periodWr != null && r.overallWr != null)
+            ? r.periodWr - r.overallWr : null;
+        });
+        return {
+          rows: rows, startDay: startDay, endDay: endDay,
+          actualDays: actualDays, firstDay: g.days[0]
+        };
+      }
+      function growthSigned(v) {
+        return (v >= 0 ? "+" : "−") + Math.abs(v).toLocaleString(localeTag(), {
+          minimumFractionDigits: 1, maximumFractionDigits: 1
+        });
+      }
+      function growthCardHtml(titleKey, list, valHtml, subHtml) {
+        var html = '<div class="growth-card">' +
+          '<div class="growth-card-title font-display">' +
+          esc(t(titleKey)) + "</div>";
+        if (!list.length) {
+          return html + '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("growthEmpty")) + "</p></div>";
+        }
+        html += '<ol class="rows" style="list-style:none;padding:0">';
+        list.forEach(function (p, idx) {
+          html += '<li><span class="rank-num font-display" style="color:' +
+            (["var(--gold-bright)", "#c0c6cf", "#cd8f5a"][idx] || "var(--dim)") +
+            '" aria-label="' + esc(t("place")) + " " + (idx + 1) + '">' +
+            (idx + 1) + "</span>" +
+            '<div class="row-main"><div class="row-name font-display">' +
+            nickHtml(p.nickname) + '</div><div class="row-sub">' +
+            subHtml(p) + "</div></div>" +
+            '<span class="growth-val font-display">' + valHtml(p) +
+            "</span></li>";
+        });
+        html += "</ol></div>";
+        return html;
+      }
+      function growthSyncControls() {
+        document.querySelectorAll("[data-growth-period]").forEach(function (b) {
+          var on = +b.getAttribute("data-growth-period") === growthPeriod;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      function renderGrowth() {
+        growthSyncControls();
+        if (!growthSnaps) return;
+        hide(growthStatus);
+        hide(growthError);
+        var data = growthPeriodData(growthSnaps, growthPeriod);
+        if (!data) {
+          growthSlot.innerHTML = '<p class="top-note" style="padding:0.5rem 0">' +
+            esc(t("growthEmpty")) + "</p>";
+          return;
+        }
+        var partial = data.actualDays < growthPeriod;
+        var label = partial
+          ? (data.actualDays === 1
+              ? tf("strengthPeriodPartialOne",
+                  { from: strengthDayLabel(data.firstDay) })
+              : tf("strengthPeriodPartial",
+                  { n: data.actualDays, from: strengthDayLabel(data.firstDay) }))
+          : (data.actualDays === 1
+              ? t("strengthPeriodLabelOne")
+              : tf("strengthPeriodLabel", { n: data.actualDays }));
+        var byBattles = data.rows.filter(function (r) {
+          return r.battles > 0;
+        }).sort(function (a, b) {
+          return (b.battles - a.battles) || (b.damage - a.damage);
+        }).slice(0, 5);
+        var byWr = data.rows.filter(function (r) {
+          return r.battles >= 20 && r.wrDiff != null;
+        }).sort(function (a, b) {
+          return (b.wrDiff - a.wrDiff) || (b.battles - a.battles);
+        }).slice(0, 5);
+        var byDamage = data.rows.filter(function (r) {
+          return r.damage > 0;
+        }).sort(function (a, b) {
+          return (b.damage - a.damage) || (b.battles - a.battles);
+        }).slice(0, 5);
+        growthSlot.innerHTML =
+          '<p class="strength-period-label">' + esc(label) + "</p>" +
+          '<div class="growth-grid">' +
+          growthCardHtml("growthCatBattles", byBattles,
+            function (p) { return "+" + fmtInt(p.battles); },
+            function (p) {
+              return (p.periodWr != null ? fmtOnePct(p.periodWr) + " WR · " : "") +
+                fmtInt(p.damage) + " dmg";
+            }) +
+          growthCardHtml("growthCatWr", byWr,
+            function (p) {
+              return '<span style="color:' +
+                (p.wrDiff >= 0 ? "#a7f36d" : "#fca5a5") + '">' +
+                growthSigned(p.wrDiff) + "</span>";
+            },
+            function (p) {
+              return esc(tf("growthWrVs", {
+                wr: fmtOnePct(p.periodWr),
+                diff: growthSigned(p.wrDiff)
+              })) + " · " + fmtInt(p.battles) + " " + esc(t("battlesWord"));
+            }) +
+          growthCardHtml("growthCatDamage", byDamage,
+            function (p) { return fmtInt(p.damage); },
+            function (p) {
+              return (p.periodDpg != null
+                  ? fmtInt(p.periodDpg) + " DPG · " : "") +
+                fmtInt(p.battles) + " " + esc(t("battlesWord"));
+            }) +
+          "</div>";
+      }
+      document.querySelectorAll("[data-growth-period]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          growthPeriod = +b.getAttribute("data-growth-period") || 7;
+          renderGrowth();
+        });
+      });
+
+      function loadGrowth(force) {
+        if (!force && growthSnaps && growthRevalidated) {
+          renderGrowth();
+          return Promise.resolve(true);
+        }
+        if (growthLoading) return growthLoadPromise || Promise.resolve(false);
+        var background = false;
+        if (!growthSnaps) {
+          var entry = cacheRead("growth");
+          if (entry && Array.isArray(entry.data) && entry.data.length) {
+            growthSnaps = entry.data;
+            renderGrowth();
+            background = true;
+          }
+        } else {
+          background = true;
+        }
+        growthFailed = false;
+        growthLoading = true;
+        hide(growthError);
+        if (!background) {
+          show(growthStatus);
+          growthStatusText.textContent = t("growthLoading");
+          growthSlot.innerHTML = skeletonHtml(4);
+        }
+        growthLoadPromise = refreshTrack(fetch(SUPABASE_URL +
+          "/rest/v1/wot_snapshots?select=day,account_id,nickname," +
+          "all_battles,all_wins,all_damage" +
+          "&order=day.asc&limit=10000", {
+            cache: "no-store",
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: "Bearer " + SUPABASE_ANON_KEY
+            }
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (rows) {
+            growthLoading = false;
+            if (!Array.isArray(rows) || rows.length === 0) {
+              throw new Error("no snapshots");
+            }
+            growthSnaps = rows;
+            growthRevalidated = true;
+            cacheWrite("growth", rows);
+            renderGrowth();
+            return true;
+          }).catch(function () {
+            growthLoading = false;
+            if (background) { growthRevalidated = false; return false; }
+            growthFailed = true;
+            hide(growthStatus);
+            growthSlot.innerHTML = "";
+            growthError.textContent = t("growthNoData");
+            show(growthError);
+            return false;
+          }));
+        return growthLoadPromise;
+      }
+
+      // ------------------------------------------------------------------
       // Tournament sub-tabs ("Turniej" / "Koło fortuny") inside the
       // Tournament 3v3 tab: a simple show/hide switch; opening the
       // wheel sub-tab renders the wheel from the cached clan data.
@@ -16430,6 +17640,23 @@
         } else if (strengthFailed) {
           strengthError.textContent = t("strengthNoData");
         }
+        if (detailRows) { renderArchetypes(); renderAccuracy(); }
+        else if (detailLoading) {
+          archStatusText.textContent = t("clanDetailLoading");
+          accStatusText.textContent = t("clanDetailLoading");
+        } else if (detailFailed) {
+          archError.textContent = t("archNoData");
+          accError.textContent = t("accNoData");
+        }
+        if (clsRows) renderClasses();
+        else if (clsLoading) clsStatusText.textContent = t("clsLoading");
+        else if (clsFailed) clsError.textContent = t("clsNoData");
+        if (growthSnaps) renderGrowth();
+        else if (growthLoading) {
+          growthStatusText.textContent = t("growthLoading");
+        } else if (growthFailed) {
+          growthError.textContent = t("growthNoData");
+        }
         if (!discordLoading && !discordDeferred) loadDiscord();
         if (simPlayer) { renderSimHead(); runSimulation(); }
         setDuelMode(duelMode);
@@ -17200,6 +18427,15 @@
         if (strengthSnaps && !cacheRead("strength2")) {
           cacheWrite("strength2", strengthSnaps, oldAt);
         }
+        if (detailRows && !cacheRead("clandetail")) {
+          cacheWrite("clandetail", detailRows, oldAt);
+        }
+        if (clsRows && !cacheRead("classes")) {
+          cacheWrite("classes", clsRows, oldAt);
+        }
+        if (growthSnaps && !cacheRead("growth")) {
+          cacheWrite("growth", growthSnaps, oldAt);
+        }
       }
 
       function refreshAll(manual) {
@@ -17227,6 +18463,9 @@
         vetRevalidated = false;
         shRevalidated = false;
         strengthRevalidated = false;
+        detailRevalidated = false;
+        clsRevalidated = false;
+        growthRevalidated = false;
 
         var clanJob = loadClanTop(true);
         var main = [clanJob];
@@ -17256,6 +18495,9 @@
         } else if (currentTab === "stronghold") {
           main.push(loadStronghold(true));
           main.push(loadStrength(true));
+          main.push(dependent(function () { return loadClanDetail(true); }));
+          main.push(dependent(function () { return loadClasses(true); }));
+          main.push(loadGrowth(true));
         } else if (currentTab === "player") {
           var playerJob = refreshPlayerCard();
           if (playerJob) main.push(playerJob);
