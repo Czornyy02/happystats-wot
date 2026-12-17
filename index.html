@@ -2368,7 +2368,7 @@
         display: grid; grid-template-columns: 1fr; gap: 0.75rem;
         margin-top: 0.9rem;
       }
-      @media (min-width: 900px) { .growth-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1024px) { .growth-grid { grid-template-columns: repeat(3, 1fr); } }
       .growth-card {
         border: 1px solid var(--border); border-radius: 12px;
         padding: 0.8rem 0.9rem; min-width: 0;
@@ -2385,6 +2385,17 @@
       /* Five class buttons do not fit one phone-width row — wrap
          them inside the pill instead of clipping the last ones. */
       #cls-panel .strength-seg { flex-wrap: wrap; border-radius: 18px; }
+      /* Nicknames in the four newest panels are never truncated with
+         an ellipsis: the panels span the full content width on
+         desktop (see the wide-screen grid below), and as a safety
+         net a very long nick wraps instead of being cut. The stats
+         line under the nick wraps to one or two lines. */
+      #arch-panel .row-name, #acc-panel .row-name,
+      #cls-panel .row-name, #growth-panel .row-name {
+        white-space: normal; overflow: visible;
+        text-overflow: clip; overflow-wrap: anywhere;
+      }
+      #growth-panel .row-sub { line-height: 1.45; }
 
       /* Tanks tab (Czołgi): tank search suggestions (a dropdown shown
          only while typing — no permanent list under the search box),
@@ -2679,6 +2690,13 @@
         #tab-player > #empty-state,
         #tab-player > #top-error,
         #tab-player > #top-section { grid-column: 1 / -1; }
+        /* Statystyki klanu: the four newest panels (Archetypy,
+           Celność, Klasy, Kto najbardziej urósł) span both columns
+           so nicknames in their mini-lists are never truncated */
+        #tab-stronghold > #arch-panel,
+        #tab-stronghold > #acc-panel,
+        #tab-stronghold > #cls-panel,
+        #tab-stronghold > #growth-panel { grid-column: 1 / -1; }
         /* Klanowicz dnia sits centred in the full container width —
            the same measure as the single-column layout, not
            stretched edge to edge and not in the left column. TOP 10
@@ -5050,6 +5068,12 @@
                   <li data-i18n="ch91Text">Kto najbardziej urósł — progres z ostatnich dni: najwięcej bitew, największy skok WR i najwięcej obrażeń</li>
                 </ul>
               </div>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch92Text">Nowe panele statystyk na całą szerokość — nicki w całości</li>
+                </ul>
+              </div>
             </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch87Date">17 grudnia 2026</h3>
@@ -6021,6 +6045,7 @@
           ch89Text: "Celność i przebicia — ranking najcelniejszych klanowiczów i tych, którzy najlepiej przebijają pancerz",
           ch90Text: "Skuteczność na klasach — kto jest najlepszy na lekkich, średnich, ciężkich, niszczycielach i artach",
           ch91Text: "Kto najbardziej urósł — progres z ostatnich dni: najwięcej bitew, największy skok WR i najwięcej obrażeń",
+          ch92Text: "Nowe panele statystyk na całą szerokość — nicki w całości",
           tankSearchPh: "Szukaj czołgu, np. Maus…",
           tankSearchClear: "Wyczyść wyszukiwanie",
           tankHint: "Wpisz nazwę czołgu, np. Maus, żeby zobaczyć statystyki klanowiczów na nim.",
@@ -6807,6 +6832,7 @@
           ch89Text: "Accuracy and piercings — a ranking of the clan's most accurate players and those who pierce armour best",
           ch90Text: "Performance by class — who is best in lights, mediums, heavies, tank destroyers and SPGs",
           ch91Text: "Who grew the most — recent progress: most battles, biggest WR jump and most damage",
+          ch92Text: "New statistics panels now span the full width — nicknames shown in full",
           tankSearchPh: "Search for a tank, e.g. Maus…",
           tankSearchClear: "Clear search",
           tankHint: "Type a tank name, e.g. Maus, to see clan members' statistics on it.",
