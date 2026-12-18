@@ -2008,6 +2008,180 @@
       @media (max-width: 480px) {
         .suggestion-status { margin-left: 0; }
       }
+      /* Pytania view: one-time training survey. Questions with
+         radio options, a thanks card once answered, and — for the
+         administrator and Kadra only — the results with a
+         percentage summary. Theme variables throughout, so all
+         ten themes carry it. */
+      .tab-btn .survey-hidden-badge {
+        color: var(--danger); font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.08em;
+      }
+      .survey-form-card, .survey-results-card { margin-top: 1rem; }
+      .survey-form-card h3, .survey-results-card h3 {
+        margin: 0; font-size: 1.1rem;
+      }
+      .survey-hidden-pill {
+        display: inline-flex; align-items: center;
+        margin-top: 0.7rem; padding: 0.3rem 0.8rem;
+        border-radius: 999px; font-size: 0.82rem; font-weight: 800;
+        color: var(--danger);
+        border: 1px solid rgba(248, 113, 113, 0.55);
+        background: rgba(248, 113, 113, 0.10);
+      }
+      .survey-question {
+        border: 1px solid var(--border); border-radius: 14px;
+        padding: 1rem; margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .survey-question.is-missing {
+        border-color: rgba(248, 113, 113, 0.65);
+        background: rgba(248, 113, 113, 0.05);
+      }
+      .survey-question h3 {
+        display: flex; gap: 0.6rem; align-items: flex-start;
+        font-size: 1.02rem; line-height: 1.45;
+      }
+      .survey-q-num {
+        flex-shrink: 0; width: 1.55rem; height: 1.55rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 50%; font-size: 0.85rem; font-weight: 800;
+        color: var(--gold-bright);
+        border: 1px solid rgba(201, 164, 92, 0.55);
+        background: rgba(201, 164, 92, 0.12);
+      }
+      .survey-options {
+        display: grid; grid-template-columns: 1fr; gap: 0.55rem;
+        margin-top: 0.85rem;
+      }
+      .survey-options.is-yesno { grid-template-columns: 1fr 1fr; }
+      @media (min-width: 720px) {
+        .survey-options { grid-template-columns: 1fr 1fr; }
+      }
+      .survey-option {
+        display: flex; align-items: center; gap: 0.6rem;
+        padding: 0.7rem 0.85rem; border-radius: 12px; cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text); font-size: 0.95rem; line-height: 1.45;
+        min-height: 2.7rem;
+      }
+      .survey-option:hover { border-color: var(--border-strong); }
+      .survey-option:focus-within {
+        outline: 2px solid rgba(207, 228, 255, 0.85); outline-offset: 2px;
+      }
+      .survey-option.is-checked {
+        border-color: rgba(201, 164, 92, 0.75);
+        background: rgba(201, 164, 92, 0.13);
+      }
+      .survey-option.is-disabled { cursor: default; opacity: 0.6; }
+      .survey-option input[type="radio"] {
+        flex-shrink: 0; width: 1.1rem; height: 1.1rem; margin: 0;
+        accent-color: var(--gold);
+      }
+      .survey-option-letter {
+        flex-shrink: 0; font-weight: 800; color: var(--gold-bright);
+      }
+      .survey-confirm {
+        margin-top: 1rem; padding: 0.95rem;
+        border: 1px solid rgba(201, 164, 92, 0.6); border-radius: 12px;
+        background: rgba(201, 164, 92, 0.09);
+      }
+      .survey-confirm p {
+        margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text);
+      }
+      .survey-confirm .training-actions { margin-top: 0.8rem; }
+      .survey-thanks-head {
+        display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+      }
+      .survey-thanks-icon {
+        width: 2.9rem; height: 2.9rem; flex-shrink: 0;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: #a7f36d;
+        border: 1px solid rgba(140, 230, 110, 0.55);
+        background: rgba(110, 210, 90, 0.12);
+      }
+      .survey-thanks-date {
+        margin: 0.25rem 0 0; color: var(--dim); font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .survey-own-answers { margin-top: 1rem; }
+      .survey-own-row {
+        padding: 0.75rem 0; border-top: 1px solid var(--border);
+      }
+      .survey-own-q {
+        margin: 0; color: var(--dim); font-size: 0.9rem; line-height: 1.5;
+      }
+      .survey-own-a {
+        margin: 0.3rem 0 0; color: var(--text);
+        font-size: 1rem; font-weight: 800; line-height: 1.45;
+      }
+      .survey-results-note {
+        margin: 0.5rem 0 0; color: var(--dim);
+        font-size: 0.92rem; line-height: 1.55;
+      }
+      .survey-summary {
+        display: grid; grid-template-columns: 1fr; gap: 1rem;
+        margin-top: 1.1rem;
+      }
+      @media (min-width: 900px) {
+        .survey-summary { grid-template-columns: repeat(3, 1fr); }
+      }
+      .survey-summary-block {
+        border: 1px solid var(--border); border-radius: 14px;
+        padding: 0.95rem; background: rgba(255, 255, 255, 0.02);
+        min-width: 0;
+      }
+      .survey-summary-block h4 {
+        margin: 0; font-size: 0.95rem; line-height: 1.45; color: var(--text);
+      }
+      .survey-summary-row { margin-top: 0.8rem; }
+      .survey-summary-line {
+        display: flex; justify-content: space-between; gap: 0.75rem;
+        align-items: baseline; font-size: 0.9rem; line-height: 1.45;
+      }
+      .survey-summary-label { color: var(--text); min-width: 0; }
+      .survey-summary-value {
+        flex-shrink: 0; font-weight: 800; color: var(--gold-bright);
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .survey-summary-bar {
+        margin-top: 0.35rem; height: 0.5rem; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08); overflow: hidden;
+      }
+      .survey-summary-fill {
+        display: block; height: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      }
+      .survey-results-list { margin-top: 1.1rem; }
+      .survey-result-row {
+        padding: 0.9rem 0; border-top: 1px solid var(--border);
+      }
+      .survey-result-meta {
+        display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap;
+      }
+      .survey-result-nick {
+        font-weight: 800; color: var(--text); overflow-wrap: anywhere;
+      }
+      .survey-result-date {
+        color: var(--dim); font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .survey-result-answers {
+        margin: 0.5rem 0 0; padding: 0; list-style: none;
+        color: var(--text); font-size: 0.94rem; line-height: 1.6;
+      }
+      .survey-result-answers .survey-result-qnum {
+        color: var(--gold-bright); font-weight: 800;
+      }
+      .admin-survey-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; margin-top: 0.9rem; flex-wrap: wrap;
+      }
+      .admin-survey-row .admin-survey-label {
+        font-weight: 800; color: var(--text); font-size: 0.98rem;
+      }
       /* Header refresh button, right beside Panel gracza: frosted
          glass pill with circular arrows. The icon spins while fresh
          statistics are being fetched (manual click or the automatic
@@ -5425,6 +5599,7 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="stronghold" data-i18n="tabStronghold">Statystyki klanu</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="survey" id="survey-tab-btn"><span class="tab-label" data-i18n="tabSurvey">Pytania</span><span class="tab-count survey-hidden-badge hidden" id="survey-tab-hidden" data-i18n="surveyHiddenBadge">ukryta</span></button>
       </nav>
 
       <!-- Tournament 3v3 tab: two sub-tabs inside — "Turniej" with the
@@ -6073,6 +6248,16 @@
         <div id="suggestions-slot"></div>
       </div>
 
+      <!-- Pytania tab: one-time survey about clan trainings. Only a
+           player signed in through WG may answer, exactly once; the
+           submissions are shown only to the administrator and Kadra.
+           The administrator can hide the whole tab live from the
+           player panel (settings.surveyVisible). Filled in by
+           renderSurvey(). -->
+      <div id="tab-survey" class="hidden" style="margin-top:1.5rem">
+        <div id="survey-slot"></div>
+      </div>
+
       <footer class="site">
       <!-- Discord: only once, inside the page footer below the tabs
            (former Discord tab) -->
@@ -6155,6 +6340,15 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch101Date">19 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch101Text">Nowa zakładka Pytania — ankieta o treningach</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch88Date">18 grudnia 2026</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -6989,6 +7183,46 @@
           suggestionsCancel: "Anuluj",
           suggestionsDeleteError: "Nie udało się usunąć propozycji — spróbuj ponownie.",
           suggestionsStatusError: "Nie udało się zmienić statusu — spróbuj ponownie.",
+          tabSurvey: "Pytania",
+          surveyHiddenBadge: "ukryta",
+          surveyHiddenNote: "Ta zakładka jest teraz ukryta — widzisz ją tylko Ty jako administrator.",
+          surveyNote: "Krótka ankieta o treningach klanu. Odpowiedzieć można tylko raz, a zgłoszenia widzi tylko administrator i Kadra.",
+          surveyQ1: "Czy jesteś zainteresowany treningami w grze WoT, które mają na celu polepszenie skuteczności osobistej w bitwach?",
+          surveyQ1Yes: "Tak",
+          surveyQ1No: "Nie",
+          surveyQ2: "Jaka forma szkoleń Cię interesuje?",
+          surveyQ2A: "Plutony",
+          surveyQ2B: "Twierdze/Natarcia",
+          surveyQ2C: "Indywidualne szkolenie",
+          surveyQ2D: "Grupowe/klanowe szkolenie z pozycji oraz topografii mapy",
+          surveyQ3: "Co chciałbyś poprawić w ramach treningów?",
+          surveyQ3A: "Spotowanie oraz grę lightami",
+          surveyQ3B: "Pozycjonowanie się",
+          surveyQ3C: "Pojąć mechanikę gry oraz konkretnych pojazdów",
+          surveyQ3D: "Polepszyć swoje umiejętności jako rozstawiający",
+          surveyLoginNote: "Odpowiedzieć może tylko gracz zalogowany przez WG — odpowiedź jest powiązana z kontem Wargaming.",
+          surveyLoginBtn: "Zaloguj przez WG, aby odpowiedzieć",
+          surveySubmit: "Wyślij odpowiedź",
+          surveySending: "Wysyłam…",
+          surveyConfirmText: "Odpowiedź można wysłać tylko raz i nie można jej usunąć ani zmienić. Wysłać?",
+          surveyConfirmYes: "Tak, wyślij",
+          surveyConfirmNo: "Anuluj",
+          surveyIncomplete: "Odpowiedz na wszystkie 3 pytania, zanim wyślesz.",
+          surveyLoading: "Sprawdzam Twoją odpowiedź…",
+          surveyLoadError: "Nie udało się sprawdzić Twojej odpowiedzi. Spróbuj ponownie za chwilę.",
+          surveyRetry: "Spróbuj ponownie",
+          surveyThanks: "Dziękujemy, Twoja odpowiedź została zapisana",
+          surveySentAt: "Wysłano: {date}",
+          surveyYourAnswers: "Twoje odpowiedzi",
+          surveyAlready: "Twoja odpowiedź jest już zapisana — nie można jej zmienić ani usunąć.",
+          surveyError: "Nie udało się wysłać odpowiedzi — spróbuj ponownie.",
+          surveyResultsTitle: "Wyniki ankiety",
+          surveyResultsNote: "Widzisz tę sekcję, bo jesteś administratorem albo członkiem Kadry. Zwykli gracze i goście wyników nie widzą.",
+          surveyResultsCount: "Zgłoszeń: {n}",
+          surveyResultsEmpty: "Brak zgłoszeń — nikt jeszcze nie odpowiedział.",
+          surveyResultsLoading: "Pobieram zgłoszenia…",
+          surveyResultsError: "Nie udało się pobrać zgłoszeń. Spróbuj ponownie za chwilę.",
+          surveySummaryTitle: "Podsumowanie",
           simTitle: "Symulator WN8 „co jeśli”",
           simNote: "Wczytaj gracza, wpisz ile bitew planuje zagrać i jakie średnie na bitwę zakłada — strona policzy, ile wyniesie jego WN8 po tych bitwach (wartości oczekiwane przyszłych bitew liczone z obecnej średniej oczekiwanej gracza).",
           simNickAria: "Nick gracza do symulacji", simNickPh: "Nick gracza…",
@@ -7202,6 +7436,8 @@
           ch98Text: "Szybkie wyszukiwanie gracza — lupka w nagłówku działa z każdej zakładki, z podpowiedziami nicków klanu",
           ch99Text: "Pluton na żywo — przycisk „Pluton” w nagłówku: wpisz się, gdy szukasz plutonu, wpis znika po 2 godzinach",
           ch100Text: "Zegar i data w nagłówku — godzina warszawska zawsze pod ręką",
+          ch101Date: "19 grudnia 2026",
+          ch101Text: "Nowa zakładka Pytania — ankieta o treningach",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -7453,6 +7689,9 @@
           adminTourErr: "Podaj poprawną datę i minimum co najmniej 6.",
           adminThemeTitle: "Motyw strony",
           adminThemeNote: "Motyw zmienia się od razu dla całego klanu.",
+          adminSurveyTitle: "Zakładka Pytania",
+          adminSurveyVisible: "Zakładka Pytania widoczna",
+          adminSurveyNote: "Gdy wyłączysz, zakładka Pytania zniknie dla wszystkich poza Tobą — u Ciebie zostanie oznaczona jako ukryta. Zmiana działa od razu, bez przeładowywania strony.",
           themeZimowa: "Zimowa noc",
           themeZimowaDesc: "Granat, zorza polarna i padający śnieg",
           themeWigilia: "Klasyczna Wigilia",
@@ -7821,6 +8060,46 @@
           suggestionsCancel: "Cancel",
           suggestionsDeleteError: "Could not delete the suggestion — try again.",
           suggestionsStatusError: "Could not change the status — try again.",
+          tabSurvey: "Questions",
+          surveyHiddenBadge: "hidden",
+          surveyHiddenNote: "This tab is currently hidden — only you, the administrator, can see it.",
+          surveyNote: "A short survey about clan trainings. You can answer only once, and only the administrator and staff can see the submissions.",
+          surveyQ1: "Are you interested in World of Tanks trainings aimed at improving your personal effectiveness in battles?",
+          surveyQ1Yes: "Yes",
+          surveyQ1No: "No",
+          surveyQ2: "What form of training interests you?",
+          surveyQ2A: "Platoons",
+          surveyQ2B: "Strongholds/Advances",
+          surveyQ2C: "Individual training",
+          surveyQ2D: "Group/clan training on positions and map topography",
+          surveyQ3: "What would you like to improve through the trainings?",
+          surveyQ3A: "Spotting and playing light tanks",
+          surveyQ3B: "Positioning",
+          surveyQ3C: "Understanding game mechanics and specific vehicles",
+          surveyQ3D: "Improving your skills as a battle caller",
+          surveyLoginNote: "Only a player signed in with WG can answer — the answer is tied to the Wargaming account.",
+          surveyLoginBtn: "Sign in with WG to answer",
+          surveySubmit: "Send answer",
+          surveySending: "Sending…",
+          surveyConfirmText: "You can send your answer only once, and it cannot be deleted or changed. Send it?",
+          surveyConfirmYes: "Yes, send it",
+          surveyConfirmNo: "Cancel",
+          surveyIncomplete: "Answer all 3 questions before sending.",
+          surveyLoading: "Checking your answer…",
+          surveyLoadError: "Could not check your answer. Try again in a moment.",
+          surveyRetry: "Try again",
+          surveyThanks: "Thank you, your answer has been saved",
+          surveySentAt: "Sent: {date}",
+          surveyYourAnswers: "Your answers",
+          surveyAlready: "Your answer is already saved — it cannot be changed or deleted.",
+          surveyError: "Could not send your answer — try again.",
+          surveyResultsTitle: "Survey results",
+          surveyResultsNote: "You see this section because you are the administrator or a staff member. Regular players and guests do not see the results.",
+          surveyResultsCount: "Submissions: {n}",
+          surveyResultsEmpty: "No submissions yet — nobody has answered.",
+          surveyResultsLoading: "Fetching submissions…",
+          surveyResultsError: "Could not fetch the submissions. Try again in a moment.",
+          surveySummaryTitle: "Summary",
           simTitle: "WN8 “what if” simulator",
           simNote: "Load a player, type how many battles they plan to play and the per-battle averages they expect — the page computes what their WN8 will be after those battles (the expected values of the future battles use the player's current average expected value).",
           simNickAria: "Nickname of the player to simulate", simNickPh: "Player nickname…",
@@ -8034,6 +8313,8 @@
           ch98Text: "Quick player search — the magnifier in the header works from every tab, with clan nickname suggestions",
           ch99Text: "Live platoon board — the “Platoon” button in the header: sign up when you are looking for a platoon, entries vanish after 2 hours",
           ch100Text: "Clock and date in the header — Warsaw time always at hand",
+          ch101Date: "19 December 2026",
+          ch101Text: "New Questions tab — a survey about trainings",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -8283,6 +8564,9 @@
           adminTourErr: "Enter a valid date and a minimum of at least 6.",
           adminThemeTitle: "Page theme",
           adminThemeNote: "The theme changes at once for the whole clan.",
+          adminSurveyTitle: "Questions tab",
+          adminSurveyVisible: "Questions tab visible",
+          adminSurveyNote: "When you turn this off, the Questions tab disappears for everyone but you — for you it stays, marked as hidden. The change applies at once, without reloading the page.",
           themeZimowa: "Winter Night",
           themeZimowaDesc: "Navy, northern lights and falling snow",
           themeWigilia: "Classic Christmas Eve",
@@ -8796,7 +9080,10 @@
             nick: String(over.nick || "").trim().slice(0, 40)
           },
           staff: staff,
-          trainings: trainings
+          trainings: trainings,
+          // Pytania tab visibility, flipped live by the admin
+          // from the player panel; visible unless turned off.
+          surveyVisible: r.surveyVisible !== false
         };
       }
 
@@ -9012,6 +9299,10 @@
         if (typeof renderTournament === "function") renderTournament();
         if (typeof renderTraining === "function") renderTraining();
         if (typeof renderSuggestions === "function") renderSuggestions();
+        if (typeof applySurveyVisibility === "function") {
+          applySurveyVisibility();
+        }
+        if (typeof renderSurvey === "function") renderSurvey();
         if (typeof topCache !== "undefined" && topCache && topCache.data &&
             typeof renderMemberOfDay === "function") {
           renderMemberOfDay(topCache.data);
@@ -10226,6 +10517,613 @@
         });
       }
 
+      // ---- Survey (Pytania) ----
+      // One-time survey about clan trainings. Only a player signed
+      // in through WG may answer, exactly once, with no editing or
+      // deleting — the server enforces it (Edge Function actions
+      // survey_submit / survey_mine / survey_results, table
+      // wot_survey). The player sees only their own answer; the
+      // full list of submissions with a percentage summary is
+      // shown only to the administrator and Kadra (the same
+      // trainingCanEdit gate as the Treningi editor, so the view
+      // preview behaves the same). The administrator can hide the
+      // whole tab live (settings.surveyVisible, flipped in the
+      // player panel): hidden, it disappears for everyone except
+      // the administrator, who keeps it marked "ukryta".
+      var SURVEY_QUESTIONS = [
+        { key: "q1", titleKey: "surveyQ1", options: [
+          { value: "tak", labelKey: "surveyQ1Yes" },
+          { value: "nie", labelKey: "surveyQ1No" }
+        ] },
+        { key: "q2", titleKey: "surveyQ2", options: [
+          { value: "A", labelKey: "surveyQ2A" },
+          { value: "B", labelKey: "surveyQ2B" },
+          { value: "C", labelKey: "surveyQ2C" },
+          { value: "D", labelKey: "surveyQ2D" }
+        ] },
+        { key: "q3", titleKey: "surveyQ3", options: [
+          { value: "A", labelKey: "surveyQ3A" },
+          { value: "B", labelKey: "surveyQ3B" },
+          { value: "C", labelKey: "surveyQ3C" },
+          { value: "D", labelKey: "surveyQ3D" }
+        ] }
+      ];
+      var SURVEY_ICON =
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
+        'stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>' +
+        '<path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>';
+      var surveyState = {
+        accountKey: "",        // session the state below belongs to
+        mineLoaded: false, mineLoading: false, mineError: false,
+        answered: false, answers: null, createdAt: "",
+        resultsLoaded: false, resultsLoading: false,
+        resultsError: false, results: [],
+        busy: false,           // sending the answer
+        confirmOpen: false,    // "only once" confirmation shown
+        showMissing: false,    // highlight unanswered questions
+        draft: { q1: "", q2: "", q3: "" },
+        msg: null              // { ok, text } above the form
+      };
+
+      function surveySettingVisible() {
+        return siteSettings.surveyVisible !== false;
+      }
+      // Hidden, the tab stays only for the administrator (and not
+      // in the Kadra / Gracz view preview, which mirrors what
+      // those players really see).
+      function surveyCanSeeTab(session) {
+        if (surveySettingVisible()) return true;
+        return isSiteAdmin(session) && viewPreviewState === "admin";
+      }
+      function applySurveyVisibility() {
+        var btn = $("survey-tab-btn");
+        if (!btn) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        var can = surveyCanSeeTab(session);
+        btn.classList.toggle("hidden", !can);
+        var badge = $("survey-tab-hidden");
+        if (badge) badge.classList.toggle("hidden", surveySettingVisible());
+        // A player sitting in the tab when the admin hides it
+        // lands back on Statystyki instead of a vanished tab.
+        if (!can && typeof currentTab === "string" &&
+            currentTab === "survey" &&
+            typeof selectTab === "function") {
+          selectTab("player");
+        }
+        if (typeof moveTabIndicator === "function" &&
+            typeof currentTab === "string") {
+          moveTabIndicator(currentTab, true);
+        }
+      }
+      function surveyCanSeeResults(session) {
+        return trainingCanEdit(session);
+      }
+      function surveyNormalizeAnswers(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var out = {};
+        for (var i = 0; i < SURVEY_QUESTIONS.length; i++) {
+          var q = SURVEY_QUESTIONS[i];
+          var v = String(raw[q.key] || "");
+          var ok = q.options.some(function (o) { return o.value === v; });
+          if (!ok) return null;
+          out[q.key] = v;
+        }
+        return out;
+      }
+      function surveyAnswerLabel(qKey, value) {
+        var q = SURVEY_QUESTIONS.filter(function (x) {
+          return x.key === qKey;
+        })[0];
+        if (!q) return String(value || "");
+        var opt = q.options.filter(function (o) {
+          return o.value === value;
+        })[0];
+        if (!opt) return String(value || "");
+        // Lettered questions keep their letter: "A — Plutony".
+        return qKey === "q1" ? t(opt.labelKey)
+          : opt.value + " — " + t(opt.labelKey);
+      }
+      // "19 grudnia 2026, 00:32" in the clan's timezone.
+      function surveyDateText(createdAt) {
+        var d = new Date(createdAt);
+        if (!createdAt || isNaN(d.getTime())) return "";
+        var day = d.toLocaleDateString(localeTag(), {
+          day: "numeric", month: "long", year: "numeric",
+          timeZone: "Europe/Warsaw"
+        });
+        var time = d.toLocaleTimeString(localeTag(), {
+          hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw"
+        });
+        return day + (LANG === "en" ? " · " : ", ") + time;
+      }
+      function surveySessionKey(session) {
+        if (!session) return "";
+        return session.accountId != null
+          ? String(session.accountId)
+          : String(session.nickname || "").toLowerCase();
+      }
+      function surveyResetForSession(session) {
+        var key = surveySessionKey(session);
+        if (surveyState.accountKey === key) return;
+        surveyState.accountKey = key;
+        surveyState.mineLoaded = false;
+        surveyState.mineLoading = false;
+        surveyState.mineError = false;
+        surveyState.answered = false;
+        surveyState.answers = null;
+        surveyState.createdAt = "";
+        surveyState.resultsLoaded = false;
+        surveyState.resultsLoading = false;
+        surveyState.resultsError = false;
+        surveyState.results = [];
+        surveyState.busy = false;
+        surveyState.confirmOpen = false;
+        surveyState.showMissing = false;
+        surveyState.draft = { q1: "", q2: "", q3: "" };
+        surveyState.msg = null;
+      }
+
+      function surveyQuestionsHtml(disabled) {
+        return SURVEY_QUESTIONS.map(function (q, qi) {
+          var missing = surveyState.showMissing &&
+            !surveyState.draft[q.key];
+          var html = '<div class="survey-question' +
+            (missing ? " is-missing" : "") + '">' +
+            '<h3><span class="survey-q-num" aria-hidden="true">' +
+            (qi + 1) + "</span><span>" + esc(t(q.titleKey)) +
+            "</span></h3>" +
+            '<div class="survey-options' +
+            (q.key === "q1" ? " is-yesno" : "") +
+            '" role="radiogroup" aria-label="' +
+            esc(t(q.titleKey)) + '">';
+          html += q.options.map(function (o) {
+            var checked = surveyState.draft[q.key] === o.value;
+            return '<label class="survey-option' +
+              (checked ? " is-checked" : "") +
+              (disabled ? " is-disabled" : "") + '">' +
+              '<input type="radio" name="survey-' + q.key +
+              '" value="' + esc(o.value) + '" aria-label="' +
+              esc(surveyAnswerLabel(q.key, o.value)) + '"' +
+              (checked ? " checked" : "") +
+              (disabled ? " disabled" : "") + " />" +
+              (q.key === "q1" ? ""
+                : '<span class="survey-option-letter" aria-hidden="true">' +
+                  esc(o.value) + "</span>") +
+              "<span>" + esc(t(o.labelKey)) + "</span></label>";
+          }).join("");
+          return html + "</div></div>";
+        }).join("");
+      }
+
+      function surveyOwnAnswersHtml() {
+        if (!surveyState.answers) return "";
+        return '<div class="survey-own-answers">' +
+          SURVEY_QUESTIONS.map(function (q, qi) {
+            return '<div class="survey-own-row">' +
+              '<p class="survey-own-q">' + (qi + 1) + ". " +
+              esc(t(q.titleKey)) + "</p>" +
+              '<p class="survey-own-a">' +
+              esc(surveyAnswerLabel(q.key, surveyState.answers[q.key])) +
+              "</p></div>";
+          }).join("") + "</div>";
+      }
+
+      function surveyResultsHtml(session) {
+        var html = '<section class="card panel survey-results-card">' +
+          "<h3 class=\"font-display\">" + esc(t("surveyResultsTitle")) +
+          "</h3>" +
+          '<p class="survey-results-note">' +
+          esc(t("surveyResultsNote")) + "</p>";
+        if (!surveyState.resultsLoaded && surveyState.resultsLoading) {
+          html += '<p class="survey-results-note">' +
+            esc(t("surveyResultsLoading")) + "</p>";
+        } else if (!surveyState.resultsLoaded &&
+            surveyState.resultsError) {
+          html += '<p class="training-msg err" role="alert">' +
+            esc(t("surveyResultsError")) + "</p>" +
+            '<div class="training-actions">' +
+            '<button type="button" class="btn-ghost" ' +
+            'data-survey-results-retry="1">' + esc(t("surveyRetry")) +
+            "</button></div>";
+        } else {
+          html += '<p class="survey-results-note"><strong>' +
+            esc(tf("surveyResultsCount", {
+              n: surveyState.results.length
+            })) + "</strong></p>";
+          if (surveyState.results.length) {
+            html += '<h3 class="font-display" style="margin-top:1.1rem">' +
+              esc(t("surveySummaryTitle")) + "</h3>" +
+              '<div class="survey-summary">' +
+              SURVEY_QUESTIONS.map(function (q, qi) {
+                var valid = surveyState.results.filter(function (r) {
+                  return r.answers && q.options.some(function (o) {
+                    return o.value === r.answers[q.key];
+                  });
+                });
+                var total = valid.length;
+                var rows = q.options.map(function (o) {
+                  var count = valid.filter(function (r) {
+                    return r.answers[q.key] === o.value;
+                  }).length;
+                  var pct = total
+                    ? Math.round(count / total * 100) : 0;
+                  return '<div class="survey-summary-row">' +
+                    '<div class="survey-summary-line">' +
+                    '<span class="survey-summary-label">' +
+                    esc(surveyAnswerLabel(q.key, o.value)) + "</span>" +
+                    '<span class="survey-summary-value">' + pct +
+                    "% · " + count + "</span></div>" +
+                    '<div class="survey-summary-bar" aria-hidden="true">' +
+                    '<span class="survey-summary-fill" style="width:' +
+                    pct + '%"></span></div></div>';
+                }).join("");
+                return '<div class="survey-summary-block"><h4>' +
+                  (qi + 1) + ". " + esc(t(q.titleKey)) + "</h4>" +
+                  rows + "</div>";
+              }).join("") + "</div>";
+            html += '<div class="survey-results-list">' +
+              surveyState.results.map(function (r) {
+                var when = surveyDateText(r.created_at);
+                var answers = SURVEY_QUESTIONS.map(function (q, qi) {
+                  var label = r.answers
+                    ? surveyAnswerLabel(q.key, r.answers[q.key]) : "—";
+                  return "<li><span class=\"survey-result-qnum\">" +
+                    (qi + 1) + ".</span> " + esc(label) + "</li>";
+                }).join("");
+                return '<div class="survey-result-row">' +
+                  '<div class="survey-result-meta">' +
+                  '<span class="survey-result-nick">' +
+                  nickHtml(r.nickname) + "</span>" +
+                  (when ? '<span class="survey-result-date">' +
+                    esc(when) + "</span>" : "") +
+                  '</div><ul class="survey-result-answers">' +
+                  answers + "</ul></div>";
+              }).join("") + "</div>";
+          } else {
+            html += '<p class="survey-results-note">' +
+              esc(t("surveyResultsEmpty")) + "</p>";
+          }
+        }
+        return html + "</section>";
+      }
+
+      function renderSurvey() {
+        var slot = $("survey-slot");
+        if (!slot) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        surveyResetForSession(session);
+        var canResults = surveyCanSeeResults(session);
+        var html = '<section class="card panel"><div class="training-head">' +
+          '<div class="training-icon" aria-hidden="true">' +
+          SURVEY_ICON + "</div>" +
+          '<div class="training-head-text">' +
+          '<h2 class="font-display">' + esc(t("tabSurvey")) +
+          ' <span class="szept-tag">[SZEPT]</span></h2>' +
+          '<p class="training-note">' + esc(t("surveyNote")) +
+          "</p>" +
+          (!surveySettingVisible()
+            ? '<span class="survey-hidden-pill">' +
+              esc(t("surveyHiddenNote")) + "</span>"
+            : "") +
+          "</div></div></section>";
+        if (surveyState.msg) {
+          html += '<p class="training-msg ' +
+            (surveyState.msg.ok ? "ok" : "err") + '" role="status">' +
+            esc(surveyState.msg.text) + "</p>";
+        }
+        if (session && surveyState.answered) {
+          var when = surveyDateText(surveyState.createdAt);
+          html += '<section class="card panel survey-form-card">' +
+            '<div class="survey-thanks-head">' +
+            '<span class="survey-thanks-icon" aria-hidden="true">' +
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="2.4" ' +
+            'stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M20 6 9 17l-5-5"/></svg></span>' +
+            "<div><h3 class=\"font-display\">" +
+            esc(t("surveyThanks")) + "</h3>" +
+            (when ? '<p class="survey-thanks-date">' +
+              esc(tf("surveySentAt", { date: when })) + "</p>" : "") +
+            "</div></div>" +
+            (surveyState.answers
+              ? '<h3 class="font-display" style="margin-top:1.1rem">' +
+                esc(t("surveyYourAnswers")) + "</h3>" +
+                surveyOwnAnswersHtml()
+              : "") +
+            "</section>";
+        } else {
+          var checking = !!session && !surveyState.mineLoaded &&
+            !surveyState.mineError;
+          var disabled = !session || checking ||
+            surveyState.mineError || surveyState.busy;
+          html += '<section class="card panel survey-form-card">' +
+            '<form id="survey-form" novalidate>' +
+            surveyQuestionsHtml(disabled);
+          if (!session) {
+            html += '<p class="suggestions-login-note">' +
+              esc(t("surveyLoginNote")) + "</p>" +
+              '<div class="training-actions">' +
+              '<button type="button" class="btn-accent" ' +
+              'data-survey-login="1">' + esc(t("surveyLoginBtn")) +
+              "</button></div>";
+          } else if (checking) {
+            html += '<p class="suggestions-login-note">' +
+              esc(t("surveyLoading")) + "</p>";
+          } else if (surveyState.mineError) {
+            html += '<p class="training-msg err" role="alert">' +
+              esc(t("surveyLoadError")) + "</p>" +
+              '<div class="training-actions">' +
+              '<button type="button" class="btn-ghost" ' +
+              'data-survey-mine-retry="1">' + esc(t("surveyRetry")) +
+              "</button></div>";
+          } else if (surveyState.confirmOpen) {
+            html += '<div class="survey-confirm"><p>' +
+              esc(t("surveyConfirmText")) + "</p>" +
+              '<div class="training-actions">' +
+              '<button type="button" class="btn-accent" ' +
+              'data-survey-confirm-yes="1"' +
+              (surveyState.busy ? " disabled" : "") + ">" +
+              esc(surveyState.busy
+                ? t("surveySending") : t("surveyConfirmYes")) +
+              "</button>" +
+              '<button type="button" class="btn-ghost" ' +
+              'data-survey-confirm-no="1"' +
+              (surveyState.busy ? " disabled" : "") + ">" +
+              esc(t("surveyConfirmNo")) + "</button></div></div>";
+          } else {
+            html += '<div class="training-actions">' +
+              '<button type="submit" class="btn-accent"' +
+              (surveyState.busy ? " disabled" : "") + ">" +
+              esc(surveyState.busy
+                ? t("surveySending") : t("surveySubmit")) +
+              "</button></div>";
+          }
+          html += "</form></section>";
+        }
+        if (canResults) html += surveyResultsHtml(session);
+        slot.innerHTML = html;
+        // While the tab is open, make sure the player's own answer
+        // (and, for admin / Kadra, the results) are on their way —
+        // covers sign-in, view-preview and language changes too.
+        if (typeof currentTab === "string" && currentTab === "survey") {
+          surveyEnsureData(false);
+        }
+      }
+
+      function surveyFetchMine(force) {
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (!session) return Promise.resolve(false);
+        if (surveyState.mineLoading) return Promise.resolve(false);
+        if (!force && surveyState.mineLoaded) {
+          return Promise.resolve(true);
+        }
+        surveyState.mineLoading = true;
+        surveyState.mineError = false;
+        renderSurvey();
+        return siteCall({ action: "survey_mine" }, true)
+          .then(function (body) {
+            surveyState.mineLoading = false;
+            surveyState.mineLoaded = true;
+            surveyState.mineError = false;
+            surveyState.answered = !!(body && body.answered);
+            surveyState.answers = surveyState.answered
+              ? surveyNormalizeAnswers(body && body.answers) : null;
+            surveyState.createdAt = surveyState.answered
+              ? String((body && body.created_at) || "") : "";
+            renderSurvey();
+            return true;
+          }).catch(function () {
+            surveyState.mineLoading = false;
+            if (!surveyState.mineLoaded) surveyState.mineError = true;
+            renderSurvey();
+            return false;
+          });
+      }
+      function surveyFetchResults(force) {
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (!session || !surveyCanSeeResults(session)) {
+          return Promise.resolve(false);
+        }
+        if (surveyState.resultsLoading) return Promise.resolve(false);
+        if (!force && surveyState.resultsLoaded) {
+          return Promise.resolve(true);
+        }
+        surveyState.resultsLoading = true;
+        surveyState.resultsError = false;
+        renderSurvey();
+        return siteCall({ action: "survey_results" }, true)
+          .then(function (body) {
+            surveyState.resultsLoading = false;
+            surveyState.resultsLoaded = true;
+            surveyState.resultsError = false;
+            var rows = (body && Array.isArray(body.results))
+              ? body.results : [];
+            surveyState.results = rows.map(function (r) {
+              if (!r || typeof r !== "object") return null;
+              return {
+                nickname: String(r.nickname || "").trim().slice(0, 60),
+                answers: surveyNormalizeAnswers(r.answers),
+                created_at: String(r.created_at || "")
+              };
+            }).filter(function (r) { return !!r && !!r.nickname; })
+              .sort(function (a, b) {
+                return String(b.created_at)
+                  .localeCompare(String(a.created_at));
+              });
+            renderSurvey();
+            return true;
+          }).catch(function () {
+            surveyState.resultsLoading = false;
+            if (!surveyState.resultsLoaded) {
+              surveyState.resultsError = true;
+            }
+            renderSurvey();
+            return false;
+          });
+      }
+      function surveyEnsureData(force) {
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (!session) return Promise.resolve(false);
+        var jobs = [];
+        if (force || (!surveyState.mineLoaded &&
+            !surveyState.mineError)) {
+          jobs.push(surveyFetchMine(force));
+        }
+        if (surveyCanSeeResults(session) &&
+            (force || (!surveyState.resultsLoaded &&
+              !surveyState.resultsError))) {
+          jobs.push(surveyFetchResults(force));
+        }
+        return Promise.all(jobs).then(function () { return true; });
+      }
+      // Opening the tab: fresh settings (the tab may have just
+      // been hidden), then the player's answer / the results.
+      function surveyOpen() {
+        if (typeof settingsFetch === "function") settingsFetch();
+        renderSurvey();
+        surveyEnsureData(false);
+      }
+
+      function surveySubmit() {
+        if (surveyState.busy || surveyState.answered) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (!session) {
+          if (typeof startWgLogin === "function") startWgLogin();
+          return;
+        }
+        var answers = surveyNormalizeAnswers(surveyState.draft);
+        if (!answers) {
+          surveyState.showMissing = true;
+          surveyState.confirmOpen = false;
+          surveyState.msg = { ok: false, text: t("surveyIncomplete") };
+          renderSurvey();
+          return;
+        }
+        surveyState.busy = true;
+        surveyState.msg = null;
+        renderSurvey();
+        siteCall({ action: "survey_submit", answers: answers }, true)
+          .then(function (body) {
+            surveyState.busy = false;
+            surveyState.confirmOpen = false;
+            surveyState.showMissing = false;
+            surveyState.answered = true;
+            surveyState.answers = answers;
+            surveyState.mineLoaded = true;
+            surveyState.mineError = false;
+            surveyState.createdAt =
+              String((body && body.created_at) || "") ||
+              new Date().toISOString();
+            renderSurvey();
+            showRefreshToast(t("surveyThanks"), false);
+            // The admin / Kadra results list gains the new entry.
+            if (surveyCanSeeResults(session)) {
+              surveyFetchResults(true);
+            }
+          }).catch(function (e) {
+            surveyState.busy = false;
+            surveyState.confirmOpen = false;
+            var code = e && e.code;
+            if (code === "already_answered") {
+              // Answered earlier (maybe on another device): load
+              // the saved answer and show it instead of the form.
+              surveyState.msg = { ok: true, text: t("surveyAlready") };
+              surveyState.mineLoaded = false;
+              surveyState.mineError = false;
+              renderSurvey();
+              surveyFetchMine(true);
+              return;
+            }
+            surveyState.msg = {
+              ok: false,
+              text: (code === "login_required" ||
+                  code === "invalid_token")
+                ? adminErrorText(code) : t("surveyError")
+            };
+            renderSurvey();
+          });
+      }
+
+      var surveyViewEl = $("tab-survey");
+      if (surveyViewEl) {
+        surveyViewEl.addEventListener("click", function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest("[data-survey-login]")) {
+            if (typeof startWgLogin === "function") startWgLogin();
+            return;
+          }
+          if (e.target.closest("[data-survey-confirm-yes]")) {
+            surveySubmit();
+            return;
+          }
+          if (e.target.closest("[data-survey-confirm-no]")) {
+            surveyState.confirmOpen = false;
+            renderSurvey();
+            return;
+          }
+          if (e.target.closest("[data-survey-mine-retry]")) {
+            surveyState.mineError = false;
+            surveyFetchMine(true);
+            return;
+          }
+          if (e.target.closest("[data-survey-results-retry]")) {
+            surveyState.resultsError = false;
+            surveyFetchResults(true);
+          }
+        });
+        surveyViewEl.addEventListener("submit", function (e) {
+          if (!e.target || e.target.id !== "survey-form") return;
+          e.preventDefault();
+          if (surveyState.busy || surveyState.answered) return;
+          var session = typeof wgSession === "function"
+            ? wgSession() : null;
+          if (!session) {
+            if (typeof startWgLogin === "function") startWgLogin();
+            return;
+          }
+          if (!surveyNormalizeAnswers(surveyState.draft)) {
+            surveyState.showMissing = true;
+            surveyState.msg = {
+              ok: false, text: t("surveyIncomplete")
+            };
+            renderSurvey();
+            return;
+          }
+          surveyState.showMissing = false;
+          surveyState.msg = null;
+          surveyState.confirmOpen = true;
+          renderSurvey();
+        });
+        surveyViewEl.addEventListener("change", function (e) {
+          var input = e.target;
+          if (!input || input.type !== "radio" ||
+              String(input.name || "").indexOf("survey-") !== 0) {
+            return;
+          }
+          var key = String(input.name).slice("survey-".length);
+          if (!Object.prototype.hasOwnProperty.call(
+              surveyState.draft, key)) return;
+          surveyState.draft[key] = input.value;
+          surveyState.confirmOpen = false;
+          // Mark the chosen option without a full re-render, so
+          // keyboard focus stays on the radio.
+          var group = surveyViewEl.querySelectorAll(
+            'input[name="' + input.name + '"]');
+          group.forEach(function (radio) {
+            var label = radio.closest
+              ? radio.closest(".survey-option") : null;
+            if (label) {
+              label.classList.toggle("is-checked", radio.checked);
+            }
+          });
+          var question = input.closest
+            ? input.closest(".survey-question") : null;
+          if (question) question.classList.remove("is-missing");
+        });
+      }
+
       // ---- Visit statistics (admin) ----
       function adminLoadVisits(force) {
         if (adminVisitsLoading) return;
@@ -10489,6 +11387,23 @@
               '<span class="admin-theme-name">' + esc(t(th.nameKey)) + "</span>" +
               '<span class="admin-theme-desc">' + esc(t(th.descKey)) + "</span></button>";
           }).join("") + "</div>", true);
+
+        // d2) Zakładka Pytania — widoczność na żywo
+        var surveyVisibleNow = siteSettings.surveyVisible !== false;
+        html += adminBlock("adminSurveyTitle",
+          '<p class="admin-block-note">' + esc(t("adminSurveyNote")) +
+          "</p>" +
+          '<div class="admin-survey-row">' +
+          '<span class="admin-survey-label">' +
+          esc(t("adminSurveyVisible")) + "</span>" +
+          '<button type="button" class="admin-switch' +
+          (surveyVisibleNow ? " on" : "") +
+          '" data-admin-survey-toggle="1" role="switch" aria-checked="' +
+          (surveyVisibleNow ? "true" : "false") + '" aria-label="' +
+          esc(t("adminSurveyVisible")) + '"' +
+          (adminBusy ? " disabled" : "") +
+          '><span class="admin-knob" aria-hidden="true"></span></button>' +
+          "</div>", false);
 
         // e) Licznik odwiedzin
         var visitsInner = '<p class="admin-block-note">' +
@@ -10756,9 +11671,14 @@
           if (typeof renderPanel === "function") renderPanel();
           // The Treningi editor follows the preview too: visible
           // as Kadra, hidden as Gracz. So do the Propozycje
-          // moderation controls.
+          // moderation controls and the Pytania tab (its results
+          // section and, while hidden, the tab itself).
           if (typeof renderTraining === "function") renderTraining();
           if (typeof renderSuggestions === "function") renderSuggestions();
+          if (typeof applySurveyVisibility === "function") {
+            applySurveyVisibility();
+          }
+          if (typeof renderSurvey === "function") renderSurvey();
           return true;
         }
         if (e.target.closest("[data-staff-ann-save]")) {
@@ -10877,6 +11797,13 @@
           if (theme !== siteSettings.theme) {
             saveSettings(function (next) { next.theme = theme; });
           }
+          return true;
+        }
+        if (e.target.closest("[data-admin-survey-toggle]")) {
+          var surveyNextVisible = !(siteSettings.surveyVisible !== false);
+          saveSettings(function (next) {
+            next.surveyVisible = surveyNextVisible;
+          });
           return true;
         }
         if (e.target.closest("[data-admin-visits-set]")) {
@@ -14241,6 +15168,7 @@
         stronghold: $("tab-stronghold"),
         duel: $("tab-duel"),
         simulator: $("tab-simulator"),
+        survey: $("tab-survey"),
         panel: $("tab-panel"),
         training: $("tab-training"),
         suggestions: $("tab-suggestions")
@@ -14250,7 +15178,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "coach", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel", "training", "suggestions"];
+      var TAB_ORDER = ["tournament", "player", "coach", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "survey", "panel", "training", "suggestions"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -14358,6 +15286,9 @@
             suggestionsFetch(false);
           }
           if (typeof renderSuggestions === "function") renderSuggestions();
+        }
+        if (name === "survey" && typeof surveyOpen === "function") {
+          surveyOpen();
         }
         if (name === currentTab) return;
 
@@ -19821,6 +20752,10 @@
         renderEvening();
         if (typeof renderTraining === "function") renderTraining();
         if (typeof renderSuggestions === "function") renderSuggestions();
+        if (typeof applySurveyVisibility === "function") {
+          applySurveyVisibility();
+        }
+        if (typeof renderSurvey === "function") renderSurvey();
         if (typeof coachRender === "function" && currentTab === "coach") {
           coachRender();
         }
@@ -19915,6 +20850,10 @@
         if (typeof renderEvening === "function") renderEvening();
         if (typeof renderTraining === "function") renderTraining();
         if (typeof renderSuggestions === "function") renderSuggestions();
+        if (typeof applySurveyVisibility === "function") {
+          applySurveyVisibility();
+        }
+        if (typeof renderSurvey === "function") renderSurvey();
         if (typeof coachAuthChanged === "function") coachAuthChanged();
       }
 
@@ -20626,7 +21565,9 @@
         var main = [clanJob];
         var side = [tourFetchRemote(), loadDiscord(),
           settingsFetch(), eveningFetch(true), trainingFetch(true),
-          suggestionsFetch(true), platoonFetch(true)];
+          suggestionsFetch(true), platoonFetch(true),
+          (typeof surveyEnsureData === "function"
+            ? surveyEnsureData(true) : Promise.resolve(false))];
         // Member-list loaders run in parallel with the clan refresh
         // when a member list is already on screen; on a cold page
         // they wait for it instead of giving up as "wanted".
