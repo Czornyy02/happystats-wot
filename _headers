@@ -8,3 +8,11 @@
 /*.png
   ! Content-Type
   Content-Type: image/png
+
+/*.js
+  ! Content-Type
+  Content-Type: text/javascript; charset=utf-8
+
+/*.webmanifest
+  ! Content-Type
+  Content-Type: application/manifest+json; charset=utf-8
