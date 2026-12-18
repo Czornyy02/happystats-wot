@@ -746,6 +746,196 @@
         background: rgba(201, 164, 92, 0.16); color: var(--gold-bright); border-color: rgba(201, 164, 92, 0.38);
       }
       .tab-btn.tab-gold.active:hover { color: var(--gold-bright); }
+      /* Trener AI tab: violet-to-gold gradient pill with sparkles,
+         so the coach stands out from the plain tabs and the gold
+         tournament tab alike */
+      .tab-btn.tab-coach {
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: 0.35rem;
+        color: #e9d5ff;
+        border-color: rgba(167, 139, 250, 0.55);
+        background: linear-gradient(135deg,
+          rgba(139, 92, 246, 0.30), rgba(201, 164, 92, 0.30));
+        box-shadow: 0 0 14px rgba(139, 92, 246, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .tab-btn.tab-coach svg { flex-shrink: 0; color: var(--gold-bright); }
+      .tab-btn.tab-coach:hover { color: #ffffff; border-color: rgba(196, 181, 253, 0.8); }
+      .tab-btn.tab-coach.active {
+        color: #ffffff;
+        background: linear-gradient(135deg,
+          rgba(139, 92, 246, 0.48), rgba(201, 164, 92, 0.42));
+        border-color: rgba(196, 181, 253, 0.85);
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      .tab-btn.tab-coach.active:hover { color: #ffffff; }
+
+      /* Trener AI: analysis summary + chat. Numbers inside advice
+         sentences are highlighted badges (green = strength, orange
+         = to improve, neutral = clan average / percentile); WN8
+         keeps its XVM chip colours. */
+      .coach-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+      .coach-head h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; }
+      .coach-head-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.1rem; height: 2.1rem; border-radius: 10px; flex-shrink: 0;
+        color: #fff;
+        background: linear-gradient(135deg, #8b5cf6, #c9a45c);
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+      }
+      .coach-sub { margin: 0.45rem 0 0; color: var(--dim); font-size: 0.9rem; line-height: 1.55; }
+      .coach-form { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+      .coach-form input[type="text"] {
+        flex: 1 1 12rem; min-width: 0; min-height: 2.75rem;
+        padding: 0.55rem 0.8rem; font-size: 1rem; font-family: inherit;
+        border: 1px solid var(--border); border-radius: 10px;
+        background: rgba(0, 0, 0, 0.28); color: var(--text);
+      }
+      .coach-form input[type="text"]:focus {
+        outline: none; border-color: rgba(167, 139, 250, 0.65);
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+      }
+      .coach-form input::placeholder { color: var(--dim); }
+      .coach-btn {
+        min-height: 2.75rem; padding: 0.55rem 1.1rem; cursor: pointer;
+        border: 1px solid rgba(196, 181, 253, 0.6); border-radius: 10px;
+        background: linear-gradient(135deg, #7c3aed, #b98a3e);
+        color: #ffffff; font-family: inherit; font-size: 0.95rem; font-weight: 700;
+        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+      }
+      .coach-btn:hover { filter: brightness(1.12); }
+      .coach-btn:disabled { opacity: 0.55; cursor: default; filter: none; }
+      .coach-login-btn {
+        min-height: 2.75rem; padding: 0.55rem 1rem; cursor: pointer;
+        border: 1px solid var(--border-strong); border-radius: 10px;
+        background: transparent; color: var(--text);
+        font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      }
+      .coach-login-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+      .coach-status { display: flex; align-items: center; gap: 0.55rem; color: var(--dim); padding: 1.4rem 0 0.4rem; font-size: 0.95rem; }
+      .coach-player-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem;
+        margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--border);
+      }
+      .coach-player-nick { font-size: 1.5rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+      .coach-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+      .coach-chip {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.32rem 0.65rem; border-radius: 999px;
+        border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+        font-size: 0.82rem; color: var(--dim); white-space: nowrap;
+      }
+      .coach-chip strong { color: var(--text); font-size: 0.92rem; }
+      .coach-chip .wn8-chip { font-size: 0.85rem; }
+      .coach-sections { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.2rem; }
+      @media (min-width: 860px) {
+        .coach-sections { grid-template-columns: 1fr 1fr; }
+        .coach-verdict { grid-column: 1 / -1; }
+      }
+      .coach-section {
+        border: 1px solid var(--border); border-radius: 14px;
+        padding: 1rem 1.05rem; background: rgba(255, 255, 255, 0.03);
+      }
+      .coach-section-good { border-color: rgba(95, 208, 104, 0.35); background: rgba(95, 208, 104, 0.05); }
+      .coach-section-bad { border-color: rgba(255, 167, 38, 0.38); background: rgba(255, 167, 38, 0.05); }
+      .coach-section-title {
+        display: flex; align-items: center; gap: 0.5rem; margin: 0;
+        font-size: 1.05rem; font-weight: 800;
+      }
+      .coach-section-good .coach-section-title { color: #5fd068; }
+      .coach-section-bad .coach-section-title { color: #ffa726; }
+      .coach-advice { list-style: none; margin: 0.7rem 0 0; padding: 0; }
+      .coach-advice li {
+        display: flex; gap: 0.55rem; padding: 0.5rem 0;
+        font-size: 0.97rem; line-height: 1.6; color: var(--text);
+      }
+      .coach-advice li + li { border-top: 1px solid var(--border); }
+      .coach-advice-icon { flex-shrink: 0; margin-top: 0.18rem; }
+      .coach-section-good .coach-advice-icon { color: #5fd068; }
+      .coach-section-bad .coach-advice-icon { color: #ffa726; }
+      .coach-num {
+        display: inline-block; padding: 0.02rem 0.42rem; margin: 0 0.05rem;
+        border-radius: 7px; font-weight: 800; white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .coach-num-good { background: rgba(95, 208, 104, 0.18); color: #7ee787; }
+      .coach-num-bad { background: rgba(255, 167, 38, 0.18); color: #ffb74d; }
+      .coach-num-avg { background: rgba(255, 255, 255, 0.10); color: var(--text); }
+      .coach-num-pct { background: rgba(167, 139, 250, 0.20); color: #c4b5fd; }
+      .coach-verdict {
+        border: 1px solid rgba(196, 181, 253, 0.45); border-radius: 14px;
+        padding: 1.05rem 1.15rem;
+        background: linear-gradient(135deg,
+          rgba(139, 92, 246, 0.16), rgba(201, 164, 92, 0.13));
+        box-shadow: 0 0 22px rgba(139, 92, 246, 0.18);
+      }
+      .coach-verdict-title {
+        display: flex; align-items: center; gap: 0.5rem; margin: 0;
+        font-size: 1.05rem; font-weight: 800; color: var(--gold-bright);
+      }
+      .coach-verdict p { margin: 0.55rem 0 0; font-size: 1.02rem; line-height: 1.65; }
+      .coach-note { margin-top: 0.9rem; font-size: 0.8rem; color: var(--dim); line-height: 1.55; }
+      /* Chat */
+      .coach-chat-log {
+        display: flex; flex-direction: column; gap: 0.65rem;
+        margin-top: 1rem; max-height: 34rem; overflow-y: auto;
+        padding: 0.25rem 0.15rem;
+      }
+      .coach-msg { max-width: 88%; padding: 0.65rem 0.9rem; border-radius: 16px; font-size: 0.97rem; line-height: 1.6; overflow-wrap: anywhere; }
+      @media (min-width: 640px) { .coach-msg { max-width: 78%; } }
+      .coach-msg-user {
+        align-self: flex-end; color: #ffffff;
+        background: linear-gradient(135deg, #7c3aed, #9d6b2f);
+        border-bottom-right-radius: 5px;
+      }
+      .coach-msg-coach {
+        align-self: flex-start; color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        border-bottom-left-radius: 5px;
+      }
+      .coach-msg-coach .coach-num { background: rgba(167, 139, 250, 0.22); color: #d8ccff; }
+      .coach-msg-coach a, .coach-msg-coach button.coach-link {
+        color: var(--gold-bright); font-weight: 700; text-decoration: underline;
+        background: none; border: none; padding: 0; font: inherit; cursor: pointer;
+      }
+      .coach-typing { display: inline-flex; gap: 0.3rem; align-items: center; }
+      .coach-typing span {
+        width: 0.45rem; height: 0.45rem; border-radius: 50%;
+        background: #c4b5fd; animation: coachTyping 1s infinite ease-in-out;
+      }
+      .coach-typing span:nth-child(2) { animation-delay: 0.15s; }
+      .coach-typing span:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes coachTyping {
+        0%, 100% { opacity: 0.3; transform: translateY(0); }
+        50% { opacity: 1; transform: translateY(-3px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .coach-typing span { animation: none; opacity: 0.7; }
+      }
+      .coach-chips-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
+      .coach-qchip {
+        min-height: 2.35rem; padding: 0.4rem 0.8rem; cursor: pointer;
+        border: 1px solid rgba(167, 139, 250, 0.45); border-radius: 999px;
+        background: rgba(139, 92, 246, 0.10); color: #e9d5ff;
+        font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      }
+      .coach-qchip:hover { background: rgba(139, 92, 246, 0.22); color: #ffffff; }
+      .coach-chat-form { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
+      .coach-chat-form input[type="text"] {
+        flex: 1 1 auto; min-width: 0; min-height: 2.9rem;
+        padding: 0.6rem 0.9rem; font-size: 1rem; font-family: inherit;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: rgba(0, 0, 0, 0.28); color: var(--text);
+      }
+      .coach-chat-form input[type="text"]:focus {
+        outline: none; border-color: rgba(167, 139, 250, 0.65);
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+      }
+      .coach-chat-form input::placeholder { color: var(--dim); }
+      .coach-send-btn { border-radius: 999px; padding-left: 1.3rem; padding-right: 1.3rem; }
+
       /* Small live sign-up counter under the Tournament tab's name:
          stacked below the label, quieter than the label itself. */
       .tab-btn .tab-label { display: block; }
@@ -4333,6 +4523,7 @@
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
         <button type="button" class="tab-btn font-display tab-gold" role="tab" aria-selected="false" data-tab="tournament"><span class="tab-label" data-i18n="tabTournament">Turniej 3v3</span><span class="tab-count" id="tour-tab-count">0 zapisanych</span></button>
         <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player" data-i18n="tabPlayer">Statystyki</button>
+        <button type="button" class="tab-btn font-display tab-coach" role="tab" aria-selected="false" data-tab="coach"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg><span data-i18n="tabCoach">Trener AI</span></button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks" data-i18n="tabTanks">Czołgi</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="clan" data-i18n="tabClan">Klanowicze</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="veterans" data-i18n="tabVeterans">Weterani</button>
@@ -4565,6 +4756,14 @@
         <div id="top-slot"><div class="skel" aria-hidden="true"><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line"></div><div class="skel-line"></div></div></div>
       </section>
       </div><!-- /tab-player -->
+
+      <!-- Trener AI tab: rule-based coach — analysis of the signed-in
+           (or typed) player against clan percentiles plus a chat
+           answering WoT questions from a built-in knowledge base.
+           Filled in by coachRender(). -->
+      <div id="tab-coach" class="hidden" style="margin-top:1.5rem">
+        <div id="coach-slot"></div>
+      </div>
       <!-- Clan members tab -->
       <!-- Tanks tab: clan members' stats on a chosen tank (unicum.gg).
            Opening the tab only shows the search box (suggestions come
@@ -5062,6 +5261,7 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch93Text">Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT</li>
                   <li data-i18n="ch88Text">Archetypy graczy w Statystykach klanu — sprawdź, czy jesteś Spotterem, Snajperem, Twardzielem czy kimś innym; archetyp widać też na karcie gracza</li>
                   <li data-i18n="ch89Text">Celność i przebicia — ranking najcelniejszych klanowiczów i tych, którzy najlepiej przebijają pancerz</li>
                   <li data-i18n="ch90Text">Skuteczność na klasach — kto jest najlepszy na lekkich, średnich, ciężkich, niszczycielach i artach</li>
@@ -5714,7 +5914,8 @@
         pl: {
 
           h1: "Statystyki World of Tanks",
-          tabPlayer: "Statystyki", tabTanks: "Czołgi", tabClan: "Klanowicze",
+          tabPlayer: "Statystyki", tabCoach: "Trener AI",
+          tabTanks: "Czołgi", tabClan: "Klanowicze",
           tabVeterans: "Weterani",
           tabStronghold: "Statystyki klanu", tabActivity: "Aktywność",
           tabDuel: "Pojedynek", tabCommand: "Dowództwo",
@@ -6041,6 +6242,7 @@
           ch87Date: "17 grudnia 2026",
           ch87Text: "Zakładka Propozycje — zgłaszaj pomysły na stronę",
           ch88Date: "18 grudnia 2026",
+          ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
           ch88Text: "Archetypy graczy w Statystykach klanu — sprawdź, czy jesteś Spotterem, Snajperem, Twardzielem czy kimś innym; archetyp widać też na karcie gracza",
           ch89Text: "Celność i przebicia — ranking najcelniejszych klanowiczów i tych, którzy najlepiej przebijają pancerz",
           ch90Text: "Skuteczność na klasach — kto jest najlepszy na lekkich, średnich, ciężkich, niszczycielach i artach",
@@ -6501,7 +6703,8 @@
         en: {
 
           h1: "World of Tanks Statistics",
-          tabPlayer: "Statistics", tabTanks: "Tanks", tabClan: "Clan members",
+          tabPlayer: "Statistics", tabCoach: "AI Coach",
+          tabTanks: "Tanks", tabClan: "Clan members",
           tabVeterans: "Veterans",
           tabStronghold: "Clan statistics", tabActivity: "Activity",
           tabDuel: "Duel", tabCommand: "Command",
@@ -6828,6 +7031,7 @@
           ch87Date: "17 December 2026",
           ch87Text: "Suggestions tab — send in your ideas for the page",
           ch88Date: "18 December 2026",
+          ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
           ch88Text: "Player archetypes in Clan statistics — see whether you are a Spotter, Sniper, Tough guy or someone else; the archetype also shows on the player card",
           ch89Text: "Accuracy and piercings — a ranking of the clan's most accurate players and those who pierce armour best",
           ch90Text: "Performance by class — who is best in lights, mediums, heavies, tank destroyers and SPGs",
@@ -10067,7 +10271,8 @@
                 "statistics.all.capture_points,statistics.all.dropped_capture_points," +
                 "statistics.all.survived_battles,statistics.all.radio_assisted_damage," +
                 "statistics.all.track_assisted_damage,statistics.all.stun_assisted_damage," +
-                "statistics.all.avg_damage_blocked,statistics.all.tanking_factor"
+                "statistics.all.avg_damage_blocked,statistics.all.tanking_factor," +
+                "statistics.all.xp"
             }),
             wgGet(base, "/wot/tanks/stats/", {
               application_id: APP_ID, account_id: accountId, fields: TANK_STATS_FIELDS
@@ -12982,6 +13187,7 @@
       var TAB_PANELS = {
         tournament: $("tab-tournament"),
         player: $("tab-player"),
+        coach: $("tab-coach"),
         tanks: $("tab-tanks"),
         clan: $("tab-clan"),
         veterans: $("tab-veterans"),
@@ -12998,7 +13204,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel", "training", "suggestions"];
+      var TAB_ORDER = ["tournament", "player", "coach", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "panel", "training", "suggestions"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -13085,6 +13291,7 @@
           loadGrowth(false);
         }
         if (name === "clan") { loadForm(); }
+        if (name === "coach" && typeof coachOpen === "function") coachOpen();
         if (name === "tanks") { loadTanks(); }
         if (name === "veterans") { loadVeterans(); }
         if (name === "command") {
@@ -15418,7 +15625,8 @@
         "statistics.all.capture_points,statistics.all.dropped_capture_points," +
         "statistics.all.survived_battles,statistics.all.radio_assisted_damage," +
         "statistics.all.track_assisted_damage,statistics.all.stun_assisted_damage," +
-        "statistics.all.avg_damage_blocked,statistics.all.tanking_factor";
+        "statistics.all.avg_damage_blocked,statistics.all.tanking_factor," +
+        "statistics.all.xp";
 
       var detailRows = null; // normalized statistics.all per member
       var detailLoading = false;
@@ -15463,7 +15671,8 @@
           track: detailNum(all.track_assisted_damage),
           stun: detailNum(all.stun_assisted_damage),
           blocked: detailNum(all.avg_damage_blocked),
-          tanking: detailNum(all.tanking_factor)
+          tanking: detailNum(all.tanking_factor),
+          xp: detailNum(all.xp)
         };
       }
 
@@ -16317,6 +16526,870 @@
             return false;
           }));
         return growthLoadPromise;
+      }
+
+      // ------------------------------------------------------------------
+      // Trener AI (AI Coach) tab: a rule-based coach, no paid AI and
+      // no language model — the analysis is computed from the
+      // player's own statistics against the clan percentiles (the
+      // same account/info pull as Archetypy, min. 1000 battles),
+      // recent form from unicum.gg and per-class WN8 from unicum.gg
+      // /tanks; the chat answers from a built-in World of Tanks
+      // knowledge base plus the computed analysis. unicum.gg
+      // failures never block the Wargaming part.
+
+      var COACH_L = {
+        pl: {
+          title: "Trener AI",
+          sub: "Trener liczy z Twoich statystyk i wiedzy o grze: pokazuje, w czym jesteś dobry, co poprawić i odpowiada na pytania o World of Tanks.",
+          nickPh: "Nick gracza, np. sebastianowicz…",
+          analyze: "Analizuj",
+          login: "Zaloguj przez WG",
+          guestNote: "Zaloguj się przez WG, a trener sam przeanalizuje Twoje konto — albo wpisz dowolny nick.",
+          loadingPlayer: "Pobieram statystyki gracza z API Wargaming…",
+          loadingClan: "Porównuję z klanem [SZEPT]…",
+          loadingRecent: "Dokładam formę i klasy z unicum.gg…",
+          errNotFound: "Nie znalazłem takiego gracza. Sprawdź nick i spróbuj jeszcze raz.",
+          errGeneric: "Nie udało się pobrać statystyk. Spróbuj ponownie za chwilę.",
+          fewBattles: "Ten gracz ma mniej niż 1000 bitew — porównanie z klanem będzie mniej miarodajne, ale trener i tak pokaże, co widać.",
+          noClan: "Nie udało się pobrać statystyk klanu, więc tym razem bez porównania z [SZEPT] — forma i klasy nadal działają.",
+          goodTitle: "W czym jesteś dobry",
+          badTitle: "Co poprawić",
+          verdictTitle: "Werdykt trenera",
+          goodEmpty: "Na tle klanu trudno wskazać wyraźną mocną stronę — zacznij od listy obok, efekty przyjdą szybko.",
+          badEmpty: "Na tle klanu nie widać wyraźnych słabości. Tak trzymać!",
+          battles: "bitew",
+          recentWn8: "Recent WN8 · 30 dni",
+          topPct: "top {n}% klanu",
+          bottomPct: "dolne {n}% klanu",
+          note: "Porównanie na tle klanu [SZEPT] (gracze z min. 1000 bitew). Forma i klasy: unicum.gg.",
+          chatTitle: "Zapytaj trenera",
+          chatSub: "Zapytaj o cokolwiek związanego z WoT — o WN8, klasy czołgów, wyposażenie, turniej albo o własne statystyki.",
+          chatPh: "Np. jak poprawić WN8?",
+          send: "Wyślij",
+          hello: "Cześć! Jestem trenerem [SZEPT]. Zapytaj mnie o WN8, klasy czołgów, wyposażenie, amunicję albo o własne statystyki — np. „na czym gram najlepiej?”.",
+          chips: ["Jak poprawić WN8?", "Na czym gram najlepiej?",
+            "Jak grać lekkimi czołgami?", "Co to jest WN8?",
+            "Jak działa MoE / odznaki na lufie?", "Kiedy turniej i treningi?"],
+          needPlayer: "Żeby odpowiedzieć o Twoich statystykach, muszę najpierw kogoś przeanalizować — zaloguj się przez WG albo wpisz nick powyżej i kliknij Analizuj.",
+          unknown: "Tego akurat nie wiem — nie będę zgadywał. Mogę pomóc w tematach: **WN8 i WNX**, **klasy czołgów**, **MoE**, **załoga**, **wyposażenie**, **amunicja**, **mapy**, **twierdza**, **turniej i treningi** oraz **Twoje statystyki**. A jeśli brakuje Ci czegoś na stronie, wrzuć pomysł w zakładce ",
+          unknownLink: "Propozycje",
+          advice: {
+            blockedGood: "Blokujesz {v} obrażeń na bitwę przy średniej klanu {avg} ({pct}) — pancerz wykorzystujesz lepiej niż większość.",
+            blockedBad: "Blokujesz tylko {v} obrażeń na bitwę przy średniej klanu {avg} ({pct}) — wystawiaj wieżę i kątuj kadłub, zamiast pokazywać cały czołg.",
+            survivedGood: "Przeżywasz {v} bitew przy średniej klanu {avg} ({pct}) — dożywasz końcówek i to widać w wynikach.",
+            survivedBad: "Przeżywasz tylko {v} bitew przy średniej klanu {avg} ({pct}) — giniesz za wcześnie. Jak dożyjesz do końcówki, DMG sam urośnie.",
+            fragsGood: "Masz {v} fraga na bitwę przy średniej klanu {avg} ({pct}) — kończysz cele, zamiast je zostawiać.",
+            fragsBad: "Masz tylko {v} fraga na bitwę przy średniej klanu {avg} ({pct}) — dokończ przeciwników na jeden strzał, zamiast zmieniać cel.",
+            accuracyGood: "Celność {v} przy średniej klanu {avg} ({pct}) — strzelasz pewnie i nie marnujesz pocisków.",
+            accuracyBad: "Celność {v} przy średniej klanu {avg} ({pct}) — poczekaj, aż celownik się domknie, zwłaszcza z daleka.",
+            piercingGood: "Przebijasz {v} trafień przy średniej klanu {avg} ({pct}) — celujesz w słabe punkty, nie w środek pancerza.",
+            piercingBad: "Przebijasz tylko {v} trafień przy średniej klanu {avg} ({pct}) — celuj w dolną płytę, kopułki i boki, a na twardych przeciwników bierz lepszą amunicję.",
+            spottedGood: "Wykrywasz {v} przeciwnika na bitwę przy średniej klanu {avg} ({pct}) — drużyna gra dzięki Twoim oczom.",
+            spottedBad: "Wykrywasz tylko {v} przeciwnika na bitwę przy średniej klanu {avg} ({pct}) — zajmuj pozycje z widokiem i nie strzelaj od razu po wykryciu.",
+            assistGood: "Robisz {v} obrażeń asysty na bitwę przy średniej klanu {avg} ({pct}) — wykrywanie i gąsienice to Twoja robota.",
+            assistBad: "Robisz tylko {v} obrażeń asysty na bitwę przy średniej klanu {avg} ({pct}) — strzelaj w gąsienice i trzymaj przeciwników w zasięgu wzroku drużyny.",
+            captureGood: "Zdobywasz {v} pkt przejęcia bazy na bitwę przy średniej klanu {avg} ({pct}) — grasz na wygraną, nie tylko na fragi.",
+            captureBad: "Zdobywasz tylko {v} pkt przejęcia bazy na bitwę przy średniej klanu {avg} ({pct}) — czasem wjazd na cap wygrywa bitwę bardziej niż kolejny frag.",
+            defenceGood: "Zbijasz {v} pkt przejęcia własnej bazy na bitwę przy średniej klanu {avg} ({pct}) — ratujesz bitwy w końcówkach.",
+            defenceBad: "Zbijasz tylko {v} pkt przejęcia własnej bazy na bitwę przy średniej klanu {avg} ({pct}) — pilnuj minimapy i wracaj na cap, zanim będzie za późno.",
+            dpgGood: "Średnie obrażenia {v} DPG przy średniej klanu {avg} ({pct}) — robisz robotę w każdej bitwie.",
+            dpgBad: "Średnie obrażenia {v} DPG przy średniej klanu {avg} ({pct}) — szukaj strzałów w końcówkach i nie giń, zanim zdążysz postrzelać.",
+            wrGood: "Win rate {v} przy średniej klanu {avg} ({pct}) — wygrywasz częściej niż większość klanu.",
+            wrBad: "Win rate {v} przy średniej klanu {avg} ({pct}) — graj bliżej drużyny i na bazę, a nie samotnie na flankę.",
+            xpGood: "Zarabiasz {v} XP na bitwę przy średniej klanu {avg} ({pct}) — jesteś aktywny przez całą bitwę.",
+            xpBad: "Zarabiasz tylko {v} XP na bitwę przy średniej klanu {avg} ({pct}) — bądź tam, gdzie dzieje się akcja, zamiast czekać z tyłu.",
+            formGood: "Forma rośnie: ostatnie 7 dni to {b} bitew, {wr} wygranych i {dpg} DPG, przy koncie {awr} WR i {adpg} DPG. Grasz teraz wyraźnie lepiej niż Twoja średnia z lat.",
+            formBad: "Forma spadła: ostatnie 7 dni to {b} bitew, {wr} wygranych i {dpg} DPG, przy koncie {awr} WR i {adpg} DPG. Zrób przerwę albo wróć na ulubione czołgi.",
+            classGood: "Twoja klasa to {cls}: WN8 {wn8} na {b} bitew. Tam robisz robotę — graj nią częściej.",
+            classBad: "Klasa {cls} ciągnie Cię w dół: WN8 tylko {wn8} na {b} bitew. Albo ją odpuść, albo graj nią tylko w plutonie."
+          },
+          weakShort: {
+            blocked: "wykorzystanie pancerza", survived: "przeżywalność",
+            frags: "dokańczanie celów", accuracy: "celność",
+            piercing: "przebicia", spotted: "wykrywanie przeciwników",
+            assist: "asystę", capture: "grę na przejęcie bazy",
+            defence: "obronę bazy", dpg: "obrażenia na bitwę",
+            wr: "win rate", xp: "aktywność w bitwie",
+            form: "formę z ostatnich dni", classes: "najsłabszą klasę"
+          },
+          verdictCls: "Graj głównie klasą {cls} (WN8 {wn8})",
+          verdictArch: "Twój styl to {arch}",
+          verdictWeak: "popraw {weak}",
+          verdictFormUp: "forma z ostatniego tygodnia pokazuje, że stać Cię na więcej",
+          verdictFormDown: "ostatnie dni były słabsze, więc wróć do sprawdzonych czołgów i graj spokojniej",
+          verdictFormFlat: "trzymaj obecny poziom i dokładaj po jednym elemencie naraz",
+          verdictJoin: ", ",
+          verdictEnd: "."
+        },
+        en: {
+          title: "AI Coach",
+          sub: "The coach works from your statistics and knowledge of the game: it shows what you are good at, what to improve, and answers questions about World of Tanks.",
+          nickPh: "Player nickname, e.g. sebastianowicz…",
+          analyze: "Analyse",
+          login: "Sign in with WG",
+          guestNote: "Sign in with WG and the coach will analyse your account automatically — or type any nickname.",
+          loadingPlayer: "Fetching player statistics from the Wargaming API…",
+          loadingClan: "Comparing with the [SZEPT] clan…",
+          loadingRecent: "Adding form and classes from unicum.gg…",
+          errNotFound: "No such player found. Check the nickname and try again.",
+          errGeneric: "Could not fetch the statistics. Try again in a moment.",
+          fewBattles: "This player has fewer than 1000 battles — the clan comparison is less reliable, but the coach will still show what it can.",
+          noClan: "Clan statistics could not be fetched, so no [SZEPT] comparison this time — form and classes still work.",
+          goodTitle: "What you are good at",
+          badTitle: "What to improve",
+          verdictTitle: "Coach's verdict",
+          goodEmpty: "Against the clan it is hard to point to a clear strength — start with the list next to this one, results will come quickly.",
+          badEmpty: "No clear weaknesses against the clan. Keep it up!",
+          battles: "battles",
+          recentWn8: "Recent WN8 · 30 days",
+          topPct: "top {n}% of the clan",
+          bottomPct: "bottom {n}% of the clan",
+          note: "Compared against the [SZEPT] clan (players with at least 1000 battles). Form and classes: unicum.gg.",
+          chatTitle: "Ask the coach",
+          chatSub: "Ask anything about WoT — WN8, tank classes, equipment, the tournament, or your own statistics.",
+          chatPh: "E.g. how do I improve my WN8?",
+          send: "Send",
+          hello: "Hi! I am the [SZEPT] coach. Ask me about WN8, tank classes, equipment, ammunition, or your own statistics — e.g. “what do I play best?”.",
+          chips: ["How do I improve my WN8?", "What do I play best?",
+            "How do I play light tanks?", "What is WN8?",
+            "How do MoE / gun marks work?", "When are the tournament and trainings?"],
+          needPlayer: "To answer about your statistics I first need to analyse someone — sign in with WG or type a nickname above and click Analyse.",
+          unknown: "I do not know that one — I will not guess. I can help with: **WN8 and WNX**, **tank classes**, **MoE**, **crew**, **equipment**, **ammunition**, **maps**, **stronghold**, **tournament and trainings**, and **your statistics**. If something is missing on the site, drop the idea in the ",
+          unknownLink: "Suggestions",
+          advice: {
+            blockedGood: "You block {v} damage per battle against a clan average of {avg} ({pct}) — you use your armour better than most.",
+            blockedBad: "You block only {v} damage per battle against a clan average of {avg} ({pct}) — show your turret and angle the hull instead of the whole tank.",
+            survivedGood: "You survive {v} of battles against a clan average of {avg} ({pct}) — you live to the endgame and it shows.",
+            survivedBad: "You survive only {v} of battles against a clan average of {avg} ({pct}) — you die too early. Live to the endgame and your damage will grow by itself.",
+            fragsGood: "You average {v} frags per battle against a clan average of {avg} ({pct}) — you finish targets instead of leaving them.",
+            fragsBad: "You average only {v} frags per battle against a clan average of {avg} ({pct}) — finish one-shot enemies instead of switching targets.",
+            accuracyGood: "Accuracy {v} against a clan average of {avg} ({pct}) — you shoot surely and waste few shells.",
+            accuracyBad: "Accuracy {v} against a clan average of {avg} ({pct}) — let the reticle close, especially at range.",
+            piercingGood: "You pierce {v} of hits against a clan average of {avg} ({pct}) — you aim at weak spots, not the middle of the armour.",
+            piercingBad: "You pierce only {v} of hits against a clan average of {avg} ({pct}) — aim at lower plates, cupolas and sides, and load better ammo for hard targets.",
+            spottedGood: "You spot {v} enemies per battle against a clan average of {avg} ({pct}) — the team plays thanks to your eyes.",
+            spottedBad: "You spot only {v} enemies per battle against a clan average of {avg} ({pct}) — take positions with a view and do not shoot right after spotting.",
+            assistGood: "You deal {v} assist damage per battle against a clan average of {avg} ({pct}) — spotting and tracking is your job done well.",
+            assistBad: "You deal only {v} assist damage per battle against a clan average of {avg} ({pct}) — shoot tracks and keep enemies lit for the team.",
+            captureGood: "You earn {v} capture points per battle against a clan average of {avg} ({pct}) — you play to win, not only for frags.",
+            captureBad: "You earn only {v} capture points per battle against a clan average of {avg} ({pct}) — sometimes driving onto the cap wins more than another frag.",
+            defenceGood: "You reset {v} capture points per battle against a clan average of {avg} ({pct}) — you save battles in the endgame.",
+            defenceBad: "You reset only {v} capture points per battle against a clan average of {avg} ({pct}) — watch the minimap and return to base in time.",
+            dpgGood: "Average damage {v} DPG against a clan average of {avg} ({pct}) — you do the work in every battle.",
+            dpgBad: "Average damage {v} DPG against a clan average of {avg} ({pct}) — look for shots in the endgame and do not die before you can shoot.",
+            wrGood: "Win rate {v} against a clan average of {avg} ({pct}) — you win more often than most of the clan.",
+            wrBad: "Win rate {v} against a clan average of {avg} ({pct}) — play closer to the team and the base instead of alone on a flank.",
+            xpGood: "You earn {v} XP per battle against a clan average of {avg} ({pct}) — you stay active all battle long.",
+            xpBad: "You earn only {v} XP per battle against a clan average of {avg} ({pct}) — be where the action is instead of waiting at the back.",
+            formGood: "Your form is rising: the last 7 days are {b} battles, {wr} wins and {dpg} DPG, against an account at {awr} WR and {adpg} DPG. You play clearly better now than your long-term average.",
+            formBad: "Your form dipped: the last 7 days are {b} battles, {wr} wins and {dpg} DPG, against an account at {awr} WR and {adpg} DPG. Take a break or go back to your favourite tanks.",
+            classGood: "Your class is {cls}: WN8 {wn8} over {b} battles. That is where you do the work — play it more often.",
+            classBad: "The {cls} class drags you down: WN8 only {wn8} over {b} battles. Either drop it or play it only in a platoon."
+          },
+          weakShort: {
+            blocked: "armour use", survived: "survival",
+            frags: "finishing targets", accuracy: "accuracy",
+            piercing: "piercing", spotted: "spotting",
+            assist: "assist damage", capture: "playing the capture",
+            defence: "base defence", dpg: "damage per battle",
+            wr: "win rate", xp: "battle activity",
+            form: "recent form", classes: "your weakest class"
+          },
+          verdictCls: "Play mainly {cls} (WN8 {wn8})",
+          verdictArch: "Your style is {arch}",
+          verdictWeak: "improve {weak}",
+          verdictFormUp: "last week's form shows you can do more",
+          verdictFormDown: "the last days were weaker, so return to proven tanks and play calmer",
+          verdictFormFlat: "keep the current level and add one element at a time",
+          verdictJoin: ", ",
+          verdictEnd: "."
+        }
+      };
+      function coachL() { return COACH_L[LANG] || COACH_L.pl; }
+
+      // Built-in WoT knowledge base for the chat. Keys are matched
+      // against the question with Polish diacritics stripped, so
+      // "zaloga" finds "załoga". **…** marks numbers to highlight.
+      var COACH_KB = [
+        { k: ["co to jest wn8", "czym jest wn8", "what is wn8", "wn8 to", "skala wn8", "kolory wn8", "kolor wn8", "xvm"],
+          pl: "WN8 to ocena skuteczności gracza liczona głównie z obrażeń, fragów, wykryć i obrony bazy — porównywana z oczekiwanymi wynikami na danym czołgu. Kolory jak w XVM: poniżej **300** bardzo słaby, **900** to już przyzwoicie, **1600** dobry gracz, **2000+** świetny, a **2900+** to super unicum. Na stronie WN8 zawsze ma kolor tej skali.",
+          en: "WN8 rates player performance mainly from damage, frags, spots and base defence, compared with expected results per tank. XVM colours: below **300** very weak, **900** decent, **1600** good, **2000+** great, **2900+** super unicum. On this site WN8 always carries its scale colour." },
+        { k: ["wnx", "wn7"],
+          pl: "WNX to nowszy odpowiednik WN8 z unicum.gg — podobna skala i kolory, ale inaczej waży składowe, więc zwykle wychodzi trochę inny niż WN8. Na karcie gracza pokazujemy oba: WN8 overall i WNX obok.",
+          en: "WNX is unicum.gg's newer take on WN8 — similar scale and colours, different weights, so it usually differs a bit from WN8. The player card shows both." },
+        { k: ["recent", "ostatnie 30", "forma", "ostatnich dni"],
+          pl: "Recent to statystyki z ostatnich **24 h / 7 dni / 30 dni** z unicum.gg. Recent WN8 z 30 dni mówi więcej o obecnej formie niż WN8 z całego konta, bo nie ciągnie za sobą starych bitew sprzed lat.",
+          en: "Recent means stats from the last **24 h / 7 days / 30 days** (unicum.gg). Recent 30-day WN8 says more about current form than lifetime WN8." },
+        { k: ["moe", "odznak", "gwiazdk", "lufie", "gun mark", "marks of excellence", "bieglo"],
+          pl: "Odznaki na lufie (MoE) dostajesz za średnie obrażenia + asystę na danym czołgu na tle innych graczy z ostatnich 14 dni: **65%** lepszych wyników to 1 odznaka, **85%** to 2, a **95%** to 3 odznaki. W zakładce Czołgi sortowanie „Odznaki” pokazuje, kto w klanie ma ich najwięcej na wybranym czołgu.",
+          en: "Gun marks (MoE) come from average damage + assist on a tank versus other players over 14 days: better than **65%** earns 1 mark, **85%** earns 2, **95%** earns 3." },
+        { k: ["lekk", "light tank", "lt ", "scout", "zwiadow"],
+          pl: "Lekkie czołgi (LT) grają oczami: zajmij krzak z widokiem na przejazd wroga, nie strzelaj od razu po wykryciu i zmieniaj pozycję, gdy zrobi się gorąco. Dobry LT robi asystę z wykryć, a obrażenia dokłada w końcówce, gdy przeciwnik jest rozproszony.",
+          en: "Light tanks play with their eyes: take a bush overlooking an enemy route, do not shoot right after spotting, and relocate when it gets hot. Damage comes in the endgame." },
+        { k: ["srednie czolgi", "medium", " mt", "sredniak"],
+          pl: "Średnie czołgi (MT) to uniwersaliści: flankuj, wspieraj ciężkie z drugiej linii i szybko reaguj na minimapę. Nie wymieniaj się strzał za strzał z HT — wygrywaj mobilnością i liczbą luf.",
+          en: "Mediums are all-rounders: flank, support heavies from the second line, react to the minimap. Do not trade shot for shot with heavies." },
+        { k: ["ciezk", "heavy", " ht", "heav"],
+          pl: "Ciężkie czołgi (HT) trzymają kluczowe pozycje: kątuj pancerz, wystawiaj wieżę (hull-down), blokuj obrażenia i wymieniaj strzały tylko, gdy wychodzisz na plus. HT, który ginie w 2 minuty, zostawia flankę pustą.",
+          en: "Heavies hold key positions: angle armour, go hull-down, block damage and trade only when you come out ahead." },
+        { k: ["niszczycie", "td", "tank destroyer", "snajper"],
+          pl: "Niszczyciele (TD) strzelają z drugiej linii: krzak, dobra linia ognia i cierpliwość. Po strzale zmień pozycję, jeśli zostałeś wykryty. TD z pancerzem mogą grać jak HT, te papierowe — tylko z dystansu.",
+          en: "Tank destroyers shoot from the second line: bush, good firing line, patience. Relocate after being spotted." },
+        { k: ["artyleri", "spg", "arta", "arty"],
+          pl: "Artyleria (SPG) wspiera z daleka: celuj w zgrupowania i czołgi, które stoją w miejscu, ogłuszaj kluczowe cele i zmieniaj pozycję po strzale. Pamiętaj, że przeciwnik widzi smugę pocisku.",
+          en: "SPGs support from afar: target clusters and stationary tanks, stun key targets, and move after shooting." },
+        { k: ["map", "pozycj", "gdzie jechac", "gdzie grac"],
+          pl: "Na każdej mapie są pozycje dla HT (miasto, wąskie przejścia), dla MT/LT (flanki i krzaki z widokiem) i linie ognia dla TD. Zasada: jedź tam, gdzie Twoja klasa ma przewagę, patrz na minimapę co kilka sekund i nie zostawaj sam na flance, którą drużyna odpuściła.",
+          en: "Every map has heavy positions, medium/light flanks and TD firing lines. Go where your class has the edge and watch the minimap." },
+        { k: ["zalog", "umiejetnosci", "crew", "skill", "perki", "szosty zmysl", "sixth sense"],
+          pl: "Załoga: najpierw Szósty zmysł u dowódcy (teraz wbudowany), potem Naprawy u wszystkich, a dalej zależnie od klasy — kamuflaż dla LT/TD, stabilizacja i celność dla MT/HT. Załoga na 100% i kilka umiejętności robi większą różnicę niż drogie wyposażenie.",
+          en: "Crew: Sixth Sense first, then Repairs for everyone, then class skills — camo for LT/TD, gun handling for MT/HT." },
+        { k: ["wyposazen", "equipment", "moduly", "ulepszeni", "dosylacz", "stabilizator", "optyka"],
+          pl: "Wyposażenie dobieraj pod czołg: dosyłacz prawie zawsze, stabilizator pionowy na MT/HT, optyka lub lorneta na LT, wentylacja jako bezpieczny trzeci slot. Na TD często wygrywa siatka maskująca i lorneta. Droższe wyposażenie ulepszone ma sens tylko na ulubionych czołgach.",
+          en: "Equipment per tank: rammer almost always, vertical stabilizer on MT/HT, optics or binoculars on LT, ventilation as a safe third slot." },
+        { k: ["amunicj", "ammo", "gold", "apcr", "heat", "pocisk", "naboj"],
+          pl: "Amunicja: AP to standard, APCR/HEAT („gold”) przebija więcej, ale kosztuje srebro i gorzej działa przez gąsienice/ekrany (HEAT). HE bierz na papierowe cele i do zbijania capa. Gold ładuj na twardszych przeciwników wyższego tieru, nie na wszystko — inaczej ekonomia Cię zje.",
+          en: "Ammo: AP standard, APCR/HEAT (gold) pierces more but costs silver; HE for soft targets and cap resets. Load gold for harder higher-tier enemies, not everything." },
+        { k: ["slabe punkt", "weak spot", "gdzie celowac", "przebic panc", "nie przebijam"],
+          pl: "Słabe punkty to zwykle dolna płyta kadłuba, kopułki dowódcy, boki i tył wieży oraz gąsienice (unieruchomienie + asysta). Jeśli nie przebijasz frontu, zmień pozycję albo amunicję — strzelanie w najgrubszy pancerz to strata czasu.",
+          en: "Weak spots: lower plate, cupolas, turret sides and rear, tracks. If the front will not go through, change position or ammo." },
+        { k: ["srebro", "kredyt", "ekonomi", "premium", "zarabiac", "silver", "credits"],
+          pl: "Srebro najlepiej zarabiają czołgi premium tieru VIII i konto premium. Grając zwykłymi czołgami X tieru bez premium łatwo wyjść na minus, zwłaszcza na goldzie. Do grind'u srebra wybierz ulubioną premiumkę i graj nią w plutonie.",
+          en: "Silver comes best from tier VIII premiums and a premium account. Tier X without premium easily loses credits, especially on gold ammo." },
+        { k: ["twierdz", "potyczk", "natarci", "stronghold", "rezerw", "skirmish"],
+          pl: "Twierdza: potyczki (6v6 na VIII, 10v10 na X) i natarcia (15v15) dają surowce przemysłowe i rezerwy dla klanu. Na stronie w Statystykach klanu „Siła klanu” pokazuje, kto dokłada najwięcej obrażeń w tych trybach, a rezerwy sprawdzisz przyciskiem w nagłówku.",
+          en: "Stronghold skirmishes and advances earn industrial resources and clan reserves. Clan statistics show who contributes most damage there." },
+        { k: ["archetyp", "spotter", "twardziel", "agresor", "obronca", "wsparcie"],
+          pl: "Archetypy liczymy tylko u nas: Spotter (wykrycia), Wsparcie (asysta), Agresor (przejęcia i fragi), Obrońca (zbijanie capa), Snajper (celność i przebicia) i Twardziel (przeżywalność i blokowanie). Twój archetyp to ten, w którym wypadasz najlepiej na tle klanu — znajdziesz go w Statystykach klanu i na karcie gracza.",
+          en: "Archetypes are computed only here: Spotter, Support, Aggressor, Defender, Sniper and Tough — your strongest trait against the clan." },
+        { k: ["celnosc", "przebicia", "trafien"],
+          pl: "Celność to trafienia / strzały, a przebicia to przebicia / trafienia. Ranking klanu znajdziesz w Statystykach klanu. Niska celność zwykle znaczy strzały w ruchu i bez domknięcia celownika, niskie przebicia — celowanie w środek pancerza.",
+          en: "Accuracy is hits/shots, piercing is piercings/hits. Low accuracy usually means shooting on the move; low piercing means aiming at the thickest armour." },
+        { k: ["przezywalnosc", "ginie", "umieram", "surviv"],
+          pl: "Przeżywalność rośnie, gdy nie jesteś pierwszym celem: graj drugą linią, cofaj się po strzale, nie wymieniaj HP 1:1 na początku bitwy. Gracz żyjący do końcówki robi więcej obrażeń i częściej wygrywa — HP to waluta, wydawaj ją z głową.",
+          en: "Survival grows when you are not the first target: second line, back off after shooting, do not trade HP 1:1 early." },
+        { k: ["pluton", "platoon", "ze znajomymi", "wspolnie grac"],
+          pl: "Pluton to najprostszy sposób na lepszy WR: 2–3 osoby, które się komunikują, wygrywają więcej niż solo. Dobierajcie czołgi, które się uzupełniają (np. HT + MT albo LT + TD) i trzymajcie się jednej flanki.",
+          en: "A platoon is the easiest WR boost: 2–3 communicating players win more than solo. Pick complementary tanks and hold one flank." },
+        { k: ["matchmaking", "tier", "losowani", "mm ", "poziom bitew"],
+          pl: "Matchmaking dobiera bitwy w przedziale ±2 tiery (na niskich tierach węziej). Gdy jesteś na dole listy, graj ostrożniej i wspieraj wyższe tiery; gdy na górze — to Ty masz robić robotę i prowadzić flankę.",
+          en: "Matchmaking spans ±2 tiers. Bottom tier: play careful and support; top tier: you carry the flank." },
+        { k: ["xp", "grind", "exp", "doswiadczeni", "wbijac", "odblokow"],
+          pl: "XP najszybciej leci za obrażenia, fragi, wykrycia i wygrane — aktywna gra w środku akcji daje więcej niż kempienie z tyłu. Do grind'u linii używaj rezerw XP i graj pierwszą wygraną dnia (x2) na czołgach, które rozwijasz.",
+          en: "XP comes from damage, frags, spots and wins — active play beats camping. Use XP reserves and daily x2 on tanks you grind." },
+        { k: ["strona", "zakladk", "propozycj", "panel gracza", "jak dziala strona", "website", "site"],
+          pl: "Strona klanu [SZEPT]: Statystyki (karta gracza), Trener AI (tu jesteś), Czołgi, Klanowicze, Weterani, Dowództwo, Statystyki klanu, Pojedynek i Symulator. W nagłówku masz Treningi, Propozycje (pomysły na stronę po zalogowaniu przez WG), kalendarz, rezerwy i Panel gracza.",
+          en: "The [SZEPT] site: Statistics, AI Coach, Tanks, Members, Veterans, Command, Clan statistics, Duel and Simulator, plus Trainings, Suggestions, calendar, reserves and the player panel in the header." },
+        { k: ["poprawic wn8", "zwiekszyc wn8", "lepsze wn8", "improve wn8", "raise wn8", "jak grac lepiej", "byc lepszym"],
+          pl: "WN8 rośnie głównie z obrażeń: przeżywaj dłużej, strzelaj w końcówkach, kończ cele na jeden strzał i graj czołgami, na których czujesz się pewnie. Jeden mocny tier VIII–IX grany regularnie podnosi WN8 szybciej niż skakanie po całej linii. Zaloguj się albo wpisz nick powyżej, a powiem Ci dokładnie, co u Ciebie ciągnie wynik w dół.",
+          en: "WN8 grows mainly from damage: survive longer, shoot in endgames, finish one-shot targets, play tanks you trust. Sign in or type a nickname above and I will tell you exactly what drags your score down." },
+        { k: ["czesc", "hej", "siema", "witaj", "hello", "hi "],
+          pl: "Cześć! Zapytaj o WN8, klasy czołgów, wyposażenie, amunicję, turniej — albo o własne statystyki, np. „jaki mam WN8?”.",
+          en: "Hi! Ask about WN8, tank classes, equipment, ammunition, the tournament — or your own statistics." }
+      ];
+
+      var coachData = null;    // computed analysis (raw numbers)
+      var coachLoading = false;
+      var coachError = "";
+      var coachStatus = "";
+      var coachChat = [];      // [{ role: "user"|"coach", html }]
+      var coachChatSeeded = false;
+
+      function coachNum(text, kind) {
+        return '<span class="coach-num coach-num-' + kind + '">' +
+          esc(text) + "</span>";
+      }
+      function coachPct1(v) {
+        return v.toLocaleString(localeTag(), {
+          minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+      }
+      function coachDec(v, digits) {
+        return v.toLocaleString(localeTag(), {
+          minimumFractionDigits: digits, maximumFractionDigits: digits });
+      }
+      function coachSparkIcon(size) {
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" ' +
+          'fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/>' +
+          '<path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg>';
+      }
+
+      // Per-battle indicators judged against the clan. get() reads a
+      // normalized detail row; fmt() prints the value for badges.
+      var COACH_METRICS = [
+        { key: "blocked", get: function (r) { return r.blocked; },
+          fmt: function (v) { return fmtInt(Math.round(v)); } },
+        { key: "survived", get: function (r) { return r.battles ? r.survived / r.battles * 100 : 0; },
+          fmt: coachPct1 },
+        { key: "frags", get: function (r) { return r.battles ? r.frags / r.battles : 0; },
+          fmt: function (v) { return coachDec(v, 2); } },
+        { key: "accuracy", get: function (r) { return r.shots ? r.hits / r.shots * 100 : 0; },
+          fmt: coachPct1 },
+        { key: "piercing", get: function (r) { return r.hits ? r.piercings / r.hits * 100 : 0; },
+          fmt: coachPct1 },
+        { key: "spotted", get: function (r) { return r.battles ? r.spotted / r.battles : 0; },
+          fmt: function (v) { return coachDec(v, 2); } },
+        { key: "assist", get: function (r) { return r.battles ? (r.radio + r.track) / r.battles : 0; },
+          fmt: function (v) { return fmtInt(Math.round(v)); } },
+        { key: "capture", get: function (r) { return r.battles ? r.capture / r.battles : 0; },
+          fmt: function (v) { return coachDec(v, 2); } },
+        { key: "defence", get: function (r) { return r.battles ? r.dropped / r.battles : 0; },
+          fmt: function (v) { return coachDec(v, 2); } },
+        { key: "dpg", get: function (r) { return r.battles ? r.damage / r.battles : 0; },
+          fmt: function (v) { return fmtInt(Math.round(v)); } },
+        { key: "wr", get: function (r) { return r.battles ? r.wins / r.battles * 100 : 0; },
+          fmt: coachPct1 },
+        { key: "xp", get: function (r) { return r.battles && r.xp ? r.xp / r.battles : 0; },
+          fmt: function (v) { return fmtInt(Math.round(v)); } }
+      ];
+
+      function coachCompute(player, recent, classes) {
+        var r = player.detail;
+        var pool = (detailRows || []).filter(function (x) {
+          return x.battles >= 1000;
+        });
+        var metrics = [];
+        if (pool.length >= 3) {
+          COACH_METRICS.forEach(function (m) {
+            var v = m.get(r);
+            if (m.key === "xp" && !v) return;
+            var values = pool.map(m.get).filter(function (x) { return x > 0; });
+            if (values.length < 3) return;
+            var avg = values.reduce(function (s, x) { return s + x; }, 0) /
+              values.length;
+            metrics.push({ key: m.key, value: v, avg: avg,
+              pct: archPercentile(values, v), fmt: m.fmt });
+          });
+        }
+        var strengths = [], weaknesses = [];
+        metrics.forEach(function (m) {
+          if (m.pct >= 70) strengths.push({ kind: "metric", metric: m, score: m.pct });
+          else if (m.pct <= 35) weaknesses.push({ kind: "metric", metric: m, score: 100 - m.pct });
+        });
+        // Recent form: last 7 days against the whole account.
+        var form = null;
+        if (recent && recent.d7 && recent.d7.battles >= 20 &&
+            recent.d7.wr != null && recent.d7.dpg != null) {
+          var wrDiff = recent.d7.wr - player.winRate;
+          var dpgRatio = player.dpg > 0 ? recent.d7.dpg / player.dpg : 1;
+          form = { battles: recent.d7.battles, wr: recent.d7.wr,
+            dpg: recent.d7.dpg, wrDiff: wrDiff, dpgRatio: dpgRatio,
+            dir: (wrDiff >= 3 || dpgRatio >= 1.15) ? "up"
+              : (wrDiff <= -3 || dpgRatio <= 0.85) ? "down" : "flat" };
+          if (form.dir === "up") {
+            strengths.push({ kind: "form", form: form,
+              score: 88 + Math.min(10, Math.abs(wrDiff)) });
+          } else if (form.dir === "down") {
+            weaknesses.push({ kind: "form", form: form,
+              score: 88 + Math.min(10, Math.abs(wrDiff)) });
+          }
+        }
+        // Best and weakest class by WN8 (min. 100 battles).
+        var classList = [];
+        if (classes && classes.classes) {
+          Object.keys(classes.classes).forEach(function (code) {
+            var c = classes.classes[code];
+            if (c && c.battles >= 100 && c.wn8 != null) {
+              classList.push({ code: code, battles: c.battles,
+                wn8: c.wn8, dpg: c.dpg, wr: c.wr });
+            }
+          });
+          classList.sort(function (a, b) { return b.wn8 - a.wn8; });
+        }
+        var bestClass = classList.length ? classList[0] : null;
+        var worstClass = classList.length > 1
+          ? classList[classList.length - 1] : null;
+        if (bestClass && (bestClass.wn8 >= 1400 ||
+            (worstClass && bestClass.wn8 - worstClass.wn8 >= 300))) {
+          strengths.push({ kind: "classGood", cls: bestClass,
+            score: 80 + Math.min(18, bestClass.wn8 / 150) });
+        }
+        if (worstClass && bestClass &&
+            bestClass.wn8 - worstClass.wn8 >= 300) {
+          weaknesses.push({ kind: "classBad", cls: worstClass,
+            score: 80 + Math.min(18, (bestClass.wn8 - worstClass.wn8) / 80) });
+        }
+        strengths.sort(function (a, b) { return b.score - a.score; });
+        weaknesses.sort(function (a, b) { return b.score - a.score; });
+        // Relax the thresholds so the summary is never empty when
+        // the clan comparison exists.
+        if (metrics.length && strengths.length < 2) {
+          metrics.filter(function (m) { return m.pct >= 55; })
+            .sort(function (a, b) { return b.pct - a.pct; })
+            .forEach(function (m) {
+              if (strengths.length >= 3) return;
+              if (strengths.some(function (s) {
+                return s.kind === "metric" && s.metric.key === m.key;
+              })) return;
+              strengths.push({ kind: "metric", metric: m, score: m.pct });
+            });
+        }
+        if (metrics.length && weaknesses.length < 2) {
+          metrics.filter(function (m) { return m.pct <= 45; })
+            .sort(function (a, b) { return a.pct - b.pct; })
+            .forEach(function (m) {
+              if (weaknesses.length >= 4) return;
+              if (weaknesses.some(function (s) {
+                return s.kind === "metric" && s.metric.key === m.key;
+              })) return;
+              weaknesses.push({ kind: "metric", metric: m, score: 100 - m.pct });
+            });
+        }
+        var arch = null;
+        var computed = archEnsureComputed();
+        if (computed && r.battles >= 1000) {
+          var ranked = archRankScores(
+            archScoresFor(archIndicators(r), computed.dist));
+          arch = { primary: ranked[0], secondary: ranked[1] };
+        }
+        return {
+          player: player, recent: recent, metrics: metrics,
+          strengths: strengths.slice(0, 3),
+          weaknesses: weaknesses.slice(0, 4),
+          form: form, classes: classList,
+          bestClass: bestClass, worstClass: worstClass,
+          arch: arch, clanCompared: metrics.length > 0
+        };
+      }
+
+      function coachClassName(code) { return t("cls" + code); }
+
+      function coachAdviceHtml(item, good) {
+        var L = coachL();
+        var tpl, vars = {};
+        if (item.kind === "metric") {
+          var m = item.metric;
+          tpl = L.advice[m.key + (good ? "Good" : "Bad")];
+          var pctN = good
+            ? Math.max(1, Math.round(100 - m.pct))
+            : Math.max(1, Math.round(m.pct));
+          vars = {
+            v: coachNum(m.fmt(m.value), good ? "good" : "bad"),
+            avg: coachNum(m.fmt(m.avg), "avg"),
+            pct: coachNum((good ? L.topPct : L.bottomPct)
+              .replace("{n}", pctN), "pct")
+          };
+        } else if (item.kind === "form") {
+          var f = item.form, p = coachData.player;
+          tpl = L.advice[good ? "formGood" : "formBad"];
+          vars = {
+            b: coachNum(fmtInt(f.battles), "avg"),
+            wr: coachNum(coachPct1(f.wr), good ? "good" : "bad"),
+            dpg: coachNum(fmtInt(f.dpg) + " DPG", good ? "good" : "bad"),
+            awr: coachNum(coachPct1(p.winRate), "avg"),
+            adpg: coachNum(fmtInt(p.dpg), "avg")
+          };
+        } else {
+          var c = item.cls;
+          tpl = L.advice[item.kind === "classGood" ? "classGood" : "classBad"];
+          vars = {
+            cls: "<strong>" + esc(coachClassName(c.code)) + "</strong>",
+            wn8: wn8Chip(c.wn8),
+            b: coachNum(fmtInt(c.battles), "avg")
+          };
+        }
+        return tpl.replace(/\{(\w+)\}/g, function (all, k) {
+          return vars[k] != null ? vars[k] : all;
+        });
+      }
+
+      function coachVerdictHtml() {
+        var L = coachL(), d = coachData, parts = [];
+        if (d.bestClass) {
+          parts.push(L.verdictCls
+            .replace("{cls}", "<strong>" +
+              esc(coachClassName(d.bestClass.code)) + "</strong>")
+            .replace("{wn8}", wn8Chip(d.bestClass.wn8)));
+        } else if (d.arch) {
+          parts.push(L.verdictArch.replace("{arch}",
+            archBadgeSpan(d.arch.primary.key, "")));
+        }
+        var weak = d.weaknesses[0];
+        if (weak) {
+          var weakKey = weak.kind === "metric" ? weak.metric.key
+            : weak.kind === "form" ? "form" : "classes";
+          parts.push(L.verdictWeak.replace("{weak}",
+            "<strong>" + esc(L.weakShort[weakKey] || "") + "</strong>"));
+        }
+        parts.push(d.form && d.form.dir === "up" ? L.verdictFormUp
+          : d.form && d.form.dir === "down" ? L.verdictFormDown
+          : L.verdictFormFlat);
+        var text = parts.join(L.verdictJoin) + L.verdictEnd;
+        return text.charAt(0).toUpperCase() + text.slice(1);
+      }
+
+      function coachAnalysisHtml() {
+        var L = coachL(), d = coachData, p = d.player;
+        var html = '<div class="coach-player-head">' +
+          '<span class="coach-player-nick font-display">' +
+          nickHtml(p.nickname) + "</span>" +
+          (p.clanTag ? '<span class="clan-chip ' +
+            (p.clanTag === CLAN_TAG ? "szept" : "other") + '">[' +
+            esc(p.clanTag) + "]</span>" : "") +
+          (d.arch ? archBadgeSpan(d.arch.primary.key,
+            tf("archScore", { n: Math.round(d.arch.primary.score) })) : "") +
+          "</div>";
+        var recentWn8 = d.recent && d.recent.d30 ? d.recent.d30.wn8 : null;
+        html += '<div class="coach-chips">' +
+          '<span class="coach-chip">WN8 ' + wn8Chip(p.wn8) + "</span>" +
+          (recentWn8 != null
+            ? '<span class="coach-chip">' + esc(L.recentWn8) + " " +
+              wn8Chip(recentWn8) + "</span>" : "") +
+          '<span class="coach-chip">WR <strong style="color:' +
+            wrColor(p.winRate) + '">' + coachPct1(p.winRate) + "</strong></span>" +
+          '<span class="coach-chip">DPG <strong>' + fmtInt(p.dpg) +
+            "</strong></span>" +
+          '<span class="coach-chip"><strong>' + fmtInt(p.battles) +
+            "</strong> " + esc(L.battles) + "</span></div>";
+        if (p.battles < 1000) {
+          html += '<p class="coach-note">' + esc(L.fewBattles) + "</p>";
+        } else if (!d.clanCompared) {
+          html += '<p class="coach-note">' + esc(L.noClan) + "</p>";
+        }
+        function section(cls, title, items, good, emptyText) {
+          var icon = good
+            ? '<svg class="coach-advice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+            : '<svg class="coach-advice-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+          var headIcon = good
+            ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'
+            : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+          var out = '<div class="coach-section ' + cls + '">' +
+            '<h3 class="coach-section-title font-display">' + headIcon +
+            esc(title) + "</h3>";
+          if (!items.length) {
+            out += '<p class="coach-sub">' + esc(emptyText) + "</p>";
+          } else {
+            out += '<ul class="coach-advice">';
+            items.forEach(function (item) {
+              out += "<li>" + icon + "<span>" +
+                coachAdviceHtml(item, good) + "</span></li>";
+            });
+            out += "</ul>";
+          }
+          return out + "</div>";
+        }
+        html += '<div class="coach-sections">' +
+          section("coach-section-good", L.goodTitle, d.strengths, true, L.goodEmpty) +
+          section("coach-section-bad", L.badTitle, d.weaknesses, false, L.badEmpty) +
+          '<div class="coach-verdict">' +
+          '<h3 class="coach-verdict-title font-display">' +
+          coachSparkIcon(19) + esc(L.verdictTitle) + "</h3>" +
+          "<p>" + coachVerdictHtml() + "</p></div></div>" +
+          '<p class="coach-note">' + esc(L.note) + "</p>";
+        return html;
+      }
+
+
+      function coachRender() {
+        var slot = $("coach-slot");
+        if (!slot) return;
+        var L = coachL();
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        var html = '<section class="card panel">' +
+          '<div class="coach-head"><span class="coach-head-icon">' +
+          coachSparkIcon(20) + '</span><h2 class="font-display">' +
+          esc(L.title) + ' <span class="szept-tag">[SZEPT]</span></h2></div>' +
+          '<p class="coach-sub">' + esc(L.sub) + "</p>" +
+          '<form class="coach-form" id="coach-form">' +
+          '<input type="text" id="coach-nick" autocomplete="off" ' +
+          'spellcheck="false" placeholder="' + esc(L.nickPh) + '" value="' +
+          esc(coachData ? coachData.player.nickname
+            : session ? session.nickname : "") + '" />' +
+          '<button type="submit" class="coach-btn" id="coach-analyze-btn"' +
+          (coachLoading ? " disabled" : "") + ">" + esc(L.analyze) +
+          "</button>" +
+          (session ? "" : '<button type="button" class="coach-login-btn" ' +
+            'id="coach-login-btn">' + esc(L.login) + "</button>") +
+          "</form>" +
+          (session || coachData ? "" :
+            '<p class="coach-note">' + esc(L.guestNote) + "</p>");
+        if (coachLoading) {
+          html += '<div class="coach-status" role="status">' +
+            '<span class="spinner" aria-hidden="true"></span><span>' +
+            esc(coachStatus || L.loadingPlayer) + "</span></div>";
+        }
+        if (coachError) {
+          html += '<p class="error" role="alert">' + esc(coachError) + "</p>";
+        }
+        if (coachData) html += coachAnalysisHtml();
+        html += "</section>";
+        // Chat panel
+        html += '<section class="card panel" style="margin-top:1rem">' +
+          '<div class="coach-head"><span class="coach-head-icon">' +
+          coachSparkIcon(20) + '</span><h2 class="font-display">' +
+          esc(L.chatTitle) + "</h2></div>" +
+          '<p class="coach-sub">' + esc(L.chatSub) + "</p>" +
+          '<div class="coach-chat-log" id="coach-chat-log" aria-live="polite">';
+        coachChat.forEach(function (m) {
+          html += '<div class="coach-msg coach-msg-' + m.role + '">' +
+            m.html + "</div>";
+        });
+        html += "</div>" +
+          '<div class="coach-chips-row">' +
+          L.chips.map(function (c) {
+            return '<button type="button" class="coach-qchip" ' +
+              'data-coach-q="' + esc(c) + '">' + esc(c) + "</button>";
+          }).join("") + "</div>" +
+          '<form class="coach-chat-form" id="coach-chat-form">' +
+          '<input type="text" id="coach-question" autocomplete="off" ' +
+          'placeholder="' + esc(L.chatPh) + '" />' +
+          '<button type="submit" class="coach-btn coach-send-btn">' +
+          esc(L.send) + "</button></form></section>";
+        slot.innerHTML = html;
+        var form = $("coach-form");
+        if (form) form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nick = ($("coach-nick").value || "").trim();
+          if (nick) coachAnalyze(nick);
+        });
+        var loginBtn = $("coach-login-btn");
+        if (loginBtn) loginBtn.addEventListener("click", function () {
+          if (typeof startWgLogin === "function") startWgLogin();
+        });
+        slot.querySelectorAll("[data-coach-q]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            coachAsk(b.getAttribute("data-coach-q"));
+          });
+        });
+        var chatForm = $("coach-chat-form");
+        if (chatForm) chatForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var input = $("coach-question");
+          var q = (input.value || "").trim();
+          if (!q) return;
+          input.value = "";
+          coachAsk(q);
+        });
+        var log = $("coach-chat-log");
+        if (log) log.scrollTop = log.scrollHeight;
+      }
+
+      function coachAnalyze(nickname) {
+        if (coachLoading) return;
+        var L = coachL();
+        coachLoading = true;
+        coachError = "";
+        coachStatus = L.loadingPlayer;
+        coachRender();
+        var playerPromise = searchPlayer(nickname);
+        var clanPromise = loadClanDetail(false).catch(function () {
+          return false;
+        });
+        var recentPromise = fetchUnicum(nickname).catch(function () {
+          return null;
+        });
+        var classesPromise = fetchTankCols(nickname, null, 1)
+          .then(function (cols) { return clsAggregate(nickname, cols); })
+          .catch(function () { return null; });
+        playerPromise.then(function (player) {
+          coachStatus = L.loadingClan;
+          coachRender();
+          return Promise.all([clanPromise, recentPromise, classesPromise])
+            .then(function (res) {
+              coachData = coachCompute(player, res[1], res[2]);
+              coachLoading = false;
+              coachStatus = "";
+              coachRender();
+            });
+        }).catch(function (e) {
+          coachLoading = false;
+          coachStatus = "";
+          coachError = (e && e.message) || L.errGeneric;
+          coachRender();
+        });
+      }
+
+      function coachNormalize(s) {
+        return String(s || "").toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/ł/g, "l");
+      }
+      function coachRich(text) {
+        return esc(text).replace(/\*\*([^*]+)\*\*/g,
+          '<span class="coach-num">$1</span>');
+      }
+
+      function coachPersonalAnswer(q) {
+        var L = coachL(), d = coachData;
+        var pl = LANG !== "en";
+        function need() { return esc(L.needPlayer); }
+        var p = d ? d.player : null;
+        if (/(jaki mam wn8|moj wn8|my wn8|what is my wn8|ile mam wn8)/.test(q)) {
+          if (!d) return need();
+          var recentWn8 = d.recent && d.recent.d30 ? d.recent.d30.wn8 : null;
+          return (pl ? "Twój WN8 overall to " : "Your overall WN8 is ") +
+            wn8Chip(p.wn8) +
+            (recentWn8 != null
+              ? (pl ? ", a recent z 30 dni " : ", recent 30-day ") +
+                wn8Chip(recentWn8) : "") +
+            (pl ? ". WR " : ". WR ") + coachNum(coachPct1(p.winRate), "avg") +
+            ", DPG " + coachNum(fmtInt(p.dpg), "avg") + ".";
+        }
+        if (/(na czym gram najlepiej|najlepsza klasa|best class|play best|gram najlepiej)/.test(q)) {
+          if (!d) return need();
+          if (!d.bestClass) return pl
+            ? "Nie mam danych o Twoich klasach z unicum.gg — spróbuj za chwilę."
+            : "I have no class data for you from unicum.gg — try again shortly.";
+          var c = d.bestClass;
+          return (pl ? "Najlepiej grasz klasą " : "You play best in ") +
+            "<strong>" + esc(coachClassName(c.code)) + "</strong>: WN8 " +
+            wn8Chip(c.wn8) + (pl ? " na " : " over ") +
+            coachNum(fmtInt(c.battles), "avg") +
+            (pl ? " bitew, DPG " : " battles, DPG ") +
+            coachNum(fmtInt(c.dpg), "avg") + ", WR " +
+            coachNum(coachPct1(c.wr), "avg") + ".";
+        }
+        if (/(na czym gram najgorzej|najgorsza klasa|worst class|play worst|gram najgorzej)/.test(q)) {
+          if (!d) return need();
+          if (!d.worstClass) return pl
+            ? "Nie mam dość danych o klasach, żeby wskazać najsłabszą."
+            : "Not enough class data to name the weakest one.";
+          var w = d.worstClass;
+          return (pl ? "Najsłabiej wypadasz na klasie " : "Your weakest class is ") +
+            "<strong>" + esc(coachClassName(w.code)) + "</strong>: WN8 " +
+            wn8Chip(w.wn8) + (pl ? " na " : " over ") +
+            coachNum(fmtInt(w.battles), "avg") +
+            (pl ? " bitew. Graj nią w plutonie albo odpuść na rzecz mocniejszych klas."
+                : " battles. Platoon it or drop it for stronger classes.");
+        }
+        if (/(archetyp|archetype|jaki mam styl|my style)/.test(q)) {
+          if (!d) return need();
+          if (!d.arch) return pl
+            ? "Archetyp liczymy od 1000 bitew — na razie za mało danych."
+            : "Archetypes need at least 1000 battles.";
+          return (pl ? "Twój archetyp to " : "Your archetype is ") +
+            archBadgeSpan(d.arch.primary.key, "") +
+            (pl ? " (wynik " : " (score ") +
+            coachNum(String(Math.round(d.arch.primary.score)), "pct") +
+            (pl ? "), a drugi w kolejności " : "), runner-up ") +
+            archBadgeSpan(d.arch.secondary.key, "") + ".";
+        }
+        if (/(jak mi idzie|ostatnio|forma|recent form|how am i doing|jak gram)/.test(q)) {
+          if (!d) return need();
+          if (!d.form) return pl
+            ? "Za mało bitew z ostatnich 7 dni albo brak danych z unicum.gg, żeby ocenić formę."
+            : "Too few battles in the last 7 days or no unicum.gg data to judge form.";
+          var f = d.form;
+          return (pl ? "Ostatnie 7 dni: " : "Last 7 days: ") +
+            coachNum(fmtInt(f.battles), "avg") +
+            (pl ? " bitew, WR " : " battles, WR ") +
+            coachNum(coachPct1(f.wr), f.dir === "up" ? "good" : "bad") +
+            ", DPG " + coachNum(fmtInt(f.dpg), f.dir === "up" ? "good" : "bad") +
+            (pl ? " przy koncie " : " against an account at ") +
+            coachNum(coachPct1(p.winRate), "avg") + " WR, " +
+            coachNum(fmtInt(p.dpg), "avg") + " DPG. " +
+            (f.dir === "up"
+              ? (pl ? "Forma rośnie — tak trzymać!" : "Form is rising — keep it up!")
+              : f.dir === "down"
+                ? (pl ? "Forma spadła — wróć na ulubione czołgi." : "Form dipped — back to favourite tanks.")
+                : (pl ? "Forma stabilna." : "Form is stable."));
+        }
+        if (/(co poprawic|moje slabosci|weakness|what to improve|co robie zle)/.test(q)) {
+          if (!d) return need();
+          if (!d.weaknesses.length) return pl
+            ? "Na tle klanu nie widać wyraźnych słabości. Tak trzymać!"
+            : "No clear weaknesses against the clan. Keep it up!";
+          return (pl ? "Najpierw popraw to: " : "Fix this first: ") +
+            coachAdviceHtml(d.weaknesses[0], false);
+        }
+        if (/(turniej|trening|tournament|training|kiedy gramy)/.test(q)) {
+          var parts = [];
+          var cfg = typeof tourCfg === "function" ? tourCfg() : null;
+          parts.push((pl ? "Turniej 3v3: " : "3v3 tournament: ") +
+            "<strong>" + esc(tourWhenText()) + "</strong>" +
+            (cfg ? ", tier " + esc(String(cfg.tier || "X")) : "") +
+            (pl ? ". Zapisy w zakładce Turniej 3v3 po zalogowaniu przez WG."
+                : ". Sign up in the 3v3 Tournament tab after WG sign-in."));
+          var upcoming = typeof upcomingTrainings === "function"
+            ? upcomingTrainings() : [];
+          if (upcoming.length) {
+            var tr = upcoming[0];
+            parts.push((pl ? "Najbliższy trening: " : "Next training: ") +
+              "<strong>" + esc(trainingWhenText(tr)) + "</strong>" +
+              (tr.title ? " — " + esc(tr.title) : "") +
+              (tr.leader ? (pl ? ", prowadzi " : ", led by ") +
+                nickHtml(tr.leader) : "") +
+              (pl ? ". Zapisy w Treningach w nagłówku."
+                  : ". Sign up under Trainings in the header."));
+          } else {
+            parts.push(pl
+              ? "Treningów na razie nie ma w kalendarzu — zerknij w Treningi w nagłówku."
+              : "No trainings in the calendar yet — check Trainings in the header.");
+          }
+          return parts.join(" ");
+        }
+        return null;
+      }
+
+      function coachAnswer(question) {
+        var L = coachL();
+        var q = coachNormalize(question);
+        var personal = coachPersonalAnswer(q);
+        if (personal) return personal;
+        var best = null, bestScore = 0;
+        COACH_KB.forEach(function (entry) {
+          var score = 0;
+          entry.k.forEach(function (key) {
+            if (q.indexOf(key) >= 0) score += key.length;
+          });
+          if (score > bestScore) { bestScore = score; best = entry; }
+        });
+        if (best) {
+          var text = LANG === "en" ? best.en : best.pl;
+          // Personalised tail for the improve-WN8 answer.
+          if (coachData && coachData.weaknesses.length &&
+              /(poprawic wn8|zwiekszyc wn8|lepsze wn8|improve wn8|jak grac lepiej)/.test(q)) {
+            text = text.replace(/ Zaloguj się.*$/, "")
+              .replace(/ Sign in.*$/, "");
+            return coachRich(text) + " " +
+              (LANG === "en" ? "For you specifically: " : "U Ciebie konkretnie: ") +
+              coachAdviceHtml(coachData.weaknesses[0], false);
+          }
+          return coachRich(text);
+        }
+        return coachRich(L.unknown) +
+          '<button type="button" class="coach-link" id="coach-unknown-link">' +
+          esc(L.unknownLink) + "</button>.";
+      }
+
+      function coachAsk(question) {
+        var q = String(question || "").trim();
+        if (!q) return;
+        coachChat.push({ role: "user", html: esc(q) });
+        coachChat.push({ role: "coach",
+          html: '<span class="coach-typing" aria-hidden="true">' +
+            "<span></span><span></span><span></span></span>" });
+        coachRender();
+        setTimeout(function () {
+          coachChat[coachChat.length - 1] = {
+            role: "coach", html: coachAnswer(q)
+          };
+          coachRender();
+          var link = $("coach-unknown-link");
+          if (link) link.addEventListener("click", function () {
+            selectTab("suggestions");
+          });
+        }, 450);
+      }
+
+      function coachOpen() {
+        if (!coachChatSeeded) {
+          coachChatSeeded = true;
+          coachChat.push({ role: "coach", html: esc(coachL().hello) });
+        }
+        if (typeof settingsFetch === "function") settingsFetch();
+        coachRender();
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        if (session && !coachLoading &&
+            (!coachData || coachData.player.nickname.toLowerCase() !==
+              String(session.nickname).toLowerCase())) {
+          coachAnalyze(session.nickname);
+        }
+      }
+      // Sign-in state changed while the coach is on screen: analyse
+      // the freshly signed-in player automatically.
+      function coachAuthChanged() {
+        if (currentTab === "coach") coachOpen();
       }
 
       // ------------------------------------------------------------------
@@ -17697,6 +18770,9 @@
         renderEvening();
         if (typeof renderTraining === "function") renderTraining();
         if (typeof renderSuggestions === "function") renderSuggestions();
+        if (typeof coachRender === "function" && currentTab === "coach") {
+          coachRender();
+        }
         renderRecentChips();
         moveTabIndicator(currentTab, true);
       }
@@ -17787,6 +18863,7 @@
         if (typeof renderEvening === "function") renderEvening();
         if (typeof renderTraining === "function") renderTraining();
         if (typeof renderSuggestions === "function") renderSuggestions();
+        if (typeof coachAuthChanged === "function") coachAuthChanged();
       }
 
       function loadOwnStats() {
