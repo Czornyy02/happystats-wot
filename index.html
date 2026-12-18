@@ -1609,6 +1609,185 @@
         .header-suggestions-btn .suggestions-label { display: none; }
         .header-training-btn { padding: 0.38rem 0.55rem; }
       }
+      /* Header extras: Pluton pill beside Treningi/Propozycje (it
+         now carries the margin-right:auto that pushes the icon row
+         right), then on the right side the online pill, the Warsaw
+         clock and round search / bell icon buttons in the same
+         frosted style as the calendar and reserves buttons. */
+      .header-suggestions-btn { margin-right: 0; }
+      .header-platoon-btn { margin-right: auto; position: relative; }
+      .header-platoon-count {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem;
+        border-radius: 999px; background: #23a55a; color: #fff;
+        font-size: 0.66rem; font-weight: 800; line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .header-online-btn {
+        margin-left: 0.55rem; align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 0.42rem;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04); cursor: pointer;
+        color: var(--text); font-family: inherit;
+        font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+        padding: 0.42rem 0.7rem; min-height: 2.2rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .header-online-btn:hover { border-color: rgba(35, 165, 90, 0.8); }
+      .header-online-btn:focus-visible, .header-icon-btn:focus-visible {
+        outline: 2px solid rgba(207, 228, 255, 0.85); outline-offset: 2px;
+      }
+      .online-dot {
+        width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+        background: #23a55a; box-shadow: 0 0 8px rgba(35, 165, 90, 0.95);
+        animation: resPulse 2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .online-dot { animation: none; }
+      }
+      .header-clock {
+        margin-left: 0.55rem; align-self: center; flex-shrink: 0;
+        display: inline-flex; align-items: baseline; gap: 0.45rem;
+        white-space: nowrap; font-variant-numeric: tabular-nums;
+        color: var(--dim); font-size: 0.78rem; font-weight: 600;
+      }
+      .header-clock .clock-time {
+        color: var(--text); font-size: 0.92rem; font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .header-icon-btn {
+        margin-left: 0.55rem; align-self: center; flex-shrink: 0;
+        position: relative;
+        width: 36px; height: 36px; border-radius: 50%; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--border); color: var(--dim);
+        background: rgba(255, 255, 255, 0.04);
+        cursor: pointer; font-family: inherit;
+      }
+      .header-icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+      .header-bell-badge {
+        position: absolute; top: -4px; right: -4px;
+        min-width: 1.05rem; height: 1.05rem; padding: 0 0.26rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 999px; background: #f23f43; color: #fff;
+        border: 2px solid rgba(10, 14, 24, 0.85);
+        font-size: 0.62rem; font-weight: 800; line-height: 1;
+        font-variant-numeric: tabular-nums; pointer-events: none;
+      }
+      /* Narrower desktops / tablets: the clock keeps only the time
+         and the left pills go icon-only before anything can clip. */
+      @media (max-width: 1240px) {
+        .header-clock .clock-date { display: none; }
+      }
+      @media (max-width: 1080px) {
+        .header-training-btn .training-label,
+        .header-suggestions-btn .suggestions-label,
+        .header-platoon-btn .platoon-label { display: none; }
+        .header-training-btn { padding: 0.42rem 0.6rem; }
+      }
+      @media (max-width: 860px) {
+        .header-clock { display: none; }
+      }
+      @media (max-width: 640px) {
+        .header-icon-btn { width: 32px; height: 32px; margin-left: 0.4rem; }
+        .header-online-btn {
+          margin-left: 0.4rem; padding: 0.34rem 0.55rem;
+          min-height: 2rem; font-size: 0.74rem;
+        }
+        .header-clock {
+          display: inline-flex; margin-left: 0.4rem; font-size: 0.72rem;
+        }
+        .header-clock .clock-time { font-size: 0.82rem; }
+      }
+      /* Header panels (online / bell / search / platoon): the same
+         overlay family as the changelog, a touch wider, with rows
+         that never truncate nicknames. */
+      .hdr-dialog { max-width: 30rem; text-align: left; }
+      .hdr-dialog h3 { display: flex; align-items: center; gap: 0.55rem; }
+      .hdr-dialog h3 .online-dot { width: 10px; height: 10px; }
+      .hdr-sub { margin: -0.45rem 0 0.9rem; font-size: 0.9rem; color: var(--dim); line-height: 1.5; }
+      .hdr-sub strong { color: var(--text); }
+      .hdr-sec-title {
+        margin: 1.05rem 0 0.5rem; font-size: 0.8rem; font-weight: 800;
+        letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
+      }
+      .hdr-empty { margin: 0.4rem 0 0; color: var(--dim); font-size: 0.92rem; line-height: 1.5; }
+      .hdr-error { margin: 0.7rem 0 0; color: var(--danger); font-size: 0.9rem; font-weight: 700; line-height: 1.45; }
+      .hdr-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+      .hdr-actions .btn-accent, .hdr-actions .btn-ghost,
+      .hdr-actions .btn-discord { flex: 1 1 auto; justify-content: center; }
+      .hdr-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .notif-list { display: flex; flex-direction: column; gap: 0.5rem; }
+      .notif-item {
+        display: flex; align-items: flex-start; gap: 0.7rem; width: 100%;
+        text-align: left; cursor: pointer; font-family: inherit;
+        padding: 0.7rem 0.8rem; border-radius: 12px;
+        border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+      }
+      .notif-item:hover { border-color: var(--gold); }
+      .notif-item .notif-icon {
+        flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: var(--gold-bright);
+        border: 1px solid rgba(201, 164, 92, 0.55);
+        background: rgba(201, 164, 92, 0.08);
+      }
+      .notif-main { flex: 1; min-width: 0; }
+      .notif-title { display: block; font-weight: 800; font-size: 0.94rem; line-height: 1.35; overflow-wrap: anywhere; }
+      .notif-detail { display: block; margin-top: 0.15rem; color: var(--dim); font-size: 0.87rem; line-height: 1.45; overflow-wrap: anywhere; }
+      .notif-new-dot {
+        flex-shrink: 0; width: 9px; height: 9px; margin-top: 0.35rem;
+        border-radius: 50%; background: #f23f43;
+        box-shadow: 0 0 7px rgba(242, 63, 67, 0.9);
+      }
+      .hdr-search-form { display: flex; gap: 0.5rem; }
+      .hdr-search-input {
+        flex: 1; min-width: 0; min-height: 2.7rem;
+        padding: 0.5rem 0.85rem; border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: rgba(0, 0, 0, 0.28); color: var(--text);
+        font-family: inherit; font-size: 1rem;
+      }
+      .hdr-search-input:focus { outline: 2px solid rgba(201, 164, 92, 0.7); outline-offset: 1px; }
+      .hdr-suggest { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; }
+      .hdr-suggest-item {
+        display: flex; align-items: center; gap: 0.6rem; width: 100%;
+        text-align: left; cursor: pointer; font-family: inherit;
+        padding: 0.55rem 0.75rem; border-radius: 10px;
+        border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+        color: var(--text); font-size: 0.95rem; font-weight: 700;
+      }
+      .hdr-suggest-item:hover, .hdr-suggest-item.active { border-color: var(--gold); background: rgba(201, 164, 92, 0.10); }
+      .hdr-suggest-nick { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      .hdr-suggest-wn8 {
+        flex-shrink: 0; padding: 0.1rem 0.5rem; border-radius: 999px;
+        font-size: 0.72rem; font-weight: 800; color: #14171a;
+        font-variant-numeric: tabular-nums;
+      }
+      .platoon-list { display: flex; flex-direction: column; gap: 0.5rem; }
+      .platoon-item {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem;
+        padding: 0.65rem 0.8rem; border-radius: 12px;
+        border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+      }
+      .platoon-item.me { border-color: rgba(35, 165, 90, 0.75); }
+      .platoon-nick { font-weight: 800; overflow-wrap: anywhere; }
+      .platoon-meta { color: var(--dim); font-size: 0.86rem; }
+      .platoon-tag {
+        padding: 0.08rem 0.5rem; border-radius: 999px;
+        background: rgba(201, 164, 92, 0.14); color: var(--gold-bright);
+        font-size: 0.72rem; font-weight: 800; white-space: nowrap;
+      }
+      .platoon-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+      .platoon-form select {
+        flex: 1 1 8rem; min-width: 0; min-height: 2.7rem;
+        padding: 0.45rem 0.6rem; border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: rgba(0, 0, 0, 0.28); color: var(--text);
+        font-family: inherit; font-size: 0.92rem; font-weight: 600;
+      }
+      .platoon-form .btn-accent, .platoon-form .btn-ghost { flex: 1 1 10rem; justify-content: center; }
       /* Treningi view: training calendar with sign-ups. Header
          card, an editor card only the administrator and Kadra
          ever see, then one card per upcoming training. */
@@ -3032,13 +3211,15 @@
         pointer-events: none;
       }
       .header-cal, .header-res, .header-discord, .wg-login-btn, .lang-switch,
-      .header-refresh-btn, .header-training-btn {
+      .header-refresh-btn, .header-training-btn, .header-online-btn,
+      .header-icon-btn {
         border-color: rgba(190, 220, 255, 0.24);
         background: rgba(207, 228, 255, 0.06);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
       }
       .header-cal:hover, .header-res:hover, .wg-login-btn:hover,
-      .header-refresh-btn:hover, .header-training-btn:hover {
+      .header-refresh-btn:hover, .header-training-btn:hover,
+      .header-icon-btn:hover {
         border-color: rgba(207, 228, 255, 0.55); color: #ffffff;
         box-shadow: 0 0 14px rgba(143, 184, 232, 0.35),
           inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -3979,7 +4160,7 @@
         [data-theme="liquid-glass"], [data-theme="militarny"],
         [data-theme="neon"], [data-theme="magiczny-las"]) :is(.header-cal, .header-res, .header-discord,
         .wg-login-btn, .lang-switch, .header-refresh-btn,
-        .header-training-btn) {
+        .header-training-btn, .header-online-btn, .header-icon-btn) {
         border-color: var(--border-strong);
         background: rgba(255, 255, 255, 0.04);
         box-shadow: none;
@@ -3987,7 +4168,7 @@
       body:is([data-theme="pustynne-czolgi"], [data-theme="ciemny"],
         [data-theme="liquid-glass"], [data-theme="militarny"],
         [data-theme="neon"], [data-theme="magiczny-las"]) :is(.header-cal, .header-res, .wg-login-btn,
-        .header-refresh-btn, .header-training-btn):hover {
+        .header-refresh-btn, .header-training-btn, .header-icon-btn):hover {
         border-color: var(--ice); color: #ffffff;
         box-shadow: 0 0 12px var(--ice-glow);
       }
@@ -4435,6 +4616,7 @@
       }
       body[data-theme="militarny"] :is(.header-cal, .header-res,
         .header-discord, .header-refresh-btn, .header-training-btn,
+        .header-online-btn, .header-icon-btn,
         .wg-login-btn, .lang-switch, .tab-indicator, .subtab-btn) {
         border-radius: 6px;
       }
@@ -4713,13 +4895,14 @@
       body[data-theme="magiczny-las"] .brand-sub { color: rgba(159, 232, 180, 0.78); }
       body[data-theme="magiczny-las"] :is(.header-cal, .header-res,
         .header-discord, .wg-login-btn, .lang-switch, .header-refresh-btn,
-        .header-training-btn) {
+        .header-training-btn, .header-online-btn, .header-icon-btn) {
         border-color: rgba(167, 243, 208, 0.26);
         background: rgba(167, 243, 208, 0.06);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
       }
       body[data-theme="magiczny-las"] :is(.header-cal, .header-res,
-        .wg-login-btn, .header-refresh-btn, .header-training-btn):hover {
+        .wg-login-btn, .header-refresh-btn, .header-training-btn,
+        .header-icon-btn):hover {
         border-color: rgba(255, 215, 106, 0.65); color: #ffffff;
         box-shadow: 0 0 14px rgba(255, 215, 106, 0.30),
           inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -5189,6 +5372,11 @@
         <img class="clan-emblem hidden" id="clan-emblem" alt="Emblemat klanu [SZEPT]" width="52" height="52" />
         <button type="button" class="header-training-btn" id="header-training" aria-pressed="false" data-i18n-aria="tabTraining" data-i18n-title="tabTraining" aria-label="Treningi" title="Treningi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="training-label" data-i18n="tabTraining">Treningi</span></button>
         <button type="button" class="header-training-btn header-suggestions-btn" id="header-suggestions" aria-pressed="false" data-i18n-aria="tabSuggestions" data-i18n-title="tabSuggestions" aria-label="Propozycje" title="Propozycje"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg><span class="suggestions-label" data-i18n="tabSuggestions">Propozycje</span></button>
+        <button type="button" class="header-training-btn header-platoon-btn" id="header-platoon" aria-haspopup="dialog" data-i18n-aria="platoonTitle" data-i18n-title="platoonTitle" aria-label="Szukam plutonu" title="Szukam plutonu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg><span class="platoon-label" data-i18n="platoonBtn">Pluton</span><span class="header-platoon-count hidden" id="header-platoon-count"></span></button>
+        <button type="button" class="header-online-btn" id="header-online" aria-haspopup="dialog" aria-label="Kto jest online" title="Kto jest online"><span class="online-dot" aria-hidden="true"></span><span id="header-online-count">…</span></button>
+        <span class="header-clock" id="header-clock" role="timer"><span class="clock-date" id="header-clock-date"></span><span class="clock-time" id="header-clock-time">--:--</span></span>
+        <button type="button" class="header-icon-btn" id="header-search" aria-haspopup="dialog" data-i18n-aria="hdrSearchTitle" data-i18n-title="hdrSearchTitle" aria-label="Szybkie wyszukiwanie gracza" title="Szybkie wyszukiwanie gracza"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <button type="button" class="header-icon-btn" id="header-bell" aria-haspopup="dialog" data-i18n-aria="notifTitle" data-i18n-title="notifTitle" aria-label="Powiadomienia" title="Powiadomienia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="header-bell-badge hidden" id="header-bell-badge"></span></button>
         <button type="button" class="header-cal" id="calendar-open" data-i18n-aria="calTitle" aria-label="Kalendarz wydarzeń klanu" title="Kalendarz">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         </button>
@@ -5972,6 +6160,11 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
+                  <li data-i18n="ch96Text">W nagłówku widać, kto jest online — zielona kropka z liczbą z Discorda, a po kliknięciu lista zapisanych na dziś wieczór</li>
+                  <li data-i18n="ch97Text">Dzwonek powiadomień w nagłówku — pokazuje nowe propozycje, treningi i ogłoszenie klanu od Twojej ostatniej wizyty</li>
+                  <li data-i18n="ch98Text">Szybkie wyszukiwanie gracza — lupka w nagłówku działa z każdej zakładki, z podpowiedziami nicków klanu</li>
+                  <li data-i18n="ch99Text">Pluton na żywo — przycisk „Pluton” w nagłówku: wpisz się, gdy szukasz plutonu, wpis znika po 2 godzinach</li>
+                  <li data-i18n="ch100Text">Zegar i data w nagłówku — godzina warszawska zawsze pod ręką</li>
                   <li data-i18n="ch95Text">Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza</li>
                   <li data-i18n="ch94Text">Stronę można zainstalować jako aplikację na telefon i PC</li>
                   <li data-i18n="ch93Text">Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT</li>
@@ -6373,6 +6566,53 @@
           </div>
         <div class="share-actions">
           <button type="button" class="btn-ghost" id="changelog-close" data-i18n="shareClose">Zamknij</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header panels: who is online (Discord count + tonight's
+         evening sign-ups), the notification bell (new suggestions,
+         trainings and the clan announcement since the last visit),
+         quick player search and the live platoon list. All in the
+         same modal style as the changelog; bodies are filled in by
+         the header-extras script section. -->
+    <div class="share-overlay hidden" id="online-overlay" role="dialog" aria-modal="true" aria-labelledby="online-title">
+      <div class="share-dialog hdr-dialog">
+        <h3 class="font-display" id="online-title"><span class="online-dot" aria-hidden="true"></span><span data-i18n="onlineTitle">Kto jest online</span></h3>
+        <div id="online-slot"></div>
+        <div class="share-actions">
+          <button type="button" class="btn-ghost" data-hdr-close="online-overlay" data-i18n="shareClose">Zamknij</button>
+        </div>
+      </div>
+    </div>
+    <div class="share-overlay hidden" id="notif-overlay" role="dialog" aria-modal="true" aria-labelledby="notif-title">
+      <div class="share-dialog hdr-dialog">
+        <h3 class="font-display" id="notif-title" data-i18n="notifTitle">Powiadomienia</h3>
+        <div id="notif-slot"></div>
+        <div class="share-actions">
+          <button type="button" class="btn-ghost" data-hdr-close="notif-overlay" data-i18n="shareClose">Zamknij</button>
+        </div>
+      </div>
+    </div>
+    <div class="share-overlay hidden" id="hdr-search-overlay" role="dialog" aria-modal="true" aria-labelledby="hdr-search-title">
+      <div class="share-dialog hdr-dialog">
+        <h3 class="font-display" id="hdr-search-title" data-i18n="hdrSearchTitle">Szybkie wyszukiwanie gracza</h3>
+        <form class="hdr-search-form" id="hdr-search-form" novalidate>
+          <input type="text" class="hdr-search-input" id="hdr-search-input" data-i18n-aria="nickAria" data-i18n-ph="nickPh" aria-label="Nick gracza" placeholder="Nick gracza, np. Szefie…" autocomplete="off" autocapitalize="none" spellcheck="false" />
+          <button type="submit" class="btn-accent" data-i18n="searchBtn">Szukaj</button>
+        </form>
+        <div class="hdr-suggest" id="hdr-search-suggest"></div>
+        <div class="share-actions">
+          <button type="button" class="btn-ghost" data-hdr-close="hdr-search-overlay" data-i18n="shareClose">Zamknij</button>
+        </div>
+      </div>
+    </div>
+    <div class="share-overlay hidden" id="platoon-overlay" role="dialog" aria-modal="true" aria-labelledby="platoon-title">
+      <div class="share-dialog hdr-dialog">
+        <h3 class="font-display" id="platoon-title" data-i18n="platoonTitle">Szukam plutonu</h3>
+        <div id="platoon-slot"></div>
+        <div class="share-actions">
+          <button type="button" class="btn-ghost" data-hdr-close="platoon-overlay" data-i18n="shareClose">Zamknij</button>
         </div>
       </div>
     </div>
@@ -6957,6 +7197,11 @@
           ch87Date: "17 grudnia 2026",
           ch87Text: "Zakładka Propozycje — zgłaszaj pomysły na stronę",
           ch88Date: "18 grudnia 2026",
+          ch96Text: "W nagłówku widać, kto jest online — zielona kropka z liczbą z Discorda, a po kliknięciu lista zapisanych na dziś wieczór",
+          ch97Text: "Dzwonek powiadomień w nagłówku — pokazuje nowe propozycje, treningi i ogłoszenie klanu od Twojej ostatniej wizyty",
+          ch98Text: "Szybkie wyszukiwanie gracza — lupka w nagłówku działa z każdej zakładki, z podpowiedziami nicków klanu",
+          ch99Text: "Pluton na żywo — przycisk „Pluton” w nagłówku: wpisz się, gdy szukasz plutonu, wpis znika po 2 godzinach",
+          ch100Text: "Zegar i data w nagłówku — godzina warszawska zawsze pod ręką",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -7145,6 +7390,38 @@
           eveningError: "Nie udało się zapisać — spróbuj ponownie.",
           eveningLoadError: "Nie udało się pobrać listy na dziś.",
           eveningLoading: "Pobieram listę na dziś…",
+          onlineTitle: "Kto jest online",
+          onlineDiscord: "Na Discordzie online: {n}",
+          onlineDiscordUnknown: "Nie udało się pobrać liczby online z Discorda.",
+          onlineEveningTitle: "Zapisani na dziś wieczór",
+          onlineEveningEmpty: "Nikt się jeszcze nie zapisał na dziś wieczór.",
+          onlineGoEvening: "Kto dziś gra?",
+          notifTitle: "Powiadomienia",
+          notifEmpty: "Brak nowości od Twojej ostatniej wizyty.",
+          notifNewSuggestion: "Nowa propozycja od {nick}",
+          notifNewTraining: "Nowy trening: {title}",
+          notifAnnouncement: "Ogłoszenie klanu",
+          hdrSearchTitle: "Szybkie wyszukiwanie gracza",
+          platoonBtn: "Pluton",
+          platoonTitle: "Szukam plutonu",
+          platoonNote: "Wpisz się na listę, a klanowicze zobaczą, że szukasz plutonu. Wpis znika sam po 2 godzinach.",
+          platoonEmpty: "Nikt teraz nie szuka plutonu — bądź pierwszy.",
+          platoonLoading: "Pobieram listę plutonu…",
+          platoonLoadError: "Lista plutonu jest chwilowo niedostępna — spróbuj ponownie za chwilę.",
+          platoonJoin: "Szukam plutonu",
+          platoonLeave: "Już nie szukam",
+          platoonBusy: "Zapisuję…",
+          platoonLogin: "Zaloguj przez WG, aby się wpisać",
+          platoonError: "Nie udało się zapisać — spróbuj ponownie.",
+          platoonTierAny: "Tier: dowolny",
+          platoonTier: "Tier {tier}",
+          platoonModeRandom: "Losowe",
+          platoonModeSkirmish: "Potyczki",
+          platoonModeAdvance: "Natarcia",
+          platoonSinceMin: "od {n} min",
+          platoonSinceNow: "przed chwilą",
+          platoonExpiresMin: "zostało {n} min",
+          clockTitle: "Godzina i data (Warszawa)",
           adminMode: "Tryb administratora",
           adminTitle: "Administrator",
           adminModeOn: "Włączony — zarządzasz stroną dla całego klanu. Zmiany zapisują się od razu i widzą je wszyscy.",
@@ -7752,6 +8029,11 @@
           ch87Date: "17 December 2026",
           ch87Text: "Suggestions tab — send in your ideas for the page",
           ch88Date: "18 December 2026",
+          ch96Text: "See who is online in the header — a green dot with the Discord count, and tonight's sign-ups on click",
+          ch97Text: "Notification bell in the header — new suggestions, trainings and the clan announcement since your last visit",
+          ch98Text: "Quick player search — the magnifier in the header works from every tab, with clan nickname suggestions",
+          ch99Text: "Live platoon board — the “Platoon” button in the header: sign up when you are looking for a platoon, entries vanish after 2 hours",
+          ch100Text: "Clock and date in the header — Warsaw time always at hand",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -7938,6 +8220,38 @@
           eveningError: "Could not save — try again.",
           eveningLoadError: "Could not fetch tonight's list.",
           eveningLoading: "Fetching tonight's list…",
+          onlineTitle: "Who is online",
+          onlineDiscord: "Online on Discord: {n}",
+          onlineDiscordUnknown: "Could not fetch the Discord online count.",
+          onlineEveningTitle: "Signed up for tonight",
+          onlineEveningEmpty: "Nobody has signed up for tonight yet.",
+          onlineGoEvening: "Who is playing tonight?",
+          notifTitle: "Notifications",
+          notifEmpty: "Nothing new since your last visit.",
+          notifNewSuggestion: "New suggestion from {nick}",
+          notifNewTraining: "New training: {title}",
+          notifAnnouncement: "Clan announcement",
+          hdrSearchTitle: "Quick player search",
+          platoonBtn: "Platoon",
+          platoonTitle: "Looking for a platoon",
+          platoonNote: "Put yourself on the list and clanmates will see you are looking for a platoon. Entries disappear on their own after 2 hours.",
+          platoonEmpty: "Nobody is looking for a platoon right now — be the first.",
+          platoonLoading: "Fetching the platoon list…",
+          platoonLoadError: "The platoon list is temporarily unavailable — try again in a moment.",
+          platoonJoin: "Looking for a platoon",
+          platoonLeave: "Not looking anymore",
+          platoonBusy: "Saving…",
+          platoonLogin: "Sign in with WG to join the list",
+          platoonError: "Could not save — try again.",
+          platoonTierAny: "Tier: any",
+          platoonTier: "Tier {tier}",
+          platoonModeRandom: "Random battles",
+          platoonModeSkirmish: "Skirmishes",
+          platoonModeAdvance: "Advances",
+          platoonSinceMin: "for {n} min",
+          platoonSinceNow: "just now",
+          platoonExpiresMin: "{n} min left",
+          clockTitle: "Time and date (Warsaw)",
           adminMode: "Administrator mode",
           adminTitle: "Administrator",
           adminModeOn: "On — you manage the page for the whole clan. Changes save at once and everyone sees them.",
@@ -8707,6 +9021,7 @@
             typeof currentTab === "string") {
           moveTabIndicator(currentTab, true);
         }
+        if (typeof notifRefresh === "function") notifRefresh();
       }
 
       var settingsFetching = false;
@@ -8905,6 +9220,7 @@
               ? "eveningLoadError" : "eveningError")) + "</p>";
         }
         slot.innerHTML = html;
+        if (typeof renderHeaderOnline === "function") renderHeaderOnline();
       }
       function eveningFetch(force) {
         if (eveningState.loading) return Promise.resolve(false);
@@ -9746,6 +10062,7 @@
               .filter(function (item) { return !!item; });
             suggestionLastFetch = Date.now();
             renderSuggestions();
+            if (typeof notifRefresh === "function") notifRefresh();
             return true;
           }).catch(function () {
             suggestionState.loading = false;
@@ -15132,6 +15449,9 @@
           .then(function (d) {
             var online = d.approximate_presence_count, total = d.approximate_member_count;
             if (d.profile) { online = d.profile.online_count; total = d.profile.member_count; }
+            discordOnlineCount = online != null ? online : null;
+            discordOnlineFailed = online == null;
+            if (typeof renderHeaderOnline === "function") renderHeaderOnline();
             $("discord-online-count").textContent = online != null ? fmtInt(online) : "—";
             $("discord-member-count").textContent = total != null ? tf("discordMembersSuffix", { n: fmtInt(total) }) : "—";
             if (d.guild && d.guild.name) {
@@ -15150,6 +15470,8 @@
               .catch(function () { renderDiscordNoWidget(); return true; });
           })
           .catch(function () {
+            discordOnlineFailed = true;
+            if (typeof renderHeaderOnline === "function") renderHeaderOnline();
             discordError.textContent = t("discordErr");
             show(discordError);
             return false;
@@ -19503,6 +19825,7 @@
           coachRender();
         }
         renderRecentChips();
+        if (typeof renderHeaderExtras === "function") renderHeaderExtras();
         moveTabIndicator(currentTab, true);
       }
 
@@ -20303,7 +20626,7 @@
         var main = [clanJob];
         var side = [tourFetchRemote(), loadDiscord(),
           settingsFetch(), eveningFetch(true), trainingFetch(true),
-          suggestionsFetch(true)];
+          suggestionsFetch(true), platoonFetch(true)];
         // Member-list loaders run in parallel with the clan refresh
         // when a member list is already on screen; on a cold page
         // they wait for it instead of giving up as "wanted".
@@ -20408,6 +20731,700 @@
         }
       }, 60000);
 
+      // ------------------------------------------------------------------
+      // Header extras: who is online, notification bell, quick player
+      // search, live platoon list and the Warsaw clock. Everything
+      // reuses existing data — the Discord invite count, tonight's
+      // evening sign-ups, the suggestions list and the site settings
+      // (trainings + announcement) — plus the platoon actions of the
+      // same Edge Function (platoon_list / platoon_toggle, mirroring
+      // evening_list / evening_toggle). A platoon backend that is not
+      // there yet only shows a gentle "temporarily unavailable" note.
+
+      var discordOnlineCount = null;   // from the Discord invite count
+      var discordOnlineFailed = false;
+
+      function hdrOverlayOpen(id) {
+        var el = $(id);
+        return !!el && !el.classList.contains("hidden");
+      }
+      function hdrClose(id) { var el = $(id); if (el) hide(el); }
+      function hdrOpen(id) {
+        ["online-overlay", "notif-overlay", "hdr-search-overlay",
+          "platoon-overlay"].forEach(function (other) {
+          if (other !== id) hdrClose(other);
+        });
+        var el = $(id);
+        if (el) show(el);
+      }
+      document.querySelectorAll("[data-hdr-close]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          hdrClose(b.getAttribute("data-hdr-close"));
+        });
+      });
+      ["online-overlay", "notif-overlay", "hdr-search-overlay",
+        "platoon-overlay"].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        el.addEventListener("click", function (e) {
+          if (e.target === el) hdrClose(id);
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        ["online-overlay", "notif-overlay", "hdr-search-overlay",
+          "platoon-overlay"].forEach(hdrClose);
+      });
+
+      // ---- Warsaw clock + date ----
+      function renderHeaderClock() {
+        var timeEl = $("header-clock-time");
+        var dateEl = $("header-clock-date");
+        var wrap = $("header-clock");
+        if (!timeEl || !dateEl || !wrap) return;
+        var now = new Date();
+        try {
+          timeEl.textContent = now.toLocaleTimeString(localeTag(), {
+            hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw"
+          });
+          var day = now.toLocaleDateString(localeTag(), {
+            weekday: "short", timeZone: "Europe/Warsaw"
+          });
+          var dm = now.toLocaleDateString(localeTag(), {
+            day: "2-digit", month: "2-digit", timeZone: "Europe/Warsaw"
+          });
+          dateEl.textContent = day + " " + dm;
+          wrap.title = t("clockTitle") + ": " +
+            now.toLocaleDateString(localeTag(), {
+              weekday: "long", day: "numeric", month: "long",
+              year: "numeric", timeZone: "Europe/Warsaw"
+            }) + ", " + timeEl.textContent;
+        } catch (e) { /* very old browser — leave the placeholder */ }
+      }
+      renderHeaderClock();
+      setInterval(renderHeaderClock, 1000);
+
+      // ---- Who is online ----
+      function renderHeaderOnline() {
+        var countEl = $("header-online-count");
+        var btn = $("header-online");
+        if (!countEl || !btn) return;
+        var n = null;
+        if (discordOnlineCount != null) n = discordOnlineCount;
+        else if (eveningState.loaded) n = eveningState.players.length;
+        countEl.textContent = n == null ? "…" : fmtInt(n);
+        var label = t("onlineTitle") +
+          (n == null ? "" : ": " + fmtInt(n));
+        btn.setAttribute("aria-label", label);
+        btn.title = label;
+        if (hdrOverlayOpen("online-overlay")) renderOnlinePanel();
+      }
+      function renderOnlinePanel() {
+        var slot = $("online-slot");
+        if (!slot) return;
+        var html = "";
+        if (discordOnlineCount != null) {
+          html += '<p class="hdr-sub">' +
+            esc(tf("onlineDiscord", { n: fmtInt(discordOnlineCount) })) +
+            "</p>";
+        } else if (discordOnlineFailed) {
+          html += '<p class="hdr-sub">' + esc(t("onlineDiscordUnknown")) +
+            "</p>";
+        } else {
+          html += '<p class="hdr-sub">' + esc(t("discordLoading")) + "</p>";
+        }
+        html += '<h4 class="hdr-sec-title">' +
+          esc(t("onlineEveningTitle")) + "</h4>";
+        if (eveningState.players.length) {
+          html += '<div class="hdr-chips">' +
+            eveningState.players.map(function (p) {
+              return '<span class="evening-chip">' +
+                nickHtml(p.nickname) + "</span>";
+            }).join("") + "</div>";
+        } else {
+          html += '<p class="hdr-empty">' +
+            esc(eveningState.loaded
+              ? t("onlineEveningEmpty") : t("eveningLoading")) + "</p>";
+        }
+        html += '<div class="hdr-actions">' +
+          '<a class="btn-discord" href="https://discord.gg/mkqaxkVkMn" ' +
+          'target="_blank" rel="noopener">' + esc(t("discordJoin")) +
+          "</a>" +
+          '<button type="button" class="btn-ghost" id="online-go-evening">' +
+          esc(t("onlineGoEvening")) + "</button></div>";
+        slot.innerHTML = html;
+        var go = $("online-go-evening");
+        if (go) go.addEventListener("click", function () {
+          hdrClose("online-overlay");
+          selectTab("player");
+          setTimeout(function () {
+            var card = $("evening-card");
+            if (card) {
+              try {
+                card.scrollIntoView({
+                  behavior: reduceMotion ? "auto" : "smooth",
+                  block: "start"
+                });
+              } catch (e) { card.scrollIntoView(); }
+            }
+          }, 220);
+        });
+      }
+      var headerOnlineBtn = $("header-online");
+      if (headerOnlineBtn) {
+        headerOnlineBtn.addEventListener("click", function () {
+          renderOnlinePanel();
+          hdrOpen("online-overlay");
+          eveningFetch(false);
+          if (!discordLoading) loadDiscord();
+        });
+      }
+
+      // ---- Notification bell ----
+      // Seen items live in localStorage; on the very first visit the
+      // current suggestions / trainings / announcement become the
+      // baseline silently, so the bell only lights up for things
+      // that appear after that.
+      var NOTIF_SEEN_KEY = "szept_notif_seen_v1";
+      var notifSeen = null;        // { key: true } once read
+      var notifFirstVisit = false;
+      var notifBaselined = { sug: false, tr: false, ann: false };
+      var notifItems = [];         // last computed list, newest first
+      var notifOpenedItems = null; // list shown in the open panel
+      try {
+        var rawSeen = localStorage.getItem(NOTIF_SEEN_KEY);
+        if (rawSeen == null) {
+          notifFirstVisit = true;
+          notifSeen = {};
+        } else {
+          var parsedSeen = JSON.parse(rawSeen);
+          notifSeen = (parsedSeen && typeof parsedSeen === "object")
+            ? parsedSeen : {};
+        }
+      } catch (e) { notifSeen = {}; }
+      function notifSaveSeen() {
+        try {
+          localStorage.setItem(NOTIF_SEEN_KEY, JSON.stringify(notifSeen));
+        } catch (e) { /* private mode — bell just stays quiet */ }
+      }
+      function notifHash(text) {
+        var h = 0;
+        for (var i = 0; i < text.length; i++) {
+          h = ((h << 5) - h + text.charCodeAt(i)) | 0;
+        }
+        return String(h);
+      }
+      var NOTIF_ICONS = {
+        suggestion: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>',
+        training: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+        announcement: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>'
+      };
+      function notifCompute() {
+        var items = [];
+        if (suggestionState.loaded) {
+          suggestionState.items.forEach(function (item) {
+            items.push({
+              key: "sug:" + item.id, kind: "suggestion",
+              title: tf("notifNewSuggestion", {
+                nick: item.nickname || "?"
+              }),
+              detail: item.text,
+              date: suggestionDateText(item),
+              at: Date.parse(item.created_at) || 0
+            });
+          });
+          if (notifFirstVisit && !notifBaselined.sug) {
+            notifBaselined.sug = true;
+            items.forEach(function (it) { notifSeen[it.key] = true; });
+            notifSaveSeen();
+          }
+        }
+        if (siteSettingsLoaded) {
+          var trainings = upcomingTrainings().map(function (tr) {
+            return {
+              key: "tr:" + tr.id, kind: "training",
+              title: tf("notifNewTraining", { title: tr.title }),
+              detail: trainingWhenText(tr) +
+                (tr.leader ? " · " + t("trainingLeader") + " " +
+                  tr.leader : ""),
+              date: "",
+              at: trainingStartMs(tr)
+            };
+          });
+          items = items.concat(trainings);
+          var ann = siteSettings.announcement;
+          if (ann.active && ann.text.trim()) {
+            items.push({
+              key: "ann:" + notifHash(ann.text.trim()),
+              kind: "announcement",
+              title: t("notifAnnouncement"),
+              detail: ann.text.trim(),
+              date: "",
+              at: Number.MAX_SAFE_INTEGER
+            });
+          }
+          if (notifFirstVisit && !notifBaselined.tr) {
+            notifBaselined.tr = true;
+            notifBaselined.ann = true;
+            items.forEach(function (it) { notifSeen[it.key] = true; });
+            notifSaveSeen();
+          }
+        }
+        items.forEach(function (it) { it.unread = !notifSeen[it.key]; });
+        items.sort(function (a, b) {
+          if (a.unread !== b.unread) return a.unread ? -1 : 1;
+          return b.at - a.at;
+        });
+        return items;
+      }
+      function notifRefresh() {
+        notifItems = notifCompute();
+        var unread = notifItems.filter(function (it) {
+          return it.unread;
+        }).length;
+        var badge = $("header-bell-badge");
+        if (badge) {
+          badge.textContent = unread > 9 ? "9+" : String(unread);
+          badge.classList.toggle("hidden", unread === 0);
+        }
+        var bell = $("header-bell");
+        if (bell) {
+          var label = t("notifTitle") +
+            (unread ? " (" + unread + ")" : "");
+          bell.setAttribute("aria-label", label);
+          bell.title = label;
+        }
+        if (hdrOverlayOpen("notif-overlay") && !notifOpenedItems) {
+          renderNotifPanel();
+        }
+      }
+      function renderNotifPanel() {
+        var slot = $("notif-slot");
+        if (!slot) return;
+        var items = notifOpenedItems || notifItems;
+        if (!items.length) {
+          slot.innerHTML = '<p class="hdr-empty">' +
+            esc(t("notifEmpty")) + "</p>";
+          return;
+        }
+        slot.innerHTML = '<div class="notif-list">' + items.map(
+          function (it, i) {
+            var detail = it.detail +
+              (it.date ? (it.detail ? " · " : "") + it.date : "");
+            return '<button type="button" class="notif-item" ' +
+              'data-notif-idx="' + i + '">' +
+              '<span class="notif-icon">' + NOTIF_ICONS[it.kind] +
+              "</span>" +
+              '<span class="notif-main">' +
+              '<span class="notif-title">' + esc(it.title) + "</span>" +
+              (detail
+                ? '<span class="notif-detail">' + esc(detail) + "</span>"
+                : "") +
+              "</span>" +
+              (it.unread ? '<span class="notif-new-dot"></span>' : "") +
+              "</button>";
+          }).join("") + "</div>";
+        slot.querySelectorAll("[data-notif-idx]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var it = items[+b.getAttribute("data-notif-idx")];
+            if (!it) return;
+            hdrClose("notif-overlay");
+            notifOpenedItems = null;
+            if (it.kind === "suggestion") {
+              selectTab("suggestions");
+              window.scrollTo(0, 0);
+            } else if (it.kind === "training") {
+              selectTab("training");
+              window.scrollTo(0, 0);
+            } else {
+              window.scrollTo({
+                top: 0, behavior: reduceMotion ? "auto" : "smooth"
+              });
+            }
+          });
+        });
+      }
+      var headerBellBtn = $("header-bell");
+      if (headerBellBtn) {
+        headerBellBtn.addEventListener("click", function () {
+          // Fresh data first, then the list; opening marks
+          // everything shown as read (the red dots stay for this
+          // one look, the badge clears).
+          Promise.all([
+            suggestionsFetch(false),
+            settingsFetch()
+          ]).then(function () {
+            notifItems = notifCompute();
+            notifOpenedItems = notifItems;
+            renderNotifPanel();
+            notifItems.forEach(function (it) {
+              notifSeen[it.key] = true;
+            });
+            notifSaveSeen();
+            notifRefresh();
+          });
+          notifOpenedItems = notifItems;
+          renderNotifPanel();
+          hdrOpen("notif-overlay");
+        });
+      }
+
+      // ---- Quick player search ----
+      var hdrSearchActive = -1;
+      var hdrSearchMatches = [];
+      function hdrSearchRender() {
+        var input = $("hdr-search-input");
+        var wrap = $("hdr-search-suggest");
+        if (!input || !wrap) return;
+        var q = input.value.trim().toLowerCase();
+        hdrSearchMatches = [];
+        if (q.length >= 2 && topCache && topCache.data &&
+            Array.isArray(topCache.data.allPlayers)) {
+          hdrSearchMatches = topCache.data.allPlayers.filter(
+            function (p) {
+              return p.nickname &&
+                p.nickname.toLowerCase().indexOf(q) >= 0;
+            }).slice(0, 8);
+        }
+        if (hdrSearchActive >= hdrSearchMatches.length) {
+          hdrSearchActive = hdrSearchMatches.length - 1;
+        }
+        wrap.innerHTML = hdrSearchMatches.map(function (p, i) {
+          var tier = wn8Tier(p.wn8);
+          return '<button type="button" class="hdr-suggest-item' +
+            (i === hdrSearchActive ? " active" : "") +
+            '" data-hdr-nick="' + esc(p.nickname) + '">' +
+            '<span class="hdr-suggest-nick">' + nickHtml(p.nickname) +
+            "</span>" +
+            (p.wn8 != null
+              ? '<span class="hdr-suggest-wn8" style="background:' +
+                tier.bg + ';color:' + tier.fg + '">WN8 ' +
+                fmtInt(p.wn8) + "</span>"
+              : "") +
+            "</button>";
+        }).join("");
+        wrap.querySelectorAll("[data-hdr-nick]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            hdrSearchGo(b.getAttribute("data-hdr-nick"));
+          });
+        });
+      }
+      function hdrSearchGo(nick) {
+        nick = String(nick || "").trim();
+        if (nick.length < 3) return;
+        hdrClose("hdr-search-overlay");
+        selectTab("player");
+        nickInput.value = nick;
+        if (searchForm.requestSubmit) searchForm.requestSubmit();
+        setTimeout(function () {
+          var target = $("search-loading");
+          if (!target || target.classList.contains("hidden")) {
+            target = $("result-slot");
+          }
+          if (target) {
+            try {
+              target.scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "start"
+              });
+            } catch (e) { target.scrollIntoView(); }
+          }
+        }, 260);
+      }
+      var headerSearchBtn = $("header-search");
+      if (headerSearchBtn) {
+        headerSearchBtn.addEventListener("click", function () {
+          hdrOpen("hdr-search-overlay");
+          var input = $("hdr-search-input");
+          if (input) {
+            input.value = "";
+            hdrSearchActive = -1;
+            hdrSearchRender();
+            setTimeout(function () { input.focus(); }, 60);
+          }
+          if (!topCache) loadClanTop(false);
+        });
+      }
+      var hdrSearchForm = $("hdr-search-form");
+      var hdrSearchInput = $("hdr-search-input");
+      if (hdrSearchForm && hdrSearchInput) {
+        hdrSearchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (hdrSearchActive >= 0 &&
+              hdrSearchMatches[hdrSearchActive]) {
+            hdrSearchGo(hdrSearchMatches[hdrSearchActive].nickname);
+          } else {
+            hdrSearchGo(hdrSearchInput.value);
+          }
+        });
+        hdrSearchInput.addEventListener("input", function () {
+          hdrSearchActive = -1;
+          hdrSearchRender();
+        });
+        hdrSearchInput.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (!hdrSearchMatches.length) return;
+            hdrSearchActive += e.key === "ArrowDown" ? 1 : -1;
+            if (hdrSearchActive < 0) {
+              hdrSearchActive = hdrSearchMatches.length - 1;
+            }
+            if (hdrSearchActive >= hdrSearchMatches.length) {
+              hdrSearchActive = 0;
+            }
+            hdrSearchRender();
+          }
+        });
+      }
+
+      // ---- Live platoon list ----
+      var platoonState = {
+        players: [], loaded: false, loading: false,
+        busy: false, error: false, loadError: false
+      };
+      var platoonLastFetch = 0;
+      function platoonTimeMs(v) {
+        if (v == null || v === "") return 0;
+        if (typeof v === "number") return v < 1e12 ? v * 1000 : v;
+        var ms = Date.parse(v);
+        return isNaN(ms) ? 0 : ms;
+      }
+      function platoonNormalize(row) {
+        if (!row || typeof row !== "object") return null;
+        var nick = String(row.nickname || row.nick || "").trim();
+        if (!nick) return null;
+        var since = platoonTimeMs(
+          row.created_at || row.joined_at || row.at || row.since);
+        var expires = platoonTimeMs(row.expires_at || row.expiresAt);
+        if (!expires && since) expires = since + 2 * 60 * 60 * 1000;
+        if (expires && expires <= Date.now()) return null;
+        return {
+          nickname: nick.slice(0, 40),
+          account_id: row.account_id != null
+            ? String(row.account_id) : "",
+          tier: String(row.tier || "").trim().slice(0, 8),
+          mode: String(row.mode || "").trim().toLowerCase(),
+          since: since,
+          expires: expires
+        };
+      }
+      function platoonModeLabel(mode) {
+        if (mode === "skirmish" || mode === "potyczki") {
+          return t("platoonModeSkirmish");
+        }
+        if (mode === "advance" || mode === "natarcia") {
+          return t("platoonModeAdvance");
+        }
+        if (mode === "random" || mode === "losowe") {
+          return t("platoonModeRandom");
+        }
+        return "";
+      }
+      function platoonMe() {
+        var s = typeof wgSession === "function" ? wgSession() : null;
+        if (!s) return false;
+        var nick = String(s.nickname || "").toLowerCase();
+        var id = s.accountId != null ? String(s.accountId) : "";
+        return platoonState.players.some(function (p) {
+          if (id && p.account_id) return p.account_id === id;
+          return p.nickname.toLowerCase() === nick;
+        });
+      }
+      function renderPlatoonBadge() {
+        var badge = $("header-platoon-count");
+        if (!badge) return;
+        var n = platoonState.loaded ? platoonState.players.length : 0;
+        badge.textContent = String(n);
+        badge.classList.toggle("hidden", n === 0);
+      }
+      function renderPlatoon() {
+        renderPlatoonBadge();
+        var slot = $("platoon-slot");
+        if (!slot || !hdrOverlayOpen("platoon-overlay")) return;
+        var session = typeof wgSession === "function"
+          ? wgSession() : null;
+        var myNick = session
+          ? String(session.nickname || "").toLowerCase() : "";
+        var html = '<p class="hdr-sub">' + esc(t("platoonNote")) + "</p>";
+        if (!platoonState.loaded && platoonState.loading) {
+          html += '<p class="hdr-empty">' + esc(t("platoonLoading")) +
+            "</p>";
+        } else if (platoonState.loadError && !platoonState.loaded) {
+          html += '<p class="hdr-empty">' +
+            esc(t("platoonLoadError")) + "</p>";
+        } else if (platoonState.players.length) {
+          html += '<div class="platoon-list">' +
+            platoonState.players.map(function (p) {
+              var me = myNick && p.nickname.toLowerCase() === myNick;
+              var meta = [];
+              if (p.since) {
+                var mins = Math.max(0,
+                  Math.round((Date.now() - p.since) / 60000));
+                meta.push(mins < 1
+                  ? t("platoonSinceNow")
+                  : tf("platoonSinceMin", { n: mins }));
+              }
+              if (p.expires) {
+                var left = Math.max(0,
+                  Math.round((p.expires - Date.now()) / 60000));
+                meta.push(tf("platoonExpiresMin", { n: left }));
+              }
+              var mode = platoonModeLabel(p.mode);
+              return '<div class="platoon-item' + (me ? " me" : "") +
+                '"><span class="platoon-nick">' + nickHtml(p.nickname) +
+                "</span>" +
+                (p.tier
+                  ? '<span class="platoon-tag">' +
+                    esc(tf("platoonTier", { tier: p.tier })) + "</span>"
+                  : "") +
+                (mode
+                  ? '<span class="platoon-tag">' + esc(mode) + "</span>"
+                  : "") +
+                (meta.length
+                  ? '<span class="platoon-meta">' +
+                    esc(meta.join(" · ")) + "</span>"
+                  : "") +
+                "</div>";
+            }).join("") + "</div>";
+        } else {
+          html += '<p class="hdr-empty">' + esc(t("platoonEmpty")) +
+            "</p>";
+        }
+        if (!session) {
+          html += '<div class="platoon-form">' +
+            '<button type="button" class="btn-accent" ' +
+            'data-platoon-login="1">' + esc(t("platoonLogin")) +
+            "</button></div>";
+        } else if (platoonMe()) {
+          html += '<div class="platoon-form">' +
+            '<button type="button" class="btn-ghost" ' +
+            'data-platoon-toggle="1"' +
+            (platoonState.busy ? " disabled" : "") + ">" +
+            esc(platoonState.busy
+              ? t("platoonBusy") : t("platoonLeave")) +
+            "</button></div>";
+        } else {
+          html += '<div class="platoon-form">' +
+            '<select id="platoon-tier" aria-label="' +
+            esc(t("platoonTierAny")) + '">' +
+            '<option value="">' + esc(t("platoonTierAny")) + "</option>" +
+            ["VI", "VIII", "X", "XI"].map(function (tier) {
+              return '<option value="' + tier + '">' +
+                esc(tf("platoonTier", { tier: tier })) + "</option>";
+            }).join("") + "</select>" +
+            '<select id="platoon-mode" aria-label="' +
+            esc(t("platoonModeRandom")) + '">' +
+            '<option value="random">' + esc(t("platoonModeRandom")) +
+            "</option>" +
+            '<option value="skirmish">' +
+            esc(t("platoonModeSkirmish")) + "</option>" +
+            '<option value="advance">' + esc(t("platoonModeAdvance")) +
+            "</option></select>" +
+            '<button type="button" class="btn-accent" ' +
+            'data-platoon-toggle="1"' +
+            (platoonState.busy ? " disabled" : "") + ">" +
+            esc(platoonState.busy
+              ? t("platoonBusy") : t("platoonJoin")) +
+            "</button></div>";
+        }
+        if (platoonState.error) {
+          html += '<p class="hdr-error" role="alert">' +
+            esc(t("platoonError")) + "</p>";
+        }
+        slot.innerHTML = html;
+      }
+      function platoonFetch(force) {
+        if (platoonState.loading) return Promise.resolve(false);
+        if (!force && platoonState.loaded &&
+            Date.now() - platoonLastFetch < 15000) {
+          return Promise.resolve(true);
+        }
+        platoonState.loading = true;
+        renderPlatoon();
+        return siteCall({ action: "platoon_list" }).then(function (body) {
+          platoonState.loading = false;
+          platoonState.loaded = true;
+          platoonState.loadError = false;
+          platoonState.players = (Array.isArray(body.players)
+            ? body.players : [])
+            .map(platoonNormalize)
+            .filter(function (p) { return !!p; });
+          platoonLastFetch = Date.now();
+          renderPlatoon();
+          return true;
+        }).catch(function () {
+          platoonState.loading = false;
+          if (!platoonState.loaded) platoonState.loadError = true;
+          renderPlatoon();
+          return false;
+        });
+      }
+      function platoonToggle() {
+        if (platoonState.busy) return;
+        var s = typeof wgSession === "function" ? wgSession() : null;
+        if (!s) {
+          if (typeof startWgLogin === "function") startWgLogin();
+          return;
+        }
+        var tierEl = $("platoon-tier");
+        var modeEl = $("platoon-mode");
+        platoonState.busy = true;
+        platoonState.error = false;
+        renderPlatoon();
+        siteCall({
+          action: "platoon_toggle",
+          tier: tierEl ? tierEl.value : "",
+          mode: modeEl ? modeEl.value : "random"
+        }, true).then(function (body) {
+          platoonState.busy = false;
+          platoonState.loaded = true;
+          platoonState.loadError = false;
+          if (Array.isArray(body.players)) {
+            platoonState.players = body.players
+              .map(platoonNormalize)
+              .filter(function (p) { return !!p; });
+            platoonLastFetch = Date.now();
+          }
+          renderPlatoon();
+          if (!Array.isArray(body.players)) platoonFetch(true);
+        }).catch(function () {
+          platoonState.busy = false;
+          platoonState.error = true;
+          renderPlatoon();
+        });
+      }
+      var headerPlatoonBtn = $("header-platoon");
+      if (headerPlatoonBtn) {
+        headerPlatoonBtn.addEventListener("click", function () {
+          hdrOpen("platoon-overlay");
+          renderPlatoon();
+          platoonFetch(false);
+        });
+      }
+      var platoonSlotEl = $("platoon-slot");
+      if (platoonSlotEl) {
+        platoonSlotEl.addEventListener("click", function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest("[data-platoon-login]")) {
+            if (typeof startWgLogin === "function") startWgLogin();
+          } else if (e.target.closest("[data-platoon-toggle]")) {
+            platoonToggle();
+          }
+        });
+      }
+
+      // Language switch / settings refresh entry point for the
+      // header extras (called from applyLanguage).
+      function renderHeaderExtras() {
+        renderHeaderClock();
+        renderHeaderOnline();
+        notifRefresh();
+        renderPlatoon();
+        if (hdrOverlayOpen("hdr-search-overlay")) hdrSearchRender();
+      }
+      renderHeaderOnline();
+      notifRefresh();
+
       // Wire up the distribution panel handles and the initial language.
       distStatus = $("dist-status");
       distStatusText = $("dist-status-text");
@@ -20421,6 +21438,8 @@
       settingsFetch();
       eveningFetch(true);
       trainingFetch(true);
+      suggestionsFetch(false);
+      platoonFetch(false);
     </script>
     <script>
       // Decorative cursor effects start only once the browser is
