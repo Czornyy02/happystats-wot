@@ -2182,6 +2182,334 @@
       .admin-survey-row .admin-survey-label {
         font-weight: 800; color: var(--text); font-size: 0.98rem;
       }
+      /* Szybkie głosowanie (quick poll) on top of Statystyki and
+         the TESTY tab (presentation mode + squad comparison).
+         Theme variables throughout, so all ten themes carry them. */
+      .poll-card { margin-bottom: 1rem; }
+      .poll-head {
+        display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+      }
+      .poll-badge {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.28rem 0.75rem; border-radius: 999px;
+        font-size: 0.78rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--gold-bright);
+        border: 1px solid rgba(201, 164, 92, 0.55);
+        background: rgba(201, 164, 92, 0.12);
+      }
+      .poll-closed-pill {
+        display: inline-flex; align-items: center;
+        padding: 0.28rem 0.75rem; border-radius: 999px;
+        font-size: 0.78rem; font-weight: 800;
+        color: var(--dim); border: 1px solid var(--border-strong);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .poll-question {
+        margin: 0.8rem 0 0; font-size: 1.18rem; line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .poll-options {
+        display: grid; grid-template-columns: 1fr; gap: 0.55rem;
+        margin-top: 0.95rem;
+      }
+      @media (min-width: 640px) {
+        .poll-options { grid-template-columns: 1fr 1fr; }
+      }
+      .poll-option {
+        position: relative; overflow: hidden; text-align: left;
+        padding: 0.8rem 0.95rem; border-radius: 12px; cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--surface-alt); color: var(--text);
+        font-family: inherit; font-size: 0.98rem; line-height: 1.45;
+        min-height: 3rem; width: 100%;
+      }
+      .poll-option:hover:not(:disabled) { border-color: var(--border-strong); }
+      .poll-option:focus-visible {
+        outline: 2px solid rgba(207, 228, 255, 0.85); outline-offset: 2px;
+      }
+      .poll-option:disabled { cursor: default; }
+      .poll-option.is-mine {
+        border-color: rgba(201, 164, 92, 0.85);
+        background: rgba(201, 164, 92, 0.13);
+      }
+      .poll-option-fill {
+        position: absolute; left: 0; top: 0; bottom: 0;
+        background: linear-gradient(90deg,
+          rgba(201, 164, 92, 0.30), rgba(227, 201, 140, 0.16));
+        pointer-events: none;
+      }
+      .poll-option.is-mine .poll-option-fill {
+        background: linear-gradient(90deg,
+          rgba(201, 164, 92, 0.45), rgba(227, 201, 140, 0.22));
+      }
+      .poll-option-line {
+        position: relative; display: flex; align-items: baseline;
+        justify-content: space-between; gap: 0.8rem;
+      }
+      .poll-option-label { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+      .poll-option-value {
+        flex-shrink: 0; font-weight: 800; color: var(--gold-bright);
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .poll-mine-tag {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        margin-left: 0.55rem; padding: 0.12rem 0.55rem;
+        border-radius: 999px; vertical-align: 0.12em;
+        font-size: 0.74rem; font-weight: 800; color: #14171a;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        white-space: nowrap;
+      }
+      .poll-meta {
+        display: flex; flex-wrap: wrap; gap: 0.4rem 1rem;
+        margin-top: 0.85rem; color: var(--dim);
+        font-size: 0.88rem; line-height: 1.5;
+      }
+      .poll-meta strong { color: var(--text); }
+      .poll-login-row {
+        display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+        margin-top: 0.95rem;
+      }
+      .poll-login-row p { margin: 0; color: var(--dim); font-size: 0.92rem; line-height: 1.5; flex: 1 1 14rem; }
+      .poll-login-row .btn-accent { min-height: 2.7rem; }
+      .poll-msg { margin-top: 0.85rem; font-size: 0.9rem; line-height: 1.5; }
+      .poll-msg.err { color: var(--danger); }
+      /* Poll creator rows in the admin panel */
+      .poll-opt-row { display: flex; gap: 0.5rem; align-items: stretch; }
+      .poll-opt-row .admin-field { flex: 1; min-width: 0; }
+      .poll-opt-remove { align-self: flex-end; min-height: 2.7rem; }
+      .poll-admin-state {
+        font-weight: 800; text-transform: uppercase;
+        letter-spacing: 0.06em; font-size: 0.74rem;
+      }
+      .poll-admin-state.open { color: var(--ok); }
+      .poll-admin-state.closed { color: var(--dim); }
+      /* TESTY tab panels */
+      .tests-panel { margin-top: 1rem; }
+      .tests-panel:first-child { margin-top: 0; }
+      .tests-note {
+        margin: 0.55rem 0 0; color: var(--dim);
+        font-size: 0.94rem; line-height: 1.6; max-width: 42rem;
+      }
+      .tests-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .squad-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 1rem; flex-wrap: wrap;
+      }
+      .squad-counter {
+        font-size: 1.05rem; font-weight: 800; color: var(--gold-bright);
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .squad-search { margin-top: 1rem; position: relative; }
+      .squad-search input[type="text"] {
+        width: 100%; min-height: 3rem; padding: 0 1rem;
+        border: 1px solid var(--border); border-radius: 10px;
+        background: rgba(0, 0, 0, 0.28); color: var(--text);
+        font-size: 1.02rem; font-family: inherit;
+      }
+      .squad-search input[type="text"]:focus {
+        outline: none; border-color: rgba(201, 164, 92, 0.75);
+        box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.20);
+      }
+      .squad-search input::placeholder { color: var(--dim); }
+      .squad-search input:disabled { opacity: 0.55; }
+      .squad-suggest {
+        margin-top: 0.5rem; border: 1px solid var(--border);
+        border-radius: 12px; overflow: hidden;
+        background: rgba(0, 0, 0, 0.25);
+      }
+      .squad-suggest-btn {
+        display: flex; align-items: center; gap: 0.75rem; width: 100%;
+        padding: 0.65rem 0.85rem; cursor: pointer; text-align: left;
+        border: none; border-top: 1px solid var(--border);
+        background: transparent; color: var(--text);
+        font-family: inherit; font-size: 0.96rem; min-height: 2.9rem;
+      }
+      .squad-suggest-btn:first-child { border-top: none; }
+      .squad-suggest-btn:hover, .squad-suggest-btn:focus-visible {
+        background: rgba(201, 164, 92, 0.12); outline: none;
+      }
+      .squad-suggest-main { flex: 1; min-width: 0; }
+      .squad-suggest-nick { font-weight: 800; overflow-wrap: anywhere; }
+      .squad-suggest-sub {
+        display: block; margin-top: 0.1rem;
+        font-size: 0.8rem; color: var(--dim); line-height: 1.45;
+      }
+      .squad-hint {
+        margin-top: 1rem; padding: 1rem; text-align: center;
+        border: 1px dashed var(--border-strong); border-radius: 12px;
+        color: var(--dim); font-size: 0.94rem; line-height: 1.6;
+      }
+      .squad-stats {
+        display: grid; gap: 0.6rem; margin-top: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 720px) {
+        .squad-stats { grid-template-columns: repeat(5, 1fr); }
+        .squad-stat.weakest { grid-column: span 1; }
+      }
+      .squad-stat {
+        background: var(--surface-alt);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px; padding: 0.85rem 0.7rem; text-align: center;
+        min-width: 0;
+      }
+      .squad-stat.weakest {
+        grid-column: span 2;
+        border-color: rgba(248, 113, 113, 0.45);
+        background: rgba(248, 113, 113, 0.06);
+      }
+      @media (min-width: 720px) {
+        .squad-stat.weakest { grid-column: span 1; }
+      }
+      .squad-stat-label {
+        font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.13em; color: var(--dim); line-height: 1.4;
+      }
+      .squad-stat-value {
+        margin-top: 0.4rem; font-size: 1.45rem; font-weight: 800;
+        line-height: 1.15; overflow-wrap: anywhere;
+      }
+      .squad-stat-sub { margin-top: 0.25rem; font-size: 0.82rem; color: var(--dim); }
+      .squad-list { margin-top: 0.6rem; }
+      .squad-row {
+        display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+        padding: 0.65rem 0; border-top: 1px solid var(--border);
+      }
+      .squad-row:first-child { border-top: none; }
+      .squad-row-main { flex: 1 1 13rem; min-width: 0; }
+      .squad-row-nick { font-weight: 800; font-size: 1rem; overflow-wrap: anywhere; }
+      .squad-row-sub { margin-top: 0.15rem; font-size: 0.82rem; color: var(--dim); line-height: 1.5; }
+      .squad-weakest-tag {
+        display: inline-flex; align-items: center;
+        margin-left: 0.55rem; padding: 0.12rem 0.55rem;
+        border-radius: 999px; vertical-align: 0.12em;
+        font-size: 0.72rem; font-weight: 800; color: var(--danger);
+        border: 1px solid rgba(248, 113, 113, 0.55);
+        background: rgba(248, 113, 113, 0.10); white-space: nowrap;
+      }
+      .squad-row .btn-ghost { min-height: 2.4rem; }
+      /* Presentation mode: full-screen clan showcase, no menus */
+      .present-overlay {
+        position: fixed; inset: 0; z-index: 96; overflow-y: auto;
+        background:
+          radial-gradient(ellipse 70% 55% at 50% 0%,
+            rgba(201, 164, 92, 0.20) 0%, rgba(201, 164, 92, 0) 70%),
+          radial-gradient(ellipse 60% 50% at 85% 100%,
+            rgba(201, 164, 92, 0.10) 0%, rgba(201, 164, 92, 0) 70%),
+          var(--bg);
+        color: var(--text);
+        padding: clamp(1.2rem, 4vh, 2.6rem) clamp(1rem, 4vw, 3rem)
+          calc(clamp(1.2rem, 4vh, 2.6rem) +
+            max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        cursor: pointer;
+      }
+      .present-in { max-width: 72rem; margin: 0 auto; }
+      .present-close {
+        position: fixed; top: 1rem; right: 1rem; z-index: 2;
+        width: 2.9rem; height: 2.9rem; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        border: 1px solid var(--border-strong); cursor: pointer;
+        background: rgba(0, 0, 0, 0.35); color: var(--text);
+        font-family: inherit;
+      }
+      .present-close:hover { border-color: var(--gold); color: var(--gold-bright); }
+      .present-close:focus-visible {
+        outline: 2px solid rgba(207, 228, 255, 0.85); outline-offset: 2px;
+      }
+      .present-hero { text-align: center; }
+      .present-emblem {
+        width: clamp(7rem, 18vh, 11rem); height: auto; display: block;
+        margin: 0 auto; object-fit: contain;
+        filter: drop-shadow(0 10px 34px rgba(201, 164, 92, 0.35));
+      }
+      .present-tag {
+        margin: 0.9rem 0 0; font-size: clamp(2.4rem, 7vw, 4.4rem);
+        font-weight: 800; line-height: 1.05; letter-spacing: -0.01em;
+        color: var(--gold);
+      }
+      .present-name {
+        margin: 0.45rem 0 0; color: var(--dim);
+        font-size: clamp(1.05rem, 2.6vw, 1.5rem); font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .present-tiles {
+        display: grid; gap: 0.8rem; margin-top: clamp(1.4rem, 4vh, 2.4rem);
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 820px) {
+        .present-tiles { grid-template-columns: repeat(5, 1fr); }
+        .present-tiles.tiles-4 { grid-template-columns: repeat(4, 1fr); }
+      }
+      .present-tile {
+        background: var(--surface-alt);
+        border: 1px solid var(--border); border-radius: 16px;
+        padding: clamp(0.9rem, 2.4vh, 1.4rem) 0.8rem; text-align: center;
+        min-width: 0;
+      }
+      .present-tile-label {
+        font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+        letter-spacing: 0.15em; color: var(--dim); line-height: 1.45;
+      }
+      .present-tile-value {
+        margin-top: 0.5rem; font-weight: 800; line-height: 1.1;
+        font-size: clamp(1.7rem, 4.4vw, 2.7rem);
+        font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+      }
+      .present-cols {
+        display: grid; grid-template-columns: 1fr; gap: 0.8rem;
+        margin-top: 0.8rem;
+      }
+      @media (min-width: 820px) {
+        .present-cols { grid-template-columns: 1.5fr 1fr; }
+      }
+      .present-box {
+        background: var(--surface-alt);
+        border: 1px solid var(--border); border-radius: 16px;
+        padding: clamp(1rem, 2.6vh, 1.5rem);
+        min-width: 0;
+      }
+      .present-box h3 {
+        margin: 0 0 0.6rem; font-size: 0.82rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: 0.15em;
+        color: var(--gold-bright);
+      }
+      .present-top-row {
+        display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
+        padding: 0.55rem 0; border-top: 1px solid var(--border);
+      }
+      .present-top-row:first-of-type { border-top: none; }
+      .present-rank {
+        width: 2rem; flex-shrink: 0; text-align: center;
+        font-size: 1.5rem; font-weight: 800; color: var(--dim);
+      }
+      .present-top-main { flex: 1 1 10rem; min-width: 0; }
+      .present-top-nick {
+        font-weight: 800; overflow-wrap: anywhere;
+        font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      }
+      .present-top-sub { margin-top: 0.12rem; font-size: 0.88rem; color: var(--dim); }
+      .present-day { text-align: center; border-color: rgba(201, 164, 92, 0.55); }
+      .present-day h3 { text-align: center; }
+      .present-day-nick {
+        font-weight: 800; overflow-wrap: anywhere;
+        font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2;
+      }
+      .present-day-stats {
+        margin-top: 0.7rem; display: flex; flex-wrap: wrap;
+        gap: 0.4rem 1.1rem; justify-content: center; align-items: center;
+        color: var(--dim); font-size: 1rem;
+      }
+      .present-loading {
+        min-height: 70vh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 1rem;
+        text-align: center; color: var(--dim); font-size: 1.1rem;
+      }
+      .present-loading .spinner { width: 2.2rem; height: 2.2rem; }
+      .present-hint {
+        margin-top: clamp(1.2rem, 3.5vh, 2rem); text-align: center;
+        color: var(--dim); font-size: 0.85rem;
+      }
       /* Header refresh button, right beside Panel gracza: frosted
          glass pill with circular arrows. The icon spins while fresh
          statistics are being fetched (manual click or the automatic
@@ -5671,6 +5999,7 @@
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="duel" data-i18n="tabDuel">Pojedynek</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="simulator" data-i18n="tabSimulator">Symulator</button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="survey" id="survey-tab-btn"><span class="tab-label" data-i18n="tabSurvey">Pytania</span><span class="tab-count survey-hidden-badge hidden" id="survey-tab-hidden" data-i18n="surveyHiddenBadge">ukryta</span></button>
+        <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tests" id="tests-tab-btn"><span class="tab-label" data-i18n="tabTests">TESTY</span></button>
       </nav>
 
       <!-- Tournament 3v3 tab: two sub-tabs inside — "Turniej" with the
@@ -5758,6 +6087,13 @@
       </div>
 
       <div id="tab-player" style="margin-top:1.5rem">
+      <!-- Quick poll (Szybkie głosowanie): the newest open poll (or
+           the newest closed one with final results), filled in by
+           renderPoll(). Stays hidden while there is no poll or the
+           backend does not answer. -->
+      <section class="card panel poll-card hidden" id="poll-card">
+        <div id="poll-slot"></div>
+      </section>
       <!-- New Year countdown: frosted panel with exploding
            fireworks on a canvas, above Klanowicz dnia. Counts down
            to 1 January 2027, 00:00 Europe/Warsaw; after midnight it
@@ -6329,6 +6665,15 @@
         <div id="survey-slot"></div>
       </div>
 
+      <!-- TESTY tab: presentation mode (full-screen clan showcase)
+           and squad comparison (pick up to 15 clan members, see the
+           squad averages and the weakest link). Both run on the
+           clan data the page already loads. Filled in by
+           renderTests(). -->
+      <div id="tab-tests" class="hidden" style="margin-top:1.5rem">
+        <div id="tests-slot"></div>
+      </div>
+
       <footer class="site">
       <!-- Discord: only once, inside the page footer below the tabs
            (former Discord tab) -->
@@ -6391,6 +6736,13 @@
       </footer>
     </main>
 
+    <!-- Presentation mode (TESTY tab): full-screen clan showcase
+         without menus, filled in by renderPresent(). Esc, a click
+         anywhere or the close button leaves it. -->
+    <div class="present-overlay hidden" id="present-overlay" role="dialog" aria-modal="true" aria-label="Tryb prezentacji">
+      <div class="present-in" id="present-slot"></div>
+    </div>
+
     <!-- Shareable player card -->
     <div class="share-overlay hidden" id="share-overlay" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <div class="share-dialog">
@@ -6418,6 +6770,8 @@
                 <ul class="ch-list">
                   <li data-i18n="ch102Text">Narzędzia administratora w Panelu gracza — własne panele i zakładki na stronie</li>
                   <li data-i18n="ch103Text">Animacja za kursorem do wyboru przez administratora — śnieg, iskry, liście, serduszka i więcej</li>
+                  <li data-i18n="ch106Text">Nowa zakładka TESTY — tryb prezentacji klanu na cały ekran i porównanie składów do 15 graczy</li>
+                  <li data-i18n="ch107Text">Szybkie głosowania — administrator zadaje pytanie, a klan głosuje na górze zakładki Statystyki</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -7272,6 +7626,73 @@
           suggestionsDeleteError: "Nie udało się usunąć propozycji — spróbuj ponownie.",
           suggestionsStatusError: "Nie udało się zmienić statusu — spróbuj ponownie.",
           tabSurvey: "Pytania",
+          tabTests: "TESTY",
+          presTitle: "Tryb prezentacji",
+          presNote: "Statystyki klanu na cały ekran, bez przycisków i menu — do pokazania na streamie albo spotkaniu klanu. Wyjdziesz klawiszem Esc albo kliknięciem.",
+          presBtn: "Uruchom tryb prezentacji",
+          presLoading: "Pobieram statystyki klanu…",
+          presError: "Nie udało się pobrać statystyk klanu. Zamknij prezentację i spróbuj ponownie za chwilę.",
+          presClose: "Zamknij prezentację",
+          presHint: "Esc lub kliknięcie zamyka prezentację",
+          presMembers: "Członkowie",
+          presAvgWn8: "Średnie WN8",
+          presAvgWr: "Średnie WR",
+          presBattles: "Łączne bitwy",
+          presShLevel: "Poziom twierdzy",
+          presTop5: "TOP 5 graczy według WN8",
+          squadTitle: "Porównanie składów",
+          squadNote: "Wybierz do 15 klanowiczy, np. skład na natarcie. Strona od razu policzy średnie WN8, WR i DPG składu oraz pokaże najsłabsze ogniwo.",
+          squadSearchPh: "Wpisz nick klanowicza…",
+          squadSearchAria: "Szukaj klanowicza do składu",
+          squadCounter: "{n}/15 wybranych",
+          squadEmpty: "Skład jest pusty. Wpisz nick powyżej i dodaj pierwszych graczy — statystyki składu pojawią się tutaj.",
+          squadFull: "Skład jest pełny (15/15). Usuń kogoś, żeby dodać innego gracza.",
+          squadNoMatch: "Nie ma klanowicza o nicku pasującym do „{q}” (albo jest już w składzie).",
+          squadLoading: "Pobieram listę klanowiczy…",
+          squadNoData: "Lista klanowiczy jeszcze się nie wczytała. Spróbuj ponownie za chwilę.",
+          squadAvgWn8: "Średnie WN8",
+          squadAvgWr: "Średnie WR",
+          squadAvgDpg: "Średnie DPG",
+          squadCount: "Wybranych graczy",
+          squadWeakest: "Najsłabsze ogniwo",
+          squadRemoveAria: "Usuń {nick} ze składu",
+          squadClear: "Wyczyść skład",
+          pollTitle: "Szybkie głosowanie",
+          pollClosed: "Głosowanie zamknięte",
+          pollTotalOne: "Oddano 1 głos",
+          pollTotalFew: "Oddano {n} głosy",
+          pollTotalMany: "Oddano {n} głosów",
+          pollYourVote: "Twój głos",
+          pollLoginNote: "Głosować mogą tylko gracze zalogowani przez WG — jeden głos na konto.",
+          pollLoginBtn: "Zaloguj przez WG, aby głosować",
+          pollChangeNote: "Możesz zmienić głos do zamknięcia głosowania — kliknij inną odpowiedź.",
+          pollVoteError: "Nie udało się zapisać głosu. Spróbuj ponownie.",
+          pollAdminTitle: "Szybkie głosowanie",
+          pollAdminNote: "Zadaj jedno pytanie z odpowiedziami do wyboru. Głosowanie pokaże się na górze zakładki Statystyki, głosują tylko zalogowani przez WG, a wyniki aktualizują się na żywo.",
+          pollQuestionLabel: "Pytanie",
+          pollQuestionPh: "np. Na którą godzinę natarcia w sobotę?",
+          pollOptionLabel: "Odpowiedź {n}",
+          pollOptionPh: "Treść odpowiedzi",
+          pollAddOption: "Dodaj odpowiedź",
+          pollRemoveOptionAria: "Usuń odpowiedź {n}",
+          pollShowResults: "Wyniki widoczne przed oddaniem głosu",
+          pollCreate: "Utwórz głosowanie",
+          pollCreating: "Tworzę…",
+          pollCreated: "Głosowanie utworzone — widać je na górze zakładki Statystyki.",
+          pollErrQuestion: "Wpisz pytanie głosowania.",
+          pollErrOptions: "Podaj od 2 do 6 odpowiedzi — puste pola są pomijane.",
+          pollListTitle: "Istniejące głosowania",
+          pollListEmpty: "Nie ma jeszcze żadnego głosowania. Utwórz pierwsze powyżej.",
+          pollListLoading: "Pobieram głosowania…",
+          pollLoadError: "Nie udało się pobrać głosowań. Sprawdź połączenie i spróbuj ponownie.",
+          pollCloseBtn: "Zamknij",
+          pollOpenBtn: "Otwórz",
+          pollDeleteConfirm: "Usunąć głosowanie „{q}”? Zniknie razem z oddanymi głosami.",
+          pollStateOpen: "otwarte",
+          pollStateClosed: "zamknięte",
+          pollAdminVotes: "głosów: {n}",
+          pollAdminHidden: "wyniki ukryte przed głosowaniem",
+          pollAdminShown: "wyniki widoczne od razu",
           surveyHiddenBadge: "ukryta",
           surveyHiddenNote: "Ta zakładka jest teraz ukryta — widzisz ją tylko Ty jako administrator.",
           surveyNote: "Krótka ankieta o treningach klanu. Odpowiedzieć można tylko raz, a zgłoszenia widzi tylko administrator i Kadra.",
@@ -7531,6 +7952,8 @@
           ch103Text: "Animacja za kursorem do wyboru przez administratora — śnieg, iskry, liście, serduszka i więcej",
           ch104Text: "Zakładka Turniej 3v3 chwilowo ukryta",
           ch105Text: "Okienko zapisów na Turniej 3v3 też znika razem z ukrytą zakładką",
+          ch106Text: "Nowa zakładka TESTY — tryb prezentacji klanu na cały ekran i porównanie składów do 15 graczy",
+          ch107Text: "Szybkie głosowania — administrator zadaje pytanie, a klan głosuje na górze zakładki Statystyki",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -8227,6 +8650,73 @@
           suggestionsDeleteError: "Could not delete the suggestion — try again.",
           suggestionsStatusError: "Could not change the status — try again.",
           tabSurvey: "Questions",
+          tabTests: "TESTY",
+          presTitle: "Presentation mode",
+          presNote: "Clan statistics full-screen, with no buttons or menus — handy for a stream or a clan meeting. Press Esc or click anywhere to leave.",
+          presBtn: "Start presentation mode",
+          presLoading: "Fetching clan statistics…",
+          presError: "Could not fetch the clan statistics. Close the presentation and try again in a moment.",
+          presClose: "Close presentation",
+          presHint: "Esc or a click closes the presentation",
+          presMembers: "Members",
+          presAvgWn8: "Average WN8",
+          presAvgWr: "Average WR",
+          presBattles: "Total battles",
+          presShLevel: "Stronghold level",
+          presTop5: "TOP 5 players by WN8",
+          squadTitle: "Squad comparison",
+          squadNote: "Pick up to 15 clan members, e.g. an Advances line-up. The page instantly works out the squad's average WN8, WR and DPG and shows the weakest link.",
+          squadSearchPh: "Type a clan member's nick…",
+          squadSearchAria: "Search for a clan member to add",
+          squadCounter: "{n}/15 selected",
+          squadEmpty: "The squad is empty. Type a nick above and add the first players — the squad statistics will show up here.",
+          squadFull: "The squad is full (15/15). Remove someone to add another player.",
+          squadNoMatch: "No clan member matches “{q}” (or they are already in the squad).",
+          squadLoading: "Fetching the clan member list…",
+          squadNoData: "The clan member list has not loaded yet. Try again in a moment.",
+          squadAvgWn8: "Average WN8",
+          squadAvgWr: "Average WR",
+          squadAvgDpg: "Average DPG",
+          squadCount: "Selected players",
+          squadWeakest: "Weakest link",
+          squadRemoveAria: "Remove {nick} from the squad",
+          squadClear: "Clear squad",
+          pollTitle: "Quick poll",
+          pollClosed: "Poll closed",
+          pollTotalOne: "1 vote cast",
+          pollTotalFew: "{n} votes cast",
+          pollTotalMany: "{n} votes cast",
+          pollYourVote: "Your vote",
+          pollLoginNote: "Only players signed in with WG can vote — one vote per account.",
+          pollLoginBtn: "Sign in with WG to vote",
+          pollChangeNote: "You can change your vote until the poll closes — just click another answer.",
+          pollVoteError: "Could not save your vote. Please try again.",
+          pollAdminTitle: "Quick poll",
+          pollAdminNote: "Ask one question with answers to choose from. The poll shows at the top of the Statistics tab, only WG-signed-in players vote, and results update live.",
+          pollQuestionLabel: "Question",
+          pollQuestionPh: "e.g. What time should Saturday Advances start?",
+          pollOptionLabel: "Answer {n}",
+          pollOptionPh: "Answer text",
+          pollAddOption: "Add answer",
+          pollRemoveOptionAria: "Remove answer {n}",
+          pollShowResults: "Results visible before voting",
+          pollCreate: "Create poll",
+          pollCreating: "Creating…",
+          pollCreated: "Poll created — it now shows at the top of the Statistics tab.",
+          pollErrQuestion: "Type the poll question.",
+          pollErrOptions: "Give 2 to 6 answers — empty fields are skipped.",
+          pollListTitle: "Existing polls",
+          pollListEmpty: "There are no polls yet. Create the first one above.",
+          pollListLoading: "Fetching polls…",
+          pollLoadError: "Could not fetch the polls. Check your connection and try again.",
+          pollCloseBtn: "Close",
+          pollOpenBtn: "Reopen",
+          pollDeleteConfirm: "Delete the poll “{q}”? It will disappear together with the votes cast.",
+          pollStateOpen: "open",
+          pollStateClosed: "closed",
+          pollAdminVotes: "votes: {n}",
+          pollAdminHidden: "results hidden before voting",
+          pollAdminShown: "results visible right away",
           surveyHiddenBadge: "hidden",
           surveyHiddenNote: "This tab is currently hidden — only you, the administrator, can see it.",
           surveyNote: "A short survey about clan trainings. You can answer only once, and only the administrator and staff can see the submissions.",
@@ -8486,6 +8976,8 @@
           ch103Text: "Cursor animation chosen by the administrator — snow, sparks, leaves, hearts and more",
           ch104Text: "The 3v3 Tournament tab is hidden for now",
           ch105Text: "The 3v3 Tournament sign-up pop-up also disappears together with the hidden tab",
+          ch106Text: "New TESTY tab — full-screen clan presentation mode and squad comparison for up to 15 players",
+          ch107Text: "Quick polls — the administrator asks a question and the clan votes at the top of the Statistics tab",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -9331,7 +9823,7 @@
         }
         var BUILTIN_TAB_KEYS = ["tournament", "player", "coach",
           "tanks", "clan", "veterans", "command", "stronghold",
-          "duel", "simulator", "survey", "panel", "training",
+          "duel", "simulator", "survey", "tests", "panel", "training",
           "suggestions"];
         var customTabs = [];
         if (Array.isArray(r.customTabs)) {
@@ -9667,6 +10159,9 @@
             typeof renderMemberOfDay === "function") {
           renderMemberOfDay(topCache.data);
         }
+        // The presentation showcase follows the theme and the
+        // Klanowicz dnia override like the rest of the page.
+        if (typeof renderPresent === "function") renderPresent();
         if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
         if (typeof moveTabIndicator === "function" &&
             typeof currentTab === "string") {
@@ -11519,6 +12014,947 @@
         });
       }
 
+      // ---- Quick polls (Szybkie głosowania) ----
+      // The administrator creates a one-question poll in the
+      // player panel; it shows at the top of Statystyki. Only a
+      // player signed in through WG may vote, one vote per
+      // account, changeable until the poll closes — the server
+      // enforces it (Edge Function actions poll_list / poll_vote /
+      // poll_save / poll_close / poll_delete, same endpoint as the
+      // survey). counts === null means the results stay hidden
+      // until the player votes. When the backend does not answer
+      // the public panel simply stays hidden; the creator in the
+      // admin panel shows a readable error instead.
+      var pollState = {
+        loaded: false, loading: false, error: false,
+        polls: [], lastFetch: 0, votingId: null, msg: null
+      };
+      var pollDraft = {
+        question: "", options: ["", ""], showResultsBefore: true
+      };
+      var pollConfirmDelId = null;
+      var pollAdminBusy = false;
+
+      function pollNormalizeList(body) {
+        var rows = (body && Array.isArray(body.polls)) ? body.polls : [];
+        return rows.map(function (r) {
+          if (!r || typeof r !== "object") return null;
+          var options = Array.isArray(r.options)
+            ? r.options.map(function (o) {
+                return String(o == null ? "" : o).slice(0, 200);
+              }).filter(function (o) { return o.trim(); })
+            : [];
+          if (r.id == null || !String(r.question || "").trim() ||
+              options.length < 2) return null;
+          var counts = null;
+          if (Array.isArray(r.counts)) {
+            counts = options.map(function (_, i) {
+              var n = parseInt(r.counts[i], 10);
+              return isFinite(n) && n > 0 ? n : 0;
+            });
+          }
+          var total = null;
+          if (counts) {
+            total = counts.reduce(function (a, b) { return a + b; }, 0);
+            var given = parseInt(r.total, 10);
+            if (isFinite(given) && given >= 0) total = given;
+          }
+          var myVote = parseInt(r.myVote, 10);
+          return {
+            id: r.id,
+            question: String(r.question).slice(0, 300),
+            options: options,
+            showResultsBefore: r.showResultsBefore !== false,
+            closed: !!r.closed,
+            created_at: String(r.created_at || ""),
+            counts: counts,
+            total: total,
+            myVote: isFinite(myVote) && myVote >= 0 &&
+              myVote < options.length ? myVote : null
+          };
+        }).filter(function (p) { return !!p; })
+          .sort(function (a, b) {
+            return String(b.created_at)
+              .localeCompare(String(a.created_at));
+          });
+      }
+      // The poll on Statystyki: the newest open one, or — when
+      // none is open — the newest closed one with final results.
+      // Older closed polls stay only in the admin list.
+      function pollDisplayPoll() {
+        var open = pollState.polls.filter(function (p) {
+          return !p.closed;
+        })[0];
+        return open || pollState.polls[0] || null;
+      }
+      function pollById(idAttr) {
+        return pollState.polls.filter(function (p) {
+          return String(p.id) === String(idAttr);
+        })[0] || null;
+      }
+      function pollTotalText(n) {
+        if (LANG === "en") {
+          return n === 1 ? t("pollTotalOne")
+            : tf("pollTotalMany", { n: fmtInt(n) });
+        }
+        if (n === 1) return t("pollTotalOne");
+        var last = n % 10, lastTwo = n % 100;
+        if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) {
+          return tf("pollTotalFew", { n: fmtInt(n) });
+        }
+        return tf("pollTotalMany", { n: fmtInt(n) });
+      }
+
+      function pollFetch(force) {
+        if (pollState.loading) return Promise.resolve(false);
+        if (!force && pollState.loaded &&
+            Date.now() - pollState.lastFetch < 30000) {
+          return Promise.resolve(true);
+        }
+        pollState.loading = true;
+        var session = typeof wgSession === "function"
+          ? wgSession() : null;
+        // With a session the answer carries myVote; guests get
+        // the same list without it.
+        return siteCall({ action: "poll_list" }, !!session)
+          .then(function (body) {
+            pollState.loading = false;
+            pollState.loaded = true;
+            pollState.error = false;
+            pollState.lastFetch = Date.now();
+            pollState.polls = pollNormalizeList(body);
+            pollState.msg = null;
+            renderPoll();
+            if (typeof panelRefreshIfOpen === "function") {
+              panelRefreshIfOpen();
+            }
+            return true;
+          }).catch(function () {
+            pollState.loading = false;
+            pollState.error = true;
+            pollState.lastFetch = Date.now();
+            renderPoll();
+            if (typeof panelRefreshIfOpen === "function") {
+              panelRefreshIfOpen();
+            }
+            return false;
+          });
+      }
+
+      function renderPoll() {
+        var card = $("poll-card");
+        var slot = $("poll-slot");
+        if (!card || !slot) return;
+        var poll = pollState.loaded && !pollState.error
+          ? pollDisplayPoll() : null;
+        if (!poll) { hide(card); slot.innerHTML = ""; return; }
+        var session = typeof wgSession === "function"
+          ? wgSession() : null;
+        var busy = pollState.votingId != null &&
+          String(pollState.votingId) === String(poll.id);
+        var canVote = !!session && !poll.closed && !busy;
+        var html = '<div class="poll-head">' +
+          '<span class="poll-badge">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>' +
+          esc(t("pollTitle")) + "</span>" +
+          (poll.closed
+            ? '<span class="poll-closed-pill">' +
+              esc(t("pollClosed")) + "</span>"
+            : "") +
+          "</div>" +
+          '<h2 class="font-display poll-question">' +
+          esc(poll.question) + "</h2>" +
+          '<div class="poll-options">';
+        html += poll.options.map(function (label, i) {
+          var mine = poll.myVote === i;
+          var count = poll.counts ? poll.counts[i] : null;
+          var pct = count != null && poll.total > 0
+            ? Math.round(count / poll.total * 100) : 0;
+          return '<button type="button" class="poll-option' +
+            (mine ? " is-mine" : "") + '" data-poll-vote="' + i +
+            '" aria-pressed="' + (mine ? "true" : "false") + '"' +
+            (canVote ? "" : " disabled") + ">" +
+            (count != null
+              ? '<span class="poll-option-fill" style="width:' +
+                pct + '%" aria-hidden="true"></span>'
+              : "") +
+            '<span class="poll-option-line">' +
+            '<span class="poll-option-label">' + esc(label) +
+            (mine
+              ? '<span class="poll-mine-tag">' +
+                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' +
+                esc(t("pollYourVote")) + "</span>"
+              : "") +
+            "</span>" +
+            (count != null
+              ? '<span class="poll-option-value">' + pct + "% · " +
+                fmtInt(count) + "</span>"
+              : "") +
+            "</span></button>";
+        }).join("");
+        html += "</div>";
+        var meta = [];
+        if (poll.total != null) {
+          meta.push("<strong>" + esc(pollTotalText(poll.total)) +
+            "</strong>");
+        }
+        if (poll.closed) meta.push(esc(t("pollClosed")));
+        else if (session && poll.myVote != null) {
+          meta.push(esc(t("pollChangeNote")));
+        }
+        if (meta.length) {
+          html += '<div class="poll-meta"><span>' +
+            meta.join("</span><span>") + "</span></div>";
+        }
+        if (!session && !poll.closed) {
+          html += '<div class="poll-login-row"><p>' +
+            esc(t("pollLoginNote")) + "</p>" +
+            '<button type="button" class="btn-accent" ' +
+            'data-poll-login="1">' + esc(t("pollLoginBtn")) +
+            "</button></div>";
+        }
+        if (pollState.msg) {
+          html += '<p class="poll-msg err" role="alert">' +
+            esc(pollState.msg) + "</p>";
+        }
+        slot.innerHTML = html;
+        show(card);
+      }
+
+      function pollVote(optionIndex) {
+        var poll = pollDisplayPoll();
+        if (!poll || poll.closed || pollState.votingId != null) return;
+        var session = typeof wgSession === "function"
+          ? wgSession() : null;
+        if (!session) {
+          if (typeof startWgLogin === "function") startWgLogin();
+          return;
+        }
+        if (poll.myVote === optionIndex) return;
+        pollState.votingId = poll.id;
+        pollState.msg = null;
+        renderPoll();
+        siteCall({
+          action: "poll_vote", pollId: poll.id,
+          optionIndex: optionIndex
+        }, true).then(function () {
+          pollState.votingId = null;
+          return pollFetch(true);
+        }).catch(function () {
+          pollState.votingId = null;
+          pollState.msg = t("pollVoteError");
+          renderPoll();
+        });
+      }
+
+      var pollCardEl = $("poll-card");
+      if (pollCardEl) {
+        pollCardEl.addEventListener("click", function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest("[data-poll-login]")) {
+            if (typeof startWgLogin === "function") startWgLogin();
+            return;
+          }
+          var btn = e.target.closest("[data-poll-vote]");
+          if (btn && !btn.disabled) {
+            pollVote(parseInt(btn.getAttribute("data-poll-vote"), 10));
+          }
+        });
+      }
+      // Live results while Statystyki is open: a quiet refresh
+      // every 45 s, only with a poll on screen and the page visible.
+      setInterval(function () {
+        if (document.hidden) return;
+        if (typeof currentTab !== "string" || currentTab !== "player") {
+          return;
+        }
+        if (!pollState.loaded || pollState.error ||
+            pollState.votingId != null) return;
+        if (!pollDisplayPoll()) return;
+        pollFetch(true);
+      }, 45000);
+
+      // ---- Poll creator (admin block in the player panel) ----
+      function pollDraftSyncFromForm() {
+        var q = $("poll-question");
+        if (q) pollDraft.question = q.value;
+        var opts = [];
+        for (var i = 0; i < 6; i++) {
+          var el = $("poll-opt-" + i);
+          if (el) opts.push(el.value);
+        }
+        if (opts.length >= 2) pollDraft.options = opts;
+        var showEl = $("poll-show-results");
+        if (showEl) pollDraft.showResultsBefore = !!showEl.checked;
+      }
+      function pollAdminInnerHtml() {
+        // Opening the admin panel pulls the list in (guarded, so
+        // re-renders never loop); the answer re-renders the panel.
+        if (!pollState.loaded && !pollState.loading &&
+            !pollState.error) {
+          pollFetch(false);
+        }
+        var html = '<p class="admin-block-note">' +
+          esc(t("pollAdminNote")) + "</p>" +
+          adminField("poll-question", t("pollQuestionLabel"),
+            '<input class="admin-input" type="text" ' +
+            'id="poll-question" maxlength="200" placeholder="' +
+            esc(t("pollQuestionPh")) + '" value="' +
+            esc(pollDraft.question) + '" />');
+        html += pollDraft.options.map(function (value, i) {
+          return '<div class="poll-opt-row">' +
+            adminField("poll-opt-" + i,
+              tf("pollOptionLabel", { n: i + 1 }),
+              '<input class="admin-input" type="text" ' +
+              'id="poll-opt-' + i + '" maxlength="120" ' +
+              'placeholder="' + esc(t("pollOptionPh")) +
+              '" value="' + esc(value) + '" />') +
+            (pollDraft.options.length > 2
+              ? '<button type="button" class="btn-ghost ' +
+                'poll-opt-remove" data-poll-del-opt="' + i +
+                '" aria-label="' +
+                esc(tf("pollRemoveOptionAria", { n: i + 1 })) +
+                '"' + (pollAdminBusy ? " disabled" : "") +
+                ">✕</button>"
+              : "") +
+            "</div>";
+        }).join("");
+        html += '<label class="admin-check">' +
+          '<input type="checkbox" id="poll-show-results"' +
+          (pollDraft.showResultsBefore ? " checked" : "") +
+          ' /><span>' + esc(t("pollShowResults")) +
+          "</span></label>" +
+          '<div class="admin-actions">' +
+          (pollDraft.options.length < 6
+            ? '<button type="button" class="btn-ghost" ' +
+              'data-poll-add-opt="1"' +
+              (pollAdminBusy ? " disabled" : "") + ">" +
+              esc(t("pollAddOption")) + "</button>"
+            : "") +
+          '<button type="button" class="btn-accent" ' +
+          'data-poll-create="1"' +
+          (pollAdminBusy ? " disabled" : "") + ">" +
+          esc(pollAdminBusy ? t("pollCreating") : t("pollCreate")) +
+          "</button></div>";
+        html += '<h3 style="margin-top:1.3rem">' +
+          esc(t("pollListTitle")) + "</h3>";
+        if (pollState.error && !pollState.loaded) {
+          html += '<p class="training-msg err" role="alert" ' +
+            'style="margin-top:0.6rem">' +
+            esc(t("pollLoadError")) + "</p>" +
+            '<div class="admin-actions">' +
+            '<button type="button" class="btn-ghost" ' +
+            'data-poll-retry="1">' + esc(t("surveyRetry")) +
+            "</button></div>";
+        } else if (!pollState.loaded) {
+          html += '<p class="admin-block-note">' +
+            esc(t("pollListLoading")) + "</p>";
+        } else if (!pollState.polls.length) {
+          html += '<p class="admin-block-note">' +
+            esc(t("pollListEmpty")) + "</p>";
+        } else {
+          html += '<div class="admin-list">' +
+            pollState.polls.map(function (poll) {
+              var when = surveyDateText(poll.created_at);
+              var sub = '<span class="poll-admin-state ' +
+                (poll.closed ? "closed" : "open") + '">' +
+                esc(t(poll.closed
+                  ? "pollStateClosed" : "pollStateOpen")) +
+                "</span> · " +
+                esc(poll.total != null
+                  ? tf("pollAdminVotes", { n: fmtInt(poll.total) })
+                  : t("pollAdminHidden")) +
+                " · " +
+                esc(t(poll.showResultsBefore
+                  ? "pollAdminShown" : "pollAdminHidden")) +
+                (when ? " · " + esc(when) : "") +
+                "<br>" + poll.options.map(function (label, i) {
+                  return esc(label) + (poll.counts
+                    ? " (" + fmtInt(poll.counts[i]) + ")" : "");
+                }).join(" · ");
+              var row = '<div class="admin-list-row">' +
+                '<span class="admin-list-main">' +
+                esc(poll.question) +
+                '<span class="admin-list-sub">' + sub +
+                "</span></span>" +
+                '<span class="creator-row-actions">' +
+                '<button type="button" class="creator-mini-btn" ' +
+                'data-poll-close-toggle="' + esc(String(poll.id)) +
+                '" data-poll-closed="' + (poll.closed ? "1" : "0") +
+                '"' + (pollAdminBusy ? " disabled" : "") + ">" +
+                esc(t(poll.closed ? "pollOpenBtn" : "pollCloseBtn")) +
+                "</button>" +
+                '<button type="button" class="creator-mini-btn ' +
+                'danger" data-poll-del="' + esc(String(poll.id)) +
+                '"' + (pollAdminBusy ? " disabled" : "") + ">" +
+                esc(t("creatorDelete")) + "</button>" +
+                "</span></div>";
+              if (pollConfirmDelId != null &&
+                  String(pollConfirmDelId) === String(poll.id)) {
+                row += '<div class="admin-confirm"><p>' +
+                  esc(tf("pollDeleteConfirm", {
+                    q: poll.question
+                  })) + "</p>" +
+                  '<div class="tour-confirm-actions">' +
+                  '<button type="button" class="btn-danger" ' +
+                  'data-poll-del-yes="' + esc(String(poll.id)) +
+                  '"' + (pollAdminBusy ? " disabled" : "") + ">" +
+                  esc(t("suggestionsDeleteYes")) + "</button>" +
+                  '<button type="button" class="btn-ghost" ' +
+                  'data-poll-del-no="1">' +
+                  esc(t("tourConfirmNo")) + "</button>" +
+                  "</div></div>";
+              }
+              return row;
+            }).join("") + "</div>";
+        }
+        return html;
+      }
+      function pollAdminDone(msgKey) {
+        pollAdminBusy = false;
+        pollConfirmDelId = null;
+        adminMsg = { ok: true, text: t(msgKey) };
+        if (typeof renderPanel === "function") renderPanel();
+        pollFetch(true);
+      }
+      function pollAdminFailed(code) {
+        pollAdminBusy = false;
+        adminMsg = { ok: false, text: adminErrorText(code) };
+        if (typeof renderPanel === "function") renderPanel();
+      }
+      function pollAdminCreate() {
+        if (pollAdminBusy) return;
+        pollDraftSyncFromForm();
+        var question = pollDraft.question.trim();
+        var options = pollDraft.options.map(function (o) {
+          return o.trim();
+        }).filter(function (o) { return !!o; });
+        if (!question) { adminFail(t("pollErrQuestion")); return; }
+        if (options.length < 2 || options.length > 6) {
+          adminFail(t("pollErrOptions"));
+          return;
+        }
+        pollAdminBusy = true;
+        adminMsg = null;
+        if (typeof renderPanel === "function") renderPanel();
+        siteCall({
+          action: "poll_save", question: question,
+          options: options,
+          showResultsBefore: !!pollDraft.showResultsBefore
+        }, true).then(function () {
+          pollDraft = {
+            question: "", options: ["", ""],
+            showResultsBefore: true
+          };
+          pollAdminDone("pollCreated");
+          showRefreshToast(t("pollCreated"), false);
+        }).catch(function (e) {
+          pollAdminFailed(e && e.code);
+        });
+      }
+      function pollAdminCloseToggle(idAttr, currentlyClosed) {
+        if (pollAdminBusy) return;
+        var poll = pollById(idAttr);
+        if (!poll) return;
+        pollAdminBusy = true;
+        adminMsg = null;
+        if (typeof renderPanel === "function") renderPanel();
+        siteCall({
+          action: "poll_close", pollId: poll.id,
+          closed: !currentlyClosed
+        }, true).then(function () {
+          pollAdminDone("adminSaved");
+        }).catch(function (e) {
+          pollAdminFailed(e && e.code);
+        });
+      }
+      function pollAdminDelete(idAttr) {
+        if (pollAdminBusy) return;
+        var poll = pollById(idAttr);
+        if (!poll) return;
+        pollAdminBusy = true;
+        adminMsg = null;
+        if (typeof renderPanel === "function") renderPanel();
+        siteCall({ action: "poll_delete", pollId: poll.id }, true)
+          .then(function () {
+            pollAdminDone("adminSaved");
+          }).catch(function (e) {
+            pollAdminFailed(e && e.code);
+          });
+      }
+      // Keep the half-typed poll across panel re-renders.
+      var panelSlotForPoll = $("panel-slot");
+      if (panelSlotForPoll) {
+        panelSlotForPoll.addEventListener("input", function (e) {
+          var id = e.target && e.target.id;
+          if (id === "poll-question" ||
+              id === "poll-show-results" ||
+              /^poll-opt-\d+$/.test(String(id || ""))) {
+            pollDraftSyncFromForm();
+          }
+        });
+      }
+
+      // ---- TESTY tab: presentation mode + squad comparison ----
+      // Both run purely on the clan data the page already loads
+      // for TOP 10 / Klanowicze (topCache, with the browser cache
+      // behind it) — no extra API traffic. When the data is still
+      // on its way the panels say so and fill in on arrival
+      // (testsClanDataArrived, called from renderClanData).
+      var SQUAD_MAX = 15;
+      var squadIds = [];      // accountIds, in the order added
+      var squadQuery = "";
+
+      function testsClanData() {
+        if (typeof topCache !== "undefined" && topCache &&
+            topCache.data &&
+            Array.isArray(topCache.data.allPlayers)) {
+          return topCache.data;
+        }
+        var entry = cacheRead("clan");
+        if (entry && entry.data &&
+            Array.isArray(entry.data.allPlayers)) {
+          return entry.data;
+        }
+        return null;
+      }
+      function testsClanLoading() {
+        return typeof topLoading !== "undefined" && !!topLoading;
+      }
+      function avgOf(rows, pick) {
+        var sum = 0, n = 0;
+        rows.forEach(function (r) {
+          var v = pick(r);
+          if (v != null && isFinite(v)) { sum += v; n++; }
+        });
+        return n ? sum / n : null;
+      }
+      function squadRows() {
+        var data = testsClanData();
+        if (!data) return [];
+        var byId = {};
+        data.allPlayers.forEach(function (p) {
+          byId[String(p.accountId)] = p;
+        });
+        return squadIds.map(function (id) { return byId[id]; })
+          .filter(function (p) { return !!p; });
+      }
+      function squadSuggestions() {
+        var data = testsClanData();
+        var q = squadQuery.trim().toLowerCase();
+        if (!data || !q || squadIds.length >= SQUAD_MAX) return [];
+        return data.allPlayers.filter(function (p) {
+          return squadIds.indexOf(String(p.accountId)) < 0 &&
+            String(p.nickname || "").toLowerCase().indexOf(q) >= 0;
+        }).slice(0, 10);
+      }
+      function squadStatsHtml(rows) {
+        var avgWn8 = avgOf(rows, function (p) { return p.wn8; });
+        var avgWr = avgOf(rows, function (p) {
+          return p.battles > 0 ? p.winRate : null;
+        });
+        var avgDpg = avgOf(rows, function (p) {
+          return p.battles > 0 ? p.dpg : null;
+        });
+        var weakest = null;
+        rows.forEach(function (p) {
+          if (p.wn8 != null &&
+              (!weakest || p.wn8 < weakest.wn8)) weakest = p;
+        });
+        function stat(labelKey, valueHtml, cls) {
+          return '<div class="squad-stat' + (cls ? " " + cls : "") +
+            '"><div class="squad-stat-label">' +
+            esc(t(labelKey)) + '</div>' +
+            '<div class="squad-stat-value font-display">' +
+            valueHtml + "</div></div>";
+        }
+        return '<div class="squad-stats">' +
+          stat("squadCount", fmtInt(rows.length)) +
+          stat("squadAvgWn8", avgWn8 == null ? "—"
+            : '<span style="color:' +
+              wn8Tier(Math.round(avgWn8)).bg + '">' +
+              fmtInt(Math.round(avgWn8)) + "</span>") +
+          stat("squadAvgWr", avgWr == null ? "—" : wrHtml(avgWr)) +
+          stat("squadAvgDpg", avgDpg == null ? "—"
+            : fmtInt(Math.round(avgDpg))) +
+          '<div class="squad-stat weakest">' +
+          '<div class="squad-stat-label">' +
+          esc(t("squadWeakest")) + "</div>" +
+          '<div class="squad-stat-value font-display">' +
+          (weakest ? nickHtml(weakest.nickname) : "—") + "</div>" +
+          (weakest
+            ? '<div class="squad-stat-sub">WN8 ' +
+              '<span style="color:' + wn8Tier(weakest.wn8).bg +
+              ';font-weight:800">' + fmtInt(weakest.wn8) +
+              "</span></div>"
+            : "") +
+          "</div></div>";
+      }
+      function squadBodyHtml() {
+        var data = testsClanData();
+        if (!data) {
+          return '<p class="squad-hint">' +
+            esc(t(testsClanLoading()
+              ? "squadLoading" : "squadNoData")) + "</p>";
+        }
+        var rows = squadRows();
+        var html = "";
+        var suggest = squadSuggestions();
+        if (squadQuery.trim() && squadIds.length < SQUAD_MAX) {
+          html += suggest.length
+            ? '<div class="squad-suggest">' + suggest.map(function (p) {
+                return '<button type="button" ' +
+                  'class="squad-suggest-btn" data-squad-add="' +
+                  esc(String(p.accountId)) + '">' +
+                  '<span class="squad-suggest-main">' +
+                  '<span class="squad-suggest-nick">' +
+                  nickHtml(p.nickname) + "</span>" +
+                  '<span class="squad-suggest-sub">' +
+                  (p.battles > 0
+                    ? fmtInt(p.battles) + " " +
+                      esc(t("battlesWord")) + " · WR " +
+                      wrHtml(p.winRate) + " · " +
+                      fmtInt(p.dpg) + " DPG"
+                    : esc(t("noBattlesPlayed"))) +
+                  "</span></span>" + wn8Chip(p.wn8) + "</button>";
+              }).join("") + "</div>"
+            : '<p class="squad-hint">' +
+              esc(tf("squadNoMatch", { q: squadQuery.trim() })) +
+              "</p>";
+        }
+        if (squadIds.length >= SQUAD_MAX) {
+          html += '<p class="squad-hint">' +
+            esc(t("squadFull")) + "</p>";
+        }
+        if (!rows.length) {
+          html += '<p class="squad-hint">' +
+            esc(t("squadEmpty")) + "</p>";
+          return html;
+        }
+        html += squadStatsHtml(rows);
+        var weakest = null;
+        rows.forEach(function (p) {
+          if (p.wn8 != null &&
+              (!weakest || p.wn8 < weakest.wn8)) weakest = p;
+        });
+        html += '<div class="squad-list">' + rows.map(function (p) {
+          var isWeakest = rows.length > 1 && weakest &&
+            String(p.accountId) === String(weakest.accountId);
+          return '<div class="squad-row">' +
+            '<div class="squad-row-main">' +
+            '<div class="squad-row-nick">' + nickHtml(p.nickname) +
+            (isWeakest
+              ? '<span class="squad-weakest-tag">' +
+                esc(t("squadWeakest")) + "</span>"
+              : "") +
+            "</div>" +
+            '<div class="squad-row-sub">' +
+            (p.battles > 0
+              ? fmtInt(p.battles) + " " + esc(t("battlesWord")) +
+                " · WR " + wrHtml(p.winRate) + " · " +
+                fmtInt(p.dpg) + " DPG"
+              : esc(t("noBattlesPlayed"))) +
+            "</div></div>" + wn8Chip(p.wn8) +
+            '<button type="button" class="btn-ghost" ' +
+            'data-squad-remove="' + esc(String(p.accountId)) +
+            '" aria-label="' +
+            esc(tf("squadRemoveAria", { nick: p.nickname })) +
+            '">' + esc(t("tourRemove")) + "</button></div>";
+        }).join("") + "</div>" +
+          '<div class="tests-actions">' +
+          '<button type="button" class="btn-ghost" ' +
+          'data-squad-clear="1">' + esc(t("squadClear")) +
+          "</button></div>";
+        return html;
+      }
+      function renderTests() {
+        var slot = $("tests-slot");
+        if (!slot) return;
+        var hadFocus = document.activeElement &&
+          document.activeElement.id === "squad-search";
+        var data = testsClanData();
+        slot.innerHTML =
+          '<section class="card panel tests-panel">' +
+          '<h2 class="font-display">' + esc(t("presTitle")) +
+          ' <span class="szept-tag">[SZEPT]</span></h2>' +
+          '<p class="tests-note">' + esc(t("presNote")) + "</p>" +
+          '<div class="tests-actions">' +
+          '<button type="button" class="btn-accent" ' +
+          'data-present-open="1">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>' +
+          esc(t("presBtn")) + "</button></div></section>" +
+          '<section class="card panel tests-panel">' +
+          '<div class="squad-head"><h2 class="font-display">' +
+          esc(t("squadTitle")) + "</h2>" +
+          '<span class="squad-counter">' +
+          esc(tf("squadCounter", { n: squadRows().length })) +
+          "</span></div>" +
+          '<p class="tests-note">' + esc(t("squadNote")) + "</p>" +
+          '<form class="squad-search" id="squad-form" novalidate>' +
+          '<input type="text" id="squad-search" ' +
+          'autocomplete="off" autocapitalize="none" ' +
+          'spellcheck="false" aria-label="' +
+          esc(t("squadSearchAria")) + '" placeholder="' +
+          esc(t("squadSearchPh")) + '" value="' +
+          esc(squadQuery) + '"' +
+          (!data || squadIds.length >= SQUAD_MAX
+            ? " disabled" : "") + " /></form>" +
+          '<div id="squad-body">' + squadBodyHtml() + "</div>" +
+          "</section>";
+        if (hadFocus) {
+          var input = $("squad-search");
+          if (input && !input.disabled) {
+            input.focus();
+            try {
+              input.setSelectionRange(input.value.length,
+                input.value.length);
+            } catch (e) { /* older browser */ }
+          }
+        }
+      }
+      function squadRefreshBody() {
+        var body = $("squad-body");
+        if (body) body.innerHTML = squadBodyHtml();
+        var counter = document.querySelector(".squad-counter");
+        if (counter) {
+          counter.textContent =
+            tf("squadCounter", { n: squadRows().length });
+        }
+      }
+      function squadAdd(accountId) {
+        var id = String(accountId);
+        if (squadIds.length >= SQUAD_MAX ||
+            squadIds.indexOf(id) >= 0) return;
+        squadIds.push(id);
+        squadQuery = "";
+        renderTests();
+        var input = $("squad-search");
+        if (input && !input.disabled) input.focus();
+      }
+      function testsOpen() {
+        renderTests();
+      }
+      function testsClanDataArrived() {
+        if (typeof currentTab === "string" && currentTab === "tests") {
+          renderTests();
+        }
+        renderPresent();
+      }
+      var testsSlotEl = $("tests-slot");
+      if (testsSlotEl) {
+        testsSlotEl.addEventListener("click", function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest("[data-present-open]")) {
+            openPresent();
+            return;
+          }
+          var add = e.target.closest("[data-squad-add]");
+          if (add) {
+            squadAdd(add.getAttribute("data-squad-add"));
+            return;
+          }
+          var rem = e.target.closest("[data-squad-remove]");
+          if (rem) {
+            var id = rem.getAttribute("data-squad-remove");
+            squadIds = squadIds.filter(function (x) {
+              return x !== id;
+            });
+            renderTests();
+            return;
+          }
+          if (e.target.closest("[data-squad-clear]")) {
+            squadIds = [];
+            renderTests();
+          }
+        });
+        testsSlotEl.addEventListener("input", function (e) {
+          if (!e.target || e.target.id !== "squad-search") return;
+          squadQuery = e.target.value;
+          squadRefreshBody();
+        });
+        testsSlotEl.addEventListener("submit", function (e) {
+          if (!e.target || e.target.id !== "squad-form") return;
+          e.preventDefault();
+          var first = squadSuggestions()[0];
+          if (first) squadAdd(first.accountId);
+        });
+      }
+
+      // ---- Presentation mode (full-screen clan showcase) ----
+      var presentOpen = false;
+      var presentFs = false;
+      function presentStrongholdLevel() {
+        if (typeof shCache !== "undefined" && shCache &&
+            shCache.level != null) return shCache.level;
+        var entry = cacheRead("stronghold");
+        if (entry && entry.data && entry.data.level != null) {
+          return entry.data.level;
+        }
+        return null;
+      }
+      function renderPresent() {
+        var overlay = $("present-overlay");
+        var slot = $("present-slot");
+        if (!overlay || !slot || !presentOpen) return;
+        overlay.setAttribute("aria-label", t("presTitle"));
+        var closeBtn = '<button type="button" ' +
+          'class="present-close" data-present-close="1" ' +
+          'aria-label="' + esc(t("presClose")) + '" title="' +
+          esc(t("presClose")) + '">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+          "</button>";
+        var data = testsClanData();
+        if (!data || !data.allPlayers.length) {
+          var failed = !testsClanLoading() &&
+            typeof topError !== "undefined" && topError &&
+            !topError.classList.contains("hidden");
+          slot.innerHTML = closeBtn +
+            '<div class="present-loading">' +
+            (failed ? "" : '<span class="spinner" ' +
+              'aria-hidden="true"></span>') +
+            "<p>" + esc(t(failed ? "presError" : "presLoading")) +
+            "</p></div>";
+          return;
+        }
+        var rows = data.allPlayers;
+        var avgWn8 = avgOf(rows, function (p) { return p.wn8; });
+        var avgWr = avgOf(rows, function (p) {
+          return p.battles > 0 ? p.winRate : null;
+        });
+        var totalBattles = rows.reduce(function (a, p) {
+          return a + (p.battles || 0);
+        }, 0);
+        var shLevel = presentStrongholdLevel();
+        var emblem = data.emblemUrl || "";
+        if (!emblem) {
+          var headerImg = $("clan-emblem");
+          if (headerImg && headerImg.src &&
+              !headerImg.classList.contains("hidden")) {
+            emblem = headerImg.src;
+          }
+        }
+        function tile(labelKey, valueHtml) {
+          return '<div class="present-tile">' +
+            '<div class="present-tile-label">' +
+            esc(t(labelKey)) + "</div>" +
+            '<div class="present-tile-value font-display">' +
+            valueHtml + "</div></div>";
+        }
+        var tiles = tile("presMembers",
+            fmtInt(data.membersCount || rows.length)) +
+          tile("presAvgWn8", avgWn8 == null ? "—"
+            : '<span style="color:' +
+              wn8Tier(Math.round(avgWn8)).bg + '">' +
+              fmtInt(Math.round(avgWn8)) + "</span>") +
+          tile("presAvgWr", avgWr == null ? "—" : wrHtml(avgWr)) +
+          tile("presBattles", fmtInt(totalBattles)) +
+          (shLevel != null ? tile("presShLevel", fmtInt(shLevel))
+            : "");
+        var top5 = (data.players && data.players.length
+          ? data.players : rows).slice(0, 5);
+        var day = typeof pickMemberOfDay === "function"
+          ? pickMemberOfDay(data) : null;
+        slot.innerHTML = closeBtn +
+          '<div class="present-hero">' +
+          (emblem
+            ? '<img class="present-emblem" src="' + esc(emblem) +
+              '" alt="" />'
+            : "") +
+          '<h2 class="present-tag font-display">[SZEPT]</h2>' +
+          (data.clanName
+            ? '<p class="present-name">' + esc(data.clanName) +
+              "</p>"
+            : "") +
+          "</div>" +
+          '<div class="present-tiles' +
+          (shLevel == null ? " tiles-4" : "") + '">' + tiles +
+          "</div>" +
+          '<div class="present-cols">' +
+          '<section class="present-box"><h3>' +
+          esc(t("presTop5")) + "</h3>" +
+          top5.map(function (p, i) {
+            return '<div class="present-top-row">' +
+              '<span class="present-rank font-display" ' +
+              'style="color:' + (RANK_STYLES[i] || "var(--dim)") +
+              '">' + (i + 1) + "</span>" +
+              '<div class="present-top-main">' +
+              '<div class="present-top-nick">' +
+              nickHtml(p.nickname) + "</div>" +
+              '<div class="present-top-sub">' +
+              fmtInt(p.battles) + " " + esc(t("battlesWord")) +
+              " · WR " + wrHtml(p.winRate) + " · " +
+              fmtInt(p.dpg) + " DPG</div></div>" +
+              wn8Chip(p.wn8) + "</div>";
+          }).join("") + "</section>" +
+          (day
+            ? '<section class="present-box present-day"><h3>' +
+              esc(t("dayTitle")) + "</h3>" +
+              '<div class="present-day-nick font-display">' +
+              nickHtml(day.nickname) + "</div>" +
+              '<div class="present-day-stats">' + wn8Chip(day.wn8) +
+              "<span>WR " + wrHtml(day.winRate) + "</span>" +
+              "<span>" + fmtInt(day.battles) + " " +
+              esc(t("battlesWord")) + "</span>" +
+              "<span>" + fmtInt(day.dpg) + " DPG</span></div>" +
+              "</section>"
+            : "") +
+          "</div>" +
+          '<p class="present-hint">' + esc(t("presHint")) + "</p>";
+      }
+      function openPresent() {
+        var overlay = $("present-overlay");
+        if (!overlay || presentOpen) return;
+        presentOpen = true;
+        show(overlay);
+        document.body.style.overflow = "hidden";
+        renderPresent();
+        // Real full-screen where the browser allows it; the
+        // overlay alone already covers everything, so a refusal
+        // (iframe permissions, iPhone Safari) changes nothing.
+        try {
+          var req = overlay.requestFullscreen &&
+            overlay.requestFullscreen();
+          if (req && req.catch) {
+            req.catch(function () { /* overlay stays */ });
+          }
+        } catch (e) { /* overlay stays */ }
+        var close = overlay.querySelector("[data-present-close]");
+        if (close) close.focus();
+      }
+      function closePresent() {
+        var overlay = $("present-overlay");
+        if (!overlay || !presentOpen) return;
+        presentOpen = false;
+        hide(overlay);
+        document.body.style.overflow = "";
+        if (document.fullscreenElement) {
+          try {
+            var exit = document.exitFullscreen();
+            if (exit && exit.catch) {
+              exit.catch(function () { /* already out */ });
+            }
+          } catch (e) { /* already out */ }
+        }
+      }
+      var presentOverlayEl = $("present-overlay");
+      if (presentOverlayEl) {
+        presentOverlayEl.addEventListener("click", function () {
+          closePresent();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (presentOpen && (e.key === "Escape" || e.key === "Esc")) {
+          closePresent();
+        }
+      });
+      document.addEventListener("fullscreenchange", function () {
+        var inFs = !!document.fullscreenElement;
+        // Esc inside real full-screen leaves full-screen without
+        // a keydown reaching the page — that also ends the show.
+        if (presentOpen && presentFs && !inFs) closePresent();
+        presentFs = inFs;
+      });
+
       // ---- Visit statistics (admin) ----
       function adminLoadVisits(force) {
         if (adminVisitsLoading) return;
@@ -11581,6 +13017,7 @@
         { key: "duel", labelKey: "tabDuel", bar: true },
         { key: "simulator", labelKey: "tabSimulator", bar: true },
         { key: "survey", labelKey: "tabSurvey", bar: true },
+        { key: "tests", labelKey: "tabTests", bar: true },
         { key: "panel", labelKey: "panelTitle", bar: false },
         { key: "training", labelKey: "tabTraining", bar: false },
         { key: "suggestions", labelKey: "tabSuggestions", bar: false }
@@ -11705,9 +13142,10 @@
         }
         // Desired bar order: built-in tabs with each custom tab
         // right after its anchor (array order among customs),
-        // the rest at the end of the bar.
+        // the rest before TESTY — the built-in TESTY tab always
+        // closes the bar, right after Pytania among built-ins.
         var barKeys = BUILTIN_TABS.filter(function (b) {
-          return b.bar;
+          return b.bar && b.key !== "tests";
         }).map(function (b) { return b.key; });
         var sequence = [];
         barKeys.forEach(function (key) {
@@ -11721,6 +13159,7 @@
             sequence.push("custom:" + ct.id);
           }
         });
+        sequence.push("tests");
         if (typeof TAB_ORDER !== "undefined") {
           TAB_ORDER = sequence.concat(["panel", "training",
             "suggestions"]);
@@ -12524,6 +13963,10 @@
         html += adminBlock("creatorCursorTitle",
           creatorCursorInnerHtml(), false);
 
+        // j) Szybkie głosowanie: kreator + lista głosowań
+        html += adminBlock("pollAdminTitle",
+          pollAdminInnerHtml(), true);
+
         html += "</div></section>";
         return html;
       }
@@ -12606,7 +14049,9 @@
         "cp-link-url", "cp-link-text", "cp-image-url",
         "ct-name-pl", "ct-name-en", "ct-icon", "ct-after",
         "ct-visible",
-        "cf-effect", "cf-color", "cf-size", "cf-density", "cf-speed"
+        "cf-effect", "cf-color", "cf-size", "cf-density", "cf-speed",
+        "poll-question", "poll-opt-0", "poll-opt-1", "poll-opt-2",
+        "poll-opt-3", "poll-opt-4", "poll-opt-5", "poll-show-results"
       ];
       function adminCaptureInputs(slot) {
         var cap = { values: {}, focusId: null };
@@ -13123,6 +14568,65 @@
               next.customTabs[idx] = other;
             }
           });
+          return true;
+        }
+        // ---- Szybkie głosowanie (kreator administratora) ----
+        if (e.target.closest("[data-poll-add-opt]")) {
+          pollDraftSyncFromForm();
+          if (pollDraft.options.length < 6) {
+            pollDraft.options.push("");
+          }
+          if (typeof renderPanel === "function") renderPanel();
+          var addedOpt = $("poll-opt-" +
+            (pollDraft.options.length - 1));
+          if (addedOpt) addedOpt.focus();
+          return true;
+        }
+        btn = e.target.closest("[data-poll-del-opt]");
+        if (btn) {
+          pollDraftSyncFromForm();
+          var delOptIdx = parseInt(
+            btn.getAttribute("data-poll-del-opt"), 10);
+          if (pollDraft.options.length > 2 &&
+              delOptIdx >= 0 &&
+              delOptIdx < pollDraft.options.length) {
+            pollDraft.options.splice(delOptIdx, 1);
+          }
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-poll-create]")) {
+          pollAdminCreate();
+          return true;
+        }
+        if (e.target.closest("[data-poll-retry]")) {
+          pollState.error = false;
+          pollFetch(true);
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        btn = e.target.closest("[data-poll-close-toggle]");
+        if (btn) {
+          pollAdminCloseToggle(
+            btn.getAttribute("data-poll-close-toggle"),
+            btn.getAttribute("data-poll-closed") === "1");
+          return true;
+        }
+        btn = e.target.closest("[data-poll-del]");
+        if (btn) {
+          pollConfirmDelId = btn.getAttribute("data-poll-del");
+          adminMsg = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        btn = e.target.closest("[data-poll-del-yes]");
+        if (btn) {
+          pollAdminDelete(btn.getAttribute("data-poll-del-yes"));
+          return true;
+        }
+        if (e.target.closest("[data-poll-del-no]")) {
+          pollConfirmDelId = null;
+          if (typeof renderPanel === "function") renderPanel();
           return true;
         }
         // ---- Kreator animacji kursora ----
@@ -15899,17 +17403,14 @@
       // all day and the pick changes at midnight. The pool is the clan
       // members with battles and a computed WN8 (data.allPlayers).
 
-      function renderMemberOfDay(data) {
-        var card = $("day-card");
-        var status = $("day-status");
-        var slot = $("day-slot");
-        if (!card || !slot) return;
-        if (status) hide(status);
+      // Today's pick (or the admin's manual override), shared by
+      // the Statystyki card and the presentation mode so both
+      // always show the same member. Null when nobody qualifies.
+      function pickMemberOfDay(data) {
         var pool = (data && data.allPlayers ? data.allPlayers : []).filter(function (p) {
           return p.battles > 0 && p.wn8 != null;
         });
-        if (pool.length === 0) { hide(card); return; }
-        show(card);
+        if (pool.length === 0) return null;
         // The draw follows the Warsaw calendar day, like the
         // admin's manual override below.
         var key = todayWarsawKey();
@@ -15944,6 +17445,18 @@
           })[0];
           if (forced) p = forced;
         }
+        return p;
+      }
+
+      function renderMemberOfDay(data) {
+        var card = $("day-card");
+        var status = $("day-status");
+        var slot = $("day-slot");
+        if (!card || !slot) return;
+        if (status) hide(status);
+        var p = pickMemberOfDay(data);
+        if (!p) { hide(card); return; }
+        show(card);
         slot.innerHTML = '<div class="day-body">' +
           '<span class="day-nick font-display">' + nickHtml(p.nickname) + "</span>" +
           wn8Chip(p.wn8) +
@@ -16042,6 +17555,9 @@
         maybeRenderCommand(data);
         renderDistribution(data);
         renderMemberOfDay(data);
+        if (typeof testsClanDataArrived === "function") {
+          testsClanDataArrived();
+        }
         if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
       }
 
@@ -16289,6 +17805,12 @@
           topLoading = false;
           topRefreshBtn.disabled = false;
           show(topRefreshBtn);
+          // TESTY (squad / presentation) re-render once the load
+          // settles either way, so a failure swaps the loading
+          // note for an error instead of spinning forever.
+          if (!ok && typeof testsClanDataArrived === "function") {
+            testsClanDataArrived();
+          }
           return !!ok;
         });
         topLoadPromise = refreshTrack(clanPromise);
@@ -16462,6 +17984,7 @@
         duel: $("tab-duel"),
         simulator: $("tab-simulator"),
         survey: $("tab-survey"),
+        tests: $("tab-tests"),
         panel: $("tab-panel"),
         training: $("tab-training"),
         suggestions: $("tab-suggestions")
@@ -16471,7 +17994,7 @@
       // Tab transition animation: a pill slides under the active button and
       // the panels cross over — the old one slips out, the new one slides
       // in from the side implied by the tab order.
-      var TAB_ORDER = ["tournament", "player", "coach", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "survey", "panel", "training", "suggestions"];
+      var TAB_ORDER = ["tournament", "player", "coach", "tanks", "clan", "veterans", "command", "stronghold", "duel", "simulator", "survey", "tests", "panel", "training", "suggestions"];
       var currentTab = "player";
       var tabTimer = null;
       var reduceMotion = !!(window.matchMedia &&
@@ -16604,6 +18127,12 @@
         }
         if (name === "survey" && typeof surveyOpen === "function") {
           surveyOpen();
+        }
+        if (name === "tests" && typeof testsOpen === "function") {
+          testsOpen();
+        }
+        if (name === "player" && typeof pollFetch === "function") {
+          pollFetch(false);
         }
         if (name === currentTab) return;
 
@@ -22111,6 +23640,9 @@
           renderCustomContent();
         }
         if (typeof renderSurvey === "function") renderSurvey();
+        if (typeof renderPoll === "function") renderPoll();
+        if (typeof renderTests === "function") renderTests();
+        if (typeof renderPresent === "function") renderPresent();
         if (typeof coachRender === "function" && currentTab === "coach") {
           coachRender();
         }
@@ -22216,6 +23748,9 @@
           renderCustomContent();
         }
         if (typeof renderSurvey === "function") renderSurvey();
+        // The quick poll follows the sign-in too: myVote and the
+        // right to vote belong to the account, so refetch the list.
+        if (typeof pollFetch === "function") pollFetch(true);
         if (typeof coachAuthChanged === "function") coachAuthChanged();
       }
 
@@ -23783,6 +25318,7 @@
       trainingFetch(true);
       suggestionsFetch(false);
       platoonFetch(false);
+      pollFetch(false);
     </script>
     <script>
       // Decorative cursor effects start only once the browser is
