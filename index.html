@@ -4081,6 +4081,77 @@
       .admin-bar-label { font-size: 0.62rem; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
       .cal-detail .cal-event-card + .cal-event-card { margin-top: 0.75rem; }
 
+      /* Administrator creators (custom panels / tabs / cursor):
+         panels the admin adds on top of any tab, plus the creator
+         forms in the player panel. Theme variables throughout, so
+         all ten themes carry them. */
+      .custom-panels { display: flex; flex-direction: column; gap: 1rem; }
+      .custom-panels:not(:empty) { margin-bottom: 1rem; }
+      .custom-panel { border-left: 4px solid var(--cp-accent, var(--gold)); }
+      .custom-panel h2 {
+        display: flex; align-items: center; gap: 0.55rem;
+        font-size: 1.15rem;
+      }
+      .custom-panel-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.1rem; height: 2.1rem; flex-shrink: 0;
+        border-radius: 10px; font-size: 1.05rem;
+        border: 1px solid var(--cp-accent, var(--gold));
+        background: rgba(0, 0, 0, 0.25);
+      }
+      .custom-panel-body {
+        margin: 0.65rem 0 0; color: var(--dim);
+        font-size: 0.95rem; line-height: 1.6; overflow-wrap: anywhere;
+      }
+      .custom-panel-img {
+        display: block; max-width: 100%; height: auto;
+        margin-top: 0.85rem; border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      .custom-panel-link {
+        display: inline-flex; margin-top: 0.9rem; text-decoration: none;
+      }
+      .custom-tab-empty { text-align: center; padding: 2.2rem 1.25rem; }
+      .custom-tab-empty p {
+        margin: 0.5rem 0 0; color: var(--dim); line-height: 1.55;
+      }
+      .creator-row-actions {
+        display: flex; flex-wrap: wrap; gap: 0.35rem; flex-shrink: 0;
+        justify-content: flex-end;
+      }
+      .creator-mini-btn {
+        min-height: 2.2rem; padding: 0.3rem 0.65rem; cursor: pointer;
+        border: 1px solid var(--border); border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04); color: var(--text);
+        font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      }
+      .creator-mini-btn:hover { border-color: var(--border-strong); }
+      .creator-mini-btn:disabled { opacity: 0.4; cursor: default; }
+      .creator-mini-btn.danger:hover {
+        border-color: var(--danger); color: var(--danger);
+      }
+      .creator-swatch-row {
+        display: flex; flex-wrap: wrap; gap: 0.45rem;
+        align-items: center; margin-top: 0.5rem;
+      }
+      .creator-swatch {
+        width: 1.7rem; height: 1.7rem; border-radius: 50%; cursor: pointer;
+        border: 2px solid rgba(255, 255, 255, 0.35); padding: 0;
+      }
+      .creator-swatch:hover { border-color: #ffffff; }
+      input[type="color"].admin-input {
+        padding: 0.25rem; height: 2.7rem; cursor: pointer;
+      }
+      .creator-range-row { display: flex; align-items: center; gap: 0.8rem; }
+      .creator-range-row input[type="range"] {
+        flex: 1; min-width: 0; accent-color: #c9a45c; min-height: 2.2rem;
+      }
+      .creator-range-val {
+        min-width: 1.6rem; text-align: center; font-weight: 800;
+        color: var(--gold-bright); font-variant-numeric: tabular-nums;
+      }
+      .creator-editing-note { color: var(--gold-bright); font-weight: 700; }
+
       /* Theme decorations strip (garland / baubles) over the top
          edge — pointer-transparent, only in the festive themes */
       #theme-decor {
@@ -5589,7 +5660,7 @@
       <!-- Tabs -->
       <nav class="card tabs" role="tablist" aria-label="Zakładki strony">
         <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
-        <button type="button" class="tab-btn font-display tab-gold" role="tab" aria-selected="false" data-tab="tournament"><span class="tab-label" data-i18n="tabTournament">Turniej 3v3</span><span class="tab-count" id="tour-tab-count">0 zapisanych</span></button>
+        <button type="button" class="tab-btn font-display tab-gold hidden" role="tab" aria-selected="false" data-tab="tournament" id="tournament-tab-btn"><span class="tab-label" data-i18n="tabTournament">Turniej 3v3</span><span class="tab-count" id="tour-tab-count">0 zapisanych</span><span class="tab-count survey-hidden-badge hidden" id="tournament-tab-hidden" data-i18n="surveyHiddenBadge">ukryta</span></button>
         <button type="button" class="tab-btn font-display active" role="tab" aria-selected="true" data-tab="player" data-i18n="tabPlayer">Statystyki</button>
         <button type="button" class="tab-btn font-display tab-coach" role="tab" aria-selected="false" data-tab="coach"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg><span data-i18n="tabCoach">Trener AI</span></button>
         <button type="button" class="tab-btn font-display" role="tab" aria-selected="false" data-tab="tanks" data-i18n="tabTanks">Czołgi</button>
@@ -6340,6 +6411,22 @@
       <div class="share-dialog changelog-dialog">
         <h3 class="font-display" id="changelog-title" data-i18n="tabChangelog">Zmiany</h3>
           <div class="changelog">
+            <section class="ch-group">
+              <h3 class="ch-date font-display" data-i18n="ch102Date">21 grudnia 2026</h3>
+              <div class="ch-cat-block ch-cat-block-added">
+                <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch102Text">Narzędzia administratora w Panelu gracza — własne panele i zakładki na stronie</li>
+                  <li data-i18n="ch103Text">Animacja za kursorem do wyboru przez administratora — śnieg, iskry, liście, serduszka i więcej</li>
+                </ul>
+              </div>
+              <div class="ch-cat-block ch-cat-block-changed">
+                <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
+                <ul class="ch-list">
+                  <li data-i18n="ch104Text">Zakładka Turniej 3v3 chwilowo ukryta</li>
+                </ul>
+              </div>
+            </section>
             <section class="ch-group">
               <h3 class="ch-date font-display" data-i18n="ch101Date">19 grudnia 2026</h3>
               <div class="ch-cat-block ch-cat-block-added">
@@ -7438,6 +7525,10 @@
           ch100Text: "Zegar i data w nagłówku — godzina warszawska zawsze pod ręką",
           ch101Date: "19 grudnia 2026",
           ch101Text: "Nowa zakładka Pytania — ankieta o treningach",
+          ch102Date: "21 grudnia 2026",
+          ch102Text: "Narzędzia administratora w Panelu gracza — własne panele i zakładki na stronie",
+          ch103Text: "Animacja za kursorem do wyboru przez administratora — śnieg, iskry, liście, serduszka i więcej",
+          ch104Text: "Zakładka Turniej 3v3 chwilowo ukryta",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -7692,6 +7783,79 @@
           adminSurveyTitle: "Zakładka Pytania",
           adminSurveyVisible: "Zakładka Pytania widoczna",
           adminSurveyNote: "Gdy wyłączysz, zakładka Pytania zniknie dla wszystkich poza Tobą — u Ciebie zostanie oznaczona jako ukryta. Zmiana działa od razu, bez przeładowywania strony.",
+          adminTourTabTitle: "Zakładka Turniej 3v3",
+          adminTourTabVisible: "Zakładka Turniej 3v3 widoczna",
+          adminTourTabNote: "Gdy wyłączysz, zakładka Turniej 3v3 zniknie dla wszystkich poza Tobą — u Ciebie zostanie oznaczona jako ukryta. Zapisy i dane turnieju zostają bez zmian, a okienko z zachętą do zapisów też się nie pokaże.",
+          creatorPanelsTitle: "Kreator paneli",
+          creatorPanelsNote: "Własne panele na górze wybranej zakładki — widzi je cały klan. Strzałki zmieniają kolejność paneli na tej samej zakładce.",
+          creatorPanelsEmpty: "Nie masz jeszcze własnych paneli. Dodaj pierwszy poniżej.",
+          creatorPanelTitle: "Tytuł panelu",
+          creatorPanelTitlePh: "np. Zasady natarć",
+          creatorPanelBody: "Treść",
+          creatorPanelBodyPh: "Treść panelu — Enter robi nową linię…",
+          creatorPanelTab: "Zakładka",
+          creatorPanelAccent: "Kolor akcentu",
+          creatorPanelIcon: "Ikona / emoji",
+          creatorPanelIconPh: "np. 📌",
+          creatorPanelLinkUrl: "Link (opcjonalnie)",
+          creatorPanelLinkText: "Tekst przycisku linku",
+          creatorPanelLinkTextPh: "np. Dołącz na Discordzie",
+          creatorPanelImageUrl: "Zdjęcie — adres URL (opcjonalnie)",
+          creatorUrlPh: "https://…",
+          creatorPanelAdd: "Dodaj panel",
+          creatorPanelSave: "Zapisz panel",
+          creatorPanelEditing: "Edytujesz panel — zmiany zapiszą się dla całego klanu.",
+          creatorPanelErrTitle: "Podaj tytuł panelu.",
+          creatorPanelErrUrl: "Link i zdjęcie muszą zaczynać się od http:// albo https://",
+          creatorPanelDelConfirm: "Usunąć panel „{title}”? Tego nie da się cofnąć.",
+          creatorOnTab: "Zakładka: {tab}",
+          creatorTabsTitle: "Kreator zakładek",
+          creatorTabsNote: "Własne zakładki w pasku zakładek. Treść zakładki to panele z kreatora paneli przypisane do niej. Ukryta zakładka znika dla wszystkich poza Tobą — u Ciebie zostanie oznaczona jako ukryta.",
+          creatorTabsEmpty: "Nie masz jeszcze własnych zakładek. Dodaj pierwszą poniżej.",
+          creatorTabNamePl: "Nazwa (polski)",
+          creatorTabNamePlPh: "np. Zasady klanu",
+          creatorTabNameEn: "Nazwa (angielski, opcjonalnie)",
+          creatorTabNameEnPh: "np. Clan rules",
+          creatorTabIcon: "Ikona / emoji",
+          creatorTabAfter: "Pozycja — po zakładce",
+          creatorTabAtEnd: "Na końcu paska zakładek",
+          creatorTabVisible: "Zakładka widoczna dla klanu",
+          creatorTabAdd: "Dodaj zakładkę",
+          creatorTabSave: "Zapisz zakładkę",
+          creatorTabEditing: "Edytujesz zakładkę — zmiany zapiszą się dla całego klanu.",
+          creatorTabErrName: "Podaj nazwę zakładki.",
+          creatorTabDelConfirm: "Usunąć zakładkę „{name}” wraz z jej panelami ({n})? Tego nie da się cofnąć.",
+          creatorTabShown: "widoczna",
+          creatorTabHiddenState: "ukryta",
+          creatorTabAfterSub: "Po zakładce: {tab} · {state}",
+          creatorTabAtEndSub: "Na końcu paska · {state}",
+          creatorCursorTitle: "Kreator animacji kursora",
+          creatorCursorNote: "Animacja za kursorem dla całego klanu (tylko komputery). „Jak w motywie” zostawia cząsteczki wybranego motywu strony.",
+          creatorCursorEffect: "Efekt",
+          creatorCursorColor: "Kolor",
+          creatorCursorSize: "Wielkość",
+          creatorCursorDensity: "Gęstość",
+          creatorCursorSpeed: "Szybkość",
+          creatorCursorPreviewNote: "Podgląd na żywo: poruszaj kursorem — efekt widać od razu, jeszcze przed zapisem.",
+          fxTheme: "Jak w motywie",
+          fxNone: "Brak",
+          fxSnow: "Śnieg",
+          fxSparks: "Iskry",
+          fxLeaves: "Liście",
+          fxStars: "Gwiazdki",
+          fxHearts: "Serduszka",
+          fxBubbles: "Bańki",
+          fxFireflies: "Ogniki / świetliki",
+          creatorEdit: "Edytuj",
+          creatorDelete: "Usuń",
+          creatorMoveUp: "Przenieś wyżej",
+          creatorMoveDown: "Przenieś niżej",
+          creatorShow: "Pokaż",
+          creatorHide: "Ukryj",
+          creatorCancelEdit: "Anuluj edycję",
+          creatorDelYes: "Tak, usuń",
+          creatorOpenLink: "Otwórz link",
+          customTabEmptyText: "Tu na razie pusto — administrator może dodać tu panele w Panelu gracza.",
           themeZimowa: "Zimowa noc",
           themeZimowaDesc: "Granat, zorza polarna i padający śnieg",
           themeWigilia: "Klasyczna Wigilia",
@@ -8315,6 +8479,10 @@
           ch100Text: "Clock and date in the header — Warsaw time always at hand",
           ch101Date: "19 December 2026",
           ch101Text: "New Questions tab — a survey about trainings",
+          ch102Date: "21 December 2026",
+          ch102Text: "Administrator tools in the player panel — your own panels and tabs on the page",
+          ch103Text: "Cursor animation chosen by the administrator — snow, sparks, leaves, hearts and more",
+          ch104Text: "The 3v3 Tournament tab is hidden for now",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -8567,6 +8735,79 @@
           adminSurveyTitle: "Questions tab",
           adminSurveyVisible: "Questions tab visible",
           adminSurveyNote: "When you turn this off, the Questions tab disappears for everyone but you — for you it stays, marked as hidden. The change applies at once, without reloading the page.",
+          adminTourTabTitle: "3v3 Tournament tab",
+          adminTourTabVisible: "3v3 Tournament tab visible",
+          adminTourTabNote: "When you turn this off, the 3v3 Tournament tab disappears for everyone but you — for you it stays, marked as hidden. Sign-ups and tournament data stay untouched, and the sign-up reminder will not pop up either.",
+          creatorPanelsTitle: "Panel creator",
+          creatorPanelsNote: "Your own panels at the top of a chosen tab — the whole clan sees them. The arrows change the order of panels on the same tab.",
+          creatorPanelsEmpty: "No panels of your own yet. Add the first one below.",
+          creatorPanelTitle: "Panel title",
+          creatorPanelTitlePh: "e.g. Advances rules",
+          creatorPanelBody: "Text",
+          creatorPanelBodyPh: "Panel text — Enter starts a new line…",
+          creatorPanelTab: "Tab",
+          creatorPanelAccent: "Accent colour",
+          creatorPanelIcon: "Icon / emoji",
+          creatorPanelIconPh: "e.g. 📌",
+          creatorPanelLinkUrl: "Link (optional)",
+          creatorPanelLinkText: "Link button text",
+          creatorPanelLinkTextPh: "e.g. Join us on Discord",
+          creatorPanelImageUrl: "Image — URL (optional)",
+          creatorUrlPh: "https://…",
+          creatorPanelAdd: "Add panel",
+          creatorPanelSave: "Save panel",
+          creatorPanelEditing: "You are editing a panel — changes save for the whole clan.",
+          creatorPanelErrTitle: "Enter a panel title.",
+          creatorPanelErrUrl: "The link and the image must start with http:// or https://",
+          creatorPanelDelConfirm: "Delete the panel “{title}”? This cannot be undone.",
+          creatorOnTab: "Tab: {tab}",
+          creatorTabsTitle: "Tab creator",
+          creatorTabsNote: "Your own tabs in the tab bar. A tab shows the panels assigned to it in the panel creator. A hidden tab disappears for everyone but you — for you it stays, marked as hidden.",
+          creatorTabsEmpty: "No tabs of your own yet. Add the first one below.",
+          creatorTabNamePl: "Name (Polish)",
+          creatorTabNamePlPh: "e.g. Zasady klanu",
+          creatorTabNameEn: "Name (English, optional)",
+          creatorTabNameEnPh: "e.g. Clan rules",
+          creatorTabIcon: "Icon / emoji",
+          creatorTabAfter: "Position — after tab",
+          creatorTabAtEnd: "At the end of the tab bar",
+          creatorTabVisible: "Tab visible to the clan",
+          creatorTabAdd: "Add tab",
+          creatorTabSave: "Save tab",
+          creatorTabEditing: "You are editing a tab — changes save for the whole clan.",
+          creatorTabErrName: "Enter a tab name.",
+          creatorTabDelConfirm: "Delete the tab “{name}” together with its panels ({n})? This cannot be undone.",
+          creatorTabShown: "visible",
+          creatorTabHiddenState: "hidden",
+          creatorTabAfterSub: "After tab: {tab} · {state}",
+          creatorTabAtEndSub: "At the end of the bar · {state}",
+          creatorCursorTitle: "Cursor animation creator",
+          creatorCursorNote: "The cursor animation for the whole clan (computers only). “Like the theme” keeps the particles of the chosen page theme.",
+          creatorCursorEffect: "Effect",
+          creatorCursorColor: "Colour",
+          creatorCursorSize: "Size",
+          creatorCursorDensity: "Density",
+          creatorCursorSpeed: "Speed",
+          creatorCursorPreviewNote: "Live preview: move the cursor — the effect shows at once, before you save.",
+          fxTheme: "Like the theme",
+          fxNone: "None",
+          fxSnow: "Snow",
+          fxSparks: "Sparks",
+          fxLeaves: "Leaves",
+          fxStars: "Stars",
+          fxHearts: "Hearts",
+          fxBubbles: "Bubbles",
+          fxFireflies: "Fireflies",
+          creatorEdit: "Edit",
+          creatorDelete: "Delete",
+          creatorMoveUp: "Move up",
+          creatorMoveDown: "Move down",
+          creatorShow: "Show",
+          creatorHide: "Hide",
+          creatorCancelEdit: "Cancel editing",
+          creatorDelYes: "Yes, delete",
+          creatorOpenLink: "Open link",
+          customTabEmptyText: "Nothing here yet — the administrator can add panels here in the player panel.",
           themeZimowa: "Winter Night",
           themeZimowaDesc: "Navy, northern lights and falling snow",
           themeWigilia: "Classic Christmas Eve",
@@ -9061,6 +9302,105 @@
           });
           trainings = trainings.slice(0, 100);
         }
+        // Administrator creators: custom panels, custom tabs and
+        // the cursor animation, plus the Turniej 3v3 tab switch.
+        // Kept in the normalized settings so saving anything else
+        // from the panel never wipes them. Links and images only
+        // http/https, colours only #rrggbb, lengths capped like
+        // trainings/staff above.
+        function creatorId(raw, fallback) {
+          var id = String(raw || "").replace(/[^a-zA-Z0-9_-]/g, "")
+            .slice(0, 40);
+          return id || fallback;
+        }
+        function creatorUrl(raw) {
+          var url = String(raw || "").trim().slice(0, 500);
+          return /^https?:\/\/[^\s"'<>]+$/i.test(url) ? url : "";
+        }
+        function creatorColor(raw, fallback) {
+          var c = String(raw || "").trim();
+          return /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : fallback;
+        }
+        function creatorClamp(raw, fallback) {
+          var n = parseInt(raw, 10);
+          if (!isFinite(n)) n = fallback;
+          return Math.max(1, Math.min(10, n));
+        }
+        var BUILTIN_TAB_KEYS = ["tournament", "player", "coach",
+          "tanks", "clan", "veterans", "command", "stronghold",
+          "duel", "simulator", "survey", "panel", "training",
+          "suggestions"];
+        var customTabs = [];
+        if (Array.isArray(r.customTabs)) {
+          r.customTabs.forEach(function (ct, i) {
+            if (!ct || typeof ct !== "object") return;
+            var namePl = String(ct.namePl || "").trim().slice(0, 40);
+            var nameEn = String(ct.nameEn || "").trim().slice(0, 40);
+            if (!namePl && !nameEn) return;
+            var id = creatorId(ct.id, "ct" + i);
+            if (customTabs.some(function (x) { return x.id === id; })) {
+              return;
+            }
+            var afterTab = String(ct.afterTab || "end");
+            if (BUILTIN_TAB_KEYS.indexOf(afterTab) < 0) afterTab = "end";
+            customTabs.push({
+              id: id,
+              namePl: namePl || nameEn,
+              nameEn: nameEn,
+              icon: String(ct.icon || "").trim().slice(0, 8),
+              visible: ct.visible !== false,
+              afterTab: afterTab
+            });
+          });
+          customTabs = customTabs.slice(0, 20);
+        }
+        var customPanels = [];
+        if (Array.isArray(r.customPanels)) {
+          r.customPanels.forEach(function (cp, i) {
+            if (!cp || typeof cp !== "object") return;
+            var title = String(cp.title || "").trim().slice(0, 120);
+            var body = String(cp.body || "")
+              .replace(/\r\n?/g, "\n").slice(0, 2000);
+            if (!title && !body.trim()) return;
+            var id = creatorId(cp.id, "cp" + i);
+            if (customPanels.some(function (x) { return x.id === id; })) {
+              return;
+            }
+            var tab = String(cp.tab || "player");
+            if (BUILTIN_TAB_KEYS.indexOf(tab) < 0) {
+              var customId = tab.indexOf("custom:") === 0
+                ? tab.slice(7) : "";
+              if (!customTabs.some(function (x) {
+                return x.id === customId;
+              })) tab = "player";
+            }
+            var order = parseInt(cp.order, 10);
+            if (!isFinite(order)) order = i;
+            customPanels.push({
+              id: id, tab: tab,
+              order: Math.max(0, Math.min(9999, order)),
+              title: title, body: body,
+              accent: creatorColor(cp.accent, "#c9a45c"),
+              icon: String(cp.icon || "").trim().slice(0, 8),
+              linkUrl: creatorUrl(cp.linkUrl),
+              linkText: String(cp.linkText || "").trim().slice(0, 60),
+              imageUrl: creatorUrl(cp.imageUrl)
+            });
+          });
+          customPanels = customPanels.slice(0, 60);
+        }
+        var fxRaw = (r.cursorFx && typeof r.cursorFx === "object")
+          ? r.cursorFx : {};
+        var FX_EFFECTS = ["theme", "none", "snow", "sparks",
+          "leaves", "stars", "hearts", "bubbles", "fireflies"];
+        var cursorFx = {
+          effect: FX_EFFECTS.indexOf(fxRaw.effect) >= 0
+            ? fxRaw.effect : "theme",
+          color: creatorColor(fxRaw.color, "#ffd76a"),
+          size: creatorClamp(fxRaw.size, 5),
+          density: creatorClamp(fxRaw.density, 5),
+          speed: creatorClamp(fxRaw.speed, 5)
+        };
         return {
           announcement: {
             text: String(ann.text || "").slice(0, 300),
@@ -9083,7 +9423,13 @@
           trainings: trainings,
           // Pytania tab visibility, flipped live by the admin
           // from the player panel; visible unless turned off.
-          surveyVisible: r.surveyVisible !== false
+          surveyVisible: r.surveyVisible !== false,
+          // Turniej 3v3 tab: hidden unless the admin turns it
+          // back on (only an explicit true shows it).
+          tournamentVisible: r.tournamentVisible === true,
+          customPanels: customPanels,
+          customTabs: customTabs,
+          cursorFx: cursorFx
         };
       }
 
@@ -9109,6 +9455,10 @@
       var adminConfirmVisits = null;  // pending new visit total
       var adminConfirmClear = false;  // tournament clear confirm in panel
       var adminClearFields = [];      // input ids not to preserve on re-render
+      var creatorEditPanelId = null;  // panel open in the creator form
+      var creatorEditTabId = null;    // custom tab open in the form
+      var creatorConfirmDelPanelId = null;
+      var creatorConfirmDelTabId = null;
       var eveningState = {
         day: "", players: [], loaded: false,
         loading: false, busy: false, error: false
@@ -9302,6 +9652,13 @@
         if (typeof applySurveyVisibility === "function") {
           applySurveyVisibility();
         }
+        if (typeof applyTournamentVisibility === "function") {
+          applyTournamentVisibility();
+        }
+        window.__szeptCursorFx = siteSettings.cursorFx;
+        if (typeof renderCustomContent === "function") {
+          renderCustomContent();
+        }
         if (typeof renderSurvey === "function") renderSurvey();
         if (typeof topCache !== "undefined" && topCache && topCache.data &&
             typeof renderMemberOfDay === "function") {
@@ -9356,6 +9713,7 @@
             adminMsg = { ok: true, text: t("adminSaved") };
             applySettings();
             showRefreshToast(t("adminSaved"), false);
+            if (opts && opts.onSuccess) opts.onSuccess();
           }).catch(function (e) {
             adminBusy = false;
             adminMsg = { ok: false, text: adminErrorText(e && e.code) };
@@ -10597,6 +10955,40 @@
           moveTabIndicator(currentTab, true);
         }
       }
+      // Turniej 3v3 tab visibility, flipped live by the admin
+      // from the player panel (settings.tournamentVisible).
+      // Hidden by default: it disappears for everyone except the
+      // administrator, who keeps it marked "ukryta" — and not in
+      // the Kadra / Gracz view preview, exactly like Pytania.
+      function tournamentSettingVisible() {
+        return siteSettings.tournamentVisible === true;
+      }
+      function tournamentCanSeeTab(session) {
+        if (tournamentSettingVisible()) return true;
+        return isSiteAdmin(session) && viewPreviewState === "admin";
+      }
+      function applyTournamentVisibility() {
+        var btn = $("tournament-tab-btn");
+        if (!btn) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        var can = tournamentCanSeeTab(session);
+        btn.classList.toggle("hidden", !can);
+        var badge = $("tournament-tab-hidden");
+        if (badge) {
+          badge.classList.toggle("hidden", tournamentSettingVisible());
+        }
+        // A player sitting in the tab when the admin hides it
+        // lands back on Statystyki instead of a vanished tab.
+        if (!can && typeof currentTab === "string" &&
+            currentTab === "tournament" &&
+            typeof selectTab === "function") {
+          selectTab("player");
+        }
+        if (typeof moveTabIndicator === "function" &&
+            typeof currentTab === "string") {
+          moveTabIndicator(currentTab, true);
+        }
+      }
       function surveyCanSeeResults(session) {
         return trainingCanEdit(session);
       }
@@ -11163,6 +11555,578 @@
           });
       }
 
+      // ---- Administrator creators: custom panels, custom tabs,
+      // cursor animation ----
+      // The admin manages the page from the player panel: own
+      // panels on top of any tab (settings.customPanels), own
+      // tabs in the tab bar (settings.customTabs, keyed
+      // "custom:<id>") and one cursor animation for the whole
+      // clan (settings.cursorFx). Everything saves through
+      // saveSettings like the rest of the admin panel, so the
+      // clan sees it after a refresh — and the admin at once.
+      // All admin-typed text is escaped with esc(); links and
+      // images are http/https only (normalizeSettings).
+      var BUILTIN_TABS = [
+        { key: "tournament", labelKey: "tabTournament", bar: true },
+        { key: "player", labelKey: "tabPlayer", bar: true },
+        { key: "coach", labelKey: "tabCoach", bar: true },
+        { key: "tanks", labelKey: "tabTanks", bar: true },
+        { key: "clan", labelKey: "tabClan", bar: true },
+        { key: "veterans", labelKey: "tabVeterans", bar: true },
+        { key: "command", labelKey: "tabCommand", bar: true },
+        { key: "stronghold", labelKey: "tabStronghold", bar: true },
+        { key: "duel", labelKey: "tabDuel", bar: true },
+        { key: "simulator", labelKey: "tabSimulator", bar: true },
+        { key: "survey", labelKey: "tabSurvey", bar: true },
+        { key: "panel", labelKey: "panelTitle", bar: false },
+        { key: "training", labelKey: "tabTraining", bar: false },
+        { key: "suggestions", labelKey: "tabSuggestions", bar: false }
+      ];
+      var CREATOR_ACCENTS = ["#c9a45c", "#22d3ee", "#a78bfa",
+        "#34d399", "#f87171", "#ff6b9d", "#f59e0b", "#e3e8f0"];
+      var CURSOR_FX = [
+        { id: "theme", labelKey: "fxTheme", color: "#ffd76a" },
+        { id: "none", labelKey: "fxNone", color: "#ffd76a" },
+        { id: "snow", labelKey: "fxSnow", color: "#eef5ff" },
+        { id: "sparks", labelKey: "fxSparks", color: "#ffb35c" },
+        { id: "leaves", labelKey: "fxLeaves", color: "#7be495" },
+        { id: "stars", labelKey: "fxStars", color: "#ffd76a" },
+        { id: "hearts", labelKey: "fxHearts", color: "#ff6b9d" },
+        { id: "bubbles", labelKey: "fxBubbles", color: "#bfe6ff" },
+        { id: "fireflies", labelKey: "fxFireflies", color: "#ffd76a" }
+      ];
+      var CREATOR_PANEL_FIELDS = ["cp-title", "cp-body", "cp-tab",
+        "cp-accent", "cp-icon", "cp-link-url", "cp-link-text",
+        "cp-image-url"];
+      var CREATOR_TAB_FIELDS = ["ct-name-pl", "ct-name-en",
+        "ct-icon", "ct-after", "ct-visible"];
+      var CREATOR_CURSOR_FIELDS = ["cf-effect", "cf-color",
+        "cf-size", "cf-density", "cf-speed"];
+
+      function creatorNewId(prefix) {
+        return prefix + Date.now().toString(36) +
+          Math.floor(Math.random() * 1e6).toString(36);
+      }
+      function customTabById(id) {
+        return siteSettings.customTabs.filter(function (ct) {
+          return ct.id === id;
+        })[0] || null;
+      }
+      function customTabName(ct) {
+        if (!ct) return "";
+        return LANG === "en" && ct.nameEn ? ct.nameEn : ct.namePl;
+      }
+      function creatorTabLabel(tabKey) {
+        if (tabKey && tabKey.indexOf("custom:") === 0) {
+          var ct = customTabById(tabKey.slice(7));
+          return ct ? customTabName(ct) : tabKey;
+        }
+        var found = BUILTIN_TABS.filter(function (b) {
+          return b.key === tabKey;
+        })[0];
+        return found ? t(found.labelKey) : String(tabKey || "");
+      }
+      // A hidden custom tab stays only for the administrator
+      // (marked "ukryta"), exactly like Pytania / Turniej 3v3.
+      function customTabCanSee(ct, session) {
+        if (!ct) return false;
+        if (ct.visible !== false) return true;
+        return isSiteAdmin(session) && viewPreviewState === "admin";
+      }
+      function sortedCustomPanels() {
+        return siteSettings.customPanels.slice().sort(function (a, b) {
+          return a.order - b.order;
+        });
+      }
+      function customPanelsFor(tabKey) {
+        return sortedCustomPanels().filter(function (cp) {
+          return cp.tab === tabKey;
+        });
+      }
+      function customPanelHtml(cp) {
+        var html = '<section class="card panel custom-panel" ' +
+          'style="--cp-accent:' + esc(cp.accent) + '">';
+        if (cp.title || cp.icon) {
+          html += '<h2 class="font-display">' +
+            (cp.icon
+              ? '<span class="custom-panel-icon" aria-hidden="true">' +
+                esc(cp.icon) + "</span>"
+              : "") +
+            "<span>" + esc(cp.title) + "</span></h2>";
+        }
+        if (cp.body && cp.body.trim()) {
+          html += '<p class="custom-panel-body">' +
+            esc(cp.body.trim()).replace(/\n/g, "<br>") + "</p>";
+        }
+        if (cp.imageUrl) {
+          html += '<img class="custom-panel-img" src="' +
+            esc(cp.imageUrl) + '" alt="" loading="lazy" ' +
+            'decoding="async" />';
+        }
+        if (cp.linkUrl) {
+          html += '<a class="btn-accent custom-panel-link" href="' +
+            esc(cp.linkUrl) + '" target="_blank" ' +
+            'rel="noopener noreferrer">' +
+            esc(cp.linkText || t("creatorOpenLink")) + "</a>";
+        }
+        return html + "</section>";
+      }
+
+      // Rebuild the custom tab buttons/panels and the custom
+      // panels on top of every tab from the current settings.
+      // Runs on applySettings, language change, WG sign-in state
+      // and view preview, so visibility always matches the
+      // viewer. Custom buttons are plain .tab-btn elements with
+      // data-tab="custom:<id>", registered in TAB_PANELS /
+      // TAB_ORDER; clicks are delegated on the nav.
+      function renderCustomContent() {
+        if (typeof TAB_PANELS === "undefined" || !TAB_PANELS) return;
+        var nav = document.querySelector("nav.tabs");
+        if (!nav) return;
+        var session = typeof wgSession === "function" ? wgSession() : null;
+        var tabs = siteSettings.customTabs;
+        var visibleKeys = {};
+        tabs.forEach(function (ct) {
+          if (customTabCanSee(ct, session)) {
+            visibleKeys["custom:" + ct.id] = true;
+          }
+        });
+        // A player sitting in a custom tab that just vanished
+        // (hidden or deleted) lands back on Statystyki while the
+        // old panel still exists for the transition.
+        if (typeof currentTab === "string" &&
+            currentTab.indexOf("custom:") === 0 &&
+            !visibleKeys[currentTab] &&
+            typeof selectTab === "function") {
+          selectTab("player");
+        }
+        // Desired bar order: built-in tabs with each custom tab
+        // right after its anchor (array order among customs),
+        // the rest at the end of the bar.
+        var barKeys = BUILTIN_TABS.filter(function (b) {
+          return b.bar;
+        }).map(function (b) { return b.key; });
+        var sequence = [];
+        barKeys.forEach(function (key) {
+          sequence.push(key);
+          tabs.forEach(function (ct) {
+            if (ct.afterTab === key) sequence.push("custom:" + ct.id);
+          });
+        });
+        tabs.forEach(function (ct) {
+          if (barKeys.indexOf(ct.afterTab) < 0) {
+            sequence.push("custom:" + ct.id);
+          }
+        });
+        if (typeof TAB_ORDER !== "undefined") {
+          TAB_ORDER = sequence.concat(["panel", "training",
+            "suggestions"]);
+        }
+        // Buttons: reuse built-ins, (re)create customs, then put
+        // everything in sequence order (appendChild moves nodes;
+        // skipped when the order already matches, so the bar
+        // keeps its scroll position on plain refreshes).
+        var btnByKey = {};
+        nav.querySelectorAll(".tab-btn").forEach(function (b) {
+          btnByKey[b.getAttribute("data-tab")] = b;
+        });
+        tabs.forEach(function (ct) {
+          var key = "custom:" + ct.id;
+          var btn = btnByKey[key];
+          if (!btn) {
+            btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "tab-btn font-display";
+            btn.setAttribute("role", "tab");
+            btn.setAttribute("data-tab", key);
+            btnByKey[key] = btn;
+          }
+          var isCurrent = typeof currentTab === "string" &&
+            currentTab === key;
+          btn.classList.toggle("active", isCurrent);
+          btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
+          btn.classList.toggle("hidden", !visibleKeys[key]);
+          btn.innerHTML =
+            '<span class="tab-label">' +
+            (ct.icon ? esc(ct.icon) + " " : "") +
+            esc(customTabName(ct)) + "</span>" +
+            (ct.visible === false
+              ? '<span class="tab-count survey-hidden-badge">' +
+                esc(t("surveyHiddenBadge")) + "</span>"
+              : "");
+        });
+        Object.keys(btnByKey).forEach(function (key) {
+          if (key.indexOf("custom:") === 0 &&
+              sequence.indexOf(key) < 0) {
+            btnByKey[key].remove();
+            delete btnByKey[key];
+          }
+        });
+        var currentKeys = [];
+        nav.querySelectorAll(".tab-btn").forEach(function (b) {
+          currentKeys.push(b.getAttribute("data-tab"));
+        });
+        if (currentKeys.join("|") !== sequence.join("|")) {
+          var indicator = $("tab-indicator");
+          if (indicator) nav.appendChild(indicator);
+          sequence.forEach(function (key) {
+            if (btnByKey[key]) nav.appendChild(btnByKey[key]);
+          });
+        }
+        Object.keys(TAB_PANELS).forEach(function (key) {
+          if (key.indexOf("custom:") === 0 &&
+              sequence.indexOf(key) < 0) {
+            if (TAB_PANELS[key]) TAB_PANELS[key].remove();
+            delete TAB_PANELS[key];
+          }
+        });
+        // Custom panels on top of every built-in tab.
+        BUILTIN_TABS.forEach(function (b) {
+          var host = TAB_PANELS[b.key];
+          if (!host) return;
+          var slot = host.querySelector(
+            ':scope > [data-custom-slot="' + b.key + '"]');
+          if (!slot) {
+            slot = document.createElement("div");
+            slot.className = "custom-panels";
+            slot.setAttribute("data-custom-slot", b.key);
+            host.insertBefore(slot, host.firstChild);
+          }
+          slot.innerHTML = customPanelsFor(b.key)
+            .map(customPanelHtml).join("");
+        });
+        // Custom tab bodies: their panels, or a friendly empty
+        // note. The container lives in <main> before the footer,
+        // like the built-in tab panels.
+        var footer = document.querySelector("main > footer.site");
+        tabs.forEach(function (ct) {
+          var key = "custom:" + ct.id;
+          var host = TAB_PANELS[key];
+          if (!host) {
+            host = document.createElement("div");
+            host.id = "tab-custom-" + ct.id;
+            host.className = "hidden";
+            host.style.marginTop = "1.5rem";
+            if (footer && footer.parentElement) {
+              footer.parentElement.insertBefore(host, footer);
+            }
+            TAB_PANELS[key] = host;
+          }
+          var panels = customPanelsFor(key);
+          host.innerHTML = panels.length
+            ? '<div class="custom-panels">' +
+              panels.map(customPanelHtml).join("") + "</div>"
+            : '<section class="card panel custom-tab-empty">' +
+              '<h2 class="font-display">' +
+              (ct.icon ? esc(ct.icon) + " " : "") +
+              esc(customTabName(ct)) + "</h2><p>" +
+              esc(t("customTabEmptyText")) + "</p></section>";
+          var isCurrent = typeof currentTab === "string" &&
+            currentTab === key;
+          host.classList.toggle("hidden", !isCurrent);
+        });
+        if (typeof moveTabIndicator === "function" &&
+            typeof currentTab === "string") {
+          moveTabIndicator(currentTab, true);
+        }
+      }
+
+      // ---- Creator forms (admin blocks in the player panel) ----
+      function creatorMoveBtns(attr, id, isFirst, isLast) {
+        return '<button type="button" class="creator-mini-btn" ' +
+          attr + '-up="' + esc(id) + '" aria-label="' +
+          esc(t("creatorMoveUp")) + '" title="' +
+          esc(t("creatorMoveUp")) + '"' +
+          (adminBusy || isFirst ? " disabled" : "") + ">↑</button>" +
+          '<button type="button" class="creator-mini-btn" ' +
+          attr + '-down="' + esc(id) + '" aria-label="' +
+          esc(t("creatorMoveDown")) + '" title="' +
+          esc(t("creatorMoveDown")) + '"' +
+          (adminBusy || isLast ? " disabled" : "") + ">↓</button>";
+      }
+      function creatorRowBtns(attr, id) {
+        return '<button type="button" class="creator-mini-btn" ' +
+          attr + '-edit="' + esc(id) + '"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(t("creatorEdit")) + "</button>" +
+          '<button type="button" class="creator-mini-btn danger" ' +
+          attr + '-del="' + esc(id) + '"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(t("creatorDelete")) + "</button>";
+      }
+      function creatorConfirmHtml(attr, id, text) {
+        return '<div class="admin-confirm"><p>' + esc(text) + "</p>" +
+          '<div class="tour-confirm-actions">' +
+          '<button type="button" class="btn-danger" ' + attr +
+          '-del-yes="' + esc(id) + '"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(t("creatorDelYes")) + "</button>" +
+          '<button type="button" class="btn-ghost" ' + attr +
+          '-del-no="1">' + esc(t("tourConfirmNo")) +
+          "</button></div></div>";
+      }
+
+      function creatorPanelsInnerHtml() {
+        var html = '<p class="admin-block-note">' +
+          esc(t("creatorPanelsNote")) + "</p>";
+        var tabKeys = BUILTIN_TABS.map(function (b) { return b.key; })
+          .concat(siteSettings.customTabs.map(function (ct) {
+            return "custom:" + ct.id;
+          }));
+        var any = false;
+        var list = "";
+        tabKeys.forEach(function (tabKey) {
+          var panels = customPanelsFor(tabKey);
+          panels.forEach(function (cp, i) {
+            any = true;
+            list += '<div class="admin-list-row">' +
+              (cp.icon
+                ? '<span aria-hidden="true">' + esc(cp.icon) + "</span>"
+                : "") +
+              '<span class="admin-list-main">' +
+              esc(cp.title || cp.body.trim().slice(0, 60)) +
+              '<span class="admin-list-sub">' +
+              esc(tf("creatorOnTab", {
+                tab: creatorTabLabel(tabKey)
+              })) + "</span></span>" +
+              '<span class="creator-row-actions">' +
+              creatorMoveBtns("data-cp-move", cp.id,
+                i === 0, i === panels.length - 1) +
+              creatorRowBtns("data-cp", cp.id) +
+              "</span></div>";
+            if (creatorConfirmDelPanelId === cp.id) {
+              list += creatorConfirmHtml("data-cp", cp.id,
+                tf("creatorPanelDelConfirm", {
+                  title: cp.title || cp.body.trim().slice(0, 60)
+                }));
+            }
+          });
+        });
+        html += any
+          ? '<div class="admin-list">' + list + "</div>"
+          : '<p class="admin-block-note">' +
+            esc(t("creatorPanelsEmpty")) + "</p>";
+        var editing = creatorEditPanelId
+          ? siteSettings.customPanels.filter(function (cp) {
+              return cp.id === creatorEditPanelId;
+            })[0] || null
+          : null;
+        if (editing) {
+          html += '<p class="admin-block-note creator-editing-note">' +
+            esc(t("creatorPanelEditing")) + "</p>";
+        }
+        var tabOptions = BUILTIN_TABS.map(function (b) {
+          return '<option value="' + b.key + '"' +
+            (editing && editing.tab === b.key ? " selected" : "") +
+            ">" + esc(t(b.labelKey)) + "</option>";
+        }).join("") + siteSettings.customTabs.map(function (ct) {
+          var key = "custom:" + ct.id;
+          return '<option value="' + esc(key) + '"' +
+            (editing && editing.tab === key ? " selected" : "") +
+            ">" + esc(customTabName(ct) +
+              (ct.visible === false
+                ? " · " + t("surveyHiddenBadge") : "")) + "</option>";
+        }).join("");
+        html +=
+          adminField("cp-title", t("creatorPanelTitle"),
+            '<input class="admin-input" type="text" id="cp-title" ' +
+            'maxlength="120" placeholder="' +
+            esc(t("creatorPanelTitlePh")) + '" value="' +
+            esc(editing ? editing.title : "") + '" />') +
+          adminField("cp-body", t("creatorPanelBody"),
+            '<textarea class="admin-input" id="cp-body" ' +
+            'maxlength="2000" placeholder="' +
+            esc(t("creatorPanelBodyPh")) + '">' +
+            esc(editing ? editing.body : "") + "</textarea>") +
+          '<div class="admin-form-row cols-2">' +
+          adminField("cp-tab", t("creatorPanelTab"),
+            '<select class="admin-input" id="cp-tab">' + tabOptions +
+            "</select>") +
+          adminField("cp-icon", t("creatorPanelIcon"),
+            '<input class="admin-input" type="text" id="cp-icon" ' +
+            'maxlength="8" placeholder="' +
+            esc(t("creatorPanelIconPh")) + '" value="' +
+            esc(editing ? editing.icon : "") + '" />') +
+          "</div>" +
+          adminField("cp-accent", t("creatorPanelAccent"),
+            '<input class="admin-input" type="color" id="cp-accent" ' +
+            'value="' + esc(editing ? editing.accent : "#c9a45c") +
+            '" />' +
+            '<span class="creator-swatch-row">' +
+            CREATOR_ACCENTS.map(function (c) {
+              return '<button type="button" class="creator-swatch" ' +
+                'data-cp-swatch="' + c + '" style="background:' + c +
+                '" aria-label="' + c + '" title="' + c + '"></button>';
+            }).join("") + "</span>") +
+          '<div class="admin-form-row cols-2">' +
+          adminField("cp-link-url", t("creatorPanelLinkUrl"),
+            '<input class="admin-input" type="url" id="cp-link-url" ' +
+            'maxlength="500" placeholder="' + esc(t("creatorUrlPh")) +
+            '" value="' + esc(editing ? editing.linkUrl : "") +
+            '" />') +
+          adminField("cp-link-text", t("creatorPanelLinkText"),
+            '<input class="admin-input" type="text" id="cp-link-text" ' +
+            'maxlength="60" placeholder="' +
+            esc(t("creatorPanelLinkTextPh")) + '" value="' +
+            esc(editing ? editing.linkText : "") + '" />') +
+          "</div>" +
+          adminField("cp-image-url", t("creatorPanelImageUrl"),
+            '<input class="admin-input" type="url" id="cp-image-url" ' +
+            'maxlength="500" placeholder="' + esc(t("creatorUrlPh")) +
+            '" value="' + esc(editing ? editing.imageUrl : "") +
+            '" />') +
+          '<div class="admin-actions">' +
+          '<button type="button" class="btn-accent" data-cp-save="1"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(adminBusy ? t("adminSaving")
+            : t(editing ? "creatorPanelSave" : "creatorPanelAdd")) +
+          "</button>" +
+          (editing
+            ? '<button type="button" class="btn-ghost" ' +
+              'data-cp-cancel="1">' + esc(t("creatorCancelEdit")) +
+              "</button>"
+            : "") +
+          "</div>";
+        return html;
+      }
+
+      function creatorTabsInnerHtml() {
+        var html = '<p class="admin-block-note">' +
+          esc(t("creatorTabsNote")) + "</p>";
+        var tabs = siteSettings.customTabs;
+        if (!tabs.length) {
+          html += '<p class="admin-block-note">' +
+            esc(t("creatorTabsEmpty")) + "</p>";
+        } else {
+          html += '<div class="admin-list">' + tabs.map(function (ct, i) {
+            var state = t(ct.visible === false
+              ? "creatorTabHiddenState" : "creatorTabShown");
+            var sub = ct.afterTab && ct.afterTab !== "end"
+              ? tf("creatorTabAfterSub", {
+                  tab: creatorTabLabel(ct.afterTab), state: state
+                })
+              : tf("creatorTabAtEndSub", { state: state });
+            var row = '<div class="admin-list-row">' +
+              (ct.icon
+                ? '<span aria-hidden="true">' + esc(ct.icon) + "</span>"
+                : "") +
+              '<span class="admin-list-main">' +
+              esc(customTabName(ct)) +
+              '<span class="admin-list-sub">' + esc(sub) +
+              "</span></span>" +
+              '<span class="creator-row-actions">' +
+              creatorMoveBtns("data-ct-move", ct.id,
+                i === 0, i === tabs.length - 1) +
+              '<button type="button" class="creator-mini-btn" ' +
+              'data-ct-toggle="' + esc(ct.id) + '"' +
+              (adminBusy ? " disabled" : "") + ">" +
+              esc(t(ct.visible === false
+                ? "creatorShow" : "creatorHide")) + "</button>" +
+              creatorRowBtns("data-ct", ct.id) +
+              "</span></div>";
+            if (creatorConfirmDelTabId === ct.id) {
+              row += creatorConfirmHtml("data-ct", ct.id,
+                tf("creatorTabDelConfirm", {
+                  name: customTabName(ct),
+                  n: customPanelsFor("custom:" + ct.id).length
+                }));
+            }
+            return row;
+          }).join("") + "</div>";
+        }
+        var editing = creatorEditTabId
+          ? customTabById(creatorEditTabId) : null;
+        if (editing) {
+          html += '<p class="admin-block-note creator-editing-note">' +
+            esc(t("creatorTabEditing")) + "</p>";
+        }
+        var afterOptions = '<option value="end"' +
+          (!editing || editing.afterTab === "end" ? " selected" : "") +
+          ">" + esc(t("creatorTabAtEnd")) + "</option>" +
+          BUILTIN_TABS.filter(function (b) { return b.bar; })
+            .map(function (b) {
+              return '<option value="' + b.key + '"' +
+                (editing && editing.afterTab === b.key
+                  ? " selected" : "") + ">" +
+                esc(t(b.labelKey)) + "</option>";
+            }).join("");
+        html +=
+          '<div class="admin-form-row cols-2">' +
+          adminField("ct-name-pl", t("creatorTabNamePl"),
+            '<input class="admin-input" type="text" id="ct-name-pl" ' +
+            'maxlength="40" placeholder="' +
+            esc(t("creatorTabNamePlPh")) + '" value="' +
+            esc(editing ? editing.namePl : "") + '" />') +
+          adminField("ct-name-en", t("creatorTabNameEn"),
+            '<input class="admin-input" type="text" id="ct-name-en" ' +
+            'maxlength="40" placeholder="' +
+            esc(t("creatorTabNameEnPh")) + '" value="' +
+            esc(editing ? editing.nameEn : "") + '" />') +
+          "</div>" +
+          '<div class="admin-form-row cols-2">' +
+          adminField("ct-icon", t("creatorTabIcon"),
+            '<input class="admin-input" type="text" id="ct-icon" ' +
+            'maxlength="8" placeholder="' +
+            esc(t("creatorPanelIconPh")) + '" value="' +
+            esc(editing ? editing.icon : "") + '" />') +
+          adminField("ct-after", t("creatorTabAfter"),
+            '<select class="admin-input" id="ct-after">' +
+            afterOptions + "</select>") +
+          "</div>" +
+          '<label class="admin-check">' +
+          '<input type="checkbox" id="ct-visible"' +
+          (!editing || editing.visible !== false ? " checked" : "") +
+          " /><span>" + esc(t("creatorTabVisible")) +
+          "</span></label>" +
+          '<div class="admin-actions">' +
+          '<button type="button" class="btn-accent" data-ct-save="1"' +
+          (adminBusy ? " disabled" : "") + ">" +
+          esc(adminBusy ? t("adminSaving")
+            : t(editing ? "creatorTabSave" : "creatorTabAdd")) +
+          "</button>" +
+          (editing
+            ? '<button type="button" class="btn-ghost" ' +
+              'data-ct-cancel="1">' + esc(t("creatorCancelEdit")) +
+              "</button>"
+            : "") +
+          "</div>";
+        return html;
+      }
+
+      function creatorCursorInnerHtml() {
+        var fx = siteSettings.cursorFx;
+        function rangeField(id, labelKey, value) {
+          return adminField(id, t(labelKey),
+            '<span class="creator-range-row">' +
+            '<input type="range" id="' + id + '" min="1" max="10" ' +
+            'step="1" value="' + value + '" aria-label="' +
+            esc(t(labelKey)) + '" />' +
+            '<span class="creator-range-val" id="' + id + '-val">' +
+            value + "</span></span>");
+        }
+        return '<p class="admin-block-note">' +
+          esc(t("creatorCursorNote")) + "</p>" +
+          '<div class="admin-form-row cols-2">' +
+          adminField("cf-effect", t("creatorCursorEffect"),
+            '<select class="admin-input" id="cf-effect">' +
+            CURSOR_FX.map(function (e) {
+              return '<option value="' + e.id + '"' +
+                (fx.effect === e.id ? " selected" : "") + ">" +
+                esc(t(e.labelKey)) + "</option>";
+            }).join("") + "</select>") +
+          adminField("cf-color", t("creatorCursorColor"),
+            '<input class="admin-input" type="color" id="cf-color" ' +
+            'value="' + esc(fx.color) + '" />') +
+          "</div>" +
+          rangeField("cf-size", "creatorCursorSize", fx.size) +
+          rangeField("cf-density", "creatorCursorDensity", fx.density) +
+          rangeField("cf-speed", "creatorCursorSpeed", fx.speed) +
+          '<p class="admin-block-note">' +
+          esc(t("creatorCursorPreviewNote")) + "</p>" +
+          '<div class="admin-actions">' +
+          adminSaveBtn('data-cf-save="1"') + "</div>";
+      }
+
       // ---- Admin section markup (player panel) ----
       var ADMIN_CAL_ICONS = ["⭐", "🏆", "🎯", "🎮", "🔥", "⚔️", "🎁", "📅"];
       var ADMIN_THEMES = [
@@ -11405,6 +12369,23 @@
           '><span class="admin-knob" aria-hidden="true"></span></button>' +
           "</div>", false);
 
+        // d3) Zakładka Turniej 3v3 — widoczność na żywo
+        var tourTabVisibleNow = siteSettings.tournamentVisible === true;
+        html += adminBlock("adminTourTabTitle",
+          '<p class="admin-block-note">' + esc(t("adminTourTabNote")) +
+          "</p>" +
+          '<div class="admin-survey-row">' +
+          '<span class="admin-survey-label">' +
+          esc(t("adminTourTabVisible")) + "</span>" +
+          '<button type="button" class="admin-switch' +
+          (tourTabVisibleNow ? " on" : "") +
+          '" data-admin-tour-tab-toggle="1" role="switch" aria-checked="' +
+          (tourTabVisibleNow ? "true" : "false") + '" aria-label="' +
+          esc(t("adminTourTabVisible")) + '"' +
+          (adminBusy ? " disabled" : "") +
+          '><span class="admin-knob" aria-hidden="true"></span></button>' +
+          "</div>", false);
+
         // e) Licznik odwiedzin
         var visitsInner = '<p class="admin-block-note">' +
           esc(tf("adminVisitsCurrent", {
@@ -11532,6 +12513,14 @@
         }
         html += adminBlock("adminEventTitle", eventInner, false);
 
+        // i) Kreatory administratora: panele, zakładki, kursor
+        html += adminBlock("creatorPanelsTitle",
+          creatorPanelsInnerHtml(), true);
+        html += adminBlock("creatorTabsTitle",
+          creatorTabsInnerHtml(), true);
+        html += adminBlock("creatorCursorTitle",
+          creatorCursorInnerHtml(), false);
+
         html += "</div></section>";
         return html;
       }
@@ -11609,7 +12598,12 @@
         "admin-cal-title", "admin-cal-icon", "admin-tour-datetime",
         "admin-tour-tier", "admin-tour-min", "admin-visits-total",
         "admin-day-nick", "admin-staff-nick",
-        "staff-ann-text", "staff-ann-active"
+        "staff-ann-text", "staff-ann-active",
+        "cp-title", "cp-body", "cp-tab", "cp-accent", "cp-icon",
+        "cp-link-url", "cp-link-text", "cp-image-url",
+        "ct-name-pl", "ct-name-en", "ct-icon", "ct-after",
+        "ct-visible",
+        "cf-effect", "cf-color", "cf-size", "cf-density", "cf-speed"
       ];
       function adminCaptureInputs(slot) {
         var cap = { values: {}, focusId: null };
@@ -11678,6 +12672,13 @@
           if (typeof applySurveyVisibility === "function") {
             applySurveyVisibility();
           }
+          if (typeof applyTournamentVisibility === "function") {
+            applyTournamentVisibility();
+          }
+          if (typeof renderCustomContent === "function") {
+            renderCustomContent();
+          }
+          window.__szeptCursorFxPreview = null;
           if (typeof renderSurvey === "function") renderSurvey();
           return true;
         }
@@ -11701,6 +12702,7 @@
         }
         if (e.target.closest("[data-admin-mode]")) {
           adminModeState = !adminModeState;
+          if (!adminModeState) window.__szeptCursorFxPreview = null;
           try {
             localStorage.setItem(ADMIN_MODE_KEY, adminModeState ? "1" : "0");
           } catch (err) { /* private mode */ }
@@ -11846,6 +12848,294 @@
           saveSettings(function (next) {
             next.klanowiczOverride = { date: "", nick: "" };
           }, { clearIds: ["admin-day-nick"] });
+          return true;
+        }
+        if (e.target.closest("[data-admin-tour-tab-toggle]")) {
+          var tourTabNextVisible =
+            !(siteSettings.tournamentVisible === true);
+          saveSettings(function (next) {
+            next.tournamentVisible = tourTabNextVisible;
+          });
+          return true;
+        }
+        // ---- Kreator paneli ----
+        btn = e.target.closest("[data-cp-swatch]");
+        if (btn) {
+          var accentEl = $("cp-accent");
+          if (accentEl) {
+            accentEl.value = btn.getAttribute("data-cp-swatch");
+          }
+          return true;
+        }
+        btn = e.target.closest("[data-cp-edit]");
+        if (btn) {
+          creatorEditPanelId = btn.getAttribute("data-cp-edit");
+          creatorConfirmDelPanelId = null;
+          adminClearFields = CREATOR_PANEL_FIELDS.slice();
+          adminMsg = null;
+          if (typeof renderPanel === "function") renderPanel();
+          var cpTitleEl = $("cp-title");
+          if (cpTitleEl) cpTitleEl.focus();
+          return true;
+        }
+        if (e.target.closest("[data-cp-cancel]")) {
+          creatorEditPanelId = null;
+          adminClearFields = CREATOR_PANEL_FIELDS.slice();
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-cp-save]")) {
+          var cpTitle = adminInputValue("cp-title").trim();
+          var cpLinkUrl = adminInputValue("cp-link-url").trim();
+          var cpImageUrl = adminInputValue("cp-image-url").trim();
+          var urlOk = function (u) {
+            return !u || /^https?:\/\/[^\s"'<>]+$/i.test(u);
+          };
+          if (!cpTitle) {
+            adminFail(t("creatorPanelErrTitle"));
+            return true;
+          }
+          if (!urlOk(cpLinkUrl) || !urlOk(cpImageUrl)) {
+            adminFail(t("creatorPanelErrUrl"));
+            return true;
+          }
+          var cpId = creatorEditPanelId || creatorNewId("cp");
+          var cpData = {
+            id: cpId,
+            tab: adminInputValue("cp-tab") || "player",
+            title: cpTitle,
+            body: adminInputValue("cp-body"),
+            accent: adminInputValue("cp-accent") || "#c9a45c",
+            icon: adminInputValue("cp-icon").trim(),
+            linkUrl: cpLinkUrl,
+            linkText: adminInputValue("cp-link-text").trim(),
+            imageUrl: cpImageUrl
+          };
+          saveSettings(function (next) {
+            var existing = null;
+            next.customPanels.forEach(function (cp) {
+              if (cp.id === cpId) existing = cp;
+            });
+            if (existing) {
+              // Moving to another tab puts the panel at its end.
+              cpData.order = existing.tab === cpData.tab
+                ? existing.order : 9999;
+              Object.keys(cpData).forEach(function (k) {
+                existing[k] = cpData[k];
+              });
+            } else {
+              cpData.order = 9999;
+              next.customPanels.push(cpData);
+            }
+            next.customPanels.sort(function (a, b) {
+              return a.order - b.order;
+            });
+            next.customPanels.forEach(function (cp, i) {
+              cp.order = i;
+            });
+          }, { onSuccess: function () {
+            creatorEditPanelId = null;
+            adminClearFields = CREATOR_PANEL_FIELDS.slice();
+            if (typeof renderPanel === "function") renderPanel();
+          } });
+          return true;
+        }
+        btn = e.target.closest("[data-cp-del]");
+        if (btn) {
+          creatorConfirmDelPanelId = btn.getAttribute("data-cp-del");
+          adminMsg = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        btn = e.target.closest("[data-cp-del-yes]");
+        if (btn) {
+          var cpDelId = btn.getAttribute("data-cp-del-yes");
+          saveSettings(function (next) {
+            next.customPanels = next.customPanels.filter(function (cp) {
+              return cp.id !== cpDelId;
+            });
+          }, { onSuccess: function () {
+            creatorConfirmDelPanelId = null;
+            if (creatorEditPanelId === cpDelId) {
+              creatorEditPanelId = null;
+              adminClearFields = CREATOR_PANEL_FIELDS.slice();
+            }
+            if (typeof renderPanel === "function") renderPanel();
+          } });
+          return true;
+        }
+        if (e.target.closest("[data-cp-del-no]")) {
+          creatorConfirmDelPanelId = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        btn = e.target.closest("[data-cp-move-up]") ||
+          e.target.closest("[data-cp-move-down]");
+        if (btn) {
+          var cpMoveId = btn.getAttribute("data-cp-move-up") ||
+            btn.getAttribute("data-cp-move-down");
+          var cpMoveDir = btn.hasAttribute("data-cp-move-up") ? -1 : 1;
+          var cpMoving = siteSettings.customPanels.filter(function (cp) {
+            return cp.id === cpMoveId;
+          })[0];
+          if (cpMoving) {
+            var siblings = customPanelsFor(cpMoving.tab);
+            var sibIdx = siblings.indexOf(cpMoving);
+            var sibOther = siblings[sibIdx + cpMoveDir];
+            if (sibOther) {
+              var otherId = sibOther.id;
+              saveSettings(function (next) {
+                next.customPanels.sort(function (a, b) {
+                  return a.order - b.order;
+                });
+                next.customPanels.forEach(function (cp, i) {
+                  cp.order = i;
+                });
+                var a = null, b = null;
+                next.customPanels.forEach(function (cp) {
+                  if (cp.id === cpMoveId) a = cp;
+                  if (cp.id === otherId) b = cp;
+                });
+                if (a && b) {
+                  var tmpOrder = a.order;
+                  a.order = b.order;
+                  b.order = tmpOrder;
+                }
+              });
+            }
+          }
+          return true;
+        }
+        // ---- Kreator zakładek ----
+        btn = e.target.closest("[data-ct-edit]");
+        if (btn) {
+          creatorEditTabId = btn.getAttribute("data-ct-edit");
+          creatorConfirmDelTabId = null;
+          adminClearFields = CREATOR_TAB_FIELDS.slice();
+          adminMsg = null;
+          if (typeof renderPanel === "function") renderPanel();
+          var ctNameEl = $("ct-name-pl");
+          if (ctNameEl) ctNameEl.focus();
+          return true;
+        }
+        if (e.target.closest("[data-ct-cancel]")) {
+          creatorEditTabId = null;
+          adminClearFields = CREATOR_TAB_FIELDS.slice();
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        if (e.target.closest("[data-ct-save]")) {
+          var ctNamePl = adminInputValue("ct-name-pl").trim();
+          var ctNameEn = adminInputValue("ct-name-en").trim();
+          if (!ctNamePl && !ctNameEn) {
+            adminFail(t("creatorTabErrName"));
+            return true;
+          }
+          var ctId = creatorEditTabId || creatorNewId("ct");
+          var ctVisibleEl = $("ct-visible");
+          var ctData = {
+            id: ctId,
+            namePl: ctNamePl || ctNameEn,
+            nameEn: ctNameEn,
+            icon: adminInputValue("ct-icon").trim(),
+            visible: !!(ctVisibleEl && ctVisibleEl.checked),
+            afterTab: adminInputValue("ct-after") || "end"
+          };
+          saveSettings(function (next) {
+            var existing = null;
+            next.customTabs.forEach(function (ct) {
+              if (ct.id === ctId) existing = ct;
+            });
+            if (existing) {
+              Object.keys(ctData).forEach(function (k) {
+                existing[k] = ctData[k];
+              });
+            } else {
+              next.customTabs.push(ctData);
+            }
+          }, { onSuccess: function () {
+            creatorEditTabId = null;
+            adminClearFields = CREATOR_TAB_FIELDS.slice();
+            if (typeof renderPanel === "function") renderPanel();
+          } });
+          return true;
+        }
+        btn = e.target.closest("[data-ct-del]");
+        if (btn) {
+          creatorConfirmDelTabId = btn.getAttribute("data-ct-del");
+          adminMsg = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        btn = e.target.closest("[data-ct-del-yes]");
+        if (btn) {
+          var ctDelId = btn.getAttribute("data-ct-del-yes");
+          saveSettings(function (next) {
+            next.customTabs = next.customTabs.filter(function (ct) {
+              return ct.id !== ctDelId;
+            });
+            // The tab's panels go with it (the confirm says so).
+            next.customPanels = next.customPanels.filter(function (cp) {
+              return cp.tab !== "custom:" + ctDelId;
+            });
+          }, { onSuccess: function () {
+            creatorConfirmDelTabId = null;
+            if (creatorEditTabId === ctDelId) {
+              creatorEditTabId = null;
+              adminClearFields = CREATOR_TAB_FIELDS.slice();
+            }
+            if (typeof renderPanel === "function") renderPanel();
+          } });
+          return true;
+        }
+        if (e.target.closest("[data-ct-del-no]")) {
+          creatorConfirmDelTabId = null;
+          if (typeof renderPanel === "function") renderPanel();
+          return true;
+        }
+        btn = e.target.closest("[data-ct-toggle]");
+        if (btn) {
+          var ctToggleId = btn.getAttribute("data-ct-toggle");
+          saveSettings(function (next) {
+            next.customTabs.forEach(function (ct) {
+              if (ct.id === ctToggleId) ct.visible = ct.visible === false;
+            });
+          });
+          return true;
+        }
+        btn = e.target.closest("[data-ct-move-up]") ||
+          e.target.closest("[data-ct-move-down]");
+        if (btn) {
+          var ctMoveId = btn.getAttribute("data-ct-move-up") ||
+            btn.getAttribute("data-ct-move-down");
+          var ctMoveDir = btn.hasAttribute("data-ct-move-up") ? -1 : 1;
+          saveSettings(function (next) {
+            var idx = -1;
+            next.customTabs.forEach(function (ct, i) {
+              if (ct.id === ctMoveId) idx = i;
+            });
+            var other = next.customTabs[idx + ctMoveDir];
+            if (idx >= 0 && other) {
+              next.customTabs[idx + ctMoveDir] = next.customTabs[idx];
+              next.customTabs[idx] = other;
+            }
+          });
+          return true;
+        }
+        // ---- Kreator animacji kursora ----
+        if (e.target.closest("[data-cf-save]")) {
+          var cfData = {
+            effect: adminInputValue("cf-effect") || "theme",
+            color: adminInputValue("cf-color") || "#ffd76a",
+            size: parseInt(adminInputValue("cf-size"), 10) || 5,
+            density: parseInt(adminInputValue("cf-density"), 10) || 5,
+            speed: parseInt(adminInputValue("cf-speed"), 10) || 5
+          };
+          saveSettings(function (next) {
+            next.cursorFx = cfData;
+          }, { onSuccess: function () {
+            window.__szeptCursorFxPreview = null;
+          } });
           return true;
         }
         return false;
@@ -15188,7 +16478,9 @@
       function moveTabIndicator(name, instant) {
         if (!tabIndicator) return;
         var btn = null;
-        tabBtns.forEach(function (b) {
+        // Fresh query every time: the administrator creator adds
+        // and removes custom tab buttons at runtime.
+        document.querySelectorAll(".tab-btn").forEach(function (b) {
           if (b.getAttribute("data-tab") === name) btn = b;
         });
         // The player panel, Treningi and Propozycje have no tab
@@ -15215,8 +16507,28 @@
 
       function selectTab(name) {
         if (!TAB_PANELS[name]) return;
+        // Hidden tabs (Turniej 3v3 / a hidden custom tab) open
+        // only for the administrator who sees them marked
+        // "ukryta" — links from the calendar or the player panel
+        // land on Statystyki for everyone else.
+        var tabSession = typeof wgSession === "function"
+          ? wgSession() : null;
+        if (name === "tournament" &&
+            typeof tournamentCanSeeTab === "function" &&
+            !tournamentCanSeeTab(tabSession)) {
+          name = "player";
+        }
+        if (name.indexOf("custom:") === 0) {
+          var customCt = typeof customTabById === "function"
+            ? customTabById(name.slice(7)) : null;
+          if (!customCt ||
+              (typeof customTabCanSee === "function" &&
+               !customTabCanSee(customCt, tabSession))) {
+            name = "player";
+          }
+        }
         var activeBtn = null;
-        tabBtns.forEach(function (b) {
+        document.querySelectorAll(".tab-btn").forEach(function (b) {
           var on = b.getAttribute("data-tab") === name;
           b.classList.toggle("active", on);
           b.setAttribute("aria-selected", on ? "true" : "false");
@@ -15324,9 +16636,17 @@
           }, 560);
         }, 150);
       }
-      tabBtns.forEach(function (b) {
-        b.addEventListener("click", function () { selectTab(b.getAttribute("data-tab")); });
-      });
+      // Delegated clicks on the tab bar, so custom tab buttons
+      // created later by the administrator creator work without
+      // rebinding.
+      if (tabIndicator && tabIndicator.parentElement) {
+        tabIndicator.parentElement.addEventListener("click",
+          function (e) {
+            var b = e.target.closest
+              ? e.target.closest(".tab-btn") : null;
+            if (b) selectTab(b.getAttribute("data-tab"));
+          });
+      }
       // Player panel shortcut in the header: opens the panel view
       // in place of the tab content and scrolls back to the top,
       // since the sticky header can be clicked from deep down a tab.
@@ -20651,14 +21971,34 @@
           if (!seen) sessionStorage.setItem(TOUR_REM_KEY, "1");
         } catch (e) { /* storage unavailable — still show it this once */ }
         if (seen) return;
-        // A short delay lets the page settle and the shared sign-up
-        // count arrive from Supabase before the reminder pops up;
-        // renderTournament() keeps the count live while it is open.
-        setTimeout(function () {
-          show($("tour-reminder-overlay"));
-          var b = $("tour-reminder-signup");
-          if (b) b.focus();
-        }, 700);
+        // The reminder follows the Turniej 3v3 tab visibility
+        // (settings.tournamentVisible): while the tab is hidden
+        // it never pops up, except for the administrator. The
+        // decision waits for the settings fetch (3 s at most),
+        // keeping the short settle delay before it shows;
+        // renderTournament() keeps the count live while open.
+        var startedAt = Date.now();
+        var decided = false;
+        function maybeShowReminder() {
+          if (decided) return;
+          decided = true;
+          var session = typeof wgSession === "function"
+            ? wgSession() : null;
+          if (typeof tournamentCanSeeTab === "function" &&
+              !tournamentCanSeeTab(session)) return;
+          var wait = Math.max(0, 700 - (Date.now() - startedAt));
+          setTimeout(function () {
+            show($("tour-reminder-overlay"));
+            var b = $("tour-reminder-signup");
+            if (b) b.focus();
+          }, wait);
+        }
+        if (typeof settingsFetch === "function") {
+          settingsFetch().then(maybeShowReminder, maybeShowReminder);
+          setTimeout(maybeShowReminder, 3000);
+        } else {
+          maybeShowReminder();
+        }
       })();
 
       // ------------------------------------------------------------------
@@ -20754,6 +22094,13 @@
         if (typeof renderSuggestions === "function") renderSuggestions();
         if (typeof applySurveyVisibility === "function") {
           applySurveyVisibility();
+        }
+        if (typeof applyTournamentVisibility === "function") {
+          applyTournamentVisibility();
+        }
+        window.__szeptCursorFx = siteSettings.cursorFx;
+        if (typeof renderCustomContent === "function") {
+          renderCustomContent();
         }
         if (typeof renderSurvey === "function") renderSurvey();
         if (typeof coachRender === "function" && currentTab === "coach") {
@@ -20852,6 +22199,13 @@
         if (typeof renderSuggestions === "function") renderSuggestions();
         if (typeof applySurveyVisibility === "function") {
           applySurveyVisibility();
+        }
+        if (typeof applyTournamentVisibility === "function") {
+          applyTournamentVisibility();
+        }
+        window.__szeptCursorFx = siteSettings.cursorFx;
+        if (typeof renderCustomContent === "function") {
+          renderCustomContent();
         }
         if (typeof renderSurvey === "function") renderSurvey();
         if (typeof coachAuthChanged === "function") coachAuthChanged();
@@ -21360,6 +22714,46 @@
         }
         var go = e.target.closest("[data-panel-go]");
         if (go) selectTab(go.getAttribute("data-panel-go"));
+      });
+      // Cursor creator live preview: every change in the form
+      // shows behind the cursor at once, before saving. The
+      // particle script reads window.__szeptCursorFxPreview on
+      // every pointer move; saving (or leaving the admin view)
+      // clears it and the saved settings take over.
+      function creatorCursorPreviewFromForm() {
+        var effectEl = $("cf-effect");
+        if (!effectEl) return;
+        ["cf-size", "cf-density", "cf-speed"].forEach(function (id) {
+          var input = $(id), val = $(id + "-val");
+          if (input && val) val.textContent = input.value;
+        });
+        window.__szeptCursorFxPreview = {
+          effect: effectEl.value,
+          color: adminInputValue("cf-color") || "#ffd76a",
+          size: parseInt(adminInputValue("cf-size"), 10) || 5,
+          density: parseInt(adminInputValue("cf-density"), 10) || 5,
+          speed: parseInt(adminInputValue("cf-speed"), 10) || 5
+        };
+      }
+      $("panel-slot").addEventListener("input", function (e) {
+        if (e.target &&
+            CREATOR_CURSOR_FIELDS.indexOf(e.target.id) >= 0) {
+          creatorCursorPreviewFromForm();
+        }
+      });
+      $("panel-slot").addEventListener("change", function (e) {
+        if (!e.target) return;
+        if (e.target.id === "cf-effect") {
+          // A fresh effect starts from its suggested colour.
+          var fx = CURSOR_FX.filter(function (x) {
+            return x.id === e.target.value;
+          })[0];
+          var colorEl = $("cf-color");
+          if (fx && colorEl) colorEl.value = fx.color;
+          creatorCursorPreviewFromForm();
+        } else if (CREATOR_CURSOR_FIELDS.indexOf(e.target.id) >= 0) {
+          creatorCursorPreviewFromForm();
+        }
       });
       $("panel-slot").addEventListener("submit", function (e) {
         if (e.target.id !== "panel-goal-form") return;
@@ -22499,7 +23893,67 @@
         var running = false;
         var lastX = null, lastY = null, travelled = 0;
 
+        // Administrator cursor animation (Panel gracza creator):
+        // window.__szeptCursorFx comes from the site settings,
+        // __szeptCursorFxPreview is the admin's live preview
+        // while adjusting and wins until saved. "theme" keeps
+        // the per-theme trail above, "none" turns the trail off
+        // for the whole clan; anything else overrides the theme
+        // with the chosen effect, colour, size, density, speed.
+        var FX_TRAILS = {
+          snow: { shape: 'snow', every: 22, count: 1, rMin: 2.2,
+            rMax: 4.2, life: 1.4, vy: 34, vx: 12, gravity: 10,
+            alpha: 0.95 },
+          sparks: { shape: 'spark', every: 18, count: 2, rMin: 0.9,
+            rMax: 1.8, life: 0.6, vy: 30, vx: 60, gravity: 240,
+            alpha: 0.95 },
+          leaves: { shape: 'leaf', every: 30, count: 1, rMin: 3.0,
+            rMax: 5.5, life: 1.6, vy: 26, vx: 16, gravity: 14,
+            alpha: 0.9 },
+          stars: { shape: 'star', every: 24, count: 1, rMin: 2.4,
+            rMax: 4.4, life: 1.1, vy: -8, vx: 14, gravity: -4,
+            alpha: 0.95 },
+          hearts: { shape: 'heart', every: 28, count: 1, rMin: 3.0,
+            rMax: 5.0, life: 1.3, vy: -26, vx: 12, gravity: -16,
+            alpha: 0.92 },
+          bubbles: { shape: 'bubble', every: 24, count: 1, rMin: 2.6,
+            rMax: 5.6, life: 1.25, vy: -32, vx: 12, gravity: -14,
+            alpha: 0.8 },
+          fireflies: { shape: 'firefly', every: 18, count: 1,
+            rMin: 1.2, rMax: 2.4, life: 1.8, vy: -14, vx: 18,
+            gravity: -6, alpha: 0.95 }
+        };
+        function fxTrail(fx) {
+          var base = FX_TRAILS[fx.effect];
+          if (!base) return null;
+          var size = Math.max(1, Math.min(10, +fx.size || 5));
+          var density = Math.max(1, Math.min(10, +fx.density || 5));
+          var speed = Math.max(1, Math.min(10, +fx.speed || 5));
+          var sizeScale = 0.45 + size * 0.155;
+          var speedScale = 0.5 + speed * 0.15;
+          return {
+            shape: base.shape,
+            every: Math.max(4,
+              base.every * Math.pow(0.82, density - 5)),
+            count: base.count + (density >= 9 ? 1 : 0),
+            colors: [/^#[0-9a-f]{6}$/i.test(fx.color || '')
+              ? fx.color : '#ffd76a'],
+            rMin: base.rMin * sizeScale,
+            rMax: base.rMax * sizeScale,
+            life: base.life,
+            vy: base.vy * speedScale,
+            vx: base.vx * speedScale,
+            gravity: base.gravity * speedScale,
+            alpha: base.alpha
+          };
+        }
         function trail() {
+          var fx = window.__szeptCursorFxPreview ||
+            window.__szeptCursorFx;
+          if (fx && fx.effect === 'none') return null;
+          if (fx && fx.effect && fx.effect !== 'theme') {
+            return fxTrail(fx);
+          }
           return TRAILS[document.body.getAttribute('data-theme')] ||
             TRAILS['zimowa-noc'];
         }
@@ -22518,6 +23972,8 @@
               color: cfg.colors[
                 Math.floor(Math.random() * cfg.colors.length)],
               shape: cfg.shape, gravity: cfg.gravity,
+              rot: Math.random() * Math.PI * 2,
+              vr: (Math.random() - 0.5) * 3.2,
               alpha: cfg.alpha, phase: Math.random() * Math.PI * 2
             });
           }
@@ -22532,6 +23988,73 @@
             ctx.fillStyle = g;
             ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
             ctx.fill();
+          } else if (p.shape === 'snow' || p.shape === 'star' ||
+              p.shape === 'heart' || p.shape === 'leaf') {
+            ctx.globalAlpha = a;
+            ctx.fillStyle = p.color;
+            ctx.strokeStyle = p.color;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot || 0);
+            if (p.shape === 'snow') {
+              // six-armed snowflake with small branches
+              ctx.lineWidth = Math.max(0.8, p.r * 0.28);
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              for (var s = 0; s < 6; s++) {
+                var ang = s * Math.PI / 3;
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(ang) * p.r,
+                  Math.sin(ang) * p.r);
+                var bx = Math.cos(ang) * p.r * 0.55;
+                var by = Math.sin(ang) * p.r * 0.55;
+                var bl = p.r * 0.34;
+                ctx.moveTo(bx, by);
+                ctx.lineTo(bx + Math.cos(ang - 0.7) * bl,
+                  by + Math.sin(ang - 0.7) * bl);
+                ctx.moveTo(bx, by);
+                ctx.lineTo(bx + Math.cos(ang + 0.7) * bl,
+                  by + Math.sin(ang + 0.7) * bl);
+              }
+              ctx.stroke();
+            } else if (p.shape === 'star') {
+              ctx.beginPath();
+              for (var s2 = 0; s2 < 10; s2++) {
+                var rad = s2 % 2 === 0 ? p.r : p.r * 0.45;
+                var ang2 = -Math.PI / 2 + s2 * Math.PI / 5;
+                var px = Math.cos(ang2) * rad;
+                var py = Math.sin(ang2) * rad;
+                if (s2 === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.fill();
+            } else if (p.shape === 'heart') {
+              var hr = p.r;
+              ctx.beginPath();
+              ctx.moveTo(0, hr * 0.85);
+              ctx.bezierCurveTo(-hr * 1.25, -hr * 0.05,
+                -hr * 0.72, -hr * 1.05, 0, -hr * 0.38);
+              ctx.bezierCurveTo(hr * 0.72, -hr * 1.05,
+                hr * 1.25, -hr * 0.05, 0, hr * 0.85);
+              ctx.fill();
+            } else {
+              // leaf: a pointed oval with a centre vein
+              ctx.beginPath();
+              ctx.moveTo(0, -p.r);
+              ctx.quadraticCurveTo(p.r * 0.85, -p.r * 0.25, 0, p.r);
+              ctx.quadraticCurveTo(-p.r * 0.85, -p.r * 0.25, 0, -p.r);
+              ctx.fill();
+              ctx.globalAlpha = a * 0.45;
+              ctx.strokeStyle = '#06231a';
+              ctx.lineWidth = Math.max(0.6, p.r * 0.16);
+              ctx.beginPath();
+              ctx.moveTo(0, -p.r * 0.85);
+              ctx.lineTo(0, p.r * 0.85);
+              ctx.stroke();
+            }
+            ctx.restore();
+            ctx.globalAlpha = 1;
           } else if (p.shape === 'bubble') {
             ctx.globalAlpha = a;
             ctx.strokeStyle = p.color; ctx.lineWidth = 1.1;
@@ -22590,6 +24113,7 @@
           for (var i = particles.length - 1; i >= 0; i--) {
             var p = particles[i];
             p.life += dt;
+            p.rot = (p.rot || 0) + (p.vr || 0) * dt;
             if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
             p.vy += p.gravity * dt;
             p.x += p.vx * dt + Math.sin(p.phase + p.life * 3) * 7 * dt;
@@ -22609,7 +24133,7 @@
             travelled += Math.hypot(e.clientX - lastX, e.clientY - lastY);
           }
           lastX = e.clientX; lastY = e.clientY;
-          if (travelled < cfg.every) return;
+          if (!cfg || travelled < cfg.every) return;
           travelled = 0;
           spawn(e.clientX, e.clientY, cfg);
           if (!running && particles.length) {
