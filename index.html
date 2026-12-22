@@ -6768,7 +6768,7 @@
               <div class="ch-cat-block ch-cat-block-changed">
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch108Text">Poprawka: kliknięcia i zmiana motywu działają od razu, nawet gdy serwer odpowiada wolno, a strona zawsze pobiera najnowszą wersję</li>
+                  <li data-i18n="ch108Text">Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję</li>
                 </ul>
               </div>
             </section>
@@ -7992,7 +7992,7 @@
           ch106Text: "Nowa zakładka TESTY — tryb prezentacji klanu na cały ekran i porównanie składów do 15 graczy",
           ch107Text: "Szybkie głosowania — administrator zadaje pytanie, a klan głosuje na górze zakładki Statystyki",
           ch108Date: "22 grudnia 2026",
-          ch108Text: "Poprawka: kliknięcia i zmiana motywu działają od razu, nawet gdy serwer odpowiada wolno, a strona zawsze pobiera najnowszą wersję",
+          ch108Text: "Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -9019,7 +9019,7 @@
           ch106Text: "New TESTY tab — full-screen clan presentation mode and squad comparison for up to 15 players",
           ch107Text: "Quick polls — the administrator asks a question and the clan votes at the top of the Statistics tab",
           ch108Date: "22 December 2026",
-          ch108Text: "Fix: clicks and theme changes work at once, even when the server answers slowly, and the page always loads its newest version",
+          ch108Text: "Fix: clicks work at once, theme changes save without a session error, and the page always loads its newest version",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -10119,53 +10119,112 @@
         if (typeof tourTick === "function") tourTick();
       }
 
+      // ---- WG token queue -------------------------------------
+      // The Edge Function verifies the WG token with
+      // auth/prolongate, which ROTATES it: every authenticated
+      // call gets a fresh token back and the previous one stops
+      // working. Two authenticated calls sent in parallel with
+      // the same token therefore kill each other — the first
+      // prolongs, the rest come back "invalid_token" and look
+      // like an expired session (that is what broke the admin
+      // theme save: poll_list / visits_stats / survey calls raced
+      // the settings_save). So every authenticated call to the
+      // function goes through this queue: one at a time, and the
+      // token is read from localStorage at the moment of sending,
+      // never earlier. Public (tokenless) calls stay parallel.
+      var wgAuthChain = Promise.resolve();
+      function wgAuthEnqueue(job) {
+        var run = wgAuthChain.then(job, job);
+        wgAuthChain = run.then(function () {}, function () {});
+        return run;
+      }
+      function wgFreshToken() {
+        var s = typeof wgSession === "function" ? wgSession() : null;
+        return s && s.token ? s.token : null;
+      }
+      // send(token) performs one authenticated call and rejects
+      // with { code }. On "invalid_token" we wait a beat (another
+      // tab may be finishing its own prolongation and writing the
+      // fresh token to localStorage) and retry exactly once, but
+      // only if the stored token actually changed — retrying the
+      // same dead token would just fail again. A still-unchanged
+      // token means the session really is gone.
+      function wgCallWithToken(send) {
+        return wgAuthEnqueue(function () {
+          var used = wgFreshToken();
+          if (!used) return Promise.reject({ code: "login_required" });
+          return send(used).catch(function (e) {
+            if (!e || e.code !== "invalid_token") throw e;
+            return new Promise(function (resolve) {
+              setTimeout(resolve, 700);
+            }).then(function () {
+              var fresh = wgFreshToken();
+              if (!fresh || fresh === used) throw e;
+              return send(fresh);
+            });
+          });
+        });
+      }
+      // Store a rotated token from any function answer — also
+      // from an error answer: if the function prolonged the
+      // token and then hit a transient WG problem, the new token
+      // in the error body is the only valid one left.
+      function wgStoreAnswerToken(body) {
+        if (body && body.accessToken &&
+            typeof wgUpdateToken === "function") {
+          wgUpdateToken(body.accessToken, body.expiresAt);
+        }
+      }
+
       // One call to the Edge Function for the settings / evening /
       // visits actions. Authenticated calls carry the WG token and
       // store the prolonged token from the answer, exactly like the
       // tournament actions. Rejects with { code }.
       function siteCall(payload, auth) {
-        if (auth) {
-          var s = typeof wgSession === "function" ? wgSession() : null;
-          if (!s || !s.token) return Promise.reject({ code: "login_required" });
-          payload.accessToken = s.token;
-        }
-        var headers = tourHeaders();
-        headers["Content-Type"] = "application/json";
-        // A short, hard timeout for the settings calls: while a
-        // save is in flight every admin control is disabled, so a
-        // hung connection used to freeze the whole panel (theme
-        // buttons included) for the global 25 s fetch timeout —
-        // clicks looked dead. Twelve seconds is generous for this
-        // small JSON call; past that it fails and the panel frees.
-        var init = {
-          method: "POST",
-          headers: headers,
-          body: JSON.stringify(payload)
-        };
-        var timer = null;
-        if (typeof AbortController === "function") {
-          var controller = new AbortController();
-          init.signal = controller.signal;
-          timer = setTimeout(function () {
-            try { controller.abort(); } catch (e) { /* already done */ }
-          }, 12000);
-        }
-        return fetch(TOUR_FN_URL, init).then(function (r) {
-          if (timer) clearTimeout(timer);
-          return r.json().catch(function () { return null; }).then(function (body) {
-            if (!r.ok || !body || body.ok === false) {
-              throw { code: (body && body.error) || "network" };
-            }
-            if (body.accessToken && typeof wgUpdateToken === "function") {
-              wgUpdateToken(body.accessToken, body.expiresAt);
-            }
-            return body;
+        function sendOnce(token) {
+          if (token) payload.accessToken = token;
+          else delete payload.accessToken;
+          var headers = tourHeaders();
+          headers["Content-Type"] = "application/json";
+          // A short, hard timeout for the settings calls: while a
+          // save is in flight every admin control is disabled, so a
+          // hung connection used to freeze the whole panel (theme
+          // buttons included) for the global 25 s fetch timeout —
+          // clicks looked dead. Twelve seconds is generous for this
+          // small JSON call; past that it fails and the panel frees.
+          // The timeout also keeps the token queue from stalling
+          // forever behind one hung call.
+          var init = {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(payload)
+          };
+          var timer = null;
+          if (typeof AbortController === "function") {
+            var controller = new AbortController();
+            init.signal = controller.signal;
+            timer = setTimeout(function () {
+              try { controller.abort(); } catch (e) { /* done */ }
+            }, 12000);
+          }
+          return fetch(TOUR_FN_URL, init).then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r.json().catch(function () { return null; })
+              .then(function (body) {
+                wgStoreAnswerToken(body);
+                if (!r.ok || !body || body.ok === false) {
+                  throw { code: (body && body.error) || "network" };
+                }
+                return body;
+              });
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw { code: (err && err.name === "AbortError")
+              ? "timeout" : "network" };
           });
-        }, function (err) {
-          if (timer) clearTimeout(timer);
-          throw { code: (err && err.name === "AbortError")
-            ? "timeout" : "network" };
-        });
+        }
+        if (!auth) return sendOnce(null);
+        return wgCallWithToken(sendOnce);
       }
       function adminErrorText(code) {
         if (code === "login_required" || code === "invalid_token") {
@@ -10173,7 +10232,8 @@
         }
         if (code === "admin_only") return t("adminErrAdmin");
         if (code === "staff_only") return t("adminErrStaff");
-        if (code === "timeout" || code === "network") {
+        if (code === "timeout" || code === "network" ||
+            code === "wg_unavailable") {
           return t("adminErrTimeout");
         }
         return t("adminErrGeneric");
@@ -12188,6 +12248,42 @@
         return tf("pollTotalMany", { n: fmtInt(n) });
       }
 
+      var pollAuthEcho = false;
+      // Own vote remembered locally per account+poll, used while
+      // poll_list is read without the token (see pollFetch).
+      function pollLocalVotes() {
+        try {
+          var raw = localStorage.getItem("szept_poll_myvote_v1");
+          var v = raw ? JSON.parse(raw) : null;
+          return v && typeof v === "object" ? v : {};
+        } catch (e) { return {}; }
+      }
+      function pollRememberLocalVote(session, pollId, optionIndex) {
+        if (!session) return;
+        try {
+          var all = pollLocalVotes();
+          var who = String(session.accountId || session.nickname || "");
+          if (!who) return;
+          if (!all[who] || typeof all[who] !== "object") all[who] = {};
+          all[who][String(pollId)] = optionIndex;
+          localStorage.setItem("szept_poll_myvote_v1",
+            JSON.stringify(all));
+        } catch (e) { /* private mode */ }
+      }
+      function pollMergeLocalVotes(session) {
+        if (!session) return;
+        var mine = pollLocalVotes()[
+          String(session.accountId || session.nickname || "")];
+        if (!mine) return;
+        pollState.polls.forEach(function (p) {
+          if (p.myVote == null && mine[String(p.id)] != null) {
+            var idx = parseInt(mine[String(p.id)], 10);
+            if (isFinite(idx) && idx >= 0 &&
+                idx < p.options.length) p.myVote = idx;
+          }
+        });
+      }
+
       function pollFetch(force) {
         if (pollState.loading) return Promise.resolve(false);
         if (!force && pollState.loaded &&
@@ -12197,15 +12293,30 @@
         pollState.loading = true;
         var session = typeof wgSession === "function"
           ? wgSession() : null;
-        // With a session the answer carries myVote; guests get
-        // the same list without it.
-        return siteCall({ action: "poll_list" }, !!session)
+        // poll_list only carries the token once the backend is
+        // known to echo the rotated token back (authEcho in the
+        // answer). The older function prolonged the token inside
+        // poll_list and threw the new one away, so every page
+        // load silently killed the WG session and the next admin
+        // save failed with "session expired". Until then the list
+        // is read publicly and myVote comes from local memory.
+        var withToken = !!session && pollAuthEcho;
+        return siteCall({ action: "poll_list" }, withToken)
           .then(function (body) {
             pollState.loading = false;
             pollState.loaded = true;
             pollState.error = false;
             pollState.lastFetch = Date.now();
             pollState.polls = pollNormalizeList(body);
+            pollMergeLocalVotes(session);
+            if (body && body.authEcho && !pollAuthEcho) {
+              pollAuthEcho = true;
+              if (session) {
+                // Backend now returns the rotated token: refetch
+                // once with it for the server-side myVote/results.
+                pollFetch(true);
+              }
+            }
             pollState.msg = null;
             renderPoll();
             if (typeof panelRefreshIfOpen === "function") {
@@ -12322,6 +12433,7 @@
           optionIndex: optionIndex
         }, true).then(function () {
           pollState.votingId = null;
+          pollRememberLocalVote(session, poll.id, optionIndex);
           return pollFetch(true);
         }).catch(function () {
           pollState.votingId = null;
@@ -18453,22 +18565,44 @@
       // and the function only accepts the admin account. Resolves
       // with the response body, rejects with { code } like tourCall.
       function mysteryCall(payload) {
-        var headers = tourHeaders();
-        headers["Content-Type"] = "application/json";
-        return fetch(TOUR_FN_URL, {
-          method: "POST",
-          headers: headers,
-          body: JSON.stringify(payload)
-        }).then(function (r) {
-          return r.json().catch(function () { return null; }).then(function (body) {
-            if (!r.ok || !body || body.ok === false) {
-              throw { code: (body && body.error) || "network" };
-            }
-            return body;
+        function sendOnce(token) {
+          if (token) payload.accessToken = token;
+          var headers = tourHeaders();
+          headers["Content-Type"] = "application/json";
+          var init = {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(payload)
+          };
+          var timer = null;
+          if (typeof AbortController === "function") {
+            var controller = new AbortController();
+            init.signal = controller.signal;
+            timer = setTimeout(function () {
+              try { controller.abort(); } catch (e) { /* done */ }
+            }, 12000);
+          }
+          return fetch(TOUR_FN_URL, init).then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r.json().catch(function () { return null; })
+              .then(function (body) {
+                wgStoreAnswerToken(body);
+                if (!r.ok || !body || body.ok === false) {
+                  throw { code: (body && body.error) || "network" };
+                }
+                return body;
+              });
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw { code: (err && err.name === "AbortError")
+              ? "timeout" : "network" };
           });
-        }, function () {
-          throw { code: "network" };
-        });
+        }
+        // The public "event" read carries no token and stays
+        // parallel; the admin "reveal" goes through the token
+        // queue with a fresh token read at send time.
+        if (!payload.accessToken) return sendOnce(null);
+        return wgCallWithToken(sendOnce);
       }
       var mysteryFetchFailedAt = 0;
       function mysteryFetch() {
@@ -22965,37 +23099,49 @@
       // Rejects with { code } — "login_required" / "invalid_token" /
       // "admin_only" / "network".
       function tourCall(payload) {
-        var s = tourSession();
-        if (!s || !s.token) {
-          return Promise.reject({ code: "login_required" });
-        }
-        payload.accessToken = s.token;
-        var headers = tourHeaders();
-        headers["Content-Type"] = "application/json";
-        return fetch(TOUR_FN_URL, {
-          method: "POST",
-          headers: headers,
-          body: JSON.stringify(payload)
-        }).then(function (r) {
-          return r.json().catch(function () { return null; }).then(function (body) {
-            if (!r.ok || !body || body.ok === false) {
-              throw { code: (body && body.error) || "network" };
-            }
-            tourRemoteOk = true;
-            tourLastLocalChange = Date.now();
-            if (body.accessToken && typeof wgUpdateToken === "function") {
-              wgUpdateToken(body.accessToken, body.expiresAt);
-            }
-            if (body.state && tourApplyState(body.state)) {
-              tourSaveLocal();
-            }
-            renderTournament();
-            if (typeof panelRefreshIfOpen === "function") panelRefreshIfOpen();
-            return body;
+        function sendOnce(token) {
+          payload.accessToken = token;
+          var headers = tourHeaders();
+          headers["Content-Type"] = "application/json";
+          var init = {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(payload)
+          };
+          var timer = null;
+          if (typeof AbortController === "function") {
+            var controller = new AbortController();
+            init.signal = controller.signal;
+            timer = setTimeout(function () {
+              try { controller.abort(); } catch (e) { /* done */ }
+            }, 12000);
+          }
+          return fetch(TOUR_FN_URL, init).then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r.json().catch(function () { return null; })
+              .then(function (body) {
+                wgStoreAnswerToken(body);
+                if (!r.ok || !body || body.ok === false) {
+                  throw { code: (body && body.error) || "network" };
+                }
+                tourRemoteOk = true;
+                tourLastLocalChange = Date.now();
+                if (body.state && tourApplyState(body.state)) {
+                  tourSaveLocal();
+                }
+                renderTournament();
+                if (typeof panelRefreshIfOpen === "function") {
+                  panelRefreshIfOpen();
+                }
+                return body;
+              });
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw { code: (err && err.name === "AbortError")
+              ? "timeout" : "network" };
           });
-        }, function () {
-          throw { code: "network" };
-        });
+        }
+        return wgCallWithToken(sendOnce);
       }
       // Admin state changes (draw, bracket results, clear) are applied
       // locally first for instant feedback, then saved through the
