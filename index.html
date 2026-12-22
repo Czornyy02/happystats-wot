@@ -6045,6 +6045,38 @@
         color: #c9a86a; text-decoration: none;
       }
       .sp-visit:hover { text-decoration: underline; }
+      /* Master Garage: szeroki baner nad nazwą, bez ramek —
+         zdjęcie samo, tylko delikatnie przyciemnione ku dołowi,
+         żeby wtapiało się w czerń zakładki. */
+      .sp-row-featured { display: block; }
+      .sp-row-inner {
+        display: flex; align-items: center; gap: 30px;
+      }
+      .sp-banner-link {
+        display: block; margin: 0 0 38px;
+        text-decoration: none;
+      }
+      .sp-banner {
+        position: relative; display: block;
+        aspect-ratio: 21 / 9; overflow: hidden;
+        background: #111110;
+      }
+      .sp-banner-img {
+        display: block; width: 100%; height: 100%;
+        object-fit: cover; object-position: center;
+      }
+      .sp-banner::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg,
+          rgba(10, 10, 10, 0) 55%, rgba(10, 10, 10, 0.85) 100%);
+        pointer-events: none;
+      }
+      .sp-logo-link {
+        flex-shrink: 0; display: inline-flex;
+        text-decoration: none;
+      }
+      .sp-name-link { color: inherit; text-decoration: none; }
+      .sp-name-link:hover { color: #f4e3b2; }
       /* Pusty stan */
       .sp-empty { margin-top: 104px; text-align: center; }
       .sp-empty-plus {
@@ -6116,6 +6148,9 @@
           text-indent: 0.42em; }
         .sp-tier-block { margin-top: 68px; }
         .sp-row { gap: 20px; padding: 30px 2px; }
+        .sp-row-inner { gap: 20px; }
+        .sp-banner-link { margin-bottom: 30px; }
+        .sp-banner { aspect-ratio: 16 / 10; }
         .sp-monogram { width: 48px; height: 48px; font-size: 12px; }
         .sp-logo-img { height: 48px; max-width: 110px; }
         .sp-name { font-size: 14px; letter-spacing: 0.2em; }
@@ -6974,7 +7009,7 @@
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
                   <li data-i18n="ch109Text">Nowa zakładka Sponsorzy — partnerzy klanu i sekcja „Wspieraj klan” z poziomami wsparcia</li>
-                  <li data-i18n="ch110Text">Master Garage został pierwszym sponsorem klanu — znajdziesz go w zakładce Sponsorzy</li>
+                  <li data-i18n="ch110Text">Master Garage został pierwszym sponsorem klanu — w zakładce Sponsorzy znajdziesz jego baner i logo, a kliknięcie prowadzi do strony warsztatu na Facebooku</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -8258,7 +8293,7 @@
           ch108Date: "22 grudnia 2026",
           ch108Text: "Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję",
           ch109Text: "Nowa zakładka Sponsorzy — partnerzy klanu i sekcja „Wspieraj klan” z poziomami wsparcia",
-          ch110Text: "Master Garage został pierwszym sponsorem klanu — znajdziesz go w zakładce Sponsorzy",
+          ch110Text: "Master Garage został pierwszym sponsorem klanu — w zakładce Sponsorzy znajdziesz jego baner i logo, a kliknięcie prowadzi do strony warsztatu na Facebooku",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -9339,7 +9374,7 @@
           ch108Date: "22 December 2026",
           ch108Text: "Fix: clicks work at once, theme changes save without a session error, and the page always loads its newest version",
           ch109Text: "New Sponsors tab — clan partners and a “Support the clan” section with support tiers",
-          ch110Text: "Master Garage is now the clan's first sponsor — see it in the Sponsors tab",
+          ch110Text: "Master Garage is now the clan's first sponsor — see its banner and logo in the Sponsors tab; clicking them opens the workshop's Facebook page",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -14148,10 +14183,16 @@
       // and until then it invites people to the clan Discord.
       // Master Garage is the built-in first sponsor: while the
       // admin has never saved a sponsor list, the tab and the
-      // creator both show it (gold, MG monogram, no link). The
-      // first creator save materialises it into the stored list,
-      // so it survives; from then on the admin's own list rules
-      // and Master Garage can be edited or deleted like anyone.
+      // creator both show it (gold, banner and logo from the
+      // master-garage-banner.jpg / master-garage-logo.jpg files
+      // beside this page, linking to the workshop's Facebook).
+      // The first creator save materialises it into the stored
+      // list, so it survives; from then on the admin's own list
+      // rules and Master Garage can be edited or deleted like
+      // anyone — the banner and logo follow the entry's name,
+      // so renaming or deleting it removes them too. Until the
+      // image files exist in the repo, a failed load hides the
+      // banner and falls back to the MG monogram.
       var SPONSOR_TIERS = [
         { id: "gold", headKey: "spTierGoldHead", badgeKey: "spBadgeGold" },
         { id: "silver", headKey: "spTierSilverHead",
@@ -14163,6 +14204,10 @@
         "sp-logo-url", "sp-link-url", "sp-desc"];
       var SPONSOR_DISCORD_URL = "https://discord.gg/mkqaxkVkMn";
       var DEFAULT_SPONSOR_ID = "master-garage";
+      var MASTER_GARAGE_URL =
+        "https://www.facebook.com/mastergarage.konserwacjapodwozia";
+      var MASTER_GARAGE_BANNER = "master-garage-banner.jpg";
+      var MASTER_GARAGE_LOGO = "master-garage-logo.jpg";
 
       function defaultSponsor() {
         return {
@@ -14170,9 +14215,17 @@
           name: "Master Garage",
           tier: "gold",
           logoUrl: "",
-          linkUrl: "",
+          linkUrl: MASTER_GARAGE_URL,
           desc: t("spDefaultDesc")
         };
+      }
+      // The banner/logo treatment follows the sponsor's name,
+      // so it survives creator saves but disappears when the
+      // admin renames or deletes the Master Garage entry.
+      function isMasterGarage(sp) {
+        var name = String((sp && sp.name) || "").trim()
+          .toLowerCase().replace(/\s+/g, " ");
+        return name === "master garage" || name === "mastergarage";
       }
       // The sponsor list as shown: the admin's saved list, or
       // the built-in Master Garage until the admin saves one.
@@ -14216,25 +14269,60 @@
         return letters || "S";
       }
       function sponsorRowHtml(sp, tier) {
-        var html = '<article class="sp-row sp-row-' + tier.id + '">';
-        if (sp.logoUrl) {
-          html += '<img class="sp-logo-img" src="' + esc(sp.logoUrl) +
-            '" alt="' + esc(sp.name) + '" loading="lazy" ' +
-            'decoding="async" referrerpolicy="no-referrer" />';
+        var mg = isMasterGarage(sp);
+        // Master Garage links to the workshop's Facebook even
+        // when a list saved before the banner existed stored
+        // no link; a link the admin set themselves wins.
+        var linkUrl = sp.linkUrl || (mg ? MASTER_GARAGE_URL : "");
+        var logoUrl = sp.logoUrl || (mg ? MASTER_GARAGE_LOGO : "");
+        var html = '<article class="sp-row sp-row-' + tier.id +
+          (mg ? " sp-row-featured" : "") + '">';
+        if (mg) {
+          html += '<a class="sp-banner-link" href="' +
+            esc(linkUrl) + '" target="_blank" ' +
+            'rel="noopener noreferrer" aria-label="' +
+            esc(sp.name) + '">' +
+            '<span class="sp-banner">' +
+            '<img class="sp-banner-img" src="' +
+            MASTER_GARAGE_BANNER + '" alt="' + esc(sp.name) +
+            ' — ' + esc(t("spDefaultDesc")) + '" ' +
+            'loading="lazy" decoding="async" />' +
+            "</span></a>" +
+            '<div class="sp-row-inner">';
+        }
+        var logoHtml;
+        if (logoUrl) {
+          logoHtml = '<img class="sp-logo-img" src="' +
+            esc(logoUrl) + '" alt="' + esc(sp.name) +
+            '" loading="lazy" decoding="async" ' +
+            'referrerpolicy="no-referrer" />';
         } else {
-          html += '<span class="sp-monogram" aria-hidden="true">' +
+          logoHtml = '<span class="sp-monogram" aria-hidden="true">' +
             esc(sponsorMonogram(sp.name)) + "</span>";
         }
+        if (mg && linkUrl) {
+          logoHtml = '<a class="sp-logo-link" href="' +
+            esc(linkUrl) + '" target="_blank" ' +
+            'rel="noopener noreferrer" aria-label="' +
+            esc(sp.name) + '">' + logoHtml + "</a>";
+        }
+        html += logoHtml;
         html += '<div class="sp-row-main">' +
-          '<h4 class="sp-name">' + esc(sp.name) + "</h4>" +
+          '<h4 class="sp-name">' +
+          (mg && linkUrl
+            ? '<a class="sp-name-link" href="' + esc(linkUrl) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              esc(sp.name) + "</a>"
+            : esc(sp.name)) +
+          "</h4>" +
           '<p class="sp-meta">' +
           esc(sponsorDesc(sp, tier)) + "</p>";
-        if (sp.linkUrl) {
-          html += '<a class="sp-visit" href="' + esc(sp.linkUrl) +
+        if (linkUrl) {
+          html += '<a class="sp-visit" href="' + esc(linkUrl) +
             '" target="_blank" rel="noopener noreferrer">' +
             esc(t("spVisit")) + " \u2197</a>";
         }
-        return html + "</div></article>";
+        return html + "</div>" + (mg ? "</div>" : "") + "</article>";
       }
       function sponsorTierHtml(tierId, titleKey, benefitKeys) {
         return '<div class="sp-tier sp-tier-' + tierId + '">' +
@@ -14314,9 +14402,11 @@
         }
         html += "</div></div></section>";
         slot.innerHTML = html;
-        // A logo that fails to load falls back to the monogram.
+        // A logo that fails to load falls back to the monogram
+        // (for Master Garage: until master-garage-logo.jpg is
+        // uploaded, the MG monogram shows inside the link).
         slot.querySelectorAll(".sp-logo-img").forEach(function (img) {
-          img.addEventListener("error", function () {
+          function fallback() {
             var mono = document.createElement("span");
             mono.className = "sp-monogram";
             mono.setAttribute("aria-hidden", "true");
@@ -14324,8 +14414,21 @@
             if (img.parentElement) {
               img.parentElement.replaceChild(mono, img);
             }
-          });
+          }
+          img.addEventListener("error", fallback);
+          if (img.complete && !img.naturalWidth) fallback();
         });
+        // A banner that fails to load (file not uploaded yet)
+        // hides quietly, leaving the plain sponsor row.
+        slot.querySelectorAll(".sp-banner-img")
+          .forEach(function (img) {
+            function hide() {
+              var link = img.closest(".sp-banner-link");
+              if (link) link.remove();
+            }
+            img.addEventListener("error", hide);
+            if (img.complete && !img.naturalWidth) hide();
+          });
       }
       function sponsorsOpen() {
         if (typeof settingsFetch === "function") settingsFetch();
