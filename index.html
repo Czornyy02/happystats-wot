@@ -1231,6 +1231,7 @@
       .day-recent { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
       .day-recent-value { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
       .day-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.95rem; color: var(--dim); }
+      .day-activity { font-size: 0.9rem; font-weight: 700; color: var(--gold-bright); }
       .day-view-btn { margin-left: auto; }
 
       /* Command (Dowództwo): the clan commander highlighted on top,
@@ -7016,6 +7017,7 @@
                 <h4 class="ch-cat-title ch-cat-changed" data-i18n="chCatChanged">Zmieniliśmy</h4>
                 <ul class="ch-list">
                   <li data-i18n="ch108Text">Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję</li>
+                  <li data-i18n="ch111Text">Klanowicz dnia losuje się teraz spośród aktywnych graczy — tych, którzy grają i działają dla klanu</li>
                 </ul>
               </div>
             </section>
@@ -8088,6 +8090,9 @@
           simNoData: "Ten gracz nie ma jeszcze bitew z policzonym WN8 — nie da się wykonać symulacji.",
           dayTitle: "Klanowicz dnia",
           dayView: "Zobacz statystyki",
+          dayActive: "aktywny: {n} {w} w 7 dni",
+          dayActiveStronghold: "{n} w twierdzy",
+          dayActiveStrongholdMain: "aktywny w twierdzy: {n} {w} w 7 dni",
           subtabTournament: "Turniej",
           tabWheel: "Koło fortuny",
           wheelTitle: "Koło fortuny",
@@ -8294,6 +8299,7 @@
           ch108Text: "Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję",
           ch109Text: "Nowa zakładka Sponsorzy — partnerzy klanu i sekcja „Wspieraj klan” z poziomami wsparcia",
           ch110Text: "Master Garage został pierwszym sponsorem klanu — w zakładce Sponsorzy znajdziesz jego baner i logo, a kliknięcie prowadzi do strony warsztatu na Facebooku",
+          ch111Text: "Klanowicz dnia losuje się teraz spośród aktywnych graczy — tych, którzy grają i działają dla klanu",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -9169,6 +9175,9 @@
           simNoData: "This player has no battles with a computed WN8 yet — the simulation cannot be run.",
           dayTitle: "Clan member of the day",
           dayView: "View stats",
+          dayActive: "active: {n} {w} in 7 days",
+          dayActiveStronghold: "{n} in Stronghold",
+          dayActiveStrongholdMain: "active in Stronghold: {n} {w} in 7 days",
           subtabTournament: "Tournament",
           tabWheel: "Wheel of Fortune",
           wheelTitle: "Wheel of Fortune",
@@ -9375,6 +9384,7 @@
           ch108Text: "Fix: clicks work at once, theme changes save without a session error, and the page always loads its newest version",
           ch109Text: "New Sponsors tab — clan partners and a “Support the clan” section with support tiers",
           ch110Text: "Master Garage is now the clan's first sponsor — see its banner and logo in the Sponsors tab; clicking them opens the workshop's Facebook page",
+          ch111Text: "Clan member of the day is now drawn from active players — those who play and contribute to the clan",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -18557,17 +18567,207 @@
       // Clan member of the day (Klanowicz dnia): one clan member picked
       // deterministically from the calendar date — an FNV-1a hash of
       // "YYYY-M-D" seeds the pick, so every visitor sees the same member
-      // all day and the pick changes at midnight. The pool is the clan
-      // members with battles and a computed WN8 (data.allPlayers).
+      // all day and the pick changes at midnight. Since 22 Dec 2026 the
+      // draw comes from the ACTIVE members only: those who actually
+      // play and do something for the clan — at least 20 battles or at
+      // least 5 Stronghold battles (skirmishes + advances) in the last
+      // 7 days, from the daily Supabase snapshots (public.wot_snapshots,
+      // anon SELECT; SUPABASE_URL / SUPABASE_ANON_KEY are defined with
+      // the tournament code below, so the fetch is deferred until the
+      // whole script has executed). The snapshots load once, shared by
+      // every pick, stale-while-revalidate from the localStorage cache
+      // (60 min TTL) like the other heavy datasets, and never block the
+      // page: while they load — or if the fetch fails, the period has
+      // no data, or nobody passes the thresholds — the pool falls back
+      // to members whose last battle was within 7 days, and if that is
+      // empty too, to the previous pool of everyone with battles and a
+      // computed WN8 (data.allPlayers). When the snapshots land, the
+      // card (and the presentation mode, if open) re-renders once onto
+      // the active-pool pick.
 
-      // Today's pick (or the admin's manual override), shared by
-      // the Statystyki card and the presentation mode so both
-      // always show the same member. Null when nobody qualifies.
-      function pickMemberOfDay(data) {
-        var pool = (data && data.allPlayers ? data.allPlayers : []).filter(function (p) {
+      var dayActivityById = null; // accountId -> { battles, stronghold } (7 days)
+      var dayActivityLoading = false;
+      var dayActivityAttempted = false; // one fetch per page view, no retry loop
+      var dayActivityDeferred = false;
+      var dayActivityPromise = null;
+
+      // 7-day activity per account from the snapshot rows: newest
+      // snapshot minus the one 7 days earlier (the last snapshot on or
+      // before that day; the oldest while the data is younger), like
+      // Siła klanu / growth. Only players present in both snapshots
+      // get an entry; negative differences count as 0. Null when the
+      // period cannot be computed yet.
+      function dayActivityFromSnaps(rows) {
+        var byDay = {}, days = [];
+        (rows || []).forEach(function (r) {
+          if (!r || !r.day || r.account_id == null) return;
+          if (!byDay[r.day]) { byDay[r.day] = {}; days.push(r.day); }
+          byDay[r.day][String(r.account_id)] = r;
+        });
+        days.sort();
+        if (days.length < 2) return null;
+        var endDay = days[days.length - 1];
+        var p = String(endDay).split("-");
+        var targetMs = Date.UTC(+p[0], +p[1] - 1, +p[2]) - 7 * 86400000;
+        var td = new Date(targetMs);
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        var target = td.getUTCFullYear() + "-" + pad(td.getUTCMonth() + 1) +
+          "-" + pad(td.getUTCDate());
+        var startDay = days[0];
+        days.forEach(function (d) { if (d <= target) startDay = d; });
+        if (startDay === endDay) return null;
+        var start = byDay[startDay] || {}, end = byDay[endDay] || {};
+        var byId = {};
+        Object.keys(end).forEach(function (id) {
+          var a = start[id];
+          if (!a) return; // new in the clan — no baseline yet
+          var b = end[id];
+          function diff(k) {
+            var v = (typeof b[k] === "number" ? b[k] : 0) -
+              (typeof a[k] === "number" ? a[k] : 0);
+            return v > 0 ? v : 0;
+          }
+          byId[id] = {
+            battles: diff("all_battles"),
+            stronghold: diff("sk_battles") + diff("def_battles")
+          };
+        });
+        return byId;
+      }
+
+      function dayActivitySignature(byId) {
+        if (!byId) return "";
+        return Object.keys(byId).sort().map(function (id) {
+          return id + ":" + byId[id].battles + "/" + byId[id].stronghold;
+        }).join(",");
+      }
+
+      // One re-render onto the fresh activity data — the card and the
+      // presentation mode (which guards itself when closed). Called
+      // only when the activity signature actually changed, so renders
+      // can never loop.
+      function dayActivityArrived(prevSignature) {
+        if (dayActivitySignature(dayActivityById) === prevSignature) return;
+        if (typeof topCache !== "undefined" && topCache && topCache.data) {
+          renderMemberOfDay(topCache.data);
+        }
+        if (typeof renderPresent === "function") renderPresent();
+      }
+
+      // Kick off the shared snapshot load (idempotent): a cached copy
+      // of any age applies at once and a stale one refreshes in the
+      // background; without a cache the fetch runs in the background
+      // while the card shows the fallback pick.
+      function ensureDayActivity() {
+        if (dayActivityLoading || dayActivityAttempted) {
+          return dayActivityPromise || Promise.resolve(false);
+        }
+        if (typeof SUPABASE_URL === "undefined" || !SUPABASE_URL) {
+          // The Supabase config is assigned further down the script;
+          // retry once the whole script has executed.
+          if (!dayActivityDeferred) {
+            dayActivityDeferred = true;
+            setTimeout(function () {
+              dayActivityDeferred = false;
+              // The card may already show the fallback pick from the
+              // first synchronous render — if a cached copy applies
+              // right away, swap it onto the active-pool pick now
+              // (a background fetch re-renders again when it lands).
+              var prevSignature = dayActivitySignature(dayActivityById);
+              ensureDayActivity();
+              dayActivityArrived(prevSignature);
+            }, 0);
+          }
+          return Promise.resolve(false);
+        }
+        var entry = cacheRead("dayactivity");
+        if (entry && Array.isArray(entry.data) && entry.data.length) {
+          var cached = dayActivityFromSnaps(entry.data);
+          if (cached) dayActivityById = cached;
+          if (!cacheIsStale(entry)) {
+            dayActivityAttempted = true; // fresh cache — no fetch needed
+            return Promise.resolve(true);
+          }
+        }
+        dayActivityAttempted = true;
+        dayActivityLoading = true;
+        var prevSignature = dayActivitySignature(dayActivityById);
+        dayActivityPromise = refreshTrack(fetch(SUPABASE_URL +
+          "/rest/v1/wot_snapshots?select=day,account_id,nickname," +
+          "all_battles,sk_battles,def_battles" +
+          "&order=day.asc&limit=10000", {
+            cache: "no-store",
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: "Bearer " + SUPABASE_ANON_KEY
+            }
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (rows) {
+            dayActivityLoading = false;
+            if (!Array.isArray(rows) || rows.length === 0) {
+              throw new Error("no snapshots");
+            }
+            cacheWrite("dayactivity", rows);
+            var fresh = dayActivityFromSnaps(rows);
+            // Unusable period data leaves any cached activity in
+            // place; without one the fallback pool simply stays.
+            if (fresh) dayActivityById = fresh;
+            dayActivityArrived(prevSignature);
+            return true;
+          }).catch(function () {
+            dayActivityLoading = false;
+            // Snapshots unreachable: the cached activity (if any) or
+            // the last-battle fallback stays on the card — the card
+            // never disappears over a snapshot error.
+            return false;
+          }));
+        return dayActivityPromise;
+      }
+
+      // Stable pool order, so every visitor draws from the same list
+      // regardless of how the clan ranking happens to be sorted.
+      function dayPoolSorted(pool) {
+        return pool.slice().sort(function (a, b) {
+          var an = String(a.nickname || "").toLowerCase();
+          var bn = String(b.nickname || "").toLowerCase();
+          if (an < bn) return -1;
+          if (an > bn) return 1;
+          var ai = String(a.accountId || ""), bi = String(b.accountId || "");
+          return ai < bi ? -1 : (ai > bi ? 1 : 0);
+        });
+      }
+
+      // Today's pick with its 7-day activity (or the admin's manual
+      // override, which carries no activity note), shared by the
+      // Statystyki card and the presentation mode so both always show
+      // the same member. Null when nobody qualifies.
+      function pickMemberOfDayInfo(data) {
+        var basePool = (data && data.allPlayers ? data.allPlayers : []).filter(function (p) {
           return p.battles > 0 && p.wn8 != null;
         });
-        if (pool.length === 0) return null;
+        if (basePool.length === 0) return null;
+        ensureDayActivity();
+        var pool = null;
+        var activity = null;
+        if (dayActivityById) {
+          var active = basePool.filter(function (p) {
+            var a = dayActivityById[String(p.accountId)];
+            return !!a && (a.battles >= 20 || a.stronghold >= 5);
+          });
+          if (active.length) {
+            pool = dayPoolSorted(active);
+            activity = dayActivityById;
+          }
+        }
+        if (!pool) {
+          var cutoff = Date.now() / 1000 - 7 * 86400;
+          var recent = basePool.filter(function (p) {
+            return (p.lastBattle || 0) >= cutoff;
+          });
+          pool = recent.length ? dayPoolSorted(recent) : basePool;
+        }
         // The draw follows the Warsaw calendar day, like the
         // admin's manual override below.
         var key = todayWarsawKey();
@@ -18600,9 +18800,27 @@
             return String(r.nickname || "").toLowerCase() ===
               over.nick.toLowerCase();
           })[0];
-          if (forced) p = forced;
+          if (forced) return { player: forced, activity: null, manual: true };
         }
-        return p;
+        return {
+          player: p,
+          activity: activity ? activity[String(p.accountId)] || null : null,
+          manual: false
+        };
+      }
+
+      function pickMemberOfDay(data) {
+        var info = pickMemberOfDayInfo(data);
+        return info ? info.player : null;
+      }
+
+      // "bitwa / bitwy / bitew" (EN: battle / battles) for the
+      // activity note under the member of the day.
+      function dayBattlesWord(n) {
+        if (LANG === "en") return n === 1 ? "battle" : "battles";
+        if (n === 1) return "bitwa";
+        var d = n % 10, h = n % 100;
+        return (d >= 2 && d <= 4 && (h < 12 || h > 14)) ? "bitwy" : "bitew";
       }
 
       function renderMemberOfDay(data) {
@@ -18611,9 +18829,34 @@
         var slot = $("day-slot");
         if (!card || !slot) return;
         if (status) hide(status);
-        var p = pickMemberOfDay(data);
+        var info = pickMemberOfDayInfo(data);
+        var p = info ? info.player : null;
         if (!p) { hide(card); return; }
         show(card);
+        // Why this member qualified: their real activity from the
+        // last 7 days. Only for a draw from the active pool — a
+        // manual admin pick and the fallback pools get no note, so
+        // the card never claims activity it does not know.
+        var activityHtml = "";
+        if (info.activity) {
+          var act = info.activity;
+          var actText;
+          if (act.battles >= 20) {
+            actText = tf("dayActive", {
+              n: fmtInt(act.battles), w: dayBattlesWord(act.battles)
+            });
+            if (act.stronghold > 0) {
+              actText += " · " + tf("dayActiveStronghold",
+                { n: fmtInt(act.stronghold) });
+            }
+          } else {
+            actText = tf("dayActiveStrongholdMain", {
+              n: fmtInt(act.stronghold), w: dayBattlesWord(act.stronghold)
+            });
+          }
+          activityHtml = '<span class="day-activity">' +
+            esc(actText) + "</span>";
+        }
         slot.innerHTML = '<div class="day-body">' +
           '<span class="day-nick font-display">' + nickHtml(p.nickname) + "</span>" +
           wn8Chip(p.wn8) +
@@ -18622,6 +18865,7 @@
           '<span class="day-stats"><span>WR ' + wrHtml(p.winRate) + "</span>" +
           "<span>" + fmtInt(p.battles) + " " + esc(t("battlesWord")) + "</span>" +
           "<span>" + fmtInt(p.dpg) + " DPG</span></span>" +
+          activityHtml +
           '<button type="button" class="btn-ghost day-view-btn" id="day-view-btn">' +
           esc(t("dayView")) + "</button></div>";
         var btn = $("day-view-btn");
