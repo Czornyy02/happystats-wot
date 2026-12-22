@@ -1228,9 +1228,36 @@
         gap: 0.6rem 1.1rem; margin-top: 1rem;
       }
       .day-nick { font-size: 1.55rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
-      .day-recent { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
-      .day-recent-value { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
-      .day-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.95rem; color: var(--dim); }
+      /* Recent stats (unicum.gg) under the nick row: the last 30
+         and 7 days side by side, split by a hairline; the two
+         periods stack on narrow phones */
+      .day-recent-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 0.9rem 1.5rem; margin-top: 1rem; padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+      }
+      .day-period-label {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--dim);
+      }
+      .day-period-stats {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        gap: 0.3rem 1rem; margin-top: 0.35rem;
+        font-size: 0.95rem; color: var(--dim);
+      }
+      .day-period-wn8 { font-size: 1.25rem; font-weight: 800; }
+      .day-stat-label {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+        color: var(--dim);
+      }
+      .day-recent-none {
+        margin-top: 1rem; padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.92rem; color: var(--dim);
+      }
+      @media (max-width: 560px) {
+        .day-recent-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+      }
       .day-activity { font-size: 0.9rem; font-weight: 700; color: var(--gold-bright); }
       .day-view-btn { margin-left: auto; }
 
@@ -7019,6 +7046,7 @@
                   <li data-i18n="ch108Text">Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję</li>
                   <li data-i18n="ch111Text">Klanowicz dnia losuje się teraz spośród aktywnych graczy — tych, którzy grają i działają dla klanu</li>
                   <li data-i18n="ch112Text">Podpis autora strony to teraz Czarnyy</li>
+                  <li data-i18n="ch113Text">Klanowicz dnia pokazuje teraz statystyki z ostatnich 30 i 7 dni</li>
                 </ul>
               </div>
             </section>
@@ -8094,6 +8122,10 @@
           dayActive: "aktywny: {n} {w} w 7 dni",
           dayActiveStronghold: "{n} w twierdzy",
           dayActiveStrongholdMain: "aktywny w twierdzy: {n} {w} w 7 dni",
+          dayRecent30: "Ostatnie 30 dni",
+          dayRecent7: "Ostatnie 7 dni",
+          dayRecentNone: "Brak danych recent",
+          dayRecentLoading: "Pobieram statystyki recent…",
           subtabTournament: "Turniej",
           tabWheel: "Koło fortuny",
           wheelTitle: "Koło fortuny",
@@ -8302,6 +8334,7 @@
           ch110Text: "Master Garage został pierwszym sponsorem klanu — w zakładce Sponsorzy znajdziesz jego baner i logo, a kliknięcie prowadzi do strony warsztatu na Facebooku",
           ch111Text: "Klanowicz dnia losuje się teraz spośród aktywnych graczy — tych, którzy grają i działają dla klanu",
           ch112Text: "Podpis autora strony to teraz Czarnyy",
+          ch113Text: "Klanowicz dnia pokazuje teraz statystyki z ostatnich 30 i 7 dni",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -9180,6 +9213,10 @@
           dayActive: "active: {n} {w} in 7 days",
           dayActiveStronghold: "{n} in Stronghold",
           dayActiveStrongholdMain: "active in Stronghold: {n} {w} in 7 days",
+          dayRecent30: "Last 30 days",
+          dayRecent7: "Last 7 days",
+          dayRecentNone: "No recent stats",
+          dayRecentLoading: "Loading recent stats…",
           subtabTournament: "Tournament",
           tabWheel: "Wheel of Fortune",
           wheelTitle: "Wheel of Fortune",
@@ -9388,6 +9425,7 @@
           ch110Text: "Master Garage is now the clan's first sponsor — see its banner and logo in the Sponsors tab; clicking them opens the workshop's Facebook page",
           ch111Text: "Clan member of the day is now drawn from active players — those who play and contribute to the clan",
           ch112Text: "The site author's signature now reads Czarnyy",
+          ch113Text: "Clan member of the day now shows stats from the last 30 and 7 days",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -18826,6 +18864,39 @@
         return (d >= 2 && d <= 4 && (h < 12 || h > 14)) ? "bitwy" : "bitew";
       }
 
+      // One recent period (last 30 / 7 days) on the member-of-the-day
+      // card: WN8 in its XVM colour, WR, DPG and the battle count.
+      // While loading, placeholders; once the answer lands, a period
+      // with no data or no battles shows calm dashes instead of
+      // invented numbers.
+      function dayPeriodHtml(label, per, loading) {
+        var wn8Html, restHtml;
+        if (loading) {
+          wn8Html = '<span style="color:var(--dim)">…</span>';
+          restHtml = "<span>…</span>";
+        } else if (!per || !per.battles) {
+          wn8Html = '<span style="color:var(--dim)">—</span>';
+          restHtml = "<span>WR —</span><span>— DPG</span><span>0 " +
+            esc(t("battlesWord")) + "</span>";
+        } else {
+          wn8Html = '<span style="color:' +
+            (per.wn8 == null ? "var(--dim)" : wn8Tier(per.wn8).bg) + '">' +
+            (per.wn8 == null ? "—" : fmtInt(per.wn8)) + "</span>";
+          restHtml = "<span>WR " +
+            (per.wr == null ? "—" : wrHtml(per.wr)) + "</span>" +
+            "<span>" + (per.dpg == null ? "—" : fmtInt(per.dpg)) +
+            " DPG</span>" +
+            "<span>" + fmtInt(per.battles) + " " +
+            esc(t("battlesWord")) + "</span>";
+        }
+        return '<div class="day-period">' +
+          '<div class="day-period-label">' + esc(label) + "</div>" +
+          '<div class="day-period-stats">' +
+          '<span class="day-period-wn8 font-display">' +
+          '<span class="day-stat-label">WN8</span> ' + wn8Html +
+          "</span>" + restHtml + "</div></div>";
+      }
+
       function renderMemberOfDay(data) {
         var card = $("day-card");
         var status = $("day-status");
@@ -18860,17 +18931,21 @@
           activityHtml = '<span class="day-activity">' +
             esc(actText) + "</span>";
         }
+        // Nick + overall WN8 chip (context) + activity note on top;
+        // the card's main stats are the recent periods below, filled
+        // in from unicum.gg once they land (placeholders meanwhile,
+        // so the card never disappears or jumps around).
         slot.innerHTML = '<div class="day-body">' +
           '<span class="day-nick font-display">' + nickHtml(p.nickname) + "</span>" +
           wn8Chip(p.wn8) +
-          '<span class="day-recent" id="day-recent-slot">' + esc(t("recentWn8Label")) +
-          ' <span class="day-recent-value font-display" style="color:var(--dim)">…</span></span>' +
-          '<span class="day-stats"><span>WR ' + wrHtml(p.winRate) + "</span>" +
-          "<span>" + fmtInt(p.battles) + " " + esc(t("battlesWord")) + "</span>" +
-          "<span>" + fmtInt(p.dpg) + " DPG</span></span>" +
           activityHtml +
           '<button type="button" class="btn-ghost day-view-btn" id="day-view-btn">' +
-          esc(t("dayView")) + "</button></div>";
+          esc(t("dayView")) + "</button></div>" +
+          '<div class="day-recent-grid" id="day-recent-slot" aria-busy="true" aria-label="' +
+          esc(t("dayRecentLoading")) + '">' +
+          dayPeriodHtml(t("dayRecent30"), null, true) +
+          dayPeriodHtml(t("dayRecent7"), null, true) +
+          "</div>";
         var btn = $("day-view-btn");
         if (btn) {
           btn.addEventListener("click", function () {
@@ -18880,18 +18955,31 @@
             if (searchForm.requestSubmit) searchForm.requestSubmit();
           });
         }
-        // Recent WN8 (30 days) for the highlighted member, from
-        // unicum.gg; "—" when unicum.gg has no data for them. The
-        // captured element goes stale if the card re-renders first.
+        // Recent stats (last 30 and 7 days) for the highlighted
+        // member, from unicum.gg through the shared memoised
+        // fetchUnicum. When unicum.gg has nothing for them — no
+        // answer, or no battles in either period — the card keeps
+        // the nick, the overall chip and the activity note and
+        // shows a calm "no recent stats" line instead. The captured
+        // element goes stale if the card re-renders first.
         var dayRecentEl = $("day-recent-slot");
         if (dayRecentEl) {
           fetchUnicum(p.nickname).then(function (data) {
             if (!dayRecentEl.isConnected) return;
-            var v = data && data.d30 ? data.d30.wn8 : null;
-            var color = v == null ? "var(--dim)" : wn8Tier(v).bg;
-            dayRecentEl.innerHTML = esc(t("recentWn8Label")) +
-              ' <span class="day-recent-value font-display" style="color:' + color + '">' +
-              (v == null ? "—" : fmtInt(v)) + "</span>";
+            var d30 = data ? data.d30 : null;
+            var d7 = data ? data.d7 : null;
+            var hasRecent = (d30 && d30.battles > 0) ||
+              (d7 && d7.battles > 0);
+            dayRecentEl.removeAttribute("aria-busy");
+            dayRecentEl.removeAttribute("aria-label");
+            if (!hasRecent) {
+              dayRecentEl.className = "day-recent-none";
+              dayRecentEl.textContent = t("dayRecentNone");
+              return;
+            }
+            dayRecentEl.innerHTML =
+              dayPeriodHtml(t("dayRecent30"), d30) +
+              dayPeriodHtml(t("dayRecent7"), d7);
           });
         }
       }
