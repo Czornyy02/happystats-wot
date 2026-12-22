@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Marcellus&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Jost:wght@300;400&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -5934,11 +5934,10 @@
       }
 
       /* ============================================================
-         Sponsorzy — an exclusive partner gallery, deliberately
-         unlike every other tab: deep warm-black plaque, hairline
-         gold frame, engraved serif, foil headings. No sparks, no
-         dots — just light on metal. Theme-independent on purpose:
-         the gallery looks the same expensive way in every theme.
+         Sponsorzy — wariant A "Cisza i przestrzeń": prawie czarne
+         tło, jedna cienka złota linia, dużo powietrza, sponsorzy
+         jako prosta lista bez kart i ramek. Zero połysku i ozdób.
+         Własne tło niezależne od motywu strony.
          ============================================================ */
       .tab-btn.tab-sponsors {
         display: inline-flex; align-items: center; justify-content: center;
@@ -5964,324 +5963,167 @@
       .tab-btn.tab-sponsors.active:hover { color: #f7e8bd; }
 
       .sp-wrap {
-        --sp-gold: #c9a45c;
-        --sp-gold-bright: #e9d193;
-        --sp-gold-pale: #f6ead0;
-        --sp-ink: #f3ecdc;
-        --sp-dim: rgba(243, 236, 220, 0.68);
-        --sp-line: rgba(201, 164, 92, 0.35);
-        position: relative;
-        border-radius: 22px;
-        padding: clamp(1.6rem, 5vw, 3rem) clamp(1.1rem, 4.5vw, 2.75rem)
-          clamp(1.8rem, 5vw, 3rem);
-        color: var(--sp-ink);
-        background:
-          radial-gradient(120% 60% at 50% -10%,
-            rgba(201, 164, 92, 0.20), rgba(201, 164, 92, 0) 55%),
-          radial-gradient(90% 50% at 50% 115%,
-            rgba(201, 164, 92, 0.10), rgba(201, 164, 92, 0) 60%),
-          linear-gradient(180deg, #171410 0%, #100e0b 45%, #0c0a08 100%);
-        border: 1px solid rgba(201, 164, 92, 0.45);
-        box-shadow:
-          0 30px 70px rgba(0, 0, 0, 0.55),
-          inset 0 1px 0 rgba(255, 240, 200, 0.14);
-        overflow: hidden;
+        background: #0a0a0a;
+        color: #e9e5dc;
+        font-family: "Jost", "Archivo", sans-serif;
+        font-weight: 300;
+        border-radius: 4px;
       }
-      /* Inner hairline frame, like an engraved plaque */
-      .sp-wrap::before {
-        content: ""; position: absolute; inset: 10px;
-        border: 1px solid rgba(201, 164, 92, 0.22);
-        border-radius: 15px; pointer-events: none;
+      .sp-wrap .szept-tag { color: #c9a86a; }
+      .sp-wrap .nick-owner { color: #e5484d; }
+      .sp-col {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 104px 32px 72px;
+        box-sizing: border-box;
       }
-      .sp-serif {
-        font-family: "Marcellus", "Archivo", Georgia, serif;
-        font-weight: 400; letter-spacing: 0.01em;
-      }
-      .sp-hero { text-align: center; position: relative; }
+      .sp-hero { text-align: center; }
       .sp-eyebrow {
-        margin: 0; font-size: 0.78rem; font-weight: 600;
-        letter-spacing: 0.34em; text-transform: uppercase;
-        color: var(--sp-dim);
+        margin: 0; font-size: 11px; font-weight: 400;
+        letter-spacing: 0.5em; text-indent: 0.5em;
+        text-transform: uppercase; color: #8d877b;
       }
-      .sp-eyebrow .szept-tag { color: var(--sp-gold-bright); }
       .sp-title {
-        margin: 0.55rem 0 0;
-        font-size: clamp(2.6rem, 9vw, 4.3rem); line-height: 1.05;
-        background: linear-gradient(175deg,
-          #f9efce 0%, #ecd28f 38%, #c9a45c 62%, #9a7a3c 82%, #e6cc8d 100%);
-        -webkit-background-clip: text; background-clip: text;
-        -webkit-text-fill-color: transparent; color: transparent;
+        margin: 34px 0 0; font-size: 30px; font-weight: 300;
+        letter-spacing: 0.52em; text-indent: 0.52em;
+        text-transform: uppercase; color: #e9e5dc;
       }
       .sp-hero-sub {
-        margin: 0.9rem auto 0; max-width: 34rem;
-        color: var(--sp-dim); font-size: 1rem; line-height: 1.65;
+        margin: 36px auto 0; max-width: 500px;
+        font-size: 16px; line-height: 1.9; color: #a49d90;
       }
-      .sp-rule {
-        display: flex; align-items: center; gap: 0.9rem;
-        margin: 1.9rem auto 0; max-width: 26rem;
+      .sp-line {
+        width: 56px; height: 1px; background: #c9a86a;
+        margin: 52px auto 0;
       }
-      .sp-rule::before, .sp-rule::after {
-        content: ""; flex: 1; height: 1px;
-        background: linear-gradient(90deg,
-          transparent, var(--sp-line), transparent);
+      /* Poziomy sponsorów: prosta lista, tylko cienkie linie */
+      .sp-tier-block { margin-top: 88px; }
+      .sp-tier-label {
+        margin: 0; text-align: center;
+        font-size: 11px; font-weight: 400;
+        letter-spacing: 0.45em; text-indent: 0.45em;
+        text-transform: uppercase; color: #8d877b;
       }
-      .sp-diamond {
-        width: 8px; height: 8px; flex-shrink: 0;
-        transform: rotate(45deg);
-        background: linear-gradient(135deg, #f0d99a, #a9853f);
-        box-shadow: 0 0 10px rgba(201, 164, 92, 0.55);
+      .sp-tier-label-gold { color: #c9a86a; }
+      .sp-list { margin-top: 26px; }
+      .sp-row {
+        display: flex; align-items: center; gap: 30px;
+        padding: 38px 8px;
+        border-bottom: 1px solid #1e1e1c;
       }
-      .sp-tier-head {
-        display: flex; align-items: center; gap: 1rem;
-        margin: 2.6rem 0 1.15rem;
-      }
-      .sp-tier-head h3 {
-        margin: 0; font-size: clamp(1.25rem, 4vw, 1.6rem);
-        color: var(--sp-gold-pale); white-space: normal;
-      }
-      .sp-tier-head::after {
-        content: ""; flex: 1; height: 1px;
-        background: linear-gradient(90deg, var(--sp-line), transparent);
-      }
-      .sp-grid {
-        display: grid; gap: 1.1rem;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-      }
-      .sp-grid-gold {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-      }
-      .sp-card {
-        position: relative; overflow: hidden;
-        display: flex; flex-direction: column; align-items: center;
-        text-align: center;
-        padding: 1.9rem 1.4rem 1.6rem;
-        border-radius: 16px;
-        background: linear-gradient(180deg,
-          rgba(255, 246, 220, 0.055), rgba(255, 246, 220, 0.015));
-        border: 1px solid rgba(201, 164, 92, 0.28);
-        transition: border-color 0.35s ease, transform 0.35s ease,
-          box-shadow 0.35s ease;
-      }
-      .sp-card:hover {
-        border-color: rgba(227, 201, 140, 0.65);
-        transform: translateY(-3px);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45),
-          0 0 24px rgba(201, 164, 92, 0.12);
-      }
-      .sp-card-gold {
-        padding: 2.5rem 1.7rem 2rem;
-        border-color: rgba(227, 201, 140, 0.55);
-        background:
-          radial-gradient(110% 70% at 50% 0%,
-            rgba(201, 164, 92, 0.16), rgba(201, 164, 92, 0) 60%),
-          linear-gradient(180deg,
-            rgba(255, 246, 220, 0.07), rgba(255, 246, 220, 0.02));
-        box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.18),
-          0 16px 38px rgba(0, 0, 0, 0.4);
-      }
-      /* A single slow sheen sweeping the premium cards on hover */
-      .sp-card-gold::after, .sp-card-silver::after {
-        content: ""; position: absolute; inset: 0;
-        background: linear-gradient(115deg,
-          transparent 32%, rgba(255, 242, 205, 0.13) 48%,
-          rgba(255, 242, 205, 0.03) 56%, transparent 70%);
-        transform: translateX(-130%);
-        transition: transform 1.15s ease;
-        pointer-events: none;
-      }
-      .sp-card-gold:hover::after, .sp-card-silver:hover::after {
-        transform: translateX(130%);
-      }
-      .sp-card-silver { border-color: rgba(216, 222, 232, 0.34); }
-      .sp-card-silver:hover { border-color: rgba(226, 232, 242, 0.6); }
-      .sp-logo-box {
-        position: relative;
-        display: flex; align-items: center; justify-content: center;
-        width: 100%; min-height: 5.2rem; margin-bottom: 1.15rem;
-      }
-      .sp-card-gold .sp-logo-box { min-height: 6.4rem; }
-      .sp-logo-img {
-        max-width: 82%; max-height: 5.2rem; object-fit: contain;
-        filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
-      }
-      .sp-card-gold .sp-logo-img { max-height: 6.4rem; }
+      .sp-row:first-child { border-top: 1px solid #1e1e1c; }
       .sp-monogram {
+        flex-shrink: 0; width: 58px; height: 58px;
         display: flex; align-items: center; justify-content: center;
-        width: 5.2rem; height: 5.2rem; border-radius: 50%;
-        font-size: 1.9rem; color: var(--sp-gold-pale);
-        border: 1px solid rgba(227, 201, 140, 0.65);
-        box-shadow:
-          inset 0 0 0 5px #14110d,
-          inset 0 0 0 6px rgba(201, 164, 92, 0.4),
-          0 10px 26px rgba(0, 0, 0, 0.45);
-        background: radial-gradient(circle at 50% 32%,
-          rgba(201, 164, 92, 0.28), rgba(201, 164, 92, 0.05) 70%);
+        border: 1px solid #3a372f; border-radius: 50%;
+        font-size: 14px; font-weight: 300;
+        letter-spacing: 0.22em; text-indent: 0.22em;
+        text-transform: uppercase; color: #cfc8b8;
+        box-sizing: border-box;
       }
-      .sp-card-gold .sp-monogram {
-        width: 6.4rem; height: 6.4rem; font-size: 2.35rem;
+      .sp-row-gold .sp-monogram { border-color: #c9a86a; color: #c9a86a; }
+      .sp-logo-img {
+        flex-shrink: 0; height: 58px; width: auto; max-width: 150px;
+        object-fit: contain;
       }
-      .sp-card-silver .sp-monogram {
-        color: #eef1f6; border-color: rgba(216, 222, 232, 0.6);
-        box-shadow:
-          inset 0 0 0 5px #14110d,
-          inset 0 0 0 6px rgba(216, 222, 232, 0.35),
-          0 10px 26px rgba(0, 0, 0, 0.45);
-        background: radial-gradient(circle at 50% 32%,
-          rgba(216, 222, 232, 0.22), rgba(216, 222, 232, 0.04) 70%);
-      }
+      .sp-row-main { min-width: 0; }
       .sp-name {
-        margin: 0; width: 100%;
-        font-size: clamp(1.35rem, 4.6vw, 1.7rem); line-height: 1.25;
-        color: var(--sp-gold-pale);
-        overflow-wrap: anywhere; hyphens: auto;
-      }
-      .sp-card-gold .sp-name { font-size: clamp(1.7rem, 5.6vw, 2.25rem); }
-      .sp-badge {
-        margin-top: 0.75rem;
-        font-size: 0.68rem; font-weight: 700;
+        margin: 0; font-size: 17px; font-weight: 300;
         letter-spacing: 0.26em; text-transform: uppercase;
-        color: var(--sp-gold-bright);
-        border: 1px solid rgba(201, 164, 92, 0.45);
-        border-radius: 999px; padding: 0.32rem 0.85rem 0.32rem 1.05rem;
-        background: rgba(201, 164, 92, 0.08);
+        color: #e9e5dc; overflow-wrap: anywhere;
       }
-      .sp-badge-silver {
-        color: #dfe5ee; border-color: rgba(216, 222, 232, 0.4);
-        background: rgba(216, 222, 232, 0.07);
-      }
-      .sp-badge-partner {
-        color: var(--sp-dim); border-color: rgba(243, 236, 220, 0.25);
-        background: transparent;
-      }
-      .sp-desc {
-        margin: 0.95rem 0 0; color: var(--sp-dim);
-        font-size: 0.95rem; line-height: 1.65; overflow-wrap: anywhere;
+      .sp-row-gold .sp-name { font-size: 20px; }
+      .sp-meta {
+        margin: 10px 0 0; font-size: 11px; font-weight: 400;
+        letter-spacing: 0.3em; text-transform: uppercase;
+        color: #7c766a; line-height: 1.8; overflow-wrap: anywhere;
       }
       .sp-visit {
-        margin-top: auto; padding-top: 1.25rem;
-        color: var(--sp-gold-bright); text-decoration: none;
-        font-size: 0.82rem; font-weight: 700;
-        letter-spacing: 0.14em; text-transform: uppercase;
+        display: inline-block; margin-top: 10px;
+        font-size: 11px; font-weight: 400;
+        letter-spacing: 0.3em; text-transform: uppercase;
+        color: #c9a86a; text-decoration: none;
       }
-      .sp-visit:hover { color: #f7e8bd; text-decoration: underline;
-        text-underline-offset: 4px; }
-      /* Empty gallery: reserved places, an invitation — not an error */
+      .sp-visit:hover { text-decoration: underline; }
+      /* Pusty stan */
+      .sp-empty { margin-top: 104px; text-align: center; }
+      .sp-empty-plus {
+        display: block; font-size: 26px; font-weight: 300;
+        line-height: 1; color: #c9a86a;
+      }
+      .sp-empty-title {
+        margin: 28px 0 0; font-size: 16px; font-weight: 300;
+        letter-spacing: 0.34em; text-indent: 0.34em;
+        text-transform: uppercase; color: #e9e5dc;
+      }
       .sp-empty-note {
-        margin: 2.4rem auto 0; max-width: 32rem; text-align: center;
-        color: var(--sp-dim); line-height: 1.7; font-size: 1rem;
+        margin: 24px auto 0; max-width: 420px;
+        font-size: 14px; line-height: 1.9; color: #8d877b;
       }
-      .sp-slot {
-        display: flex; flex-direction: column; align-items: center;
-        text-align: center; gap: 0.35rem;
-        padding: 2.1rem 1.3rem 1.8rem; border-radius: 16px;
-        border: 1px dashed rgba(201, 164, 92, 0.4);
-        background: rgba(255, 246, 220, 0.02);
-      }
-      .sp-slot .sp-monogram {
-        width: 4.6rem; height: 4.6rem; font-size: 1.5rem;
-        color: rgba(233, 209, 147, 0.75);
-        border-style: dashed; margin-bottom: 0.7rem;
-      }
-      .sp-slot-title {
-        margin: 0; font-size: 1.3rem; color: var(--sp-gold-pale);
-        overflow-wrap: anywhere;
-      }
-      .sp-slot-tier {
-        font-size: 0.68rem; font-weight: 700;
-        letter-spacing: 0.26em; text-transform: uppercase;
-        color: var(--sp-dim);
-      }
-      /* Support tiers */
-      .sp-support { margin-top: 3.4rem; position: relative; }
-      .sp-support-head { text-align: center; }
+      /* Wspieraj klan */
+      .sp-support { margin-top: 128px; text-align: center; }
+      .sp-support .sp-line { margin: 0 auto 64px; }
       .sp-support-title {
-        margin: 0; font-size: clamp(1.9rem, 6.5vw, 2.7rem);
-        background: linear-gradient(175deg,
-          #f9efce 0%, #ecd28f 45%, #c9a45c 75%, #e6cc8d 100%);
-        -webkit-background-clip: text; background-clip: text;
-        -webkit-text-fill-color: transparent; color: transparent;
+        margin: 0; font-size: 22px; font-weight: 300;
+        letter-spacing: 0.45em; text-indent: 0.45em;
+        text-transform: uppercase; color: #e9e5dc;
       }
       .sp-support-sub {
-        margin: 0.6rem 0 0; color: var(--sp-dim);
-        font-size: 1rem; line-height: 1.6;
+        margin: 30px auto 0; max-width: 520px;
+        font-size: 15px; line-height: 1.9; color: #a49d90;
       }
-      .sp-support-sub .szept-tag { color: var(--sp-gold-bright); }
       .sp-tiers {
-        display: grid; gap: 1.1rem; margin-top: 2rem;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
-        align-items: stretch;
+        margin-top: 72px; display: grid;
+        grid-template-columns: repeat(3, 1fr); gap: 48px;
+        text-align: left;
       }
-      .sp-tier-card {
-        position: relative; overflow: hidden;
-        display: flex; flex-direction: column;
-        padding: 1.8rem 1.5rem 1.6rem; border-radius: 16px;
-        border: 1px solid rgba(201, 164, 92, 0.26);
-        background: linear-gradient(180deg,
-          rgba(255, 246, 220, 0.045), rgba(255, 246, 220, 0.012));
+      .sp-tier { border-top: 1px solid #26241f; padding-top: 30px; }
+      .sp-tier-kicker {
+        margin: 0; font-size: 10px; font-weight: 400;
+        letter-spacing: 0.4em; text-transform: uppercase;
+        color: #5d594f;
       }
-      .sp-tier-card h4 {
-        margin: 0; font-size: 1.45rem; color: var(--sp-gold-pale);
+      .sp-tier-gold .sp-tier-kicker { color: #c9a86a; }
+      .sp-tier-name {
+        margin: 14px 0 0; font-size: 13px; font-weight: 400;
+        letter-spacing: 0.4em; text-transform: uppercase;
+        color: #cfc8b8;
       }
-      .sp-tier-card ul {
-        margin: 1.05rem 0 0; padding: 0; list-style: none;
-        display: grid; gap: 0.65rem;
-        color: var(--sp-dim); font-size: 0.95rem; line-height: 1.55;
+      .sp-tier-gold .sp-tier-name { color: #c9a86a; }
+      .sp-tier ul { list-style: none; margin: 18px 0 0; padding: 0; }
+      .sp-tier li {
+        font-size: 13.5px; line-height: 1.75; color: #8d877b;
+        padding: 7px 0;
       }
-      .sp-tier-card li {
-        display: flex; gap: 0.65rem; align-items: flex-start;
-      }
-      .sp-tier-card li::before {
-        content: ""; flex-shrink: 0; margin-top: 0.42rem;
-        width: 6px; height: 6px; transform: rotate(45deg);
-        background: linear-gradient(135deg, #f0d99a, #a9853f);
-      }
-      .sp-tier-silver { border-color: rgba(216, 222, 232, 0.32); }
-      .sp-tier-silver h4 { color: #eef1f6; }
-      .sp-tier-gold {
-        border-color: rgba(227, 201, 140, 0.6);
-        background:
-          radial-gradient(115% 75% at 50% 0%,
-            rgba(201, 164, 92, 0.18), rgba(201, 164, 92, 0) 62%),
-          linear-gradient(180deg,
-            rgba(255, 246, 220, 0.075), rgba(255, 246, 220, 0.02));
-        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42),
-          inset 0 1px 0 rgba(255, 240, 200, 0.2);
-      }
-      .sp-cta { margin-top: 2.3rem; text-align: center; }
-      .sp-cta-desc {
-        margin: 0 auto 1.25rem; max-width: 34rem;
-        color: var(--sp-dim); line-height: 1.7; font-size: 1rem;
-        overflow-wrap: anywhere;
-      }
-      .sp-cta-desc .nick-owner { color: #ff6b6f; font-weight: 700; }
       .sp-cta-btn {
-        display: inline-flex; align-items: center; gap: 0.6rem;
-        padding: 0.95rem 2.1rem; border-radius: 999px;
-        font-weight: 800; font-size: 1rem; letter-spacing: 0.02em;
-        color: #241a08; text-decoration: none;
-        background: linear-gradient(180deg, #f2dc9f, #c9a45c 55%, #a9853f);
-        border: 1px solid rgba(255, 240, 200, 0.65);
-        box-shadow: 0 14px 34px rgba(201, 164, 92, 0.3),
-          inset 0 1px 0 rgba(255, 252, 240, 0.8);
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        display: inline-block; margin-top: 80px;
+        padding: 19px 52px; background: transparent;
+        border: 1px solid #c9a86a; color: #c9a86a;
+        font-size: 12px; font-weight: 400;
+        letter-spacing: 0.38em; text-indent: 0.38em;
+        text-transform: uppercase; text-decoration: none;
+        transition: background 0.25s ease, color 0.25s ease;
         overflow-wrap: anywhere;
       }
-      .sp-cta-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 20px 42px rgba(201, 164, 92, 0.4),
-          inset 0 1px 0 rgba(255, 252, 240, 0.8);
+      .sp-cta-btn:hover { background: #c9a86a; color: #0a0a0a; }
+      .sp-cta-note {
+        margin: 32px auto 0; max-width: 460px;
+        font-size: 13px; line-height: 1.8; color: #8d877b;
       }
-      /* Gentle entrance, staggered by inline animation-delay */
-      @keyframes sp-rise {
-        from { opacity: 0; transform: translateY(16px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .sp-anim { animation: sp-rise 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
-      @media (prefers-reduced-motion: reduce) {
-        .sp-anim { animation: none; }
-        .sp-card, .sp-cta-btn { transition: none; }
-        .sp-card:hover, .sp-cta-btn:hover { transform: none; }
-        .sp-card-gold::after, .sp-card-silver::after { display: none; }
+      @media (max-width: 640px) {
+        .sp-col { padding: 84px 24px 60px; }
+        .sp-title { font-size: 23px; letter-spacing: 0.42em;
+          text-indent: 0.42em; }
+        .sp-tier-block { margin-top: 68px; }
+        .sp-row { gap: 20px; padding: 30px 2px; }
+        .sp-monogram { width: 48px; height: 48px; font-size: 12px; }
+        .sp-logo-img { height: 48px; max-width: 110px; }
+        .sp-name { font-size: 14px; letter-spacing: 0.2em; }
+        .sp-row-gold .sp-name { font-size: 16px; }
+        .sp-support { margin-top: 96px; }
+        .sp-support-title { font-size: 18px; }
+        .sp-tiers { grid-template-columns: 1fr; gap: 40px; }
+        .sp-cta-btn { padding: 19px 36px; }
       }
       .admin-subhead { margin: 1.4rem 0 0.4rem; font-size: 1rem; }
     </style>
@@ -7018,11 +6860,12 @@
         <div id="survey-slot"></div>
       </div>
 
-      <!-- Sponsorzy tab: the clan's exclusive partner gallery plus
+      <!-- Sponsorzy tab: quiet black partner list plus
            the "Wspieraj klan" support tiers. Sponsors and the
            support link come from the site settings (edited by the
-           administrator in the player panel). Filled in by
-           renderSponsors(). -->
+           administrator in the player panel); until the admin
+           saves a list, Master Garage shows as the built-in
+           first sponsor. Filled in by renderSponsors(). -->
       <div id="tab-sponsors" class="hidden" style="margin-top:1.5rem">
         <div id="sponsors-slot"></div>
       </div>
@@ -7130,7 +6973,8 @@
               <div class="ch-cat-block ch-cat-block-added">
                 <h4 class="ch-cat-title ch-cat-added" data-i18n="chCatAdded">Dodaliśmy</h4>
                 <ul class="ch-list">
-                  <li data-i18n="ch109Text">Nowa zakładka Sponsorzy — elegancka galeria partnerów klanu i sekcja „Wspieraj klan” z poziomami wsparcia</li>
+                  <li data-i18n="ch109Text">Nowa zakładka Sponsorzy — partnerzy klanu i sekcja „Wspieraj klan” z poziomami wsparcia</li>
+                  <li data-i18n="ch110Text">Master Garage został pierwszym sponsorem klanu — znajdziesz go w zakładce Sponsorzy</li>
                 </ul>
               </div>
               <div class="ch-cat-block ch-cat-block-changed">
@@ -8034,25 +7878,27 @@
           tabTests: "TESTY",
           tabSponsors: "Sponsorzy",
           spEyebrowA: "Klan",
-          spHeroSub: "Firmy i osoby, które wspierają nasz klan. Dziękujemy, że jesteście z nami — ta galeria jest Wasza.",
+          spHeroSub: "Firmy i osoby, które wspierają nasz klan. Dziękujemy, że jesteście z nami.",
           spTierGoldHead: "Sponsorzy złoci",
           spTierSilverHead: "Sponsorzy srebrni",
           spTierPartnerHead: "Partnerzy",
           spBadgeGold: "Sponsor złoty",
           spBadgeSilver: "Sponsor srebrny",
           spBadgePartner: "Partner",
+          spDefaultDesc: "Konserwacja podwozia — warsztat, który dba o klan",
           spVisit: "Odwiedź stronę",
           spEmptyTitle: "Tu może być Twoje logo",
-          spEmptyNote: "Galeria sponsorów czeka na pierwszych partnerów. Jeśli chcesz wesprzeć klan i zobaczyć tu swoją nazwę, zajrzyj do sekcji poniżej.",
+          spEmptyNote: "Jeśli chcesz wesprzeć klan i zobaczyć tu swoją nazwę, zajrzyj do sekcji poniżej.",
           spSupportTitle: "Wspieraj klan",
+          spLevelLabel: "Poziom wsparcia",
           spSupportSubA: "Zostań sponsorem klanu",
           spTierPartner: "Partner",
           spTierSilver: "Srebrny",
           spTierGold: "Złoty",
-          spBenPartner1: "Logo na tej stronie, w galerii partnerów klanu",
-          spBenSilver1: "Logo na tej stronie, w galerii partnerów klanu",
+          spBenPartner1: "Logo na tej stronie, wśród partnerów klanu",
+          spBenSilver1: "Logo na tej stronie, wśród partnerów klanu",
           spBenSilver2: "Wyróżnienie wśród sponsorów",
-          spBenGold1: "Duża, wyróżniona karta sponsora na tej stronie",
+          spBenGold1: "Wyróżnione miejsce na tej stronie",
           spBenGold2: "Podziękowanie na Discordzie klanu",
           spSupportDefaultDesc: "Każde wsparcie pomaga utrzymać stronę klanu i organizować wydarzenia dla klanowiczów. Dziękujemy!",
           spSupportBtnDefault: "Wspieraj klan",
@@ -8062,6 +7908,7 @@
           spAdminTitle: "Kreator sponsorów",
           spAdminNote: "Sponsorzy z tej listy pokazują się w zakładce Sponsorzy dla całego klanu. Strzałki zmieniają kolejność. Bez adresu logo pokaże się elegancki monogram z pierwszych liter nazwy.",
           spAdminEmpty: "Nie masz jeszcze sponsorów. Dodaj pierwszego poniżej — do tego czasu zakładka pokazuje zaproszenie „Tu może być Twoje logo”.",
+          spAdminDefaultNote: "Master Garage jest na liście od startu jako sponsor złoty — możesz go edytować, przenieść albo usunąć jak każdego sponsora. Pierwszy zapis kreatora zachowa go na liście.",
           spAdminName: "Nazwa sponsora",
           spAdminNamePh: "np. Nazwa firmy albo osoby",
           spAdminTier: "Poziom",
@@ -8410,7 +8257,8 @@
           ch107Text: "Szybkie głosowania — administrator zadaje pytanie, a klan głosuje na górze zakładki Statystyki",
           ch108Date: "22 grudnia 2026",
           ch108Text: "Poprawka: kliknięcia działają od razu, zmiana motywu zapisuje się bez błędu sesji, a strona zawsze pobiera najnowszą wersję",
-          ch109Text: "Nowa zakładka Sponsorzy — elegancka galeria partnerów klanu i sekcja „Wspieraj klan” z poziomami wsparcia",
+          ch109Text: "Nowa zakładka Sponsorzy — partnerzy klanu i sekcja „Wspieraj klan” z poziomami wsparcia",
+          ch110Text: "Master Garage został pierwszym sponsorem klanu — znajdziesz go w zakładce Sponsorzy",
           ch95Text: "Nowy motyw strony: Magiczny las — szmaragdowa noc, mgła i świetliki; administrator wybiera go w Panelu gracza",
           ch94Text: "Stronę można zainstalować jako aplikację na telefon i PC",
           ch93Text: "Nowa zakładka Trener AI — analiza Twojej gry i pytania o WoT",
@@ -9111,25 +8959,27 @@
           tabTests: "TESTY",
           tabSponsors: "Sponsors",
           spEyebrowA: "Clan",
-          spHeroSub: "The companies and people who support our clan. Thank you for being with us — this gallery is yours.",
+          spHeroSub: "The companies and people who support our clan. Thank you for being with us.",
           spTierGoldHead: "Gold sponsors",
           spTierSilverHead: "Silver sponsors",
           spTierPartnerHead: "Partners",
           spBadgeGold: "Gold sponsor",
           spBadgeSilver: "Silver sponsor",
           spBadgePartner: "Partner",
+          spDefaultDesc: "Chassis conservation — the workshop that looks after the clan",
           spVisit: "Visit website",
           spEmptyTitle: "Your logo could be here",
-          spEmptyNote: "The sponsor gallery is waiting for its first partners. If you would like to support the clan and see your name here, take a look at the section below.",
+          spEmptyNote: "If you would like to support the clan and see your name here, take a look at the section below.",
           spSupportTitle: "Support the clan",
+          spLevelLabel: "Support level",
           spSupportSubA: "Become a sponsor of clan",
           spTierPartner: "Partner",
           spTierSilver: "Silver",
           spTierGold: "Gold",
-          spBenPartner1: "Your logo on this page, in the clan partner gallery",
-          spBenSilver1: "Your logo on this page, in the clan partner gallery",
+          spBenPartner1: "Your logo on this page, among the clan partners",
+          spBenSilver1: "Your logo on this page, among the clan partners",
           spBenSilver2: "A highlighted place among the sponsors",
-          spBenGold1: "A large, featured sponsor card on this page",
+          spBenGold1: "A featured place on this page",
           spBenGold2: "A thank-you on the clan Discord",
           spSupportDefaultDesc: "Every bit of support helps keep the clan page running and fund events for clan members. Thank you!",
           spSupportBtnDefault: "Support the clan",
@@ -9139,6 +8989,7 @@
           spAdminTitle: "Sponsor creator",
           spAdminNote: "Sponsors from this list appear in the Sponsors tab for the whole clan. The arrows change the order. Without a logo URL, an elegant monogram from the first letters of the name is shown.",
           spAdminEmpty: "No sponsors yet. Add the first one below — until then the tab shows the “Your logo could be here” invitation.",
+          spAdminDefaultNote: "Master Garage is on the list from the start as a gold sponsor — you can edit, move or delete it like any sponsor. Your first save in the creator keeps it on the list.",
           spAdminName: "Sponsor name",
           spAdminNamePh: "e.g. A company or person name",
           spAdminTier: "Tier",
@@ -9487,7 +9338,8 @@
           ch107Text: "Quick polls — the administrator asks a question and the clan votes at the top of the Statistics tab",
           ch108Date: "22 December 2026",
           ch108Text: "Fix: clicks work at once, theme changes save without a session error, and the page always loads its newest version",
-          ch109Text: "New Sponsors tab — an elegant clan partner gallery and a “Support the clan” section with support tiers",
+          ch109Text: "New Sponsors tab — clan partners and a “Support the clan” section with support tiers",
+          ch110Text: "Master Garage is now the clan's first sponsor — see it in the Sponsors tab",
           ch95Text: "New page theme: Magic Forest — an emerald night with mist and fireflies; the administrator picks it in the Player panel",
           ch94Text: "The page can now be installed as an app on your phone and PC",
           ch93Text: "New AI Coach tab — an analysis of your play and answers to WoT questions",
@@ -10399,6 +10251,11 @@
         // administrator in the player panel (Sponsorzy tab).
         // Kept here so saving anything else never wipes them;
         // logo/link/support URLs are http/https only.
+        // sponsorsCustomized marks that the admin has saved a
+        // sponsor list of their own: until then an empty list
+        // shows the built-in default sponsor (Master Garage),
+        // and after it an empty list really is empty.
+        var sponsorsCustomized = r.sponsorsCustomized === true;
         var sponsors = [];
         if (Array.isArray(r.sponsors)) {
           r.sponsors.forEach(function (sp, i) {
@@ -10470,6 +10327,7 @@
           customTabs: customTabs,
           cursorFx: cursorFx,
           sponsors: sponsors,
+          sponsorsCustomized: sponsorsCustomized || sponsors.length > 0,
           support: support
         };
       }
@@ -14279,15 +14137,21 @@
       }
 
 
-      // ---- Sponsorzy: exclusive partner gallery + support ----
+      // ---- Sponsorzy: cisza i przestrzeń + wsparcie ----
       // Sponsors (settings.sponsors) and the support button
       // (settings.support) are edited by the administrator in
       // the player panel and saved through saveSettings like the
-      // creators above. The gallery groups sponsors by tier —
+      // creators above. The list groups sponsors by tier —
       // gold, silver, partner — keeping the admin's order inside
       // each tier. No payment data ever lives on the page: the
       // support button is only an external link the admin pastes,
       // and until then it invites people to the clan Discord.
+      // Master Garage is the built-in first sponsor: while the
+      // admin has never saved a sponsor list, the tab and the
+      // creator both show it (gold, MG monogram, no link). The
+      // first creator save materialises it into the stored list,
+      // so it survives; from then on the admin's own list rules
+      // and Master Garage can be edited or deleted like anyone.
       var SPONSOR_TIERS = [
         { id: "gold", headKey: "spTierGoldHead", badgeKey: "spBadgeGold" },
         { id: "silver", headKey: "spTierSilverHead",
@@ -14298,6 +14162,49 @@
       var CREATOR_SPONSOR_FIELDS = ["sp-name", "sp-tier",
         "sp-logo-url", "sp-link-url", "sp-desc"];
       var SPONSOR_DISCORD_URL = "https://discord.gg/mkqaxkVkMn";
+      var DEFAULT_SPONSOR_ID = "master-garage";
+
+      function defaultSponsor() {
+        return {
+          id: DEFAULT_SPONSOR_ID,
+          name: "Master Garage",
+          tier: "gold",
+          logoUrl: "",
+          linkUrl: "",
+          desc: t("spDefaultDesc")
+        };
+      }
+      // The sponsor list as shown: the admin's saved list, or
+      // the built-in Master Garage until the admin saves one.
+      function effectiveSponsors() {
+        var list = siteSettings.sponsors || [];
+        if (list.length || siteSettings.sponsorsCustomized) {
+          return list;
+        }
+        return [defaultSponsor()];
+      }
+      // Before a creator save mutates next.sponsors, seed the
+      // default sponsor into the stored list (once) so the
+      // first save never drops Master Garage, and mark the
+      // list as the admin's own — deleting every sponsor then
+      // leaves a truly empty list instead of reviving it.
+      function materializeSponsors(next) {
+        if (!next.sponsors.length && !next.sponsorsCustomized) {
+          next.sponsors = [defaultSponsor()];
+        }
+        next.sponsorsCustomized = true;
+      }
+      // The default description stays bilingual even after it
+      // is stored in one language; a description the admin
+      // typed themselves is shown as written.
+      function sponsorDesc(sp, tier) {
+        if (sp.id === DEFAULT_SPONSOR_ID &&
+            (sp.desc === I18N.pl.spDefaultDesc ||
+             sp.desc === I18N.en.spDefaultDesc)) {
+          return t("spDefaultDesc");
+        }
+        return sp.desc || t(tier.badgeKey);
+      }
 
       function sponsorMonogram(name) {
         var words = String(name || "").trim().split(/\s+/)
@@ -14308,37 +14215,32 @@
         }).join("");
         return letters || "S";
       }
-      function sponsorCardHtml(sp, tier, delay) {
-        var html = '<article class="sp-card sp-card-' + tier.id +
-          ' sp-anim" style="animation-delay:' + delay + 'ms">' +
-          '<div class="sp-logo-box">';
+      function sponsorRowHtml(sp, tier) {
+        var html = '<article class="sp-row sp-row-' + tier.id + '">';
         if (sp.logoUrl) {
           html += '<img class="sp-logo-img" src="' + esc(sp.logoUrl) +
             '" alt="' + esc(sp.name) + '" loading="lazy" ' +
             'decoding="async" referrerpolicy="no-referrer" />';
         } else {
-          html += '<span class="sp-monogram sp-serif" ' +
-            'aria-hidden="true">' + esc(sponsorMonogram(sp.name)) +
-            "</span>";
+          html += '<span class="sp-monogram" aria-hidden="true">' +
+            esc(sponsorMonogram(sp.name)) + "</span>";
         }
-        html += "</div>" +
-          '<h4 class="sp-name sp-serif">' + esc(sp.name) + "</h4>" +
-          '<span class="sp-badge sp-badge-' + tier.id + '">' +
-          esc(t(tier.badgeKey)) + "</span>";
-        if (sp.desc) {
-          html += '<p class="sp-desc">' + esc(sp.desc) + "</p>";
-        }
+        html += '<div class="sp-row-main">' +
+          '<h4 class="sp-name">' + esc(sp.name) + "</h4>" +
+          '<p class="sp-meta">' +
+          esc(sponsorDesc(sp, tier)) + "</p>";
         if (sp.linkUrl) {
           html += '<a class="sp-visit" href="' + esc(sp.linkUrl) +
             '" target="_blank" rel="noopener noreferrer">' +
-            esc(t("spVisit")) + " ↗</a>";
+            esc(t("spVisit")) + " \u2197</a>";
         }
-        return html + "</article>";
+        return html + "</div></article>";
       }
-      function sponsorTierCardHtml(tierId, titleKey, benefitKeys, delay) {
-        return '<div class="sp-tier-card sp-tier-' + tierId +
-          ' sp-anim" style="animation-delay:' + delay + 'ms">' +
-          '<h4 class="sp-serif">' + esc(t(titleKey)) + "</h4><ul>" +
+      function sponsorTierHtml(tierId, titleKey, benefitKeys) {
+        return '<div class="sp-tier sp-tier-' + tierId + '">' +
+          '<p class="sp-tier-kicker">' + esc(t("spLevelLabel")) +
+          '</p><h4 class="sp-tier-name">' + esc(t(titleKey)) +
+          "</h4><ul>" +
           benefitKeys.map(function (k) {
             return "<li>" + esc(t(k)) + "</li>";
           }).join("") + "</ul></div>";
@@ -14346,103 +14248,82 @@
       function renderSponsors() {
         var slot = $("sponsors-slot");
         if (!slot) return;
-        var sponsors = siteSettings.sponsors || [];
+        var sponsors = effectiveSponsors();
         var support = siteSettings.support || {};
-        var delay = 0;
-        function nextDelay() { delay += 90; return delay; }
-        var html = '<section class="sp-wrap">' +
-          '<div class="sp-hero sp-anim">' +
+        var html = '<section class="sp-wrap"><div class="sp-col">' +
+          '<div class="sp-hero">' +
           '<p class="sp-eyebrow">' + esc(t("spEyebrowA")) +
           ' <span class="szept-tag">[SZEPT]</span></p>' +
-          '<h2 class="sp-title sp-serif">' + esc(t("tabSponsors")) +
-          "</h2>" +
+          '<h2 class="sp-title">' + esc(t("tabSponsors")) + "</h2>" +
           '<p class="sp-hero-sub">' + esc(t("spHeroSub")) + "</p>" +
-          '<div class="sp-rule" aria-hidden="true">' +
-          '<span class="sp-diamond"></span></div></div>';
+          '<div class="sp-line" aria-hidden="true"></div></div>';
         if (sponsors.length) {
           SPONSOR_TIERS.forEach(function (tier) {
             var group = sponsors.filter(function (sp) {
               return sp.tier === tier.id;
             });
             if (!group.length) return;
-            html += '<div class="sp-tier-head sp-anim" ' +
-              'style="animation-delay:' + nextDelay() + 'ms">' +
-              '<span class="sp-diamond" aria-hidden="true"></span>' +
-              '<h3 class="sp-serif">' + esc(t(tier.headKey)) +
-              "</h3></div>" +
-              '<div class="sp-grid' +
-              (tier.id === "gold" ? " sp-grid-gold" : "") + '">' +
+            html += '<div class="sp-tier-block">' +
+              '<h3 class="sp-tier-label' +
+              (tier.id === "gold" ? " sp-tier-label-gold" : "") +
+              '">' + esc(t(tier.headKey)) + "</h3>" +
+              '<div class="sp-list">' +
               group.map(function (sp) {
-                return sponsorCardHtml(sp, tier, nextDelay());
-              }).join("") + "</div>";
+                return sponsorRowHtml(sp, tier);
+              }).join("") + "</div></div>";
           });
         } else {
-          // Reserved places: one elegant empty slot per tier.
-          html += '<p class="sp-empty-note sp-anim" ' +
-            'style="animation-delay:' + nextDelay() + 'ms">' +
-            esc(t("spEmptyNote")) + '</p><div class="sp-grid" ' +
-            'style="margin-top:1.6rem">' +
-            SPONSOR_TIERS.map(function (tier) {
-              return '<div class="sp-slot sp-anim" ' +
-                'style="animation-delay:' + nextDelay() + 'ms">' +
-                '<span class="sp-monogram sp-serif" ' +
-                'aria-hidden="true">✦</span>' +
-                '<p class="sp-slot-title sp-serif">' +
-                esc(t("spEmptyTitle")) + "</p>" +
-                '<span class="sp-slot-tier">' +
-                esc(t(tier.badgeKey)) + "</span></div>";
-            }).join("") + "</div>";
+          html += '<div class="sp-empty">' +
+            '<span class="sp-empty-plus" aria-hidden="true">+</span>' +
+            '<h3 class="sp-empty-title">' + esc(t("spEmptyTitle")) +
+            '</h3><p class="sp-empty-note">' +
+            esc(t("spEmptyNote")) + "</p></div>";
         }
         // Wspieraj klan: support tiers + the admin's external link
         // (or the Discord invitation until the admin pastes one).
         html += '<div class="sp-support">' +
-          '<div class="sp-rule sp-anim" aria-hidden="true" ' +
-          'style="animation-delay:' + nextDelay() + 'ms">' +
-          '<span class="sp-diamond"></span></div>' +
-          '<div class="sp-support-head sp-anim" ' +
-          'style="animation-delay:' + nextDelay() + 'ms;margin-top:1.9rem">' +
-          '<h3 class="sp-support-title sp-serif">' +
+          '<div class="sp-line" aria-hidden="true"></div>' +
+          '<h3 class="sp-support-title">' +
           esc(t("spSupportTitle")) + "</h3>" +
           '<p class="sp-support-sub">' + esc(t("spSupportSubA")) +
-          ' <span class="szept-tag">[SZEPT]</span></p></div>' +
+          ' <span class="szept-tag">[SZEPT]</span>.</p>' +
           '<div class="sp-tiers">' +
-          sponsorTierCardHtml("partner", "spTierPartner",
-            ["spBenPartner1"], nextDelay()) +
-          sponsorTierCardHtml("silver", "spTierSilver",
-            ["spBenSilver1", "spBenSilver2"], nextDelay()) +
-          sponsorTierCardHtml("gold", "spTierGold",
-            ["spBenGold1", "spBenGold2"], nextDelay()) +
-          "</div>" +
-          '<div class="sp-cta sp-anim" style="animation-delay:' +
-          nextDelay() + 'ms">';
+          sponsorTierHtml("partner", "spTierPartner",
+            ["spBenPartner1"]) +
+          sponsorTierHtml("silver", "spTierSilver",
+            ["spBenSilver1", "spBenSilver2"]) +
+          sponsorTierHtml("gold", "spTierGold",
+            ["spBenGold1", "spBenGold2"]) +
+          "</div>";
         if (support.linkUrl) {
-          html += '<p class="sp-cta-desc">' +
-            esc(support.desc || t("spSupportDefaultDesc")) + "</p>" +
-            '<a class="sp-cta-btn" href="' + esc(support.linkUrl) +
+          html += '<a class="sp-cta-btn" href="' +
+            esc(support.linkUrl) +
             '" target="_blank" rel="noopener noreferrer">' +
             esc(support.buttonText || t("spSupportBtnDefault")) +
-            " ↗</a>";
+            '</a><p class="sp-cta-note">' +
+            esc(support.desc || t("spSupportDefaultDesc")) + "</p>";
         } else {
-          html += '<p class="sp-cta-desc">' +
+          html += '<a class="sp-cta-btn" href="' +
+            SPONSOR_DISCORD_URL +
+            '" target="_blank" rel="noopener noreferrer">' +
+            esc(t("spSupportDiscordBtn")) +
+            '</a><p class="sp-cta-note">' +
             esc(t("spSupportFallbackA")) +
             ' <span class="nick-owner">Czarnyy02</span> ' +
-            esc(t("spSupportFallbackB")) + "</p>" +
-            '<a class="sp-cta-btn" href="' + SPONSOR_DISCORD_URL +
-            '" target="_blank" rel="noopener noreferrer">' +
-            esc(t("spSupportDiscordBtn")) + " ↗</a>";
+            esc(t("spSupportFallbackB")) + "</p>";
         }
         html += "</div></div></section>";
         slot.innerHTML = html;
         // A logo that fails to load falls back to the monogram.
         slot.querySelectorAll(".sp-logo-img").forEach(function (img) {
           img.addEventListener("error", function () {
-            var box = img.parentElement;
-            if (!box) return;
             var mono = document.createElement("span");
-            mono.className = "sp-monogram sp-serif";
+            mono.className = "sp-monogram";
             mono.setAttribute("aria-hidden", "true");
             mono.textContent = sponsorMonogram(img.alt);
-            box.replaceChild(mono, img);
+            if (img.parentElement) {
+              img.parentElement.replaceChild(mono, img);
+            }
           });
         });
       }
@@ -14457,7 +14338,14 @@
       function creatorSponsorsInnerHtml() {
         var html = '<p class="admin-block-note">' +
           esc(t("spAdminNote")) + "</p>";
-        var sponsors = siteSettings.sponsors || [];
+        // Starts with the built-in Master Garage on the list,
+        // so the first save keeps it instead of replacing it.
+        var sponsors = effectiveSponsors();
+        if (!(siteSettings.sponsors || []).length &&
+            !siteSettings.sponsorsCustomized) {
+          html += '<p class="admin-block-note">' +
+            esc(t("spAdminDefaultNote")) + "</p>";
+        }
         if (!sponsors.length) {
           html += '<p class="admin-block-note">' +
             esc(t("spAdminEmpty")) + "</p>";
@@ -15643,6 +15531,7 @@
             desc: adminInputValue("sp-desc").trim()
           };
           saveSettings(function (next) {
+            materializeSponsors(next);
             var existing = null;
             next.sponsors.forEach(function (sp) {
               if (sp.id === spId) existing = sp;
@@ -15672,6 +15561,7 @@
         if (btn) {
           var spDelId = btn.getAttribute("data-sp-del-yes");
           saveSettings(function (next) {
+            materializeSponsors(next);
             next.sponsors = next.sponsors.filter(function (sp) {
               return sp.id !== spDelId;
             });
@@ -15697,6 +15587,7 @@
             btn.getAttribute("data-sp-move-down");
           var spMoveDir = btn.hasAttribute("data-sp-move-up") ? -1 : 1;
           saveSettings(function (next) {
+            materializeSponsors(next);
             var idx = -1;
             next.sponsors.forEach(function (sp, i) {
               if (sp.id === spMoveId) idx = i;
